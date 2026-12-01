@@ -41,6 +41,8 @@ const codePaths = [
   'src/wardrobe/action-gif.ts', 'src/wardrobe/action-flow-gif.ts', 'src/appearance/render.ts',
   'src/core/gameplay-motion.ts', 'src/core/gameplay-motion-profiles.json', 'src/core/gameplay-motion-legacy-profiles.json',
   'src/core/pack.ts', 'src/core/baked-source.ts',
+  'src/core/bounded-archive.ts', 'src/core/bounded-inflate.ts',
+  'artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json',
 ];
 const codeSha256 = Object.fromEntries(await Promise.all(codePaths.map(async p => [p, sha(await read(p))])));
 const baseCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();

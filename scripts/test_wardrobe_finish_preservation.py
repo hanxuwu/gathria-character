@@ -207,6 +207,38 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     GUARD.validate_additions_registry(self.baseline, registry)
 
+    def test_separate_accepted_batches_preserve_each_registry(self):
+        first, followup = copy.deepcopy(self.registry), copy.deepcopy(self.registry)
+        first["additions"] = first["additions"][:2]
+        followup["additions"] = followup["additions"][2:]
+        originals = copy.deepcopy([first, followup])
+        rows = GUARD.validate_additions_registries(self.baseline, [first, followup])
+        self.assertEqual(rows, self.registry["additions"])
+        self.assertEqual([first, followup], originals)
+        GUARD.verify_collection(self.current, self.baseline, rows)
+
+    def test_separate_batches_cannot_shadow_previously_accepted_paths_or_ids(self):
+        for field in ("path", "id"):
+            with self.subTest(field=field):
+                first, followup = copy.deepcopy(self.registry), copy.deepcopy(self.registry)
+                first["additions"] = first["additions"][:2]
+                followup["additions"] = followup["additions"][2:]
+                followup["additions"][0][field] = first["additions"][0][field]
+                with self.assertRaisesRegex(ValueError, "across registries"):
+                    GUARD.validate_additions_registries(self.baseline, [first, followup])
+
+    def test_followup_must_reference_original_baseline_not_prior_addition(self):
+        first, followup = copy.deepcopy(self.registry), copy.deepcopy(self.registry)
+        first["additions"] = first["additions"][:2]
+        followup["additions"] = followup["additions"][2:]
+        donor = first["additions"][0]
+        followup["additions"][0].update(
+            baselinePath=donor["path"], baselineId=donor["id"],
+            baselineSha256=donor["sha256"],
+        )
+        with self.assertRaisesRegex(ValueError, "Unknown addition baseline"):
+            GUARD.validate_additions_registries(self.baseline, [first, followup])
+
     def test_wrong_baseline_path_id_or_sha_is_rejected(self):
         replacements = {
             "baselinePath": "docs/fixtures/unknown-old.zip",
@@ -254,6 +286,41 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
                             BASELINE_SHA=baseline_sha, ADDITIONS=registry_path,
                             ADDITIONS_SHA=reviewed_sha):
             with self.assertRaisesRegex(ValueError, "Reviewed additions registry changed"):
+                GUARD.verify()
+
+    def test_main_entry_independently_pins_followup_registry_and_permissions(self):
+        baseline = {**self.baseline, "garments": []}
+        baseline_path = self.root / "baseline.json"
+        baseline_path.write_text(json.dumps(baseline))
+        baseline_sha = hashlib.sha256(baseline_path.read_bytes()).hexdigest()
+        first = {**self.registry, "baselineBindingsSha256": baseline_sha, "additions": []}
+        first_path = self.root / "first.json"
+        first_path.write_text(json.dumps(first))
+        permission_path = self.root / "reviewed-permission.json"
+        permission_path.write_text("reviewed authored collar coverage")
+        followup = {**first, "immutablePermissionFiles": [{
+            "path": permission_path.name,
+            "sha256": hashlib.sha256(permission_path.read_bytes()).hexdigest(),
+        }]}
+        followup_path = self.root / "followup.json"
+        followup_path.write_text(json.dumps(followup))
+        followup_sha = hashlib.sha256(followup_path.read_bytes()).hexdigest()
+        inventory_path = self.root / "docs/wardrobe-coverage/inventory.json"
+        inventory_path.parent.mkdir(parents=True, exist_ok=True)
+        inventory_path.write_text(json.dumps({"issues": [], "assets": []}))
+        with patch.multiple(
+            GUARD, ROOT=self.root, BASELINE=baseline_path, BASELINE_SHA=baseline_sha,
+            ADDITIONS=first_path, ADDITIONS_SHA=hashlib.sha256(first_path.read_bytes()).hexdigest(),
+            FOLLOWUP_ADDITIONS=followup_path, FOLLOWUP_ADDITIONS_SHA=followup_sha,
+        ):
+            report = GUARD.verify()
+            self.assertEqual(report["followupImmutablePermissionFiles"], 1)
+            followup_path.write_text(json.dumps({**followup, "scope": "unreviewed"}))
+            with self.assertRaisesRegex(ValueError, "Reviewed followup additions registry changed"):
+                GUARD.verify()
+            followup_path.write_text(json.dumps(followup))
+            permission_path.write_text("broader unreviewed coverage")
+            with self.assertRaisesRegex(ValueError, "Immutable followup permission changed"):
                 GUARD.verify()
 
 

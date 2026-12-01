@@ -127,14 +127,30 @@ const tailored = {
 // New sleeve revisions share the accepted source, registration, lower garments
 // and appearance bank. Older tailored projects remain self-contained and unchanged.
 const coreDaily = {
-  ...tailored.male,
-  garments: [
-    new URL(
-      "../../docs/core-look-release/side/assets/male-shirt.garment.zip",
-      import.meta.url,
-    ).href,
-    tailored.male.garments[1],
-  ],
+  male: {
+    ...tailored.male,
+    garments: [
+      new URL(
+        "../../docs/core-look-release/side/assets/male-shirt.garment.zip",
+        import.meta.url,
+      ).href,
+      tailored.male.garments[1],
+    ],
+  },
+  female: {
+    ...tailored.female,
+    garments: [
+      new URL(
+        "../../docs/core-look-followup/side/assets/female-sleeve-root.garment.zip",
+        import.meta.url,
+      ).href,
+      tailored.female.garments[1],
+    ],
+  },
+} as const;
+const coreDailyTops = {
+  male: "core-side-male-shirt-v1",
+  female: "core-side-female-sleeve-root-v2",
 } as const;
 
 const LANDING_CHARACTER_ID = "kling-male-side-landing-candidate-v1";
@@ -207,7 +223,7 @@ export function sideCollectionAvailable(
     (id === "male" || id === "female") &&
     (collection === "material" ||
       collection === "tailored" ||
-      (collection === "core-daily" && id === "male") ||
+      collection === "core-daily" ||
       (collection === "landing-candidate" && id === "male"))
   );
 }
@@ -236,7 +252,7 @@ export async function loadSideProject(
   const asset = candidate
     ? landing
     : collection === "core-daily"
-      ? coreDaily
+      ? coreDaily[id]
       : collection === "tailored"
         ? tailored[id]
         : files[id];
@@ -318,7 +334,7 @@ export function sideLookSelection(
     return {
       top:
         collection === "core-daily"
-          ? "core-side-male-shirt-v1"
+          ? coreDailyTops[id]
           : id === "male"
             ? "side-male-oxford-shirt-v1"
             : "side-female-cream-blouse-v1",
@@ -364,12 +380,14 @@ export function sideProjectCollection(
   project: WardrobeProject,
 ): SideCollection {
   if (isLandingCandidateProject(project)) return "landing-candidate";
-  if (
-    project.document.sourceSha256 === bindings.male.sha256 &&
-    project.archive.config.characterId === "kling-male-side-workspace-v1" &&
-    project.items.some((item) => item.manifest.id === "core-side-male-shirt-v1")
-  )
-    return "core-daily";
+  for (const { id } of SIDE_CHARACTERS) {
+    if (
+      project.document.sourceSha256 === bindings[id].sha256 &&
+      project.archive.config.characterId === `kling-${id}-side-workspace-v1` &&
+      project.items.some((item) => item.manifest.id === coreDailyTops[id])
+    )
+      return "core-daily";
+  }
   return project.items.some((item) =>
     [
       "side-male-oxford-shirt-v1",

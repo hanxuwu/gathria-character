@@ -12,7 +12,7 @@ describe("source-specific core look entries", () => {
       character: "female",
       view: "original",
       mode: "wardrobe",
-      presetId: "wedding-core-waist",
+      presetId: "wedding-raised-collar",
     });
     const side = coreLookFromQuery(
       new URLSearchParams(
@@ -24,6 +24,13 @@ describe("source-specific core look entries", () => {
       view: "side",
       collection: "core-daily",
     });
+    expect(
+      coreLookFromQuery(
+        new URLSearchParams(
+          "character=female&mode=side-view&collection=core-daily&look=female-side-day",
+        ),
+      ),
+    ).toMatchObject({ character: "female", collection: "core-daily" });
     for (const entry of CORE_LOOKS) {
       const target = new URL(coreLookHref(entry), "https://example.test");
       expect(target.pathname).toBe("/workbench.html");
@@ -35,7 +42,7 @@ describe("source-specific core look entries", () => {
     "character=male&mode=side-view&collection=tailored&look=male-original-day",
     "character=male&mode=side-view&collection=landing-candidate&look=male-side-day",
     "character=male&mode=side-view&collection=tailored&look=male-side-day",
-    "character=female&mode=side-view&collection=core-daily&look=female-side-day",
+    "character=female&mode=side-view&collection=tailored&look=female-side-day",
     "character=male&mode=side-view&look=male-side-day",
     "character=male&mode=wardrobe&collection=tailored&look=male-original-day",
     "character=male&mode=wardrobe&look=https://untrusted.example/clothing.zip",

@@ -184,8 +184,6 @@ def build_inventory():
     # fails when the runtime adds/removes a bank instead of silently omitting it.
     for sex in ("male", "female"):
         for collection in ("material", "tailored", "core-daily"):
-            if collection == "core-daily" and sex == "female":
-                continue
             source = f"docs/kling-side-workspace/assets/{sex}.source.zip"
             if collection == "material":
                 registration = f"docs/kling-side-workspace/assets/{sex}.registration.json"
@@ -201,8 +199,11 @@ def build_inventory():
                     for cut in cuts
                 ]
             if collection == "core-daily":
-                cut = "shirt" if sex == "male" else "blouse"
-                items[0] = {"url": f"docs/core-look-release/side/assets/{sex}-{cut}.garment.zip"}
+                items[0] = {"url": (
+                    "docs/core-look-release/side/assets/male-shirt.garment.zip"
+                    if sex == "male" else
+                    "docs/core-look-followup/side/assets/female-sleeve-root.garment.zip"
+                )}
             selection = dict.fromkeys(SLOTS)
             for item in items:
                 data = manifest(item["url"])

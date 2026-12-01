@@ -25,6 +25,7 @@ const SLOT_KEYS: readonly SlotKey[] = [
   "male:landing-candidate",
   "female:material",
   "female:tailored",
+  "female:core-daily",
 ];
 const slotKey = (identity: SideWorkspaceIdentity): SlotKey =>
   `${identity.character}:${identity.collection}`;

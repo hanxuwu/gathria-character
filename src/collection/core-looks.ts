@@ -50,9 +50,9 @@ export const CORE_LOOKS: readonly CoreLook[] = [
     view: "original",
     name: "女版 · 珊瑚日常裙",
     mode: "wardrobe",
-    presetId: "day-reviewed-arm",
+    presetId: "day-raised-collar",
     preview: "female-day",
-    review: "手臂连接修订；极端姿势的领口混色边仍需复核。",
+    review: "抬高圆领与手臂连接修订；肩带和部分晚段细灰边仍需复核。",
   },
   {
     id: "female-original-wedding",
@@ -60,9 +60,9 @@ export const CORE_LOOKS: readonly CoreLook[] = [
     view: "original",
     name: "女版 · 象牙婚礼裙",
     mode: "wardrobe",
-    presetId: "wedding-core-waist",
+    presetId: "wedding-raised-collar",
     preview: "female-wedding",
-    review: "跳跃腰线与手臂连接修订；领口混色边仍待改善。",
+    review: "抬高圆领、跳跃腰线与手臂连接修订；肩带细灰边仍需复核。",
   },
   {
     id: "male-side-day",
@@ -80,9 +80,9 @@ export const CORE_LOOKS: readonly CoreLook[] = [
     view: "side",
     name: "女版 · 侧视日常",
     mode: "side-view",
-    collection: "tailored",
+    collection: "core-daily",
     preview: "female-side",
-    review: "侧视上衣与短裙；泡泡袖、腰线与裙腿遮挡仍需复核。",
+    review: "泡泡袖与袖根修订；腰线、裙腿遮挡与落地衔接仍需复核。",
   },
 ];
 

@@ -11,7 +11,21 @@ import { createServer } from "vite";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(root, "src/wardrobe/outfit-previews");
-const evidence = resolve(root, "docs/core-look-release/thumbnails");
+const evidenceArg = process.argv.indexOf("--evidence-dir");
+if (evidenceArg >= 0 && !process.argv[evidenceArg + 1])
+  throw new Error(
+    "--evidence-dir requires a repository-relative output directory",
+  );
+const evidence = resolve(
+  root,
+  evidenceArg >= 0
+    ? process.argv[evidenceArg + 1]
+    : "docs/core-look-release/thumbnails",
+);
+assert(
+  relative(root, evidence).startsWith("docs/"),
+  "Thumbnail evidence must remain under the repository docs directory",
+);
 const indexPath = resolve(output, "index.json");
 const catalogPath = resolve(root, "docs/kling-wardrobe/catalog.json");
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");

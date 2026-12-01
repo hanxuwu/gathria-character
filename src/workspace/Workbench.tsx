@@ -91,9 +91,7 @@ export function CharacterWorkbench() {
       query.get("collection") === "landing-candidate" && character.id === "male"
         ? "landing-candidate"
         : query.get("collection") === "core-daily"
-          ? character.id === "male"
-            ? ("core-daily" as const)
-            : ("tailored" as const)
+          ? ("core-daily" as const)
           : query.get("collection") === "tailored"
             ? ("tailored" as const)
             : ("material" as const),

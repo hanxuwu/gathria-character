@@ -16,6 +16,8 @@ BASELINE = ROOT / "artwork/wardrobe-finish/baseline-bindings.json"
 BASELINE_SHA = "ced6d00694c81d3d917fd6688c37a5f275c12b768f5c17e762d9afbf9eeac0e2"
 ADDITIONS = ROOT / "artwork/wardrobe-finish/accepted-additions.json"
 ADDITIONS_SHA = "954d43cac61a8a2b2ac4d5408188104d500738b242c0a888a6b5bed76f127f66"
+FOLLOWUP_ADDITIONS = ROOT / "artwork/core-look-followup/accepted-additions.json"
+FOLLOWUP_ADDITIONS_SHA = "9d4f41818f9f2f4fd6dd40179e7b836542879aab15b7d55dd934b8d5c48aae91"
 BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
                 "frameWidth", "frameHeight")
 
@@ -61,6 +63,21 @@ def validate_additions_registry(baseline, registry):
         paths.add(path)
         ids.add(row["id"])
     return rows
+
+
+def validate_additions_registries(baseline, registries):
+    """Independent accepted batches keep their own pins and cannot shadow one another."""
+    additions, paths, ids = [], set(), set()
+    for registry in registries:
+        for row in validate_additions_registry(baseline, registry):
+            require(row["path"] not in paths,
+                    f"Duplicate addition path across registries: {row['path']}")
+            require(row["id"] not in ids,
+                    f"Duplicate addition ID across registries: {row['id']}")
+            paths.add(row["path"])
+            ids.add(row["id"])
+            additions.append(row)
+    return additions
 
 
 def verify_collection(current, baseline, additions):
@@ -113,7 +130,14 @@ def verify():
     current = {row["path"]: row for row in inventory["assets"]}
     require(len(current) == len(inventory["assets"]), "Duplicate active asset path")
     require(digest(ADDITIONS) == ADDITIONS_SHA, "Reviewed additions registry changed")
-    additions = validate_additions_registry(baseline, json.loads(ADDITIONS.read_text()))
+    require(digest(FOLLOWUP_ADDITIONS) == FOLLOWUP_ADDITIONS_SHA,
+            "Reviewed followup additions registry changed")
+    followup = json.loads(FOLLOWUP_ADDITIONS.read_text())
+    additions = validate_additions_registries(
+        baseline, [json.loads(ADDITIONS.read_text()), followup])
+    for row in followup.get("immutablePermissionFiles", []):
+        require(digest(ROOT / row["path"]) == row["sha256"],
+                f"Immutable followup permission changed: {row['path']}")
     verify_collection(current, baseline, additions)
     changes = []
     for old in baseline["garments"]:
@@ -140,6 +164,8 @@ def verify():
         "baselineCommit": baseline["commit"],
         "baselineBindingsSha256": BASELINE_SHA,
         "additionsRegistrySha256": ADDITIONS_SHA,
+        "followupAdditionsRegistrySha256": FOLLOWUP_ADDITIONS_SHA,
+        "followupImmutablePermissionFiles": len(followup.get("immutablePermissionFiles", [])),
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
         "baselineGarments": len(baseline["garments"]),

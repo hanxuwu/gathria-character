@@ -117,8 +117,8 @@ export interface WardrobeGarmentManifest {
   frames: WardrobeGarmentFrame[];
   provenance: string;
   handProtectionReviews?: HandProtectionReview[];
-  /** V3 explicitly opts into a shipped, source-bound cloth-only review. It does
-   * not permit arbitrary editing or shrinking of the head protection polygon. */
+  /** V3 opts into a shipped source-bound cloth-remnant or authored collar
+   * review. It never permits arbitrary replacement of the head polygon. */
   necklinePermissionProfile?: string;
 }
 export interface WardrobeGarment {

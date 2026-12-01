@@ -55,7 +55,11 @@ import {
   type ProtectionRows,
 } from "./protection";
 import { decodedGarmentPage, type DecodedGarmentPage } from "./garment-pages";
-import { necklinePermissionProfileSha256 } from "./neckline-permissions";
+import {
+  prepareAuthoredCollarOcclusion,
+  isCollarOcclusionProfile,
+  necklinePermissionProfileSha256,
+} from "./neckline-permissions";
 import { SourcePageCache } from "./source-page-cache";
 
 const MAX_TEXT_BYTES = 256 * 1024;
@@ -297,6 +301,10 @@ class RegisteredWardrobeCompositor {
     sourceY: number,
   ): void {
     for (const selected of this.selected) {
+      const collarRows = prepareAuthoredCollarOcclusion(
+        selected.item.manifest,
+        frame.id,
+      );
       const protectedRegions =
         selected.reviewedProtection.get(frame.id) ??
         this.protection.get(frame.id)!;
@@ -313,6 +321,7 @@ class RegisteredWardrobeCompositor {
       for (let y = 0; y < crop.rect.height; y++) {
         const fy = crop.offset.y + y;
         const rowProtection = protectedRegions.get(fy);
+        const collarSpans = collarRows?.(fy);
         let index = ((crop.rect.y + y) * patch.width + crop.rect.x) * 4;
         let outputIndex =
           ((outputY + fy) * outputWidth + outputX + crop.offset.x) * 4;
@@ -325,6 +334,14 @@ class RegisteredWardrobeCompositor {
         ) {
           if (ownership[index / 4] !== 255) continue;
           const fx = crop.offset.x + x;
+          if (
+            collarSpans?.some(([left, right]) => fx >= left && fx <= right) &&
+            (source.pixels[sourceIndex + 3] === 0 ||
+              patch.pixels[index + 3] !== source.pixels[sourceIndex + 3])
+          )
+            throw Error(
+              `Garment ${selected.item.manifest.id} must retain source alpha in authored collar coverage at frame ${frame.id}, ${fx},${fy}.`,
+            );
           if (source.pixels[sourceIndex + 3] !== 0) {
             const label = protectedClothingAt(
               frame.id,
@@ -597,9 +614,13 @@ async function exportMetadata(
   )
     ? `${originalNote} Selected garment hand-boundary reviews permit clothing only in the reviewed part of an oversized hand region while retaining the actual hand. These item-scoped boundaries can cover a sleeve, trousers or a skirt; details are recorded per item below. Shared source registration and other garments keep their original protection.`
     : originalNote;
-  const clothingNote = selected.some((item) => item.manifest.version === 3)
-    ? `${handNote} Selected V3 garments explicitly opt into a shipped source-bound neckline cloth permission profile. Only reviewed cloth pixels accidentally enclosed by the original head polygon may be replaced; all remaining head pixels and applicable hand protection stay intact. Profile IDs and any item-scoped hand reviews are recorded below. Shared source registration and appearance protection remain unchanged.`
-    : handNote;
+  const clothingNote = selected.some((item) =>
+    isCollarOcclusionProfile(item.manifest.necklinePermissionProfile),
+  )
+    ? `${handNote} Selected V3 garments explicitly opt into a shipped source-bound authored collar coverage profile. New collar artwork intentionally covers only the reviewed lower-neck pixels, retaining their native source alpha, together with the inherited original-cloth permissions. New collar coverage is a clothing design, not extracted original shirt material or regenerated skin. All other head pixels and applicable hand protection stay intact. Profile kind, purpose, ID and digest are recorded below. Shared source registration and appearance protection remain unchanged.`
+    : selected.some((item) => item.manifest.version === 3)
+      ? `${handNote} Selected V3 garments explicitly opt into a shipped source-bound neckline cloth permission profile. Only reviewed cloth pixels accidentally enclosed by the original head polygon may be replaced; all remaining head pixels and applicable hand protection stay intact. Profile IDs and any item-scoped hand reviews are recorded below. Shared source registration and appearance protection remain unchanged.`
+      : handNote;
   const note = gameplayMotion
     ? `${clothingNote.replace(/Frame IDs, action order, FPS, loop flags and source-frame\/time mapping are unchanged\./, "Frame pixels, frame IDs, native FPS and source-frame/time mapping are unchanged.").replace(/Original frame rectangles, action frame order, FPS, loop flags, source-frame\/time mapping and anchor are unchanged\./, "Original frame rectangles, frame pixels, native FPS, source-frame/time mapping and anchor are unchanged.")} Gameplay profile ${gameplayMotion.id}: the basic jump uses one reviewed complete native takeoff/landing sequence. The complete original source archive remains unchanged in the editable project. Action frame selection and transitions follow sourceMetadata.gameplayMotion; no interpolated, blended or re-centered frame artwork is introduced.`
     : clothingNote;
@@ -662,6 +683,14 @@ async function exportMetadata(
             necklinePermissionProfileSha256: necklinePermissionProfileSha256(
               item.manifest.necklinePermissionProfile!,
             ),
+            ...(isCollarOcclusionProfile(
+              item.manifest.necklinePermissionProfile,
+            )
+              ? {
+                  necklinePermissionKind: "gathria-neckline-collar-occlusion",
+                  necklineReviewPurpose: "authored-collar-coverage",
+                }
+              : {}),
           }
         : {}),
     })),

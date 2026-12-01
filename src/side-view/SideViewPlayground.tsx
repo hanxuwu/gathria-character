@@ -1967,10 +1967,7 @@ export default function SideViewPlayground({
                     event.currentTarget.value as SideCharacterId,
                     landingCandidate && event.currentTarget.value === "female"
                       ? "material"
-                      : collection === "core-daily" &&
-                          event.currentTarget.value === "female"
-                        ? "tailored"
-                        : collection,
+                      : collection,
                   )
                 }
               >
@@ -1996,9 +1993,7 @@ export default function SideViewPlayground({
               >
                 <option value="material">原版型配色</option>
                 <option value="tailored">新款试装 · 上衣与下装</option>
-                {(session?.character ?? initialCharacter) === "male" && (
-                  <option value="core-daily">核心日常 · 接缝修订</option>
-                )}
+                <option value="core-daily">核心日常 · 接缝修订</option>
                 {(session?.character ?? initialCharacter) === "male" && (
                   <option value="landing-candidate">
                     落地衔接实验 · 待美术验收

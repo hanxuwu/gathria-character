@@ -65,7 +65,7 @@ test("male: core daily opens its exact bank and retains edits independently of e
   await expect(page.locator('[data-testid="side-session"]')).toHaveCount(2);
 });
 
-test("female keeps the tailored artwork, rejects the unpublished core edition, and returns to her retained edits", async ({
+test("female opens the reviewed sleeve bank and retains its edits independently of tailored and male sessions", async ({
   page,
 }) => {
   test.setTimeout(300_000);
@@ -74,17 +74,17 @@ test("female keeps the tailored artwork, rejects the unpublished core edition, a
   );
   await ready(page);
   await expect(side(page).getByTestId("side-collection")).toHaveValue(
-    "tailored",
+    "core-daily",
   );
-  await expect(stage(page)).toHaveAttribute("data-collection", "tailored");
+  await expect(stage(page)).toHaveAttribute("data-collection", "core-daily");
   await expect(side(page).getByTestId("side-top")).toHaveValue(
-    "side-female-cream-blouse-v1",
+    "core-side-female-sleeve-root-v2",
   );
   await expect(
     side(page)
       .getByTestId("side-collection")
       .locator('option[value="core-daily"]'),
-  ).toHaveCount(0);
+  ).toHaveCount(1);
   await expect(
     side(page)
       .getByTestId("side-top")
@@ -93,6 +93,14 @@ test("female keeps the tailored artwork, rejects the unpublished core edition, a
   await pausedRun(page);
   await side(page).getByTestId("side-top").selectOption("");
   await ready(page);
+  await side(page).getByTestId("side-collection").selectOption("tailored");
+  await ready(page);
+  await expect(side(page).getByTestId("side-top")).toHaveValue(
+    "side-female-cream-blouse-v1",
+  );
+  await side(page).getByTestId("side-collection").selectOption("core-daily");
+  await ready(page);
+  await expect(side(page).getByTestId("side-top")).toHaveValue("");
   await side(page).getByTestId("side-character").selectOption("male");
   await ready(page);
   await side(page).getByTestId("side-collection").selectOption("core-daily");
@@ -101,7 +109,7 @@ test("female keeps the tailored artwork, rejects the unpublished core edition, a
   await side(page).getByTestId("side-character").selectOption("female");
   await ready(page);
   await expect(side(page).getByTestId("side-collection")).toHaveValue(
-    "tailored",
+    "core-daily",
   );
   await expect(side(page).getByTestId("side-top")).toHaveValue("");
   await expect(stage(page)).toHaveAttribute("data-action", "run");
@@ -111,7 +119,7 @@ test("female keeps the tailored artwork, rejects the unpublished core edition, a
     page.locator(
       '[data-testid="side-session"][data-session-key="female:core-daily"]',
     ),
-  ).toHaveCount(0);
+  ).toHaveCount(1);
 });
 
 test("unknown side collection remains on the original material edition", async ({
