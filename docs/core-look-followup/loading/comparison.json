@@ -1,0 +1,125 @@
+{
+  "format": "gathria-core-look-loading-comparison",
+  "version": 1,
+  "baseCommit": "3db7a2d1d31e0e26e3630e42948f2fd5096de0c0",
+  "browser": "Chromium 156.0.8078.4",
+  "node": "24.19.0",
+  "method": "One production-build cold context per look before and after; browser cache disabled; local HTTP server5192; identical probe; no network throttling. Ready is editor aria-busy=false plus mounted canvas. Captures the first-ready canvas, not every animation frame. Raw startup clocks remain measured wall time.",
+  "limitations": [
+    "One paired local sample per look, not a statistical benchmark or remote network prediction.",
+    "Worker durations include browser scheduling; actual network/hardware timing varies.",
+    "No page/global five-times speed claim: codec-only microbenchmark is separate.",
+    "Artwork, source ZIP bytes, all-frame preflight and caches were not changed."
+  ],
+  "results": [
+    {
+      "look": "male-original-day",
+      "beforeReadyMs": 18219.7,
+      "afterReadyMs": 10337.7,
+      "reductionPercent": 43.3,
+      "zipMiB": 30.98,
+      "zipResourcesAndBytesEqual": true,
+      "firstCanvasSha256": "2192c6bb91a965c8f4f78c6059a76eb9b60f55b0d71732160af7a37991f14c68",
+      "firstCanvasEqual": true,
+      "beforeWorkerMs": 15501.9,
+      "afterWorkerMs": 8115.5,
+      "workerJobsBefore": 7,
+      "workerJobsAfter": 7
+    },
+    {
+      "look": "male-original-wedding",
+      "beforeReadyMs": 19951.3,
+      "afterReadyMs": 11097.8,
+      "reductionPercent": 44.4,
+      "zipMiB": 33.22,
+      "zipResourcesAndBytesEqual": true,
+      "firstCanvasSha256": "9d510b1d7afaa356d964880d89d605222b8fc44baa60901c3fde9cef6e95eae5",
+      "firstCanvasEqual": true,
+      "beforeWorkerMs": 17340.7,
+      "afterWorkerMs": 8893.4,
+      "workerJobsBefore": 10,
+      "workerJobsAfter": 10
+    },
+    {
+      "look": "female-original-day",
+      "beforeReadyMs": 20104.9,
+      "afterReadyMs": 10523,
+      "reductionPercent": 47.7,
+      "zipMiB": 31.98,
+      "zipResourcesAndBytesEqual": true,
+      "firstCanvasSha256": "82ea4da8c09caa79810f7f09ee837a0d5a1f569766c30eb8c82edf27a2bfd03d",
+      "firstCanvasEqual": true,
+      "beforeWorkerMs": 17600.5,
+      "afterWorkerMs": 8129.5,
+      "workerJobsBefore": 6,
+      "workerJobsAfter": 6
+    },
+    {
+      "look": "female-original-wedding",
+      "beforeReadyMs": 19073,
+      "afterReadyMs": 10841.3,
+      "reductionPercent": 43.2,
+      "zipMiB": 33.67,
+      "zipResourcesAndBytesEqual": true,
+      "firstCanvasSha256": "4dd09e05e5aca12972ba364130fee00eef23bcb1cdcbbd86ae10569947b9f7ac",
+      "firstCanvasEqual": true,
+      "beforeWorkerMs": 16817.2,
+      "afterWorkerMs": 8791.1,
+      "workerJobsBefore": 7,
+      "workerJobsAfter": 7
+    },
+    {
+      "look": "male-side-day",
+      "beforeReadyMs": 8393.4,
+      "afterReadyMs": 6606.1,
+      "reductionPercent": 21.3,
+      "zipMiB": 21.45,
+      "zipResourcesAndBytesEqual": true,
+      "firstCanvasSha256": "5a13c7724e95c656fe98abfbc536dace6c2bb4c0a978c3f81ccba04c5732fdec",
+      "firstCanvasEqual": true,
+      "beforeWorkerMs": 6751.8,
+      "afterWorkerMs": 4990.9,
+      "workerJobsBefore": 11,
+      "workerJobsAfter": 11
+    },
+    {
+      "look": "female-side-day",
+      "beforeReadyMs": 12624,
+      "afterReadyMs": 8101.2,
+      "reductionPercent": 35.8,
+      "zipMiB": 25.02,
+      "zipResourcesAndBytesEqual": true,
+      "firstCanvasSha256": "94331d80fe0ddc4a874c1a47c292fb16eaa9e8c2db876677b4c08aafeac6a7f2",
+      "firstCanvasEqual": true,
+      "beforeWorkerMs": 10580.9,
+      "afterWorkerMs": 6205.3,
+      "workerJobsBefore": 12,
+      "workerJobsAfter": 12
+    }
+  ],
+  "validation": {
+    "existingRelevantTests": 118,
+    "newInflateTests": 23,
+    "typecheck": true,
+    "productionBuild": true,
+    "archiveParity": {
+      "archives": 17,
+      "entries": 75,
+      "passed": true
+    }
+  },
+  "implementation": [
+    {
+      "path": "src/core/bounded-inflate.ts",
+      "sha256": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7"
+    },
+    {
+      "path": "src/core/bounded-archive.ts",
+      "sha256": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf"
+    },
+    {
+      "path": "src/core/pack.ts",
+      "sha256": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff"
+    }
+  ]
+}

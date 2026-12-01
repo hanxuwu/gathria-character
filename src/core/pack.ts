@@ -1,4 +1,5 @@
-import { Inflate, zipSync, strToU8 } from "fflate";
+import { zipSync, strToU8 } from "fflate";
+import { inflateRawBounded } from "./bounded-inflate";
 import { BAKED_MAX_PAGES, validateMultipageBakedManifest } from "./pack-v3";
 import { validateAuthoredPixelManifest } from "./pack-v4";
 import {
@@ -340,30 +341,13 @@ function readPortableZipEntry(bytes: Uint8Array, entry: ZipEntry): Uint8Array {
   );
   let output = compressed;
   if (entry.method !== 0) {
-    output = new Uint8Array(entry.size);
-    let written = 0;
     try {
-      const inflate = new Inflate((chunk) => {
-        if (written + chunk.length > entry.size)
-          fail("Inflated ZIP data exceeds its declared size.");
-        output.set(chunk, written);
-        written += chunk.length;
-      });
-      if (!compressed.length) fail("Missing compressed data.");
-      for (let start = 0; start < compressed.length; start += 1024) {
-        const end = Math.min(start + 1024, compressed.length);
-        inflate.push(
-          compressed.subarray(start, end),
-          end === compressed.length,
-        );
-      }
+      output = inflateRawBounded(compressed, entry.size);
     } catch {
       fail(
         `Could not decompress ${entry.name} within its declared size. The ZIP may be damaged; export it again.`,
       );
     }
-    if (written !== entry.size)
-      fail(`${entry.name} failed its ZIP size check.`);
   }
   if (output.length !== entry.size || crc32(output) !== entry.crc)
     fail(`${entry.name} failed its ZIP checksum or size check.`);

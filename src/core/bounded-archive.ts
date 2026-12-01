@@ -1,4 +1,4 @@
-import { Inflate } from "fflate";
+import { inflateRawBounded } from "./bounded-inflate";
 
 export interface ArchivePolicy {
   label: string;
@@ -147,25 +147,11 @@ export function readBoundedArchive(
     let output: Uint8Array;
     if (!entry.method) output = compressed;
     else {
-      output = new Uint8Array(entry.size);
-      let written = 0;
       try {
-        const inflate = new Inflate((chunk) => {
-          if (written + chunk.length > output.length)
-            fail("Inflation exceeds declared size.");
-          output.set(chunk, written);
-          written += chunk.length;
-        });
-        if (!compressed.length) fail("Empty compressed data.");
-        for (let i = 0; i < compressed.length; i += 1024)
-          inflate.push(
-            compressed.subarray(i, i + 1024),
-            i + 1024 >= compressed.length,
-          );
+        output = inflateRawBounded(compressed, entry.size);
       } catch {
         fail(`${entry.name} cannot be decompressed within its declared size.`);
       }
-      if (written !== entry.size) fail(`${entry.name} failed its size check.`);
     }
     if (output.length !== entry.size || crc32(output) !== entry.crc)
       fail(`${entry.name} failed its checksum or size check.`);
