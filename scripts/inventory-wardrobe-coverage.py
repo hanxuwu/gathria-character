@@ -183,7 +183,9 @@ def build_inventory():
     # These direct URL imports are not JSON catalog entries. The guard below
     # fails when the runtime adds/removes a bank instead of silently omitting it.
     for sex in ("male", "female"):
-        for collection in ("material", "tailored"):
+        for collection in ("material", "tailored", "core-daily"):
+            if collection == "core-daily" and sex == "female":
+                continue
             source = f"docs/kling-side-workspace/assets/{sex}.source.zip"
             if collection == "material":
                 registration = f"docs/kling-side-workspace/assets/{sex}.registration.json"
@@ -198,6 +200,9 @@ def build_inventory():
                     {"url": f"docs/kling-side-expansion/assets/{sex}-{cut}.garment.zip"}
                     for cut in cuts
                 ]
+            if collection == "core-daily":
+                cut = "shirt" if sex == "male" else "blouse"
+                items[0] = {"url": f"docs/core-look-release/side/assets/{sex}-{cut}.garment.zip"}
             selection = dict.fromkeys(SLOTS)
             for item in items:
                 data = manifest(item["url"])

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-01T08:10:56.431Z",
+  "completedAt": "2026-12-01T08:12:28.428Z",
+  "browser": "154.0.8037.57",
+  "origin": "http://127.0.0.1:5180",
+  "scope": "Real unmocked browser UI: exact core deep link; actual project download; switch to Original; actual saved file reimport; selected frame canvas equality; actual PNG and CharacterPack downloads; close workbench; independent player actual pack import and run/left/source-frame 55 display.",
+  "selection": {
+    "top": "teal-camp-shirt-v5",
+    "bottom": "ochre-chinos-v1",
+    "fullBody": null,
+    "shoes": null
+  },
+  "preview": {
+    "action": "run",
+    "facing": "left"
+  },
+  "sourceFrameId": 55,
+  "reopenedCanvasExactlyMatches": true,
+  "downloadedPngExactlyMirrorsSourceFrame": true,
+  "downloadedPackAllFramesPixelExact": 88,
+  "downloadedPackGameplayAndAnchorExact": true,
+  "independentPlayerSourceFrame": "55",
+  "screenshots": [
+    {
+      "file": "browser/01-core-look-selected.png",
+      "sha256": "13b9fde0454e91e7d65b0d8d39f247069887204532d938aa4746af8ac46e7ee6"
+    },
+    {
+      "file": "browser/02-saved-project-reopened.png",
+      "sha256": "7cc7732507057ef194d71e6f5c8b8073babca78ded87315d73a4afaf60ca043b"
+    },
+    {
+      "file": "browser/05-reopened-native-frame-display.png",
+      "sha256": "668e09166ff76111ff1623d3e209641f2ddfb7451c17b21932283e0ab6c75e5c"
+    },
+    {
+      "file": "browser/03-independent-player-imported.png",
+      "sha256": "766565740c7a11b1413d925bfefbc0a18b90fb14e4b8553e04d182ffcba86492"
+    },
+    {
+      "file": "browser/04-independent-player-frame.png",
+      "sha256": "a13de2faf21761b123809defa6dfef3542a0da1e0860ed81342fc88c0b708bd6"
+    }
+  ],
+  "pageErrors": [],
+  "downloads": [
+    {
+      "file": ".review-tmp/core-look-release/browser/male-original-daily.wardrobe.zip",
+      "bytes": 32535409,
+      "sha256": "460e730a6d815961409aa61db848a54c87e13fc1ba0255ab5d97cdb9ada71268"
+    },
+    {
+      "file": ".review-tmp/core-look-release/browser/male-original-daily.character.zip",
+      "bytes": 26378022,
+      "sha256": "cfc9632eba8990208394da741009530406ac56fead0571733d3a70a0f9b8d97a"
+    },
+    {
+      "file": ".review-tmp/core-look-release/browser/male-run-left-frame55.png",
+      "bytes": 271777,
+      "sha256": "f825328752fc4b1d60f8425a4fddd2df73d82ba4589a9ea0e47ef333a9c0888f"
+    }
+  ],
+  "limitations": "Canvas equality applies to the wardrobe before/after reopen at the same paused frame. Independent player has its own stage guides and scale, so its screenshot is visually reviewed separately; the actual downloaded pack was also independently extracted and checked for all native frames. Browser validation covers male original daily, not every six-look UI combination."
+}

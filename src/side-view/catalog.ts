@@ -9,7 +9,11 @@ import {
 import { fetchSideAsset, SideSourceCache } from "./source-cache";
 
 export type SideCharacterId = "male" | "female";
-export type SideCollection = "material" | "tailored" | "landing-candidate";
+export type SideCollection =
+  | "material"
+  | "tailored"
+  | "core-daily"
+  | "landing-candidate";
 export type SideLookId = "original" | "daily" | "wedding";
 export interface SideLookPreset {
   id: SideLookId;
@@ -120,6 +124,19 @@ const tailored = {
   },
 } as const;
 
+// New sleeve revisions share the accepted source, registration, lower garments
+// and appearance bank. Older tailored projects remain self-contained and unchanged.
+const coreDaily = {
+  ...tailored.male,
+  garments: [
+    new URL(
+      "../../docs/core-look-release/side/assets/male-shirt.garment.zip",
+      import.meta.url,
+    ).href,
+    tailored.male.garments[1],
+  ],
+} as const;
+
 const LANDING_CHARACTER_ID = "kling-male-side-landing-candidate-v1";
 const landing = {
   source: new URL(
@@ -190,6 +207,7 @@ export function sideCollectionAvailable(
     (id === "male" || id === "female") &&
     (collection === "material" ||
       collection === "tailored" ||
+      (collection === "core-daily" && id === "male") ||
       (collection === "landing-candidate" && id === "male"))
   );
 }
@@ -217,12 +235,14 @@ export async function loadSideProject(
   const candidate = collection === "landing-candidate";
   const asset = candidate
     ? landing
-    : collection === "tailored"
-      ? tailored[id]
-      : files[id];
+    : collection === "core-daily"
+      ? coreDaily
+      : collection === "tailored"
+        ? tailored[id]
+        : files[id];
   const appearanceUrl = candidate
     ? landing.appearance
-    : collection === "tailored"
+    : collection === "tailored" || collection === "core-daily"
       ? tailored[id].appearance
       : undefined;
   const controller = new AbortController();
@@ -294,12 +314,14 @@ export function sideLookSelection(
   if (look === "original")
     return { top: null, bottom: null, shoes: null, fullBody: null };
   if (look !== "daily") throw Error("这组服装没有对应的婚礼搭配。");
-  if (collection === "tailored")
+  if (collection === "tailored" || collection === "core-daily")
     return {
       top:
-        id === "male"
-          ? "side-male-oxford-shirt-v1"
-          : "side-female-cream-blouse-v1",
+        collection === "core-daily"
+          ? "core-side-male-shirt-v1"
+          : id === "male"
+            ? "side-male-oxford-shirt-v1"
+            : "side-female-cream-blouse-v1",
       bottom:
         id === "male"
           ? "side-male-stone-trousers-v1"
@@ -342,6 +364,12 @@ export function sideProjectCollection(
   project: WardrobeProject,
 ): SideCollection {
   if (isLandingCandidateProject(project)) return "landing-candidate";
+  if (
+    project.document.sourceSha256 === bindings.male.sha256 &&
+    project.archive.config.characterId === "kling-male-side-workspace-v1" &&
+    project.items.some((item) => item.manifest.id === "core-side-male-shirt-v1")
+  )
+    return "core-daily";
   return project.items.some((item) =>
     [
       "side-male-oxford-shirt-v1",

@@ -1,0 +1,86 @@
+{
+  "format": "gathria-core-look-release-acceptance",
+  "version": 1,
+  "producer": "scripts/core-look-acceptance.mjs",
+  "baseCommit": "80ec0a9c7417f7157232aa568b33a35cc9b5e4c4",
+  "plan": "docs/core-look-release/acceptance-plan.json",
+  "planSha256": "0eb3889d91a35e1cbd23d943037ecaf5d5b61cc7c4b9b6eba62e6bf3593529d3",
+  "codeSha256": {
+    "scripts/core-look-acceptance.mjs": "e7d1553c54a54ca9b1f47d141967355788bd1fa41a6f12faa7e4fd6a7a60e9d8",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/compositor.ts": "44faf4d09f938ddef21eac3fb46f7a7294e60bc74cbead7fef889cc63bb3ed25",
+    "src/wardrobe/contract.ts": "96ee0e957276f66812ab55592903e921081d885e0fc576176fbc322526298685",
+    "src/wardrobe/protection.ts": "eb37ff13e769eaa52150fb5beff12d1e71ce62a0fcb3c1da41cd8930984b80a5",
+    "src/wardrobe/neckline-permissions.ts": "5cad1e706ed896362713d95f47a2834ad5b5bb06de367c6ff98661d193b1c7a8",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/action-flow-gif.ts": "c0bc808f19969a10e40f047674b0351e128d14dbc956a2b8ee7e9afdaf4ada13",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/pack.ts": "78983322575e2c55a1ae788992bd529d3b715446f9aa0ef497c80565b90b53d7",
+    "src/core/baked-source.ts": "d6fa35129c188297e016bdb90a73543b9b71c91b0a28558774853ba9afc3399a"
+  },
+  "scope": "Actual production compositor and exporters. All native frames, editable save/reopen, independent baked atlas parsing, source-bound gameplay actions and decoded GIF reflection/timing. No browser interaction or visual perfection is inferred.",
+  "completePlan": true,
+  "cases": 6,
+  "nativeFrames": 577,
+  "actionGifs": 68,
+  "allTechnicalChecksPassed": true,
+  "records": [
+    {
+      "id": "male-original-daily",
+      "inputSignature": "3a1f2f8a993f7d9a4ad236a1211ddb4e91aa4b6a32dd38ae28923e132f1d7d25",
+      "report": "male-original-daily/report.json",
+      "nativeFrames": 88,
+      "gifs": 12,
+      "wardrobeSha256": "f26749ccf9ebf74d47955c9e7f37641189baee5039a8a110e181b62a8ad02958",
+      "packSha256": "cfc9632eba8990208394da741009530406ac56fead0571733d3a70a0f9b8d97a"
+    },
+    {
+      "id": "male-original-wedding",
+      "inputSignature": "d58a16e8815a67e61d63cdcd897ed8071d723b97076548b23981f018d82dc73f",
+      "report": "male-original-wedding/report.json",
+      "nativeFrames": 88,
+      "gifs": 12,
+      "wardrobeSha256": "a26125913e71e9962c112fbfbe98b4e67309208d6dc3eb012915f4617aa03448",
+      "packSha256": "cf2ced496334489f594bbb6fcbc735c57da03a19cc795af15968d317057e4bb0"
+    },
+    {
+      "id": "female-original-daily",
+      "inputSignature": "b2d2f488ba7dd2267892c9b0bb104ccf5528f4282faf3d4400e80712cf722561",
+      "report": "female-original-daily/report.json",
+      "nativeFrames": 96,
+      "gifs": 12,
+      "wardrobeSha256": "13b1412a6bd1ef44b1448136b901d3b2cc8f584ee439fb572a12406a48834619",
+      "packSha256": "0e091dc9b35e305fe66351538c2702295465e3a356664f9dda49c28ec7bcdb4b"
+    },
+    {
+      "id": "female-original-wedding",
+      "inputSignature": "b3796d9a993c694fea2a4e7132bfa2f7e465ec5028a6dc90a27ab45483540be5",
+      "report": "female-original-wedding/report.json",
+      "nativeFrames": 96,
+      "gifs": 12,
+      "wardrobeSha256": "2fde1e496a2b8640a482363311c27e16c787888b26147ceb27583c2adb01a1a5",
+      "packSha256": "c2206247001b270662ba5c1d740ee0bfcc2eaa258d9aeacdd8a294911d41e324"
+    },
+    {
+      "id": "male-side-daily",
+      "inputSignature": "4934add2ab1c10516a0f8a09855bfe5d6d6b8b925f49a36561d89643183395e2",
+      "report": "male-side-daily/report.json",
+      "nativeFrames": 107,
+      "gifs": 10,
+      "wardrobeSha256": "2244f6965c2fb14a83c5b44650f8de4c7538182192d162a8fd628a3ff279dad5",
+      "packSha256": "e465c37f12d55c01488d1067850885ab0ba6051cec0d1ddcf16365537cadae12"
+    },
+    {
+      "id": "female-side-daily",
+      "inputSignature": "6e8f47cbd725d77ed6a4df93c912b4ff0803682bd5620866f30a6addfed8f7c6",
+      "report": "female-side-daily/report.json",
+      "nativeFrames": 102,
+      "gifs": 10,
+      "wardrobeSha256": "40b9e7162fd5f876cc31f0418b54ea30baf57196c5aab075bc6f7bfe18b846be",
+      "packSha256": "e7617386bf6ce130454edf0dc83f6c3b11ac33cc8a82b907a095329f0d6ca222"
+    }
+  ]
+}

@@ -31,6 +31,7 @@ import {
   type MotionState,
 } from "../consumer/motion-flow";
 import { downloadBlob, safeFilename } from "../core/pack";
+import { resolveGameplayMotion } from "../core/gameplay-motion";
 import { encodeSourceRgbaPng, type RgbaPng } from "../core/baked-source";
 import type { Facing, PortableAnimationName } from "../core/types";
 import {
@@ -187,6 +188,7 @@ const HAIR_SWATCHES = {
 };
 interface Props {
   initialCharacter: KlingCharacterId;
+  initialPresetId?: string;
   active: boolean;
   onCharacterChange: (character: KlingCharacterId) => void;
 }
@@ -355,9 +357,17 @@ function mirrorImage(image: RgbaPng): RgbaPng {
 
 export default function WardrobeEditor({
   initialCharacter,
+  initialPresetId,
   active,
   onCharacterChange,
 }: Props) {
+  // Capture once; later prop changes, imports and retained-tab navigation must
+  // never reapply a link's clothing over an edited document.
+  const [entryPreset] = useState(() => ({
+    character: initialCharacter,
+    id: initialPresetId,
+  }));
+  const entryPresetPending = useRef(Boolean(initialPresetId));
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [busy, setBusy] = useState(false);
@@ -616,20 +626,78 @@ export default function WardrobeEditor({
         const entry = library.characters.find(
           (item) => item.key === initialCharacter,
         )!;
-        const [source, registration] = await Promise.all([
+        const requestedPreset =
+          entryPresetPending.current && entryPreset.character === entry.key
+            ? entryPreset.id
+            : undefined;
+        const preset = requestedPreset
+          ? entry.presets.find((item) => item.id === requestedPreset)
+          : undefined;
+        if (requestedPreset && !preset)
+          throw Error(
+            "This entry look is unavailable in the current catalog. Open the clothing library again to choose an available look.",
+          );
+        const requestedItems = preset
+          ? [
+              ...new Set(
+                Object.values(preset.selection).filter((id): id is string =>
+                  Boolean(id),
+                ),
+              ),
+            ].map((id) => {
+              const item = entry.items.find((candidate) => candidate.id === id);
+              if (!item)
+                throw Error("The entry look references unavailable clothing.");
+              return item;
+            })
+          : [];
+        const [source, registration, ...banks] = await Promise.all([
           fetchBytes(entry.sourceUrl, 64 * 1024 * 1024, controller.signal),
           fetchBytes(entry.registrationUrl, 1024 * 1024, controller.signal),
+          ...requestedItems.map((item) =>
+            fetchBytes(
+              item.url,
+              WARDROBE_MAX_ITEM_BYTES,
+              controller.signal,
+              item.sha256,
+            ),
+          ),
         ]);
-        if (token !== request.current) return;
+        if (token !== request.current || controller.signal.aborted) return;
         setStatus("Preparing this character…");
-        const project = await createWardrobeProject(source, registration, [], {
+        let project = await createWardrobeProject(source, registration, banks, {
           signal: controller.signal,
         });
-        await accept(project, entry.key, false, token, controller.signal);
-        if (token === request.current)
-          setStatus(
-            "Original outfit. Choose a complete look or combine individual pieces.",
+        for (const item of requestedItems) {
+          const loaded = project.items.find(
+            (candidate) => candidate.manifest.id === item.id,
           );
+          if (
+            !loaded ||
+            loaded.manifest.slot !== item.slot ||
+            (item.sha256 && loaded.sha256 !== item.sha256)
+          )
+            throw Error(
+              "The entry clothing file does not match its catalog identity.",
+            );
+        }
+        if (preset)
+          for (const slot of WARDROBE_SLOTS)
+            if (preset.selection[slot])
+              project = selectWardrobeGarment(
+                project,
+                slot,
+                preset.selection[slot],
+              );
+        await accept(project, entry.key, false, token, controller.signal);
+        if (token === request.current && !controller.signal.aborted) {
+          entryPresetPending.current = false;
+          setStatus(
+            preset
+              ? `${preset.name} selected. Clothing follows the original movement frames.`
+              : "Original outfit. Choose a complete look or combine individual pieces.",
+          );
+        }
       } catch (failure) {
         if (token === request.current && !controller.signal.aborted)
           setError(failureText(failure));
@@ -1894,6 +1962,12 @@ export default function WardrobeEditor({
       } else if (kind === "pack") {
         saveBytes(
           await exportWardrobeCharacterPack(open.project, {
+            gameplayMotion:
+              resolveGameplayMotion(
+                open.project.archive.manifest,
+                open.project.document.sourceSha256,
+                open.project.archive.config,
+              ) ?? undefined,
             onProgress: ({ completedPages, totalPages }) =>
               setStatus(
                 `Building character pack: ${completedPages} / ${totalPages} pages…`,
@@ -2088,16 +2162,22 @@ export default function WardrobeEditor({
   const recommendedIds =
     session?.character === "female"
       ? [
-          entry?.presets.some((p) => p.id === "day-smooth-waist")
-            ? "day-smooth-waist"
-            : entry?.presets.some((p) => p.id === "day-native-folds")
-              ? "day-native-folds"
-              : "day-soft-waist",
-          entry?.presets.some((p) => p.id === "wedding-smooth-waist")
-            ? "wedding-smooth-waist"
-            : entry?.presets.some((p) => p.id === "wedding-native-folds")
-              ? "wedding-native-folds"
-              : "wedding-soft-waist",
+          entry?.presets.some((p) => p.id === "day-reviewed-arm")
+            ? "day-reviewed-arm"
+            : entry?.presets.some((p) => p.id === "day-smooth-waist")
+              ? "day-smooth-waist"
+              : entry?.presets.some((p) => p.id === "day-native-folds")
+                ? "day-native-folds"
+                : "day-soft-waist",
+          entry?.presets.some((p) => p.id === "wedding-core-waist")
+            ? "wedding-core-waist"
+            : entry?.presets.some((p) => p.id === "wedding-reviewed-arm")
+              ? "wedding-reviewed-arm"
+              : entry?.presets.some((p) => p.id === "wedding-smooth-waist")
+                ? "wedding-smooth-waist"
+                : entry?.presets.some((p) => p.id === "wedding-native-folds")
+                  ? "wedding-native-folds"
+                  : "wedding-soft-waist",
           "sage-pinafore",
           "ivory-refined",
           "butter-bookshop",
@@ -2105,16 +2185,20 @@ export default function WardrobeEditor({
           "teal-evening",
         ]
       : [
-          entry?.presets.some((p) => p.id === "day-soft-cuff")
-            ? "day-soft-cuff"
-            : "day-refined",
-          entry?.presets.some((p) => p.id === "wedding-curved-cuff")
-            ? "wedding-curved-cuff"
-            : entry?.presets.some((p) => p.id === "wedding-reviewed-sleeve")
-              ? "wedding-reviewed-sleeve"
-              : entry?.presets.some((p) => p.id === "wedding-soft-cuff")
-                ? "wedding-soft-cuff"
-                : "wedding-refined",
+          entry?.presets.some((p) => p.id === "day-joined-sleeve")
+            ? "day-joined-sleeve"
+            : entry?.presets.some((p) => p.id === "day-soft-cuff")
+              ? "day-soft-cuff"
+              : "day-refined",
+          entry?.presets.some((p) => p.id === "wedding-core-cuff")
+            ? "wedding-core-cuff"
+            : entry?.presets.some((p) => p.id === "wedding-curved-cuff")
+              ? "wedding-curved-cuff"
+              : entry?.presets.some((p) => p.id === "wedding-reviewed-sleeve")
+                ? "wedding-reviewed-sleeve"
+                : entry?.presets.some((p) => p.id === "wedding-soft-cuff")
+                  ? "wedding-soft-cuff"
+                  : "wedding-refined",
           "oat-weekend",
           "forest-weekend",
           "cocoa-bookshop",

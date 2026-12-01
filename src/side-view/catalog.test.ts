@@ -60,6 +60,79 @@ beforeEach(() => {
   mocked.appearance.mockImplementation(async (project) => project);
 });
 
+describe("core daily revisions", () => {
+  it.each(["male"] as const)(
+    "loads %s sleeve revisions without replacing source, lower garments or older presets",
+    async (id) => {
+      const old = sideLookSelection(id, "tailored");
+      const revised = sideLookSelection(id, "core-daily");
+      expect(revised.bottom).toBe(old.bottom);
+      expect(revised.top).toBe(
+        id === "male"
+          ? "core-side-male-shirt-v1"
+          : "core-side-female-blouse-v1",
+      );
+      expect(sideLookSelection(id, "tailored")).toEqual(old);
+      await loadSideProject(id, undefined, "core-daily");
+      expect(mocked.source).toHaveBeenCalledWith(
+        expect.stringContaining(
+          `/kling-side-workspace/assets/${id}.source.zip`,
+        ),
+        bindings[id].sha256,
+        expect.any(AbortSignal),
+      );
+      const urls = mocked.asset.mock.calls.map(([url]) => url as string);
+      expect(urls).toContainEqual(
+        expect.stringContaining(
+          `/core-look-release/side/assets/${id}-${id === "male" ? "shirt" : "blouse"}.garment.zip`,
+        ),
+      );
+      expect(urls).toContainEqual(
+        expect.stringContaining(
+          `/kling-side-expansion/assets/${id}-${id === "male" ? "trousers" : "skirt"}.garment.zip`,
+        ),
+      );
+      expect(mocked.appearance).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("does not expose the rejected female sleeve study as a built-in collection", async () => {
+    expect(sideCollectionAvailable("female", "core-daily")).toBe(false);
+    await expect(
+      loadSideProject("female", undefined, "core-daily"),
+    ).rejects.toThrow();
+    expect(mocked.source).not.toHaveBeenCalled();
+  });
+
+  it("does not turn an imported female garment name collision into a male-only collection", () => {
+    const project = candidate();
+    project.archive.config.characterId = "kling-female-side-workspace-v1";
+    project.document.sourceSha256 = bindings.female.sha256;
+    project.items = [
+      { manifest: { id: "core-side-male-shirt-v1" } },
+    ] as WardrobeProject["items"];
+    expect(sideIdentityOf(project)).toBe("female");
+    expect(sideProjectCollection(project)).toBe("material");
+    expect(() =>
+      sideLookSelection("female", sideProjectCollection(project)),
+    ).not.toThrow();
+  });
+
+  it("recognizes a reopened revised collection before its shared lower garment", () => {
+    const project = candidate();
+    project.archive.config.characterId = "kling-male-side-workspace-v1";
+    project.document.sourceSha256 = bindings.male.sha256;
+    project.items = [
+      "side-male-stone-trousers-v1",
+      "core-side-male-shirt-v1",
+    ].map((id) => ({ manifest: { id } })) as WardrobeProject["items"];
+    expect(sideIdentityOf(project)).toBe("male");
+    expect(sideProjectCollection(project)).toBe("core-daily");
+    project.items.pop();
+    expect(sideProjectCollection(project)).toBe("tailored");
+  });
+});
+
 describe("optional landing candidate catalog", () => {
   it("keeps the existing default daily choices and limits the candidate to male", () => {
     expect(sideLookSelection("male")).toEqual({

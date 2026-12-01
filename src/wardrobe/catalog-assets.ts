@@ -9,6 +9,7 @@ export const wardrobeCatalogUrl = new URL(
 const bundled = import.meta.glob<string>(
   [
     "../../docs/kling-wardrobe/{garments,registration,templates}/**/*.{zip,json}",
+    "../../docs/core-look-release/{male,female}/assets/*.zip",
     "../../docs/kling-appearance/banks/**/*.zip",
     "../../docs/kling-expression/banks/**/*.zip",
     "../../docs/kling-expression-refined/banks/**/*.zip",

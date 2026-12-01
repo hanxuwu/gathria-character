@@ -8,24 +8,24 @@
   },
   "scope": "Current built-in runtime-selectable garments, both native views, all listed legacy versions/palettes, and current male landing candidate. This is a metadata/hash/frame-binding inventory, NOT a visual pass. User-imported projects, non-catalog archives, hair/face banks, and embedded historical exports are outside garment visual-coverage claims.",
   "summary": {
-    "activeGarmentReferenceCount": 127,
-    "uniqueActiveGarmentFiles": 113,
-    "uniqueGarmentFramePairs": 10903,
-    "groups": 21,
+    "activeGarmentReferenceCount": 131,
+    "uniqueActiveGarmentFiles": 116,
+    "uniqueGarmentFramePairs": 11194,
+    "groups": 22,
     "sourcePacks": 5,
     "registrationFiles": 10,
-    "originalGarments": 57,
-    "sideStandaloneGarments": 14,
+    "originalGarments": 59,
+    "sideStandaloneGarments": 16,
     "dualGarmentReferences": 56,
     "dualUniqueGarmentFiles": 42,
-    "originalPresetsIncludingBare": 49,
-    "sidePresetsIncludingBare": 11,
+    "originalPresetsIncludingBare": 54,
+    "sidePresetsIncludingBare": 13,
     "dualPairedOutfitPalettes": 14,
     "dualRepresentationPresets": 28,
-    "archivedNonCatalogGarmentFiles": 43,
+    "archivedNonCatalogGarmentFiles": 44,
     "bindingOrFrameIssues": 0,
-    "originalViewUniqueFiles": 73,
-    "sideViewUniqueFilesIncludingLanding": 40
+    "originalViewUniqueFiles": 75,
+    "sideViewUniqueFilesIncludingLanding": 41
   },
   "groups": [
     {
@@ -345,6 +345,18 @@
           "actualSha256": "331a6d8603cb50a675aecde26a6f9a02015e2747d465658169bdec87c73f7b8b",
           "bindingValid": true,
           "allNativeFramesPresent": true
+        },
+        {
+          "id": "navy-core-cuff-v1",
+          "name": "Navy crouch cuff revision",
+          "slot": "top",
+          "url": "docs/core-look-release/male/assets/navy-core-cuff-v1.zip",
+          "sha256": "eb2a569e1d5d0c4af047415813d9fc2d117c7c31272809c512adf3b05db675d5",
+          "bytes": 6676859,
+          "frameCount": 88,
+          "actualSha256": "eb2a569e1d5d0c4af047415813d9fc2d117c7c31272809c512adf3b05db675d5",
+          "bindingValid": true,
+          "allNativeFramesPresent": true
         }
       ],
       "presets": [
@@ -573,6 +585,26 @@
           "name": "Ink café",
           "selection": {
             "top": "ink-plum-knit-polo-v1",
+            "bottom": "navy-suit-trousers-v1",
+            "fullBody": null,
+            "shoes": "brown-shoes"
+          }
+        },
+        {
+          "id": "day-joined-sleeve",
+          "name": "Everyday reviewed arm join",
+          "selection": {
+            "top": "teal-camp-shirt-v5",
+            "bottom": "ochre-chinos-v1",
+            "fullBody": null,
+            "shoes": null
+          }
+        },
+        {
+          "id": "wedding-core-cuff",
+          "name": "Wedding crouch cuff revision",
+          "selection": {
+            "top": "navy-core-cuff-v1",
             "bottom": "navy-suit-trousers-v1",
             "fullBody": null,
             "shoes": "brown-shoes"
@@ -932,6 +964,18 @@
           "actualSha256": "4e98c6c5e284959195a52049606a1dc154e2ab2d3cf6ed9c77a61d475875e2dd",
           "bindingValid": true,
           "allNativeFramesPresent": true
+        },
+        {
+          "id": "ivory-wedding-dress-v10",
+          "name": "Ivory jumping waist contour",
+          "slot": "fullBody",
+          "url": "docs/core-look-release/female/assets/ivory-wedding-dress-v10.zip",
+          "sha256": "5d3dfa50ed06a0d007ee6da77a434fded20a3b07da76963d3c2467fae2b5eb3b",
+          "bytes": 10737858,
+          "frameCount": 96,
+          "actualSha256": "5d3dfa50ed06a0d007ee6da77a434fded20a3b07da76963d3c2467fae2b5eb3b",
+          "bindingValid": true,
+          "allNativeFramesPresent": true
         }
       ],
       "presets": [
@@ -1194,6 +1238,36 @@
             "fullBody": "deep-teal-date-dress-v1",
             "shoes": "brown-shoes"
           }
+        },
+        {
+          "id": "day-reviewed-arm",
+          "name": "Everyday reviewed arm join",
+          "selection": {
+            "top": null,
+            "bottom": null,
+            "fullBody": "coral-daydress-v9",
+            "shoes": null
+          }
+        },
+        {
+          "id": "wedding-reviewed-arm",
+          "name": "Wedding reviewed arm join",
+          "selection": {
+            "top": null,
+            "bottom": null,
+            "fullBody": "ivory-wedding-dress-v9",
+            "shoes": null
+          }
+        },
+        {
+          "id": "wedding-core-waist",
+          "name": "Wedding jumping waist contour",
+          "selection": {
+            "top": null,
+            "bottom": null,
+            "fullBody": "ivory-wedding-dress-v10",
+            "shoes": null
+          }
         }
       ],
       "uiAvailability": "All catalog items selectable. Recommended outfits appear first; older presets remain available through More/search. Original/bare is a separate control.",
@@ -1338,6 +1412,72 @@
           "id": "daily",
           "selection": {
             "top": "side-male-oxford-shirt-v1",
+            "bottom": "side-male-stone-trousers-v1",
+            "fullBody": null,
+            "shoes": null
+          }
+        }
+      ],
+      "uiAvailability": "Side collection selector.",
+      "sourceFrameCount": 107,
+      "nativeSize": [
+        512,
+        768
+      ],
+      "sourceSha256": "7322f38e39f321fb2eb54afe33bdad456bff1bd2d9739358c278971a51bc5d42",
+      "registrationSha256": "e4dc7c47dd3111a6a4941174a020fbec8d45ab7ead3fba1db0d91cdbb4e1aa31",
+      "actionNames": [
+        "idle",
+        "walk",
+        "run",
+        "jump"
+      ],
+      "sourceExtraFrameIds": [],
+      "uiAvailable": true
+    },
+    {
+      "id": "side-core-daily-male",
+      "family": "side",
+      "collection": "core-daily",
+      "character": "male",
+      "view": "side",
+      "catalog": "src/side-view/catalog.ts",
+      "sourceUrl": "docs/kling-side-workspace/assets/male.source.zip",
+      "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
+      "items": [
+        {
+          "url": "docs/core-look-release/side/assets/male-shirt.garment.zip",
+          "id": "core-side-male-shirt-v1",
+          "slot": "top",
+          "frameCount": 107,
+          "actualSha256": "ee3c790d03f11635b951766f72a0d11303c55e3c6efab75b3de6846b2d99b0e2",
+          "bindingValid": true,
+          "allNativeFramesPresent": true
+        },
+        {
+          "url": "docs/kling-side-expansion/assets/male-trousers.garment.zip",
+          "id": "side-male-stone-trousers-v1",
+          "slot": "bottom",
+          "frameCount": 107,
+          "actualSha256": "940112faf3a77ff8c5bdba0e43c98c4d40e5098916a53f5389c97aeae8426458",
+          "bindingValid": true,
+          "allNativeFramesPresent": true
+        }
+      ],
+      "presets": [
+        {
+          "id": "original",
+          "selection": {
+            "top": null,
+            "bottom": null,
+            "fullBody": null,
+            "shoes": null
+          }
+        },
+        {
+          "id": "daily",
+          "selection": {
+            "top": "core-side-male-shirt-v1",
             "bottom": "side-male-stone-trousers-v1",
             "fullBody": null,
             "shoes": null
@@ -7249,6 +7389,157 @@
       "uiAvailable": true
     },
     {
+      "path": "docs/core-look-release/male/assets/navy-core-cuff-v1.zip",
+      "sha256": "eb2a569e1d5d0c4af047415813d9fc2d117c7c31272809c512adf3b05db675d5",
+      "bytes": 6676859,
+      "id": "navy-core-cuff-v1",
+      "name": "Navy crouch cuff candidate",
+      "slot": "top",
+      "characterId": "kling-male-motion-v1",
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "frameWidth": 704,
+      "frameHeight": 1056,
+      "pages": [
+        {
+          "file": "patches-0.png",
+          "maskFile": "ownership-0.png",
+          "width": 2048,
+          "height": 3969
+        },
+        {
+          "file": "patches-1.png",
+          "maskFile": "ownership-1.png",
+          "width": 2048,
+          "height": 2128
+        }
+      ],
+      "frameCount": 88,
+      "frameIds": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        37,
+        39,
+        40,
+        42,
+        43,
+        45,
+        46,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "groups": [
+        "original-male"
+      ],
+      "actionCoverage": {
+        "original-male": {
+          "idle": {
+            "uniqueActionFrames": 4,
+            "covered": 4,
+            "missing": []
+          },
+          "walk": {
+            "uniqueActionFrames": 16,
+            "covered": 16,
+            "missing": []
+          },
+          "run": {
+            "uniqueActionFrames": 16,
+            "covered": 16,
+            "missing": []
+          },
+          "jump": {
+            "uniqueActionFrames": 39,
+            "covered": 39,
+            "missing": []
+          },
+          "celebrate": {
+            "uniqueActionFrames": 13,
+            "covered": 13,
+            "missing": []
+          }
+        }
+      },
+      "uiAvailable": true
+    },
+    {
       "path": "docs/kling-wardrobe/garments/female/teal-top.zip",
       "sha256": "59071bf109f8e9e6fc7c1829d780a0f9cd31c0fbfaf95469ee2276b2d715c4ca",
       "bytes": 2406299,
@@ -11872,6 +12163,171 @@
       "uiAvailable": true
     },
     {
+      "path": "docs/core-look-release/female/assets/ivory-wedding-dress-v10.zip",
+      "sha256": "5d3dfa50ed06a0d007ee6da77a434fded20a3b07da76963d3c2467fae2b5eb3b",
+      "bytes": 10737858,
+      "id": "ivory-wedding-dress-v10",
+      "name": "Ivory reviewed landing waist",
+      "slot": "fullBody",
+      "characterId": "kling-female-motion-v1",
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "frameWidth": 704,
+      "frameHeight": 1056,
+      "pages": [
+        {
+          "file": "patches-0.png",
+          "maskFile": "ownership-0.png",
+          "width": 2048,
+          "height": 3700
+        },
+        {
+          "file": "patches-1.png",
+          "maskFile": "ownership-1.png",
+          "width": 2048,
+          "height": 3797
+        },
+        {
+          "file": "patches-2.png",
+          "maskFile": "ownership-2.png",
+          "width": 2048,
+          "height": 1639
+        }
+      ],
+      "frameCount": 96,
+      "frameIds": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "groups": [
+        "original-female"
+      ],
+      "actionCoverage": {
+        "original-female": {
+          "idle": {
+            "uniqueActionFrames": 4,
+            "covered": 4,
+            "missing": []
+          },
+          "walk": {
+            "uniqueActionFrames": 25,
+            "covered": 25,
+            "missing": []
+          },
+          "run": {
+            "uniqueActionFrames": 16,
+            "covered": 16,
+            "missing": []
+          },
+          "jump": {
+            "uniqueActionFrames": 39,
+            "covered": 39,
+            "missing": []
+          },
+          "celebrate": {
+            "uniqueActionFrames": 12,
+            "covered": 12,
+            "missing": []
+          }
+        }
+      },
+      "uiAvailable": true
+    },
+    {
       "path": "docs/kling-side-workspace/assets/male-top.garment.zip",
       "sha256": "d13ef11fead36308546e02ef15fbb2ab8f9332dc34dfc70876164dbf3fb4e180",
       "bytes": 985635,
@@ -12638,10 +13094,192 @@
         106
       ],
       "groups": [
-        "side-tailored-male"
+        "side-tailored-male",
+        "side-core-daily-male"
       ],
       "actionCoverage": {
         "side-tailored-male": {
+          "idle": {
+            "uniqueActionFrames": 21,
+            "covered": 21,
+            "missing": []
+          },
+          "walk": {
+            "uniqueActionFrames": 18,
+            "covered": 18,
+            "missing": []
+          },
+          "run": {
+            "uniqueActionFrames": 18,
+            "covered": 18,
+            "missing": []
+          },
+          "jump": {
+            "uniqueActionFrames": 50,
+            "covered": 50,
+            "missing": []
+          }
+        },
+        "side-core-daily-male": {
+          "idle": {
+            "uniqueActionFrames": 21,
+            "covered": 21,
+            "missing": []
+          },
+          "walk": {
+            "uniqueActionFrames": 18,
+            "covered": 18,
+            "missing": []
+          },
+          "run": {
+            "uniqueActionFrames": 18,
+            "covered": 18,
+            "missing": []
+          },
+          "jump": {
+            "uniqueActionFrames": 50,
+            "covered": 50,
+            "missing": []
+          }
+        }
+      },
+      "uiAvailable": true
+    },
+    {
+      "path": "docs/core-look-release/side/assets/male-shirt.garment.zip",
+      "sha256": "ee3c790d03f11635b951766f72a0d11303c55e3c6efab75b3de6846b2d99b0e2",
+      "bytes": 1656586,
+      "id": "core-side-male-shirt-v1",
+      "name": "Core daily male · reviewed sleeve candidate",
+      "slot": "top",
+      "characterId": "kling-male-side-workspace-v1",
+      "sourceSha256": "7322f38e39f321fb2eb54afe33bdad456bff1bd2d9739358c278971a51bc5d42",
+      "registrationSha256": "e4dc7c47dd3111a6a4941174a020fbec8d45ab7ead3fba1db0d91cdbb4e1aa31",
+      "frameWidth": 512,
+      "frameHeight": 768,
+      "pages": [
+        {
+          "file": "patches-0.png",
+          "maskFile": "ownership-0.png",
+          "width": 2005,
+          "height": 1203
+        }
+      ],
+      "frameCount": 107,
+      "frameIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "groups": [
+        "side-core-daily-male"
+      ],
+      "actionCoverage": {
+        "side-core-daily-male": {
           "idle": {
             "uniqueActionFrames": 21,
             "covered": 21,
@@ -23299,6 +23937,10 @@
     }
   ],
   "duplicatePathReferences": {
+    "docs/kling-side-expansion/assets/male-trousers.garment.zip": [
+      "side-tailored-male",
+      "side-core-daily-male"
+    ],
     "docs/dual-tailored/assets/male/dual-tailored-male-original-sea-top-v1.garment.zip": [
       "dual-tailored-day-male-original",
       "dual-polished-day-male-original"
@@ -23347,6 +23989,15 @@
   "duplicateArchiveSha256Groups": {},
   "issues": [],
   "historicalNonCatalogGarments": [
+    {
+      "path": "docs/core-look-release/side/assets/female-blouse.garment.zip",
+      "id": "core-side-female-blouse-v1",
+      "slot": "top",
+      "characterId": "kling-female-side-workspace-v1",
+      "frameCount": 102,
+      "uiAvailable": false,
+      "status": "Not referenced by current built-in garment catalogs. Historical/authoring/review archive, possibly manually importable. No visual-audit claim."
+    },
     {
       "path": "docs/dual-looks-cloth/assets/female-side-skirt-reviewed.garment.zip",
       "id": "side-female-reviewed-skirt-v2",
@@ -23772,6 +24423,6 @@
     "gathria-look-review-bundle": 5,
     "gathria-motion-review-bundle": 8,
     "gathria-sprite-appearance-bank": 39,
-    "no-root-manifest": 84
+    "no-root-manifest": 85
   }
 }
