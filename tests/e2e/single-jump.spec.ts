@@ -126,6 +126,108 @@ async function playback(page: Page) {
   });
 }
 
+type FlightState = {
+  action: string;
+  position: number;
+  frameId: number;
+  returnAction: string;
+  pending: string;
+};
+type AirborneInput = FlightState & {
+  at: number;
+  target: "repeat-space" | "idle";
+  after: FlightState | null;
+};
+
+async function armAirborneInput(page: Page, target: AirborneInput["target"]) {
+  // A Playwright poll followed by keyboard/click RPCs can consume the entire
+  // airborne interval. Dispatch on an observed native frame in the browser;
+  // the first Space press below still comes from the real keyboard API.
+  await stage(page).evaluate((node, target) => {
+    const win = window as unknown as {
+      singleJumpInput: AirborneInput | null;
+      singleJumpInputObserver?: MutationObserver;
+    };
+    win.singleJumpInputObserver?.disconnect();
+    win.singleJumpInput = null;
+    const read = (): FlightState => ({
+      action: node.dataset.action ?? "",
+      position: Number(node.dataset.framePosition),
+      frameId: Number(node.dataset.frameId),
+      returnAction: node.dataset.returnAction ?? "",
+      pending: node.dataset.pendingAction ?? "",
+    });
+    const trigger = () => {
+      const current = read();
+      if (win.singleJumpInput) {
+        // The idle button updates React state. Record the painted pending
+        // state when it appears, even if the test runner returns after landing.
+        if (current.action === "jump" && current.pending === "idle") {
+          win.singleJumpInput.after = current;
+          win.singleJumpInputObserver?.disconnect();
+        }
+        return;
+      }
+      if (
+        current.action !== "jump" ||
+        current.position < 9 ||
+        current.position >= 23
+      )
+        return;
+      const receipt: AirborneInput = {
+        ...current,
+        at: performance.now(),
+        target,
+        after: null,
+      };
+      win.singleJumpInput = receipt;
+      if (target === "repeat-space") {
+        win.singleJumpInputObserver?.disconnect();
+        for (let press = 0; press < 2; press++)
+          node.dispatchEvent(
+            new KeyboardEvent("keydown", {
+              key: " ",
+              code: "Space",
+              repeat: true,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        receipt.after = read();
+      } else {
+        const button = document.querySelector<HTMLButtonElement>(
+          '[data-testid="dual-idle"]',
+        );
+        if (!button) throw Error("Missing idle movement control");
+        button.click();
+      }
+    };
+    win.singleJumpInputObserver = new MutationObserver(trigger);
+    win.singleJumpInputObserver.observe(node, { attributes: true });
+    trigger();
+  }, target);
+}
+
+async function airborneInput(page: Page): Promise<AirborneInput> {
+  await page.waitForFunction(
+    () =>
+      Boolean(
+        (window as unknown as { singleJumpInput: AirborneInput | null })
+          .singleJumpInput?.after,
+      ),
+    undefined,
+    { timeout: 5_000 },
+  );
+  return stage(page).evaluate(() => {
+    const win = window as unknown as {
+      singleJumpInput: AirborneInput;
+      singleJumpInputObserver?: MutationObserver;
+    };
+    win.singleJumpInputObserver?.disconnect();
+    return win.singleJumpInput;
+  });
+}
+
 for (const character of ["male", "female"] as const) {
   test(`${character}: one jump returns to running, exports native art and reopens independently`, async ({
     page,
@@ -181,24 +283,24 @@ for (const character of ["male", "female"] as const) {
     // a second jump or reset the current takeoff/landing frames.
     await pose(page, "run");
     await collectPlayback(page);
+    await armAirborneInput(page, "repeat-space");
     await page.getByTestId("dual-run").click();
     await expect(stage(page)).toHaveAttribute("data-action", "run");
     await stage(page).focus();
     await page.keyboard.down("Space");
-    await expect(stage(page)).toHaveAttribute("data-action", "jump", {
-      timeout: 5_000,
+    const repeatedSpace = await airborneInput(page);
+    expect(repeatedSpace.target).toBe("repeat-space");
+    expect(repeatedSpace.action).toBe("jump");
+    expect(repeatedSpace.returnAction).toBe("run");
+    expect(repeatedSpace.position).toBeGreaterThanOrEqual(9);
+    expect(repeatedSpace.position).toBeLessThan(23);
+    expect(repeatedSpace.after).toMatchObject({
+      action: "jump",
+      position: repeatedSpace.position,
+      frameId: repeatedSpace.frameId,
+      returnAction: "run",
+      pending: repeatedSpace.pending,
     });
-    await expect(stage(page)).toHaveAttribute("data-return-action", "run");
-    await page.waitForTimeout(160);
-    const beforeRepeat = Number(
-      await stage(page).getAttribute("data-frame-position"),
-    );
-    await page.keyboard.down("Space");
-    await page.keyboard.down("Space");
-    await expect(stage(page)).toHaveAttribute("data-action", "jump");
-    expect(
-      Number(await stage(page).getAttribute("data-frame-position")),
-    ).toBeGreaterThanOrEqual(beforeRepeat);
     await page.keyboard.up("Space");
     await expect(stage(page)).toHaveAttribute("data-action", "run", {
       timeout: 5_000,
@@ -210,6 +312,16 @@ for (const character of ["male", "female"] as const) {
       .map((row) => row.action)
       .filter((action, i, all) => i === 0 || action !== all[i - 1]);
     expect(actions).toEqual(["run", "jump", "run"]);
+    const jumpPositions = runningJump
+      .filter((row) => row.action === "jump")
+      .map((row) => Number(row.position));
+    expect(
+      jumpPositions.every(
+        (position, index) =>
+          index === 0 || position >= jumpPositions[index - 1],
+      ),
+      "Repeated Space must not rewind the native jump sequence",
+    ).toBe(true);
     const lastMovingJump = Math.max(
       ...runningJump
         .filter((r) => r.action === "jump")
@@ -219,14 +331,18 @@ for (const character of ["male", "female"] as const) {
     expect(lastMovingJump).toBeLessThan(23);
 
     // An idle request during flight must wait for the authored full landing.
+    await armAirborneInput(page, "idle");
     await page.getByTestId("dual-jump-once").click();
-    await expect(stage(page)).toHaveAttribute("data-action", "jump", {
-      timeout: 5_000,
+    const idleInput = await airborneInput(page);
+    expect(idleInput.target).toBe("idle");
+    expect(idleInput.action).toBe("jump");
+    expect(idleInput.returnAction).toBe("run");
+    expect(idleInput.position).toBeGreaterThanOrEqual(9);
+    expect(idleInput.position).toBeLessThan(23);
+    expect(idleInput.after).toMatchObject({
+      action: "jump",
+      pending: "idle",
     });
-    await page.waitForTimeout(240);
-    await page.getByTestId("dual-idle").click();
-    await expect(stage(page)).toHaveAttribute("data-action", "jump");
-    await expect(stage(page)).toHaveAttribute("data-pending-action", "idle");
     await expect(stage(page)).toHaveAttribute("data-action", "idle", {
       timeout: 5_000,
     });
@@ -397,6 +513,7 @@ for (const character of ["male", "female"] as const) {
           character,
           runningJump,
           actions,
+          airborneInputs: [repeatedSpace, idleInput],
           repeatDoesNotReplay: true,
           midairIdleWaitsForLanding: true,
           legacyV1ByteExact: true,
