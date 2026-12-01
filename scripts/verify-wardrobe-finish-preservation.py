@@ -14,6 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "artwork/wardrobe-finish/baseline-bindings.json"
 BASELINE_SHA = "ced6d00694c81d3d917fd6688c37a5f275c12b768f5c17e762d9afbf9eeac0e2"
+ADDITIONS = ROOT / "artwork/wardrobe-finish/accepted-additions.json"
+ADDITIONS_SHA = "954d43cac61a8a2b2ac4d5408188104d500738b242c0a888a6b5bed76f127f66"
+BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
+                "frameWidth", "frameHeight")
 
 
 def require(condition, reason):
@@ -23,6 +27,76 @@ def require(condition, reason):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_additions_registry(baseline, registry):
+    """Only new paths may opt into reviewed artwork; none replace old entries."""
+    require(registry.get("format") == "gathria-wardrobe-finish-additions"
+            and registry.get("version") == 1, "Invalid additions registry format")
+    require(registry.get("baselineBindingsSha256") == BASELINE_SHA,
+            "Additions registry uses another frozen baseline")
+    rows = registry.get("additions")
+    require(isinstance(rows, list), "Invalid additions registry rows")
+    old = {row["path"]: row for row in baseline["garments"]}
+    paths, ids = set(), {row["id"] for row in baseline["garments"]}
+    for row in rows:
+        path = row["path"]
+        require(isinstance(path, str) and path and not Path(path).is_absolute()
+                and Path(path).as_posix() == path and ".." not in Path(path).parts,
+                "Addition path must be repository-relative")
+        require(path not in old, f"Addition cannot replace a baseline path: {path}")
+        require(path not in paths, f"Duplicate addition path: {path}")
+        require(isinstance(row["id"], str) and row["id"] and row["id"] not in ids,
+                f"Duplicate or invalid addition ID: {path}")
+        require(row["baselinePath"] in old, f"Unknown addition baseline: {path}")
+        reference = old[row["baselinePath"]]
+        # This is the frozen binding row, not the current artwork donor's hash.
+        # Historical garment refits keep their original checks below.
+        require(row["baselineId"] == reference["id"]
+                and row["baselineSha256"] == reference["sha256"],
+                f"Addition baseline identity changed: {path}")
+        require(isinstance(row["sha256"], str) and len(row["sha256"]) == 64
+                and all(c in "0123456789abcdef" for c in row["sha256"]),
+                f"Invalid reviewed addition hash: {path}")
+        paths.add(path)
+        ids.add(row["id"])
+    return rows
+
+
+def verify_collection(current, baseline, additions):
+    baseline_paths = {row["path"] for row in baseline["garments"]}
+    addition_paths = {row["path"] for row in additions}
+    require(not baseline_paths.intersection(addition_paths),
+            "Addition registry cannot replace a baseline garment")
+    require(baseline_paths <= set(current), "Historical selectable garment removed")
+    require(set(current) == baseline_paths | addition_paths,
+            "Selectable garment collection differs from baseline plus registered additions")
+
+
+def verify_added_garment(root, row, baseline_row, current_row):
+    """Pin accepted art bytes, then independently retain the old source binding."""
+    path = root / row["path"]
+    actual_sha = digest(path)
+    require(actual_sha == row["sha256"], f"Reviewed addition archive changed: {row['path']}")
+    require(actual_sha == current_row["sha256"], f"Stale current inventory: {row['path']}")
+    with zipfile.ZipFile(path) as archive:
+        manifest = json.loads(archive.read("manifest.json"))
+    require(manifest["id"] == row["id"], f"Changed addition ID: {row['path']}")
+    for key in BINDING_KEYS:
+        require(manifest[key] == baseline_row[key],
+                f"Changed addition {key}: {row['path']}")
+    ids = [frame["frameId"] for frame in manifest["frames"]]
+    require(ids == baseline_row["frameIds"],
+            f"Addition native frame order or IDs changed: {row['path']}")
+    for key in ("id", *BINDING_KEYS):
+        require(current_row[key] == manifest[key],
+                f"Stale addition inventory {key}: {row['path']}")
+    require(current_row["frameIds"] == ids and current_row["frameCount"] == len(ids),
+            f"Stale addition inventory frame IDs: {row['path']}")
+    return {"path": row["path"], "id": row["id"], "sha256": actual_sha,
+            "baselinePath": row["baselinePath"], "baselineId": baseline_row["id"],
+            "frozenBaselineSha256": baseline_row["sha256"],
+            "frameCount": len(ids), "review": row["review"]}
 
 
 def verify():
@@ -38,8 +112,9 @@ def verify():
         unchanged[kind] = len(baseline[kind])
     current = {row["path"]: row for row in inventory["assets"]}
     require(len(current) == len(inventory["assets"]), "Duplicate active asset path")
-    require(set(current) == {row["path"] for row in baseline["garments"]},
-            "Refinement unexpectedly changed the selectable garment collection")
+    require(digest(ADDITIONS) == ADDITIONS_SHA, "Reviewed additions registry changed")
+    additions = validate_additions_registry(baseline, json.loads(ADDITIONS.read_text()))
+    verify_collection(current, baseline, additions)
     changes = []
     for old in baseline["garments"]:
         path = ROOT / old["path"]
@@ -56,16 +131,23 @@ def verify():
         if actual_sha != old["sha256"]:
             changes.append({"path": old["path"], "beforeSha256": old["sha256"],
                             "sha256": actual_sha, "frameCount": len(ids)})
+    old_by_path = {row["path"]: row for row in baseline["garments"]}
+    reviewed = [verify_added_garment(ROOT, row, old_by_path[row["baselinePath"]],
+                                    current[row["path"]]) for row in additions]
     return {
         "format": "gathria-wardrobe-finish-preservation",
         "version": 1,
         "baselineCommit": baseline["commit"],
         "baselineBindingsSha256": BASELINE_SHA,
+        "additionsRegistrySha256": ADDITIONS_SHA,
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
+        "baselineGarments": len(baseline["garments"]),
         "changedGarments": len(changes),
-        "unchangedGarments": len(current) - len(changes),
+        "unchangedGarments": len(baseline["garments"]) - len(changes),
         "changes": changes,
+        "reviewedAdditions": len(reviewed),
+        "additions": reviewed,
         "limit": "Source pixels, timing, old permission maps and shared registration are exact. "
                  "Garment art changes require separate scoped repair validation and visual review.",
     }
