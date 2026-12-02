@@ -312,6 +312,8 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
         followup_sha = selected_sha if batch == "followup" else other_sha
         continuity_path = selected_path if batch == "continuity" else other_path
         continuity_sha = selected_sha if batch == "continuity" else other_sha
+        capsule_path = selected_path if batch == "capsule" else other_path
+        capsule_sha = selected_sha if batch == "capsule" else other_sha
         inventory_path = self.root / "docs/wardrobe-coverage/inventory.json"
         inventory_path.parent.mkdir(parents=True, exist_ok=True)
         inventory_path.write_text(json.dumps({"issues": [], "assets": []}))
@@ -320,6 +322,7 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
             ADDITIONS=first_path, ADDITIONS_SHA=hashlib.sha256(first_path.read_bytes()).hexdigest(),
             FOLLOWUP_ADDITIONS=followup_path, FOLLOWUP_ADDITIONS_SHA=followup_sha,
             CONTINUITY_ADDITIONS=continuity_path, CONTINUITY_ADDITIONS_SHA=continuity_sha,
+            CAPSULE_ADDITIONS=capsule_path, CAPSULE_ADDITIONS_SHA=capsule_sha,
         ):
             report = GUARD.verify()
             self.assertEqual(report[f"{batch}ImmutablePermissionFiles"], 1)
@@ -336,6 +339,9 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
 
     def test_main_entry_independently_pins_continuity_registry_and_permissions(self):
         self.check_independent_registry_pin("continuity")
+
+    def test_main_entry_independently_pins_capsule_registry_and_permissions(self):
+        self.check_independent_registry_pin("capsule")
 
 
 if __name__ == "__main__":

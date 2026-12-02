@@ -20,6 +20,8 @@ FOLLOWUP_ADDITIONS = ROOT / "artwork/core-look-followup/accepted-additions.json"
 FOLLOWUP_ADDITIONS_SHA = "9d4f41818f9f2f4fd6dd40179e7b836542879aab15b7d55dd934b8d5c48aae91"
 CONTINUITY_ADDITIONS = ROOT / "artwork/core-look-continuity/accepted-additions.json"
 CONTINUITY_ADDITIONS_SHA = "2b971aa7a08a4c62bc8f6e2a9462a13d9af7a85892b99e049d4f04c55617b53c"
+CAPSULE_ADDITIONS = ROOT / "artwork/kling-capsule-24/accepted-additions.json"
+CAPSULE_ADDITIONS_SHA = "860c8e221b7113574b5b9e2e5d406d938677f36946a9bf1495237e566e157b21"
 BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
                 "frameWidth", "frameHeight")
 
@@ -136,16 +138,22 @@ def verify():
             "Reviewed followup additions registry changed")
     require(digest(CONTINUITY_ADDITIONS) == CONTINUITY_ADDITIONS_SHA,
             "Reviewed continuity additions registry changed")
+    require(digest(CAPSULE_ADDITIONS) == CAPSULE_ADDITIONS_SHA,
+            "Reviewed capsule additions registry changed")
     followup = json.loads(FOLLOWUP_ADDITIONS.read_text())
     continuity = json.loads(CONTINUITY_ADDITIONS.read_text())
+    capsule = json.loads(CAPSULE_ADDITIONS.read_text())
     additions = validate_additions_registries(
-        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity])
+        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity, capsule])
     for row in followup.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable followup permission changed: {row['path']}")
     for row in continuity.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable continuity permission changed: {row['path']}")
+    for row in capsule.get("immutablePermissionFiles", []):
+        require(digest(ROOT / row["path"]) == row["sha256"],
+                f"Immutable capsule permission changed: {row['path']}")
     verify_collection(current, baseline, additions)
     changes = []
     for old in baseline["garments"]:
@@ -176,6 +184,8 @@ def verify():
         "followupImmutablePermissionFiles": len(followup.get("immutablePermissionFiles", [])),
         "continuityAdditionsRegistrySha256": CONTINUITY_ADDITIONS_SHA,
         "continuityImmutablePermissionFiles": len(continuity.get("immutablePermissionFiles", [])),
+        "capsuleAdditionsRegistrySha256": CAPSULE_ADDITIONS_SHA,
+        "capsuleImmutablePermissionFiles": len(capsule.get("immutablePermissionFiles", [])),
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
         "baselineGarments": len(baseline["garments"]),

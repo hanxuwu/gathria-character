@@ -1968,9 +1968,11 @@ export default function WardrobeEditor({
                 open.project.document.sourceSha256,
                 open.project.archive.config,
               ) ?? undefined,
-            onProgress: ({ completedPages, totalPages }) =>
+            onProgress: ({ completedPages, totalPages, phase }) =>
               setStatus(
-                `Building character pack: ${completedPages} / ${totalPages} pages…`,
+                phase === "compressing"
+                  ? `Optimizing export size without changing artwork: ${completedPages} / ${totalPages} pages…`
+                  : `Building character pack: ${completedPages} / ${totalPages} pages…`,
               ),
           }),
           `${stem}.character.zip`,
@@ -2211,6 +2213,9 @@ export default function WardrobeEditor({
   const recommended = (id: string) =>
     !hasRecommended || recommendedIds.includes(id);
   const moreOutfits = outfitPresets.some((p) => !recommended(p.id));
+  const newOutfitCount = outfitPresets.filter((p) =>
+    p.id.startsWith("capsule24-"),
+  ).length;
   const visibleOutfits = outfitPresets.filter((preset) =>
     outfitQuery.trim()
       ? outfitMatches(preset.name, outfitQuery)
@@ -2615,6 +2620,16 @@ export default function WardrobeEditor({
               </p>
             )}
             <div className="wardrobe-outfit-search">
+              {newOutfitCount > 0 && (
+                <button
+                  type="button"
+                  data-testid="capsule-outfits"
+                  aria-pressed={outfitQuery.trim() === "新套装"}
+                  onClick={() => setOutfitQuery("新套装")}
+                >
+                  新套装 · {newOutfitCount} 套
+                </button>
+              )}
               <label>
                 Find an outfit
                 <input

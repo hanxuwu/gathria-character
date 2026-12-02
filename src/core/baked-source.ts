@@ -566,7 +566,10 @@ function pngChunk(type: string, data: Uint8Array): Uint8Array {
   return bytes;
 }
 /** Streaming row compression avoids a second full unfiltered atlas allocation. */
-function* encodeRgbaRows(image: RgbaPng): Generator<void, Uint8Array> {
+function* encodeRgbaRows(
+  image: RgbaPng,
+  optimized = false,
+): Generator<void, Uint8Array> {
   const { width, height, pixels, colorChunks } = image;
   if (
     !Number.isInteger(width) ||
@@ -589,18 +592,61 @@ function* encodeRgbaRows(image: RgbaPng): Generator<void, Uint8Array> {
   // fflate's streaming compressor can emit invalid backwards distances for
   // sparse, padded RGBA rows. Keep bounded row streaming with zlib's Deflate
   // implementation; decoded pixels and color chunks remain unchanged.
-  const zlib = new Deflate({ level: 6, chunkSize: 64 * 1024 });
+  const zlib = new Deflate({ level: optimized ? 9 : 6, chunkSize: 64 * 1024 });
   zlib.onData = (chunk) => compressed.push(chunk);
   const stride = width * 4;
+  // Three reusable rows bound adaptive-filter memory to O(width). Deflate.push
+  // consumes its input synchronously, so no full filtered atlas is retained.
+  const candidates = optimized
+    ? [1, 2, 4].map((filter) => {
+        const row = new Uint8Array(stride + 1);
+        row[0] = filter;
+        return row;
+      })
+    : undefined;
   for (let y = 0; y < height; y++) {
-    const row = new Uint8Array(stride + 1);
-    row[0] = 2;
-    for (let x = 0; x < stride; x++)
-      row[x + 1] =
-        (pixels[y * stride + x] - (y ? pixels[(y - 1) * stride + x] : 0)) & 255;
+    let row: Uint8Array;
+    if (candidates) {
+      const [sub, up, paethRow] = candidates;
+      let subScore = 0,
+        upScore = 0,
+        paethScore = 0;
+      for (let x = 0; x < stride; x++) {
+        const i = y * stride + x,
+          value = pixels[i],
+          left = x >= 4 ? pixels[i - 4] : 0,
+          above = y ? pixels[i - stride] : 0,
+          corner = y && x >= 4 ? pixels[i - stride - 4] : 0,
+          s = (value - left) & 255,
+          u = (value - above) & 255,
+          p = (value - paeth(left, above, corner)) & 255;
+        sub[x + 1] = s;
+        up[x + 1] = u;
+        paethRow[x + 1] = p;
+        // PNG residuals are bytes modulo 256. Score their signed magnitude;
+        // a residual of 255 means -1, not a large discontinuity.
+        subScore += Math.min(s, 256 - s);
+        upScore += Math.min(u, 256 - u);
+        paethScore += Math.min(p, 256 - p);
+      }
+      row =
+        subScore <= upScore && subScore <= paethScore
+          ? sub
+          : upScore <= paethScore
+            ? up
+            : paethRow;
+    } else {
+      // Preserve the established Up/level-6 byte stream for existing callers.
+      row = new Uint8Array(stride + 1);
+      row[0] = 2;
+      for (let x = 0; x < stride; x++)
+        row[x + 1] =
+          (pixels[y * stride + x] - (y ? pixels[(y - 1) * stride + x] : 0)) &
+          255;
+    }
     if (!zlib.push(row, y === height - 1))
       fail(`PNG compression failed: ${zlib.msg || zlib.err}.`);
-    if (y % 128 === 127) yield;
+    if (optimized ? y % 32 === 31 : y % 128 === 127) yield;
   }
   return join([
     pngSignature,
@@ -628,6 +674,23 @@ async function encodeAtlasPng(image: RgbaPng): Promise<Uint8Array> {
 
 /** Lossless page encoding with periodic browser yields for large authored packs. */
 export { encodeAtlasPng as encodeSourceRgbaPngAsync };
+
+/** Opt-in lossless atlas compaction. Adaptive Sub/Up/Paeth filters and level-9
+ * compression only change PNG representation, including preserving RGB under
+ * zero alpha and the original color chunks. Existing encoders stay byte-stable.
+ * Adaptive scoring is a heuristic, so callers should keep the smaller result
+ * when retrying an already encoded page against an archive budget. */
+export async function encodeSourceRgbaPngOptimizedAsync(
+  image: RgbaPng,
+): Promise<Uint8Array> {
+  const rows = encodeRgbaRows(image, true);
+  let next = rows.next();
+  while (!next.done) {
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    next = rows.next();
+  }
+  return next.value;
+}
 
 function sourceFileLimit(path: string): number {
   if (path === "manifest.json" || path === "README.md") return MAX_TEXT;

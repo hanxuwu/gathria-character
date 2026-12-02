@@ -11,6 +11,7 @@ import {
   decodeSourceRgbaPng,
   encodeSourceRgbaPng,
   encodeSourceRgbaPngAsync,
+  encodeSourceRgbaPngOptimizedAsync,
   type RgbaPng,
 } from "../core/baked-source";
 import {
@@ -569,6 +570,8 @@ export interface WardrobeExportOptions {
   onProgress?: (progress: {
     completedPages: number;
     totalPages: number;
+    /** A budget-triggered lossless retry starts a fresh page pass. */
+    phase?: "compressing";
   }) => void;
 }
 
@@ -792,26 +795,53 @@ export async function exportWardrobeCharacterPack(
     ...(manifest.schemaVersion === 3 ? manifest.additionalSheets : []),
   ];
   const files: Record<string, Uint8Array | [Uint8Array, { level: 0 }]> = {};
-  let pngBytes = 0;
-  try {
-    options.onProgress?.({ completedPages: 0, totalPages: sheets.length });
-    for (const [page, sheet] of sheets.entries()) {
-      await new Promise<void>((resolve) => setTimeout(resolve, 0));
-      const png = await encodeSourceRgbaPngAsync(compositor.renderPage(page));
-      pngBytes += png.length;
-      if (pngBytes > BAKED_MAX_ARCHIVE_BYTES)
-        throw Error(
-          "Wardrobe PNG pages exceed the 64 MiB CharacterPack budget.",
-        );
-      files[sheet.file] = [png, { level: 0 }];
+  // Preserve the default encoder and its exact bytes for ordinary exports.
+  // A rare budget retry renders one page at a time instead of retaining every
+  // decoded atlas. Never discard frames or raise the portable-pack limits.
+  const encodeSheets = async (optimize = false): Promise<boolean> => {
+    const renderer = optimize
+      ? new RegisteredWardrobeCompositor(verified)
+      : compositor;
+    let pngBytes = 0;
+    const progress = (completedPages: number) =>
       options.onProgress?.({
-        completedPages: page + 1,
+        completedPages,
         totalPages: sheets.length,
+        ...(optimize ? { phase: "compressing" as const } : {}),
       });
+    try {
+      progress(0);
+      for (const [page, sheet] of sheets.entries()) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        const image = renderer.renderPage(page);
+        const previous = files[sheet.file];
+        const standard =
+          optimize && Array.isArray(previous)
+            ? previous[0]
+            : await encodeSourceRgbaPngAsync(image);
+        const candidate = optimize
+          ? await encodeSourceRgbaPngOptimizedAsync(image)
+          : standard;
+        // The adaptive filter is a heuristic; a page may already compress
+        // better with the original Up filter. Both representations are lossless.
+        const png = candidate.length < standard.length ? candidate : standard;
+        pngBytes += png.length;
+        if (pngBytes > BAKED_MAX_ARCHIVE_BYTES) return false;
+        files[sheet.file] = [png, { level: 0 }];
+        progress(page + 1);
+      }
+      return true;
+    } finally {
+      renderer.dispose();
     }
-  } finally {
-    compositor.dispose();
-  }
+  };
+  let optimized = false;
+  const optimizeSheets = async () => {
+    optimized = true;
+    if (!(await encodeSheets(true)))
+      throw Error("Wardrobe PNG pages exceed the 64 MiB CharacterPack budget.");
+  };
+  if (!(await encodeSheets())) await optimizeSheets();
   const text = {
     "manifest.json": JSON.stringify(manifest, null, 2),
     "character.json": JSON.stringify(config, null, 2),
@@ -860,10 +890,19 @@ export async function exportWardrobeCharacterPack(
   }
   // ZIP stores local calendar fields. Construct fixed wall time at export, so
   // UTC and other browser time zones produce the same archive bytes.
-  const archive = zipSync(files, {
-    level: 6,
-    mtime: new Date(2020, 0, 1, 0, 0, 0),
-  });
+  const createArchive = () =>
+    zipSync(files, {
+      level: 6,
+      mtime: new Date(2020, 0, 1, 0, 0, 0),
+    });
+  let archive = createArchive();
+  // Text entries and ZIP headers also count toward the archive budget, even
+  // when the PNG bytes alone fit. Retry once, then retain the final hard limit.
+  if (archive.length > BAKED_MAX_ARCHIVE_BYTES && !optimized) {
+    archive = new Uint8Array(); // Release the failed ZIP while retrying pages.
+    await optimizeSheets();
+    archive = createArchive();
+  }
   if (archive.length > BAKED_MAX_ARCHIVE_BYTES)
     throw Error("Wardrobe CharacterPack exceeds the 64 MiB archive limit.");
   readPortableCharacterPackArchive(archive);

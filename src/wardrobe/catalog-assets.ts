@@ -12,6 +12,7 @@ const bundled = import.meta.glob<string>(
     "../../docs/core-look-release/{male,female}/assets/*.zip",
     "../../docs/core-look-followup/neckline/assets/*.zip",
     "../../docs/core-look-continuity/neckline/assets/*.zip",
+    "../../docs/kling-capsule-24/assets/**/*.zip",
     "../../docs/kling-appearance/banks/**/*.zip",
     "../../docs/kling-expression/banks/**/*.zip",
     "../../docs/kling-expression-refined/banks/**/*.zip",

@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { strToU8, unzipSync, zipSync } from "fflate";
+import * as sourcePng from "../core/baked-source";
+import { BAKED_MAX_ARCHIVE_BYTES } from "../core/pack-v2";
 import {
   decodeSourceRgbaPng,
   encodeSourceRgbaPng,
@@ -1241,4 +1243,130 @@ it("does not bypass gameplay source validation when an undressed project could o
     }),
   ).rejects.toThrow(/reviewed source binding/);
   expect(await exportWardrobeCharacterPack(original)).toEqual(original.source);
+});
+
+describe("lossless wardrobe export budget retry", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  async function dressedFixture() {
+    const original = await fixture();
+    return selectWardrobeGarment(
+      await addWardrobeGarment(original, garment(original)),
+      "top",
+      "casual-top",
+    );
+  }
+
+  async function expectCompleteNativePack(
+    bytes: Uint8Array,
+    project: WardrobeProject,
+  ) {
+    expect(bytes.length).toBeLessThanOrEqual(BAKED_MAX_ARCHIVE_BYTES);
+    const pack = readPortableCharacterPackArchive(bytes);
+    expect(pack.manifest.frames).toEqual(project.archive.manifest.frames);
+    expect(pack.manifest.anchor).toEqual(project.archive.manifest.anchor);
+    expect(pack.manifest.animations).toEqual(
+      project.archive.manifest.animations,
+    );
+    expect(pack.config.derivation.frames).toEqual(
+      project.archive.config.derivation.frames,
+    );
+    const renderer = await createWardrobeCompositor(project);
+    try {
+      const pngs = [pack.png, ...(pack.additionalPngs ?? [])];
+      expect(pngs).toHaveLength(2);
+      // Includes transparent hidden RGB, soft alpha, and retained profiles.
+      for (const [page, png] of pngs.entries())
+        expect(decodeSourceRgbaPng(png)).toEqual(renderer.renderPage(page));
+    } finally {
+      renderer.dispose();
+    }
+    return pack;
+  }
+
+  it("keeps the default PNG bytes and never retries an already valid pack", async () => {
+    const project = await dressedFixture();
+    const optimized = vi.spyOn(sourcePng, "encodeSourceRgbaPngOptimizedAsync");
+    const bytes = await exportWardrobeCharacterPack(project);
+    const pack = await expectCompleteNativePack(bytes, project);
+    const renderer = await createWardrobeCompositor(project);
+    try {
+      for (const [page, png] of [pack.png, ...pack.additionalPngs!].entries())
+        expect(png).toEqual(encodeSourceRgbaPng(renderer.renderPage(page)));
+    } finally {
+      renderer.dispose();
+    }
+    expect(optimized).not.toHaveBeenCalled();
+  });
+
+  it.each(["png-total", "zip-overhead"] as const)(
+    "retries %s overflow without changing RGBA, anchors, frames or timing",
+    async (trigger) => {
+      const project = await dressedFixture();
+      // Simulate large encoded pages without allocating huge decoded atlases.
+      // The successful retry uses the real optimized encoder and pack reader.
+      const size =
+        BAKED_MAX_ARCHIVE_BYTES / 2 + (trigger === "png-total" ? 1 : -256);
+      vi.spyOn(sourcePng, "encodeSourceRgbaPngAsync").mockResolvedValue(
+        new Uint8Array(size),
+      );
+      const optimized = vi.spyOn(
+        sourcePng,
+        "encodeSourceRgbaPngOptimizedAsync",
+      );
+      const progress: Array<{
+        completedPages: number;
+        totalPages: number;
+        phase?: "compressing";
+      }> = [];
+      const bytes = await exportWardrobeCharacterPack(project, {
+        onProgress: (value) => progress.push(value),
+      });
+      await expectCompleteNativePack(bytes, project);
+      expect(optimized).toHaveBeenCalledTimes(2);
+      expect(progress.filter((p) => p.phase === "compressing")).toEqual([
+        { completedPages: 0, totalPages: 2, phase: "compressing" },
+        { completedPages: 1, totalPages: 2, phase: "compressing" },
+        { completedPages: 2, totalPages: 2, phase: "compressing" },
+      ]);
+    },
+  );
+
+  it("retains the smaller standard page when an optimized page is larger", async () => {
+    const project = await dressedFixture();
+    const originalEncoder = sourcePng.encodeSourceRgbaPngAsync;
+    const standard = vi
+      .spyOn(sourcePng, "encodeSourceRgbaPngAsync")
+      .mockImplementationOnce(originalEncoder)
+      .mockResolvedValue(new Uint8Array(BAKED_MAX_ARCHIVE_BYTES));
+    const originalOptimized = sourcePng.encodeSourceRgbaPngOptimizedAsync;
+    vi.spyOn(sourcePng, "encodeSourceRgbaPngOptimizedAsync")
+      .mockResolvedValueOnce(new Uint8Array(1024))
+      .mockImplementation(originalOptimized);
+    const bytes = await exportWardrobeCharacterPack(project);
+    const pack = await expectCompleteNativePack(bytes, project);
+    expect(pack.png).toEqual(await standard.mock.results[0].value);
+  });
+
+  it.each(["png-total", "zip-overhead"] as const)(
+    "rejects remaining %s overflow after one retry without returning a partial pack",
+    async (trigger) => {
+      const project = await dressedFixture();
+      const size =
+        BAKED_MAX_ARCHIVE_BYTES / 2 + (trigger === "png-total" ? 1 : -256);
+      const tooLarge = new Uint8Array(size);
+      vi.spyOn(sourcePng, "encodeSourceRgbaPngAsync").mockResolvedValue(
+        tooLarge,
+      );
+      const optimized = vi
+        .spyOn(sourcePng, "encodeSourceRgbaPngOptimizedAsync")
+        .mockResolvedValue(tooLarge);
+      await expect(exportWardrobeCharacterPack(project)).rejects.toThrow(
+        trigger === "png-total"
+          ? /PNG pages exceed the 64 MiB/
+          : /exceeds the 64 MiB archive limit/,
+      );
+      expect(optimized).toHaveBeenCalledTimes(2);
+    },
+  );
 });

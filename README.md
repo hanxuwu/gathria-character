@@ -1,5 +1,7 @@
 # Gathria Character
 
+新增原视角男女各12套服装设计：在换装工作台点击 **新套装 · 12 套** 试穿。包含都市度假、学院礼服、城市花园和度假晚宴四组，保留现有发型、表情、混搭及旧工程。[24套图鉴、实际GIF与验收范围](docs/kling-capsule-24/README.md)。
+
 最新核心造型修订：女版侧视跑跳袖型与婚纱肩带，保留旧服装和保存工程。[使用入口、实际 GIF 与验收范围](docs/core-look-continuity/README.md)。
 
 A browser-local workspace focused on the two approved **Kling male and female
