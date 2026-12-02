@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 
 from wardrobe_collection_baseline import verify_preserved_collection
+from studio_side_release import verify_side_release
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "artwork/wardrobe-finish/baseline-bindings.json"
@@ -28,6 +29,8 @@ ATELIER_ADDITIONS = ROOT / "artwork/kling-atelier-24/accepted-additions.json"
 ATELIER_ADDITIONS_SHA = "fdf90fb217e34968cfd4a6f86303116647d406fee9e202c45f253bedf44f5520"
 STUDIO_ADDITIONS = ROOT / "artwork/kling-studio-32/accepted-additions.json"
 STUDIO_ADDITIONS_SHA = "26d7f558c1e8c4fa6010d6ed172813189a31e569a35fc3e3fe23541749eaf425"
+STUDIO_SIDE_ADDITIONS = ROOT / "artwork/kling-studio-side/accepted-additions.json"
+STUDIO_SIDE_ADDITIONS_SHA = "435878f7577ed0888af88eda40a8eb5be7acd32d7a742b73ab5f59ca8cf8bd2a"
 BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
                 "frameWidth", "frameHeight")
 
@@ -178,7 +181,10 @@ def verify():
     previous_collection = verify_preserved_collection(
         ROOT, atelier["preservedBaseline"], current_assets=current,
     ) if atelier.get("preservedBaseline") else None
-    verify_collection(current, baseline, additions)
+    require(digest(STUDIO_SIDE_ADDITIONS) == STUDIO_SIDE_ADDITIONS_SHA,
+            "Reviewed studio side additions registry changed")
+    side_additions, side_previous_collection = verify_side_release(current)
+    verify_collection(current, baseline, [*additions, *side_additions])
     changes = []
     for old in baseline["garments"]:
         path = ROOT / old["path"]
@@ -198,6 +204,7 @@ def verify():
     old_by_path = {row["path"]: row for row in baseline["garments"]}
     reviewed = [verify_added_garment(ROOT, row, old_by_path[row["baselinePath"]],
                                     current[row["path"]]) for row in additions]
+    reviewed.extend(side_additions)
     return {
         "format": "gathria-wardrobe-finish-preservation",
         "version": 1,
@@ -216,6 +223,8 @@ def verify():
         "studioAdditionsRegistrySha256": STUDIO_ADDITIONS_SHA,
         "studioImmutablePermissionFiles": len(studio.get("immutablePermissionFiles", [])),
         "studioPreservedPreviousCollection": studio_previous_collection,
+        "studioSideAdditionsRegistrySha256": STUDIO_SIDE_ADDITIONS_SHA,
+        "studioSidePreservedPreviousCollection": side_previous_collection,
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
         "baselineGarments": len(baseline["garments"]),

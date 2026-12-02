@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
+import studioCatalog from "../../docs/kling-studio-side/catalog.json";
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json";
 import landingEditions from "./landing-candidate-editions.json";
 import type { WardrobeProject } from "../wardrobe/contract";
@@ -373,3 +374,74 @@ describe("optional landing candidate catalog", () => {
     expect(mocked.appearance).not.toHaveBeenCalled();
   });
 });
+
+describe("Studio32 native side outfits", () => {
+  it.each(["male", "female"] as const)(
+    "offers sixteen independently selectable %s styles",
+    (character) => {
+      const day = sideLookPresets(character, "studio-day");
+      const evening = sideLookPresets(character, "studio-evening");
+      expect(day).toHaveLength(9);
+      expect(evening).toHaveLength(9);
+      const choices = [...day, ...evening].filter((p) => p.id !== "original");
+      expect(new Set(choices.map((p) => p.id)).size).toBe(16);
+      for (const collection of ["studio-day", "studio-evening"] as const) {
+        expect(sideCollectionAvailable(character, collection)).toBe(true);
+        for (const preset of sideLookPresets(character, collection)) {
+          expect(sideLookSelection(character, collection, preset.id)).toEqual(
+            preset.selection,
+          );
+          if (preset.id !== "original")
+            expect(
+              preset.selection[character === "male" ? "top" : "fullBody"],
+            ).toMatch(/^studio32-side-/);
+        }
+      }
+    },
+  );
+  it("rejects a look from the wrong collection instead of substituting another design", () => {
+    const look = sideLookPresets("female", "studio-evening")[1].id;
+    expect(() => sideLookSelection("female", "studio-day", look)).toThrow(
+      /对应搭配/,
+    );
+    expect(() => sideLookSelection("male", "studio-evening", look)).toThrow(
+      /对应搭配/,
+    );
+    expect(() => sideLookSelection("male", "landing-candidate", look)).toThrow(
+      /候选搭配/,
+    );
+  });
+  it("rejects a fresh collection load with mismatched source bindings", async () => {
+    mocked.create.mockResolvedValue(candidate());
+    await expect(
+      loadSideProject("female", undefined, "studio-day"),
+    ).rejects.toThrow(/绑定不匹配/);
+  });
+});
+
+it.each(["male", "female"] as const)(
+  "pins %s Studio garment bytes as well as native bindings",
+  async (character) => {
+    const group = studioCatalog.groups.find(
+      (g) => g.character === character && g.collection === "studio-day",
+    )!;
+    const project = {
+      document: {
+        sourceSha256: group.sourceSha256,
+        registrationSha256: group.registrationSha256,
+      },
+      items: group.items.map((item) => ({
+        manifest: { id: item.id, slot: item.slot },
+        sha256: item.sha256,
+      })),
+    } as unknown as WardrobeProject;
+    mocked.create.mockResolvedValue(project);
+    expect(await loadSideProject(character, undefined, "studio-day")).toBe(
+      project,
+    );
+    project.items[0].sha256 = "0".repeat(64);
+    await expect(
+      loadSideProject(character, undefined, "studio-day"),
+    ).rejects.toThrow("绑定不匹配");
+  },
+);

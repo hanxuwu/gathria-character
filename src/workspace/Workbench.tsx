@@ -1,3 +1,4 @@
+import { studioOriginalPreset } from "../wardrobe/studio-side-links";
 import {
   lazy,
   Suspense,
@@ -88,13 +89,18 @@ export function CharacterWorkbench() {
   const [sideEntry, setSideEntry] = useState<SideWorkspaceIdentity>({
     character: character.id,
     collection:
-      query.get("collection") === "landing-candidate" && character.id === "male"
-        ? "landing-candidate"
-        : query.get("collection") === "core-daily"
-          ? ("core-daily" as const)
-          : query.get("collection") === "tailored"
-            ? ("tailored" as const)
-            : ("material" as const),
+      query.get("collection") === "studio-day"
+        ? ("studio-day" as const)
+        : query.get("collection") === "studio-evening"
+          ? ("studio-evening" as const)
+          : query.get("collection") === "landing-candidate" &&
+              character.id === "male"
+            ? "landing-candidate"
+            : query.get("collection") === "core-daily"
+              ? ("core-daily" as const)
+              : query.get("collection") === "tailored"
+                ? ("tailored" as const)
+                : ("material" as const),
   });
   const [sideIdentity, setSideIdentity] = useState(sideEntry);
   const lastOriginalTool = useRef<"original" | "wardrobe">(
@@ -222,6 +228,7 @@ export function CharacterWorkbench() {
     // Entry look is a one-time command. Do not advertise it as the current
     // look after imported documents or unsaved selections take ownership.
     url.searchParams.delete("look");
+    url.searchParams.delete("outfit");
     window.history.replaceState(window.history.state, "", url);
   }, [
     tab,
@@ -511,6 +518,7 @@ export function CharacterWorkbench() {
               <SideWorkspace
                 initialCharacter={sideEntry.character}
                 initialCollection={sideEntry.collection}
+                initialLook={query.get("look") ?? undefined}
                 active={tab === "side-view"}
                 onIdentityChange={setSideIdentity}
               />
@@ -606,7 +614,7 @@ export function CharacterWorkbench() {
                   entryLook?.mode === "wardrobe" &&
                   entryLook.character === wardrobeEntry
                     ? entryLook.presetId
-                    : undefined
+                    : studioOriginalPreset(wardrobeEntry, query.get("outfit"))
                 }
                 active={tab === "wardrobe"}
                 onCharacterChange={setWardrobeCharacter}

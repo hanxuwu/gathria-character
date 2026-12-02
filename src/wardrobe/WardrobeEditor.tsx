@@ -1,3 +1,4 @@
+import { studioSideLookUrl } from "./studio-side-links";
 import {
   lazy,
   Suspense,
@@ -2036,6 +2037,10 @@ export default function WardrobeEditor({
   const selectedPreset = entry?.presets.find((preset) =>
     WARDROBE_SLOTS.every((slot) => preset.selection[slot] === selected[slot]),
   );
+  const matchingSideUrl = studioSideLookUrl(
+    session?.character,
+    selectedPreset?.id,
+  );
   const original = WARDROBE_SLOTS.every((slot) => !selected[slot]);
   const outfitPresets =
     entry?.presets.filter((preset) =>
@@ -2503,6 +2508,18 @@ export default function WardrobeEditor({
               <p className="wardrobe-hint">
                 Recommended starting looks. Your saved outfits keep their
                 original artwork.
+              </p>
+            )}
+            {matchingSideUrl && (
+              <p className="wardrobe-hint">
+                <a
+                  data-testid="studio-matching-side"
+                  href={matchingSideUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  查看这套的侧视搭配
+                </a>
               </p>
             )}
             <div className="wardrobe-outfit-search">

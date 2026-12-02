@@ -65,6 +65,7 @@ import {
 import {
   SIDE_CHARACTERS,
   loadSideProject,
+  isStudioSideCollection,
   sideIdentityOf,
   sideLookSelection,
   sideLookPresets,
@@ -265,15 +266,23 @@ function isEditing(target: EventTarget | null) {
   );
 }
 
+const STUDIO_COORDINATE_LABELS: Record<string, string> = {
+  "studio32-side-navy-trousers-v1": "深蓝长裤",
+  "studio32-side-ochre-trousers-v1": "麦芽色长裤",
+  "studio32-side-brown-shoes-v1": "棕色皮鞋",
+};
+
 export default function SideViewPlayground({
   initialCharacter = "male",
   initialCollection = "material",
+  initialLook,
   active = true,
   onNavigate,
   onIdentityChange,
 }: {
   initialCharacter?: SideCharacterId;
   initialCollection?: SideCollection;
+  initialLook?: string;
   active?: boolean;
   onNavigate?: (character: SideCharacterId, collection: SideCollection) => void;
   onIdentityChange?: (identity: {
@@ -552,9 +561,22 @@ export default function SideViewPlayground({
         controller.signal,
         collection,
       );
-      if (collection === "tailored" || collection === "core-daily") {
-        const look = sideLookSelection(character, collection);
-        for (const slot of ["top", "bottom", "shoes"] as const)
+      if (
+        collection === "tailored" ||
+        collection === "core-daily" ||
+        isStudioSideCollection(collection)
+      ) {
+        // The workbench consumes entry commands before this lazy view finishes
+        // loading. Read the captured entry, never the subsequently cleaned URL.
+        const requested = initialLook;
+        const matched = isStudioSideCollection(collection)
+          ? sideLookPresets(character, collection).find(
+              (p) => p.id === requested,
+            )
+          : undefined;
+        const look =
+          matched?.selection ?? sideLookSelection(character, collection);
+        for (const slot of ["top", "bottom", "shoes", "fullBody"] as const)
           if (look[slot])
             candidate = selectWardrobeGarment(candidate, slot, look[slot]);
       }
@@ -1495,9 +1517,19 @@ export default function SideViewPlayground({
     (["top", "bottom", "shoes", "fullBody"] as WardrobeSlot[]).every(
       (slot) => selection[slot] === preset[slot],
     );
-  const candidatePresets = landingCandidate
-    ? sideLookPresets("male", "landing-candidate")
-    : [];
+  const candidatePresets =
+    landingCandidate || isStudioSideCollection(collection)
+      ? sideLookPresets(session?.character ?? initialCharacter, collection)
+      : [];
+  const matchingOriginal = isStudioSideCollection(collection)
+    ? candidatePresets.find(
+        (p) =>
+          p.id !== "original" &&
+          (Object.keys(selection) as WardrobeSlot[]).every(
+            (slot) => p.selection[slot] === selection[slot],
+          ),
+      )
+    : undefined;
   const jumpLocked =
     readout.action === "jump" && !readout.ended && !readout.paused;
   const inspectedPose = session
@@ -1994,6 +2026,10 @@ export default function SideViewPlayground({
                 <option value="material">原版型配色</option>
                 <option value="tailored">新款试装 · 上衣与下装</option>
                 <option value="core-daily">核心日常 · 接缝修订</option>
+                <option value="studio-day">风格系列 · 日常旅行 · 8 套</option>
+                <option value="studio-evening">
+                  风格系列 · 节庆礼服 · 8 套
+                </option>
                 {(session?.character ?? initialCharacter) === "male" && (
                   <option value="landing-candidate">
                     落地衔接实验 · 待美术验收
@@ -2006,8 +2042,20 @@ export default function SideViewPlayground({
                 ? "切换角色或服装组会保留各自搭配与修正草稿；刷新前请保存项目。"
                 : "切换服装组会打开对应项目；当前搭配可先保存。"}
             </p>
+            {matchingOriginal && (
+              <p className="side-small-note">
+                <a
+                  data-testid="studio-matching-original"
+                  href={`./workbench.html?character=${session?.character ?? initialCharacter}&mode=wardrobe&outfit=${encodeURIComponent(matchingOriginal.id)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  查看这套的原视角搭配
+                </a>
+              </p>
+            )}
             <div className="side-look-presets">
-              {landingCandidate ? (
+              {landingCandidate || isStudioSideCollection(collection) ? (
                 candidatePresets.map((look) => (
                   <button
                     key={look.id}
@@ -2072,34 +2120,53 @@ export default function SideViewPlayground({
               [
                 ["top", "上装"],
                 ["bottom", "下装"],
+                ["fullBody", "连衣裙"],
                 ["shoes", "鞋履"],
               ] as const
-            ).map(([slot, label]) => (
-              <label className="side-field" key={slot}>
-                {label}
-                <select
-                  data-testid={`side-${slot}`}
-                  disabled={!session || controlsLocked}
-                  value={selection[slot] ?? ""}
-                  onChange={(event) =>
-                    void changeSelection({
-                      ...selection,
-                      fullBody: null,
-                      [slot]: event.currentTarget.value || null,
-                    })
-                  }
-                >
-                  <option value="">原片{label}</option>
-                  {session?.project.items
-                    .filter((item) => item.manifest.slot === slot)
-                    .map((item) => (
-                      <option key={item.manifest.id} value={item.manifest.id}>
-                        {item.manifest.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            ))}
+            )
+              .filter(
+                ([slot]) =>
+                  slot !== "fullBody" ||
+                  session?.project.items.some(
+                    (item) => item.manifest.slot === "fullBody",
+                  ),
+              )
+              .map(([slot, label]) => (
+                <label className="side-field" key={slot}>
+                  {label}
+                  <select
+                    data-testid={`side-${slot}`}
+                    disabled={!session || controlsLocked}
+                    value={selection[slot] ?? ""}
+                    onChange={(event) =>
+                      void changeSelection(
+                        slot === "fullBody"
+                          ? {
+                              top: null,
+                              bottom: null,
+                              shoes: selection.shoes,
+                              fullBody: event.currentTarget.value || null,
+                            }
+                          : {
+                              ...selection,
+                              ...(slot === "shoes" ? {} : { fullBody: null }),
+                              [slot]: event.currentTarget.value || null,
+                            },
+                      )
+                    }
+                  >
+                    <option value="">原片{label}</option>
+                    {session?.project.items
+                      .filter((item) => item.manifest.slot === slot)
+                      .map((item) => (
+                        <option key={item.manifest.id} value={item.manifest.id}>
+                          {STUDIO_COORDINATE_LABELS[item.manifest.id] ??
+                            item.manifest.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              ))}
             <p className="side-small-note">
               {landingCandidate
                 ? "三套造型使用各自适配的候选服装，包含新增落地帧。混搭与发型修改需单独检查。"

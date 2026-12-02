@@ -261,6 +261,21 @@ def build_inventory():
             sorted(imported_side_banks ^ inventoried_side_banks)
         ))
 
+    # New Studio designs share a logical outfit with the original view but use
+    # separate side-source garment archives. Keep the legacy import guard above.
+    for group in read_json("docs/kling-studio-side/catalog.json")["groups"]:
+        sex = group["character"]
+        add_group({
+            "id": f"side-{group['collection']}-{sex}", "family": "side",
+            "collection": group["collection"], "character": sex, "view": "side",
+            "catalog": "docs/kling-studio-side/catalog.json",
+            "sourceUrl": f"docs/kling-side-workspace/assets/{sex}.source.zip",
+            "registrationUrl": f"artwork/kling-side-expansion/templates/{sex}.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Side collection selector and matched-original-view links. Eight looks per group.",
+        })
+
     # Each palette is its own native artwork bank. Collections can reference
     # the same ZIP: e.g. female complete-day original == tailored-day original.
     for collection, path in DUAL_CATALOGS.items():

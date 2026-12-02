@@ -1,3 +1,4 @@
+import studioSide from "../../artwork/kling-studio-side/female-neckline-cloth-v1.json" with { type: "json" };
 import authored from "../../artwork/kling-mask-workbench/female-neckline-cloth-v1.json" with { type: "json" };
 import coverage from "../../artwork/wardrobe-coverage/neckline-profiles-v1.json" with { type: "json" };
 import finish from "../../artwork/wardrobe-finish/female/neckline-profiles-v2.json" with { type: "json" };
@@ -25,6 +26,8 @@ type Profile = {
   frameHeight: number;
   frames: Array<{ frameId: number; runs: Run[] }>;
 };
+export const STUDIO_SIDE_NECKLINE_PERMISSION_SHA256 =
+  "bac73909c7fc7b97122fe8557abe41c2b48f2be5e18e12f5744e1d4a9b2aea17";
 const profile: Profile = authored;
 const expectedPoses = [89, 90, 93, 101, 102, 103];
 if (
@@ -156,7 +159,12 @@ if (
   finish.profiles.length !== 2
 )
   throw Error("The shipped neckline finish review set is invalid.");
-for (const input of [profile, ...coverage.profiles, ...finish.profiles]) {
+for (const input of [
+  profile,
+  ...coverage.profiles,
+  ...finish.profiles,
+  studioSide,
+]) {
   if (
     input.format !== "gathria-neckline-cloth-permissions" ||
     input.version !== 1 ||
@@ -174,11 +182,13 @@ for (const input of [profile, ...coverage.profiles, ...finish.profiles]) {
   profiles.set(input.id, { ...input, frames: [], rows });
   profileDigests.set(
     input.id,
-    input.id === FEMALE_NECKLINE_PERMISSION_PROFILE
-      ? FEMALE_NECKLINE_PERMISSION_SHA256
-      : finish.profiles.some((candidate) => candidate.id === input.id)
-        ? FINISH_NECKLINE_PERMISSION_SHA256
-        : COVERAGE_NECKLINE_PERMISSION_SHA256,
+    input.id === studioSide.id
+      ? STUDIO_SIDE_NECKLINE_PERMISSION_SHA256
+      : input.id === FEMALE_NECKLINE_PERMISSION_PROFILE
+        ? FEMALE_NECKLINE_PERMISSION_SHA256
+        : finish.profiles.some((candidate) => candidate.id === input.id)
+          ? FINISH_NECKLINE_PERMISSION_SHA256
+          : COVERAGE_NECKLINE_PERMISSION_SHA256,
   );
 }
 

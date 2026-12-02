@@ -30,6 +30,8 @@ jobs:
       - run: python scripts/test_wardrobe_finish_audit.py
       - run: python scripts/test_wardrobe_finish_preservation.py
       - run: python scripts/test_wardrobe_collection_baseline.py
+      - run: python scripts/test_studio_side_permissions.py
+      - run: python scripts/verify-studio32-side-coordinates.py
       - run: python scripts/test_wardrobe_collection_publisher_v2.py
       - run: python scripts/test_wardrobe_temporal_triage.py
       - run: python scripts/verify-side-finish.py
@@ -41,6 +43,7 @@ jobs:
       - run: python scripts/build-wardrobe-neckline-profiles.py --check
       - run: python scripts/refresh-wardrobe-coverage-catalogs.py --check
       - run: python scripts/inventory-wardrobe-coverage.py --check
+      - run: python scripts/publish-studio32-side.py
       - run: python scripts/verify-wardrobe-finish-preservation.py
       - run: python scripts/build-paired-garment-revisions.py --check
       - run: npm ci

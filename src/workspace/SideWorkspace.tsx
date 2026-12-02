@@ -19,6 +19,10 @@ export interface SideWorkspaceIdentity {
 
 type SlotKey = `${SideCharacterId}:${SideCollection}`;
 const SLOT_KEYS: readonly SlotKey[] = [
+  "male:studio-day",
+  "male:studio-evening",
+  "female:studio-day",
+  "female:studio-evening",
   "male:material",
   "male:tailored",
   "male:core-daily",
@@ -34,6 +38,7 @@ interface SideSlot {
   key: SlotKey;
   initial: SideWorkspaceIdentity;
   loaded: SideWorkspaceIdentity;
+  initialLook?: string;
 }
 
 /** Preserve each source/registration session, including its uncommitted fitting
@@ -42,11 +47,13 @@ interface SideSlot {
 export default function SideWorkspace({
   initialCharacter = "male",
   initialCollection = "material",
+  initialLook,
   active = true,
   onIdentityChange,
 }: {
   initialCharacter?: SideCharacterId;
   initialCollection?: SideCollection;
+  initialLook?: string;
   active?: boolean;
   onIdentityChange?: (identity: SideWorkspaceIdentity) => void;
 }) {
@@ -55,7 +62,14 @@ export default function SideWorkspace({
       character: initialCharacter,
       collection: initialCollection,
     };
-    return [{ key: slotKey(identity), initial: identity, loaded: identity }];
+    return [
+      {
+        key: slotKey(identity),
+        initial: identity,
+        loaded: identity,
+        initialLook,
+      },
+    ];
   });
   const [selected, setSelected] = useState<SlotKey>(
     () => `${initialCharacter}:${initialCollection}`,
@@ -143,13 +157,17 @@ export default function SideWorkspace({
                 <option key={slot.key} value={slot.key}>
                   Kling {slot.loaded.character === "male" ? "男版" : "女版"}
                   {" · "}
-                  {slot.loaded.collection === "landing-candidate"
-                    ? "落地衔接实验 · 待美术验收"
-                    : slot.loaded.collection === "core-daily"
-                      ? "核心日常 · 接缝修订"
-                      : slot.loaded.collection === "tailored"
-                        ? "新款试装"
-                        : "原版型配色"}
+                  {slot.loaded.collection === "studio-day"
+                    ? "风格系列 · 日常旅行"
+                    : slot.loaded.collection === "studio-evening"
+                      ? "风格系列 · 节庆礼服"
+                      : slot.loaded.collection === "landing-candidate"
+                        ? "落地衔接实验 · 待美术验收"
+                        : slot.loaded.collection === "core-daily"
+                          ? "核心日常 · 接缝修订"
+                          : slot.loaded.collection === "tailored"
+                            ? "新款试装"
+                            : "原版型配色"}
                   {" · 项目 "}
                   {index + 1}
                 </option>
@@ -175,6 +193,7 @@ export default function SideWorkspace({
               <SideViewPlayground
                 initialCharacter={slot.initial.character}
                 initialCollection={slot.initial.collection}
+                initialLook={slot.initialLook}
                 active={shown}
                 onNavigate={navigate}
                 onIdentityChange={(identity) =>

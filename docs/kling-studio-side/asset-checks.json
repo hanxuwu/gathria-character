@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "command": [
+        "python",
+        "scripts/verify-side-finish.py"
+      ],
+      "exitCode": 0,
+      "seconds": 73.28
+    },
+    {
+      "command": [
+        "python",
+        "scripts/finish-landing-wedding-cuffs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 36.2
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-landing-production-assets.py",
+        "--input",
+        "artwork/kling-landing-production/body/inputs.json",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 3.12
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-contour-assets.py"
+      ],
+      "exitCode": 0,
+      "seconds": 105.27
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-male-repair.py"
+      ],
+      "exitCode": 0,
+      "seconds": 21.52
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-female-repair.py"
+      ],
+      "exitCode": 0,
+      "seconds": 41.04
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-wardrobe-neckline-profiles.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 5.96
+    },
+    {
+      "command": [
+        "python",
+        "scripts/refresh-wardrobe-coverage-catalogs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 6.58
+    },
+    {
+      "command": [
+        "python",
+        "scripts/inventory-wardrobe-coverage.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 3.23
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-wardrobe-finish-preservation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 5.65
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-paired-garment-revisions.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 0.2
+    },
+    {
+      "command": [
+        "node",
+        "scripts/assemble-paired-polish-catalog.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 131.06
+    }
+  ]
+}

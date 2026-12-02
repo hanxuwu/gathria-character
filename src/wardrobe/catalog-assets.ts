@@ -15,6 +15,7 @@ const bundled = import.meta.glob<string>(
     "../../docs/kling-capsule-24/assets/**/*.zip",
     "../../docs/kling-atelier-24/assets/**/*.zip",
     "../../docs/kling-studio-32/assets/**/*.zip",
+    "../../docs/kling-studio-side/assets/**/*.zip",
     // Retain the rejected first city draft for authoring evidence only.
     "!../../docs/kling-studio-32/assets/female-day/studio32-city-houndstooth-v1.zip",
     "../../docs/kling-appearance/banks/**/*.zip",

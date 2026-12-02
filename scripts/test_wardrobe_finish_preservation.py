@@ -329,6 +329,10 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
             CAPSULE_ADDITIONS=capsule_path, CAPSULE_ADDITIONS_SHA=capsule_sha,
             ATELIER_ADDITIONS=atelier_path, ATELIER_ADDITIONS_SHA=atelier_sha,
             STUDIO_ADDITIONS=studio_path, STUDIO_ADDITIONS_SHA=studio_sha,
+            # This fixture isolates the historical registry under test. The
+            # side collection has separate source-bound integration checks.
+            STUDIO_SIDE_ADDITIONS=other_path, STUDIO_SIDE_ADDITIONS_SHA=other_sha,
+            verify_side_release=lambda current: ([], None),
         ):
             report = GUARD.verify()
             self.assertEqual(report[f"{batch}ImmutablePermissionFiles"], 1)
