@@ -60,9 +60,9 @@ export const CORE_LOOKS: readonly CoreLook[] = [
     view: "original",
     name: "女版 · 象牙婚礼裙",
     mode: "wardrobe",
-    presetId: "wedding-raised-collar",
+    presetId: "wedding-finished-collar",
     preview: "female-wedding",
-    review: "抬高圆领、跳跃腰线与手臂连接修订；肩带细灰边仍需复核。",
+    review: "圆领与肩带颜色修订；保留描线和自然阴影，困难姿势仍需复核。",
   },
   {
     id: "male-side-day",
@@ -82,7 +82,7 @@ export const CORE_LOOKS: readonly CoreLook[] = [
     mode: "side-view",
     collection: "core-daily",
     preview: "female-side",
-    review: "泡泡袖与袖根修订；腰线、裙腿遮挡与落地衔接仍需复核。",
+    review: "跑步与跳跃袖型统一修订；旧走路袖型、腰线和源姿势衔接仍待完善。",
   },
 ];
 

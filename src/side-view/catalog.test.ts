@@ -28,6 +28,7 @@ import {
   sideLookPresets,
   sideLookSelection,
   sideProjectCollection,
+  sideProjectLookSelection,
 } from "./catalog";
 
 function candidate(
@@ -70,7 +71,7 @@ describe("core daily revisions", () => {
       expect(revised.top).toBe(
         id === "male"
           ? "core-side-male-shirt-v1"
-          : "core-side-female-sleeve-root-v2",
+          : "core-side-female-continuous-sleeve-v3",
       );
       expect(sideLookSelection(id, "tailored")).toEqual(old);
       await loadSideProject(id, undefined, "core-daily");
@@ -94,9 +95,61 @@ describe("core daily revisions", () => {
           `/kling-side-expansion/assets/${id}-${id === "male" ? "trousers" : "skirt"}.garment.zip`,
         ),
       );
+      if (id === "female") {
+        expect(urls).toContainEqual(
+          expect.stringContaining(
+            "/core-look-continuity/side/assets/female-continuous-sleeve.garment.zip",
+          ),
+        );
+      }
       expect(mocked.appearance).toHaveBeenCalledTimes(1);
     },
   );
+
+  it("keeps an offline V2-only save usable while new projects offer V3 and its older revision", () => {
+    const project = candidate();
+    project.archive.config.characterId = "kling-female-side-workspace-v1";
+    project.document.sourceSha256 = bindings.female.sha256;
+    project.items = [
+      {
+        manifest: { id: "core-side-female-sleeve-root-v2" },
+        bytes: new Uint8Array([9, 8, 7]),
+      },
+      {
+        manifest: { id: "side-female-rose-skirt-v1" },
+        bytes: new Uint8Array([6, 5, 4]),
+      },
+    ] as unknown as WardrobeProject["items"];
+    project.document.selection = {
+      top: "core-side-female-sleeve-root-v2",
+      bottom: "side-female-rose-skirt-v1",
+      fullBody: null,
+      shoes: null,
+    };
+    const old = structuredClone(project);
+    expect(sideProjectCollection(project)).toBe("core-daily");
+    expect(sideProjectLookSelection(project)).toEqual(old.document.selection);
+    expect(sideProjectLookSelection(project, "original")).toEqual({
+      top: null,
+      bottom: null,
+      fullBody: null,
+      shoes: null,
+    });
+    expect(project).toEqual(old);
+    expect(mocked.source).not.toHaveBeenCalled();
+    expect(mocked.asset).not.toHaveBeenCalled();
+
+    // An imported project with both assets may still keep V2 selected. Merely
+    // offering the current daily button must not mutate that saved selection.
+    project.items.push({
+      manifest: { id: "core-side-female-continuous-sleeve-v3" },
+    } as WardrobeProject["items"][number]);
+    expect(sideProjectLookSelection(project).top).toBe(
+      "core-side-female-continuous-sleeve-v3",
+    );
+    expect(project.document.selection).toEqual(old.document.selection);
+    expect(project.items[0]).toEqual(old.items[0]);
+  });
 
   it("does not expose the rejected female sleeve study as a built-in collection", async () => {
     expect(sideCollectionAvailable("female", "core-daily")).toBe(true);

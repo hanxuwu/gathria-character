@@ -65,7 +65,7 @@ test("male: core daily opens its exact bank and retains edits independently of e
   await expect(page.locator('[data-testid="side-session"]')).toHaveCount(2);
 });
 
-test("female opens the reviewed sleeve bank and retains its edits independently of tailored and male sessions", async ({
+test("female keeps both sleeve editions selectable and retains edits independently of tailored and male sessions", async ({
   page,
 }) => {
   test.setTimeout(300_000);
@@ -78,7 +78,7 @@ test("female opens the reviewed sleeve bank and retains its edits independently 
   );
   await expect(stage(page)).toHaveAttribute("data-collection", "core-daily");
   await expect(side(page).getByTestId("side-top")).toHaveValue(
-    "core-side-female-sleeve-root-v2",
+    "core-side-female-continuous-sleeve-v3",
   );
   await expect(
     side(page)
@@ -91,6 +91,21 @@ test("female opens the reviewed sleeve bank and retains its edits independently 
       .locator('option[value="core-side-female-blouse-v1"]'),
   ).toHaveCount(0);
   await pausedRun(page);
+  await expect(
+    side(page)
+      .getByTestId("side-top")
+      .locator('option[value="core-side-female-sleeve-root-v2"]'),
+  ).toHaveCount(1);
+  await side(page)
+    .getByTestId("side-top")
+    .selectOption("core-side-female-sleeve-root-v2");
+  await ready(page);
+  await expect(stage(page)).toHaveAttribute("data-collection", "core-daily");
+  await side(page).getByTestId("side-look-daily").click();
+  await ready(page);
+  await expect(side(page).getByTestId("side-top")).toHaveValue(
+    "core-side-female-continuous-sleeve-v3",
+  );
   await side(page).getByTestId("side-top").selectOption("");
   await ready(page);
   await side(page).getByTestId("side-collection").selectOption("tailored");

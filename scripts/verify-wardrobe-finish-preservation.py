@@ -18,6 +18,8 @@ ADDITIONS = ROOT / "artwork/wardrobe-finish/accepted-additions.json"
 ADDITIONS_SHA = "954d43cac61a8a2b2ac4d5408188104d500738b242c0a888a6b5bed76f127f66"
 FOLLOWUP_ADDITIONS = ROOT / "artwork/core-look-followup/accepted-additions.json"
 FOLLOWUP_ADDITIONS_SHA = "9d4f41818f9f2f4fd6dd40179e7b836542879aab15b7d55dd934b8d5c48aae91"
+CONTINUITY_ADDITIONS = ROOT / "artwork/core-look-continuity/accepted-additions.json"
+CONTINUITY_ADDITIONS_SHA = "2b971aa7a08a4c62bc8f6e2a9462a13d9af7a85892b99e049d4f04c55617b53c"
 BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
                 "frameWidth", "frameHeight")
 
@@ -132,12 +134,18 @@ def verify():
     require(digest(ADDITIONS) == ADDITIONS_SHA, "Reviewed additions registry changed")
     require(digest(FOLLOWUP_ADDITIONS) == FOLLOWUP_ADDITIONS_SHA,
             "Reviewed followup additions registry changed")
+    require(digest(CONTINUITY_ADDITIONS) == CONTINUITY_ADDITIONS_SHA,
+            "Reviewed continuity additions registry changed")
     followup = json.loads(FOLLOWUP_ADDITIONS.read_text())
+    continuity = json.loads(CONTINUITY_ADDITIONS.read_text())
     additions = validate_additions_registries(
-        baseline, [json.loads(ADDITIONS.read_text()), followup])
+        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity])
     for row in followup.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable followup permission changed: {row['path']}")
+    for row in continuity.get("immutablePermissionFiles", []):
+        require(digest(ROOT / row["path"]) == row["sha256"],
+                f"Immutable continuity permission changed: {row['path']}")
     verify_collection(current, baseline, additions)
     changes = []
     for old in baseline["garments"]:
@@ -166,6 +174,8 @@ def verify():
         "additionsRegistrySha256": ADDITIONS_SHA,
         "followupAdditionsRegistrySha256": FOLLOWUP_ADDITIONS_SHA,
         "followupImmutablePermissionFiles": len(followup.get("immutablePermissionFiles", [])),
+        "continuityAdditionsRegistrySha256": CONTINUITY_ADDITIONS_SHA,
+        "continuityImmutablePermissionFiles": len(continuity.get("immutablePermissionFiles", [])),
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
         "baselineGarments": len(baseline["garments"]),

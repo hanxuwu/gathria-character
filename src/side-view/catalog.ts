@@ -144,14 +144,24 @@ const coreDaily = {
         "../../docs/core-look-followup/side/assets/female-sleeve-root.garment.zip",
         import.meta.url,
       ).href,
+      new URL(
+        "../../docs/core-look-continuity/side/assets/female-continuous-sleeve.garment.zip",
+        import.meta.url,
+      ).href,
       tailored.female.garments[1],
     ],
   },
 } as const;
 const coreDailyTops = {
   male: "core-side-male-shirt-v1",
-  female: "core-side-female-sleeve-root-v2",
+  female: "core-side-female-continuous-sleeve-v3",
 } as const;
+// New catalog projects offer both revisions. An older self-contained project
+// keeps its own available core garment, including after restoring Original.
+const coreDailyTopEditions: Record<SideCharacterId, readonly string[]> = {
+  male: [coreDailyTops.male],
+  female: [coreDailyTops.female, "core-side-female-sleeve-root-v2"],
+};
 
 const LANDING_CHARACTER_ID = "kling-male-side-landing-candidate-v1";
 const landing = {
@@ -384,7 +394,9 @@ export function sideProjectCollection(
     if (
       project.document.sourceSha256 === bindings[id].sha256 &&
       project.archive.config.characterId === `kling-${id}-side-workspace-v1` &&
-      project.items.some((item) => item.manifest.id === coreDailyTops[id])
+      project.items.some((item) =>
+        coreDailyTopEditions[id].includes(item.manifest.id),
+      )
     )
       return "core-daily";
   }
@@ -398,6 +410,25 @@ export function sideProjectCollection(
   )
     ? "tailored"
     : "material";
+}
+
+/** Use the best reviewed core revision actually embedded in this project.
+ * Importing an old save never fetches a newer garment or disables its old daily
+ * preset merely because the current catalog offers another revision. */
+export function sideProjectLookSelection(
+  project: WardrobeProject,
+  look: SideLookId = "daily",
+): WardrobeSelection {
+  const id = sideIdentityOf(project);
+  const collection = sideProjectCollection(project);
+  const selection = sideLookSelection(id, collection, look);
+  if (collection === "core-daily" && look === "daily") {
+    const embedded = coreDailyTopEditions[id].find((edition) =>
+      project.items.some((item) => item.manifest.id === edition),
+    );
+    if (embedded) selection.top = embedded;
+  }
+  return selection;
 }
 
 /** Call after the existing project importer has verified embedded bytes. */

@@ -12,7 +12,7 @@ describe("source-specific core look entries", () => {
       character: "female",
       view: "original",
       mode: "wardrobe",
-      presetId: "wedding-raised-collar",
+      presetId: "wedding-finished-collar",
     });
     const side = coreLookFromQuery(
       new URLSearchParams(

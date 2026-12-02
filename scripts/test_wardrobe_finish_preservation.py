@@ -288,7 +288,7 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Reviewed additions registry changed"):
                 GUARD.verify()
 
-    def test_main_entry_independently_pins_followup_registry_and_permissions(self):
+    def check_independent_registry_pin(self, batch):
         baseline = {**self.baseline, "garments": []}
         baseline_path = self.root / "baseline.json"
         baseline_path.write_text(json.dumps(baseline))
@@ -302,9 +302,16 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
             "path": permission_path.name,
             "sha256": hashlib.sha256(permission_path.read_bytes()).hexdigest(),
         }]}
-        followup_path = self.root / "followup.json"
-        followup_path.write_text(json.dumps(followup))
-        followup_sha = hashlib.sha256(followup_path.read_bytes()).hexdigest()
+        selected_path = self.root / f"{batch}.json"
+        selected_path.write_text(json.dumps(followup))
+        selected_sha = hashlib.sha256(selected_path.read_bytes()).hexdigest()
+        other_path = self.root / "other.json"
+        other_path.write_text(json.dumps(first))
+        other_sha = hashlib.sha256(other_path.read_bytes()).hexdigest()
+        followup_path = selected_path if batch == "followup" else other_path
+        followup_sha = selected_sha if batch == "followup" else other_sha
+        continuity_path = selected_path if batch == "continuity" else other_path
+        continuity_sha = selected_sha if batch == "continuity" else other_sha
         inventory_path = self.root / "docs/wardrobe-coverage/inventory.json"
         inventory_path.parent.mkdir(parents=True, exist_ok=True)
         inventory_path.write_text(json.dumps({"issues": [], "assets": []}))
@@ -312,16 +319,23 @@ class RegisteredAdditionsPreservationTests(unittest.TestCase):
             GUARD, ROOT=self.root, BASELINE=baseline_path, BASELINE_SHA=baseline_sha,
             ADDITIONS=first_path, ADDITIONS_SHA=hashlib.sha256(first_path.read_bytes()).hexdigest(),
             FOLLOWUP_ADDITIONS=followup_path, FOLLOWUP_ADDITIONS_SHA=followup_sha,
+            CONTINUITY_ADDITIONS=continuity_path, CONTINUITY_ADDITIONS_SHA=continuity_sha,
         ):
             report = GUARD.verify()
-            self.assertEqual(report["followupImmutablePermissionFiles"], 1)
-            followup_path.write_text(json.dumps({**followup, "scope": "unreviewed"}))
-            with self.assertRaisesRegex(ValueError, "Reviewed followup additions registry changed"):
+            self.assertEqual(report[f"{batch}ImmutablePermissionFiles"], 1)
+            selected_path.write_text(json.dumps({**followup, "scope": "unreviewed"}))
+            with self.assertRaisesRegex(ValueError, f"Reviewed {batch} additions registry changed"):
                 GUARD.verify()
-            followup_path.write_text(json.dumps(followup))
+            selected_path.write_text(json.dumps(followup))
             permission_path.write_text("broader unreviewed coverage")
-            with self.assertRaisesRegex(ValueError, "Immutable followup permission changed"):
+            with self.assertRaisesRegex(ValueError, f"Immutable {batch} permission changed"):
                 GUARD.verify()
+
+    def test_main_entry_independently_pins_followup_registry_and_permissions(self):
+        self.check_independent_registry_pin("followup")
+
+    def test_main_entry_independently_pins_continuity_registry_and_permissions(self):
+        self.check_independent_registry_pin("continuity")
 
 
 if __name__ == "__main__":

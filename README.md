@@ -1,5 +1,7 @@
 # Gathria Character
 
+最新核心造型修订：女版侧视跑跳袖型与婚纱肩带，保留旧服装和保存工程。[使用入口、实际 GIF 与验收范围](docs/core-look-continuity/README.md)。
+
 A browser-local workspace focused on the two approved **Kling male and female
 characters**. Their source-video artwork is the visual baseline. This repository
 contains their original playback, portable export and the separate male and female native

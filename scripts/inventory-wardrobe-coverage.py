@@ -204,6 +204,9 @@ def build_inventory():
                     if sex == "male" else
                     "docs/core-look-followup/side/assets/female-sleeve-root.garment.zip"
                 )}
+                if sex == "female":
+                    items.insert(1, {"url":
+                        "docs/core-look-continuity/side/assets/female-continuous-sleeve.garment.zip"})
             selection = dict.fromkeys(SLOTS)
             for item in items:
                 data = manifest(item["url"])

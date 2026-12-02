@@ -69,6 +69,7 @@ import {
   sideLookSelection,
   sideLookPresets,
   sideProjectCollection,
+  sideProjectLookSelection,
   type SideCharacterId,
   type SideCollection,
 } from "./catalog";
@@ -1478,10 +1479,9 @@ export default function SideViewPlayground({
   const appearance = session
     ? getWardrobeAppearanceSelection(session.project)
     : null;
-  const preset = sideLookSelection(
-    session?.character ?? initialCharacter,
-    collection,
-  );
+  const preset = session
+    ? sideProjectLookSelection(session.project)
+    : sideLookSelection(initialCharacter, collection);
   const presetAvailable =
     !!session &&
     Object.values(preset).every(

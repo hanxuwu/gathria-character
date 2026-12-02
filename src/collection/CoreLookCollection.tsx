@@ -3,7 +3,7 @@ import { COLLECTION_URL, CORE_LOOKS, coreLookHref } from "./core-looks";
 import maleDay from "../../docs/character-collection/preview/034-idle.png";
 import maleWedding from "../../docs/character-collection/preview/037-idle.png";
 import femaleDay from "../../docs/character-collection/preview/089-idle.png";
-import femaleWedding from "../../docs/character-collection/preview/090-idle.png";
+import femaleWedding from "../../docs/core-look-continuity/thumbnails/cards/female-wedding-finished-collar.png";
 import maleSide from "../../docs/character-collection/preview/114-idle.png";
 import femaleSide from "../../docs/character-collection/preview/123-idle.png";
 import "./core-looks.css";

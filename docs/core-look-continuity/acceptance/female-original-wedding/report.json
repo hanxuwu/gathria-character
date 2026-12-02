@@ -1,0 +1,2317 @@
+{
+  "id": "female-original-wedding",
+  "character": "female",
+  "view": "original",
+  "name": "female-original-wedding",
+  "baseCommit": "d39abe307ab05cf5d84bc9ae26a4ecad2f029cce",
+  "inputSignature": "6d9e384420d6e3ad69a30625ab9e94ee87f5d576c358944adf44fde5bbe10892",
+  "inputsSha256": {
+    "docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0"
+  },
+  "codeSha256": {
+    "scripts/core-look-acceptance.mjs": "e74e7434309b0d219037637dcb6ff85d4c007997822030fd95e5b4a2fe925623",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/compositor.ts": "feba152ae4312e472c1e2f280c26686ebd440924fbadabc4e96959403e223e27",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/action-flow-gif.ts": "c0bc808f19969a10e40f047674b0351e128d14dbc956a2b8ee7e9afdaf4ada13",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/baked-source.ts": "d6fa35129c188297e016bdb90a73543b9b71c91b0a28558774853ba9afc3399a",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50"
+  },
+  "selection": {
+    "top": null,
+    "bottom": null,
+    "fullBody": "core-ivory-finished-collar-v2",
+    "shoes": null
+  },
+  "appearance": null,
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "garments": [
+    {
+      "id": "core-ivory-finished-collar-v2",
+      "sha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0"
+    }
+  ],
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "nativeFrames": 96,
+  "nativeFrameAggregateSha256": "1cdc2aaa2df43057a03a5dbf74e07a337f3988e778220facf86bfc1370918e49",
+  "frameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "f4d1bbbe18fc2a4e873c6d5d2e7d648781e331807f83c8e675718b6b2da6200d",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "54f3e4d7bfcee3200b5acddd98d727cc667aa8871323fa3e1ee145aa20c3b60e",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "177b1cffd6db8072c3810fbba7e1de7b13f7d30447e29c594dfd218ff115ff9f",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "9c6f66d545a6aa29120474a3cd35a34067739d4a3d6ec09a9773d15c9271a90f",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "99f906b1ca30d30d88b09ac31b34fbd8a8d59cf6d2e7902f1ed72976e4000453",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "59bd9461473d141f8ccf60afdeb6dc4dad0528539144cdd16673b653bd8c2a9d",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "250dc85d5331b614d07b7f0330a5718b69b51d53142d5679bec3e91b391073d6",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "687f88c39fc32ccaa49d0037cc9bf40e726a91459dccb1b8554b910da6aed706",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "45c700778bb68d4e4d0b3e42aae9e9b2258dc3377d6a8e514c878de277aa49b4",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "0af51538b6fe53c3a9a77f0d0f642f4c5a411f2f464c0b73f0d58f1bd7714815",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "9e6a9759d90c0fdd51bf18637573035ec32f49b91a08023b94041d9014f56134",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "979178333cc01aeebe86fa621d9ffa6df534eb302eadda648c82d6bc75b7cde6",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "e433922836ef1b49a1eb7bae417be52477ee9a54a1a826bc2d9b43a08cb5a001",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "d358e8fc25f30ffdf01c771420660ba2a01e75b7bce19ff6e94a8a3b792a3b4e",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "7bee9490cc50f07d116900ad6386e738927ec5792ec770cf47af1bc062725445",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "64d3c98a03e9e229a2959b6cc7c4aeacfaa3bdc24e7d1de373edf5e1b035ac7b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "ae0493f688fd0b5a3062f1902b7cfa11846d277142419ed398ac9df077305eab",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "9f836f8b569eedf98d407305311107755f33d29843599e9ff9b881bde5cdf31b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "a3154761904356855dde8f22dfd34ed8baebfa6c487fcd45d1b65827d96adcff",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "30a7ff71b0aa4c792e9feb2b8bf972f4cc4849ee2958389c7fc481cb02d806a2",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "33bc94c833aaa5c4b2ac677f45664344767498e1b87612f4b3e7993b23276f64",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "0a14e4d5ad0a33cf8bd655b1c6e3940de73f6dcd8ff93d5a898d63889ebb12bd",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "30d2a27d9c7aed86b45fc31d0f31d8a3ae33290afb3f9f25c7a95c5b5b466d8e",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "f0fa26f10c24e97ca9595ddea6a427a120cec0b1dbece87b4c82823cdfb56247",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "121c53ae39001c58dde3b0af327d14f5c353b28321bd3fab6e7de131b9a3d83e",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "4498b1bf2bfebd6888e4f1afe93c6b33a84442c9ea2a5268ea7dc55507a03ab6",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "72af2a28475bc9df10e25ba7f6a4a40e8885bff05cfcfc497314d3980993734f",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "dba77e828bd4234f2d1a0d6faaa0fb1ce58c84c43a5bbdfe5a047e443347be74",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "d18b08ccfaecb7d3a6ab2f51c81b3dd4a0a5691c4cefc672784677bff7198dd4",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "09500b2b9a78749b0142017f0e837582cdf87c2e257a33fc96b93e294593de5e",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "078cfa2e8a1859c5b54e066b30791f9ee23fb6fca7b9bea0decb9b0ee56a7b16",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "0878c408761b5f923ae67733094302c59c91a5dbf0f7f4cd3ca4360ad0b9fdc0",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "0263b9cd489d7815039cfc661c92c5d90a3e5a975bb07adbfcdcb5c209d486c2",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "3e55c62a6e6b5ccbef053c533fda7ad8ff148a9b2cce0186b25e5d6c3ecf9e39",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "7256d6a33dbc3bb393ce2847b20ac9f260d4df37e4f939b5cb43e6ddc3ea6120",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "cbd1762655836ee416cbc9c894dd7d8732d941f5e3063dc000a618b8fe31f4ba",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "44e47e542846e843cf363cfb03d70837a5db7b8ba9f31764be7fd4725d8e0013",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "551980566f1038515bffd96b1ee7f87e705d1fb7ecb1289f6172a8f1e564ebd5",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "7d26164c1fbdbece64b1a8202390f36c926f0f4f349dfd8b099dcd9c2c7686ce",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "e07edf5f55406545ed65300eab6370bd19afb54969e17ed8ea63edec5b64b08d",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "0e1d22c87b52e9674b8cb483777505b92548ef28f07fed46e0e4184019c7d7c1",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "3d4610a8ffaa658e9aa488333621321942dc95a9f6d3d792e5a1e1a3ed87e638",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "a777d236062294f1ebcb61c83b05d44584a1462c470e4113b0d03f265887c806",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "4f724c74d72a18ab77472cce9465f0ac87412d01a657035d45ed0883b7965deb",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "a75add8d65bdd63c4f555ac9c73ca6cff9d3ee6e5a93ea5d1c4a0b1ce83b0046",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "6fd11fe3725a3083ec3f15fa5fad29cf9462f7ef7fa86f333957823f3b17c4f7",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "9dce29d2ff137c24203cb6c78f7fdc698572de993d01a3499bd5034ce566b57b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "b3a64d9977391b3ceb28c8a430e907f1d1295d482efadb07228be6023a887346",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "54a307c2e70105787270ce730014489e886dd744c5a903a265eafe2968774791",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "04d296490dde83c421c6d41993cf7a0b004bd6c873afb7cfb3af07a13c40b024",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "fca24dd5082c3c2d254b378c75616f426e0e822d1e15ae2ddbc80730d57b65b8",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "506686d5602412195a74f0f65a349cddf3a1dea3c33673fdb0daa3934899c8fc",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "454a9ecaf4863d2012235e3515dbd04703c3afcabb9e4fa43ff6133ce95dba29",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "7d8acac2e4a468ec3554134b677eca5d6343bd46cbfd01d0a5e1cdb55bf3e687",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "f0687f7bf78afc3ef85d85ae026335c28a8522ba36703e8a57cb63df72740a92",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "bce2d952b3dec4d0bee8be320aa3b1da65128d4e23b645509aa6d1825a64e9c9",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "c555e55f9d9c75bf96fac0a1342c4619f827e5b053e4f8f55df50b09cd1a074f",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "a7574e420dfb39c7f399ef859e18e1cc4d8365fe9b48091c4fe2f85525c7a162",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "2fe3d472926c2cf66a0abbe134b75473b3aeadfbda1ce984d5dff887d5868d9b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "ce9f8a85704efbfe1c3cdf6296d1021e9dde1833bc8a5fb99362fba023b5f5de",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "3822511c325d60d85945fec112522ae4e561b729222d65594f834358d17bac2e",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "0390a54d0c59121388ff11dae295618365d49da65f087ee5fe775ffb9a0fa13b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "41e96ec0c6c5302d73e1b4dc18601b08c9c046b191010ef4210cb623e918efa8",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "1631419f262313f9f135badbee58ccea3b9b4a37af2cf16c6aa7fc5ced004176",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "83c94c28cb3165515aa5da5d239a41478eb66bbd7bf0334033d3d634db417c97",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "256dde26f27783e634199e0cb5b117a7b929dbefa72956b31647d14aa809e828",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "93575e5c5a8dc1cf35a200cc325bd15f5c42c89cf0057736748954e1b6f66b7c",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "ef7e99ce29939a0f3b4a77e861e4a1188b8fd69dc0119ed31c496496c81ee085",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "e1b98f995aeb8eb3f734a7ed75d5b40a991e526ce0a1e9ba970fb060c7417ad5",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "96089b4e3dc3cb3d36860d5410dacc18e1d6706ae43f1ecd08ee22da4247e8ed",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "29db5b92de37f7e1e33c60776bb5d201678b001fee3d35583d87b8d8fda265f4",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "d33608a611fb250cd435f52ccbfacbf49653bee7fbe2fcfb1e0b1e06e2b693b5",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "18e6c69ae0cd46a6c8884466ed5b65db8849c293e45bff4cf579a41b6dff4dc3",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "b14f477a91407b0ddd517a567889e1bb696d4af7555d5c1c0c8e3b358b78b1e7",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "62b4f06e79aae0f5b0c34645e7593c074be3cf057fcd588c1a865e83da1604e2",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "d4907f3f863b5e1260250bfeff14b0155021ac964407e5d9b77cd149ef5e0d1c",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "f8552541cbcdc6b0a87e56f8e09830752dc9829a44d03c7ee9bb53f91672042a",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "78b7341ed3a1a35db3ea948941515025e3d505d61b209a97ce70818213075f4b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "7ac761b0829fa3fd20878f950334664d1433a5de0fec9a9edcc3e29f74920555",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "33a03e8f64a614969e41806fdb87a480edd538d68cbc57ba58767c4a225f975b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "ef9c8b28df99fea5921e529f33b07f3df2fafb662d099c9caa08607c0e1f4865",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "46ce65483f58b470d8ce0523baf4ffe5c1e1603f630bd407bba65bcc53368408",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "cfff9e102d98e0e0521a8646fa7f909b01cf1cd322fc4e5a57fcf83f980db094",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "3d1ed356970e957335afbadda9127cceda3b019f2682b55e0409561a0d6845e5",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "6dea34749401fcf42b92bb489ba03950fce9063f0921b6edb33164366236436b",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "b539a41c27974679483ffe32623a5277b4ce317bff025de28bf2a8ca40c2eab6",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "6b3928c6524991a6525f1c312108073c3d63ab67936d269f21eb3ef4f9e36ff6",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "8c438e3b1271d2e91f36c8de7b09233ac40fe4f9bb20d82bef96a74eef657061",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "8d90a6a9a51ad0544841672cd30ae5813f18b9d30d683ea6ad16240e1a8d9ab1",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "524d3a5ff7c5253840761f5eb0d95fd5126f9966e29351c6f2aed4b30b4e607d",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "c029cf42d9a785ded95e2e9447c3148412b1c30bffe85b8611e4c2ddd6e6a445",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "3e54dde334ffc5713d229dec7aea5de368d5d211174ba2ae636cce641c5c8eac",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "3d0299c8f2339835046aad7c74ef6dccb2d5665d81225fc8efe6bc5c7ef66aa2",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "b99ee8fa3145654c96a5c28c08badf56b6e6ffbf91ff7cf9798ec5650e5f43d7",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "9d939b3c7695cedf808c4737f9d0a613780d88f4c5af113738f458c30e6c3e38",
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "91dc9e6492853fd49ca37a9b4a1f1083ce15b746865f856d93000d882ad3d971",
+      "width": 704,
+      "height": 1056
+    }
+  ],
+  "gifs": [
+    {
+      "file": "female-original-wedding/idle-right.gif",
+      "action": "idle",
+      "facing": "right",
+      "bytes": 669459,
+      "sha256": "254d885fda8339e41b48674915dae1333eebb865525918c44392705adb43e87f",
+      "sourceFrameIds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40
+      ],
+      "encodedDurationMs": 1000,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/idle-left.gif",
+      "action": "idle",
+      "facing": "left",
+      "bytes": 669213,
+      "sha256": "bbe779038c8aaa1a79024d09300bdbc63b8ceb1cd30029a991ae88e371a82d10",
+      "sourceFrameIds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40
+      ],
+      "encodedDurationMs": 1000,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/walk-right.gif",
+      "action": "walk",
+      "facing": "right",
+      "bytes": 696210,
+      "sha256": "8a16d78736e516f02f39f2e6c071825d56a5156d97a5aaa4d388d33108e28dbd",
+      "sourceFrameIds": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50
+      ],
+      "encodedDurationMs": 1130,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/walk-left.gif",
+      "action": "walk",
+      "facing": "left",
+      "bytes": 696255,
+      "sha256": "ce7afaa910e96524a094a87a60739249761ddc4c20addbf75306f8ec64417aa1",
+      "sourceFrameIds": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50
+      ],
+      "encodedDurationMs": 1130,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/run-right.gif",
+      "action": "run",
+      "facing": "right",
+      "bytes": 426047,
+      "sha256": "0a38fd0387acd5862ad8954cec90318f10f612838b060074f101d8d53efe6e69",
+      "sourceFrameIds": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40
+      ],
+      "encodedDurationMs": 670,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/run-left.gif",
+      "action": "run",
+      "facing": "left",
+      "bytes": 425927,
+      "sha256": "eb3d4605aad544c1da27f3d1875302f3ce3a31b8d8ae4640069a93e26253b7b9",
+      "sourceFrameIds": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40
+      ],
+      "encodedDurationMs": 670,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/jump-right.gif",
+      "action": "jump",
+      "facing": "right",
+      "bytes": 1037039,
+      "sha256": "76470cc7b40f083a997c48c24e98438ffa4ec4fb11decc2d77611916dc77567a",
+      "sourceFrameIds": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50
+      ],
+      "encodedDurationMs": 1630,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/jump-left.gif",
+      "action": "jump",
+      "facing": "left",
+      "bytes": 1037245,
+      "sha256": "08b5e1dac6855163338e95f75c05e98dbd4f54c30e6f5fd8c0c1ccab6a07c443",
+      "sourceFrameIds": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50
+      ],
+      "encodedDurationMs": 1630,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/celebrate-right.gif",
+      "action": "celebrate",
+      "facing": "right",
+      "bytes": 463531,
+      "sha256": "9c9a622fbb00dd146a29cc8cf0dcd93c36b707f5c67d941e9176a389e04012b8",
+      "sourceFrameIds": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40
+      ],
+      "encodedDurationMs": 670,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/celebrate-left.gif",
+      "action": "celebrate",
+      "facing": "left",
+      "bytes": 463229,
+      "sha256": "148b3432edc741d6bdda09d8151a19974a1b492dd7cbb6f8eb1e4a7086c420af",
+      "sourceFrameIds": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40
+      ],
+      "encodedDurationMs": 670,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/run-jump-run-right.gif",
+      "action": "run-jump-run",
+      "facing": "right",
+      "bytes": 2079382,
+      "sha256": "02029deb2b91d04e15d21068ab2cebeb9d61ab140e92631aacaf07fdf6018a15",
+      "sourceFrameIds": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        51,
+        52,
+        53,
+        54,
+        55,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": false,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40
+      ],
+      "encodedDurationMs": 3290,
+      "width": 352,
+      "height": 528
+    },
+    {
+      "file": "female-original-wedding/run-jump-run-left.gif",
+      "action": "run-jump-run",
+      "facing": "left",
+      "bytes": 2080243,
+      "sha256": "d3e592bb39edbcb86931b3b57267bd8502da8035103dfa01aa51e5f40b830e17",
+      "sourceFrameIds": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        51,
+        52,
+        53,
+        54,
+        55,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": false,
+      "encodedDurationsMs": [
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40,
+        40,
+        50,
+        40,
+        40,
+        40,
+        40
+      ],
+      "encodedDurationMs": 3290,
+      "width": 352,
+      "height": 528
+    }
+  ],
+  "nativePreviews": [
+    {
+      "file": "female-original-wedding/frame-0-native.png",
+      "frameId": 0,
+      "sha256": "c34d110188b062f0b50047a4db6c344c03e4bf049a9ad4f3b70b79e5f908af99",
+      "rgbaSha256": "f4d1bbbe18fc2a4e873c6d5d2e7d648781e331807f83c8e675718b6b2da6200d"
+    },
+    {
+      "file": "female-original-wedding/frame-55-native.png",
+      "frameId": 55,
+      "sha256": "06383ad9fad935e7b90683fe3cdcc14eb387371322093d56e9a947c62e3f27c3",
+      "rgbaSha256": "3e55c62a6e6b5ccbef053c533fda7ad8ff148a9b2cce0186b25e5d6c3ecf9e39"
+    },
+    {
+      "file": "female-original-wedding/frame-83-native.png",
+      "frameId": 83,
+      "sha256": "4168a9bce518814bab9ad75719867796e5290f7675709d082d32afec4232b0e3",
+      "rgbaSha256": "a7574e420dfb39c7f399ef859e18e1cc4d8365fe9b48091c4fe2f85525c7a162"
+    },
+    {
+      "file": "female-original-wedding/frame-102-native.png",
+      "frameId": 102,
+      "sha256": "2dc2671d5c97ff1a69000094e63c15513ae42b9936aad1afffd67d37b92e5300",
+      "rgbaSha256": "f8552541cbcdc6b0a87e56f8e09830752dc9829a44d03c7ee9bb53f91672042a"
+    },
+    {
+      "file": "female-original-wedding/frame-121-native.png",
+      "frameId": 121,
+      "sha256": "e3c2d7c457f2de5c913898dd643538150262e81f3f65d5ffb9a1d6c94d6a52a8",
+      "rgbaSha256": "91dc9e6492853fd49ca37a9b4a1f1083ce15b746865f856d93000d882ad3d971"
+    },
+    {
+      "file": "female-original-wedding/frame-88-native.png",
+      "frameId": 88,
+      "sha256": "f78fb30f39d3f3abcf4b11189fca0c22fe3984ef07fc40d74a1bcf4d999b0831",
+      "rgbaSha256": "41e96ec0c6c5302d73e1b4dc18601b08c9c046b191010ef4210cb623e918efa8"
+    },
+    {
+      "file": "female-original-wedding/frame-89-native.png",
+      "frameId": 89,
+      "sha256": "a45dcdc9dd47ed695d0f1e2895dd8d2b06c57af21dbd9527ead7ef20d5492b87",
+      "rgbaSha256": "1631419f262313f9f135badbee58ccea3b9b4a37af2cf16c6aa7fc5ced004176"
+    },
+    {
+      "file": "female-original-wedding/frame-90-native.png",
+      "frameId": 90,
+      "sha256": "a1001885e8bd3310285f35765556f166a760813c7944a4d5f41980912cc6f5c9",
+      "rgbaSha256": "83c94c28cb3165515aa5da5d239a41478eb66bbd7bf0334033d3d634db417c97"
+    },
+    {
+      "file": "female-original-wedding/frame-91-native.png",
+      "frameId": 91,
+      "sha256": "4b46b882f17a9fa82cb2aad462a340423dc653dfb1c52f90fd4bb47ea96221ee",
+      "rgbaSha256": "256dde26f27783e634199e0cb5b117a7b929dbefa72956b31647d14aa809e828"
+    },
+    {
+      "file": "female-original-wedding/frame-92-native.png",
+      "frameId": 92,
+      "sha256": "6a6115a73a212a6ce81f11833320396d5489ee94caf23803bcb97d11a9247a61",
+      "rgbaSha256": "93575e5c5a8dc1cf35a200cc325bd15f5c42c89cf0057736748954e1b6f66b7c"
+    },
+    {
+      "file": "female-original-wedding/frame-99-native.png",
+      "frameId": 99,
+      "sha256": "1dc5a303ce6fd8939feaa856a7ecd35a5dd5176206b73c9792e11e7bbc6d2166",
+      "rgbaSha256": "b14f477a91407b0ddd517a567889e1bb696d4af7555d5c1c0c8e3b358b78b1e7"
+    },
+    {
+      "file": "female-original-wedding/frame-100-native.png",
+      "frameId": 100,
+      "sha256": "c93bb471097cc3b7541d7d425c82a36ef056a58f2ae3a514434857b871461f9f",
+      "rgbaSha256": "62b4f06e79aae0f5b0c34645e7593c074be3cf057fcd588c1a865e83da1604e2"
+    },
+    {
+      "file": "female-original-wedding/frame-101-native.png",
+      "frameId": 101,
+      "sha256": "78d7451628fd512e84b87d408fc94231117bfc083c598c358456efbb67add351",
+      "rgbaSha256": "d4907f3f863b5e1260250bfeff14b0155021ac964407e5d9b77cd149ef5e0d1c"
+    },
+    {
+      "file": "female-original-wedding/frame-103-native.png",
+      "frameId": 103,
+      "sha256": "624acf69e43467146fcdf9f62590b64e593e3cd04dff81f4b8ae608fbdd5922d",
+      "rgbaSha256": "78b7341ed3a1a35db3ea948941515025e3d505d61b209a97ce70818213075f4b"
+    },
+    {
+      "file": "female-original-wedding/frame-109-native.png",
+      "frameId": 109,
+      "sha256": "e09329dc26a11f1e2b29c81af055d5befd19494300003bb39af7055816b645ad",
+      "rgbaSha256": "3d1ed356970e957335afbadda9127cceda3b019f2682b55e0409561a0d6845e5"
+    },
+    {
+      "file": "female-original-wedding/frame-110-native.png",
+      "frameId": 110,
+      "sha256": "947ed11a24478b9ca206570e8682c20f5ab2437e03ee74b50b7478b8462d49bd",
+      "rgbaSha256": "6dea34749401fcf42b92bb489ba03950fce9063f0921b6edb33164366236436b"
+    },
+    {
+      "file": "female-original-wedding/frame-111-native.png",
+      "frameId": 111,
+      "sha256": "5ffc4c2913f0a1d5634e8de8d2837684623416b68282f9bff68b5fb276ce83c6",
+      "rgbaSha256": "b539a41c27974679483ffe32623a5277b4ce317bff025de28bf2a8ca40c2eab6"
+    }
+  ],
+  "visualAcceptance": "requires-manual-art-review",
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/core-look-continuity/female-original-wedding/project.wardrobe.zip",
+      "bytes": 35373863,
+      "sha256": "c1f6b26d57136f39fa350979f20ccd64bdbffa4c3349a0f385a7969d6be9df70"
+    },
+    "characterPack": {
+      "file": ".review-tmp/core-look-continuity/female-original-wedding/export.character.zip",
+      "bytes": 28876515,
+      "sha256": "4a392679e7c7b064a7266554b1a7c1a58d4d51f9f34f18c3465b596768b4b55c"
+    }
+  },
+  "runJumpSequence": {
+    "format": "gathria-gameplay-review-sequence",
+    "version": 1,
+    "profileId": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "fps": 24,
+    "jumpRequestTick": 16,
+    "returnRunTicks": 16,
+    "loopClosureTicks": 12,
+    "durationMs": 3291.6666666666665,
+    "frames": [
+      {
+        "action": "run",
+        "frameId": 51,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 52,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 53,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 54,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 56,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 57,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 58,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 59,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 60,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 61,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 62,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 63,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 64,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 65,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 66,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 51,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 52,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 53,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 54,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 83,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 84,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 85,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 86,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 87,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 88,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 89,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 90,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 91,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 92,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 93,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 94,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 95,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 96,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 97,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 98,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 99,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 100,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 101,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 102,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 103,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 104,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 105,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 106,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 107,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 108,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 109,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 110,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 111,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 112,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 56,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 57,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 58,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 59,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 60,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 61,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 62,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 63,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 64,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 65,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 66,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 51,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 52,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 53,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 54,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 56,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 57,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 58,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 59,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 60,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 61,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 62,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 63,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 64,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 65,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 66,
+        "durationMs": 41.666666666666664
+      }
+    ]
+  },
+  "gifChecks": {
+    "allFramesDecode": true,
+    "sourcePositionCountExact": true,
+    "cumulativeCentisecondTimingExact": true,
+    "jumpAndRunJumpAreOneShot": true,
+    "everyLeftRightDecodedFrameExactMirror": true
+  }
+}
