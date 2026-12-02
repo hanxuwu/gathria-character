@@ -1,0 +1,1332 @@
+{
+  "format": "gathria-atelier-production-author-visual-review",
+  "version": 1,
+  "group": "male-evening",
+  "character": "male",
+  "reviewedAt": "2026-12-02T12:37:15.534456+00:00",
+  "reviewer": {
+    "agent": "/root/outfit_catalog_audit",
+    "role": "garment-author-self-review",
+    "independentArtApproval": false,
+    "note": "本组作者自查，并非独立美术批准。独立技术读回导出文件与实际看图分开记录；原型批准由主代理另行完成。"
+  },
+  "release": {
+    "file": "docs/kling-atelier-24/male-evening/release.json",
+    "sha256": "7e6a6d390d5cf8044d23a42061f61c9ef7ae3d7ee82fc171e437a07eb7607053"
+  },
+  "scope": {
+    "looks": 6,
+    "view": "original Kling three-quarter view, right and mirrored left",
+    "fullNativeFrameSize": [
+      768,
+      1184
+    ],
+    "nativeVisualFrameIds": [
+      0,
+      56,
+      59,
+      86,
+      102,
+      104
+    ],
+    "nativeVisualImages": 36,
+    "nativeInspectionCrop": [
+      160,
+      440,
+      650,
+      1050
+    ],
+    "nativeInspectionScale": 1,
+    "gifVisualActions": {
+      "run": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "jump": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ]
+    },
+    "gifVisualFacings": [
+      "right",
+      "left"
+    ],
+    "gifPanelInstancesVisuallyInspected": 660,
+    "gifSequentialBoardsViewed": 14,
+    "gifInspectionMethod": "从最终交付 GIF 解码第一段完整 run 循环与一次完整 jump，按时间顺序制作裁片板逐张查看；并非声称在播放器实时观看。裁片保留交付 GIF 的 1/4 显示比例，不二次缩放。",
+    "gifInspectionCropIn192x296Panel": [
+      0,
+      40,
+      192,
+      285
+    ],
+    "cropLimitations": "裁片聚焦领口、袖子、手、腰和腿部；跳跃最高点的部分头发顶部超出裁片。未据此声明全部头发轮廓通过。原始 GIF 和 CharacterPack 未被裁剪修改。",
+    "notVisuallyReviewedHere": [
+      "idle 全循环",
+      "walk 全循环",
+      "celebrate 全循环",
+      "所有发型/表情/裤鞋混搭",
+      "side 视角"
+    ]
+  },
+  "technicalReadback": {
+    "method": "Python zipfile CRC check; Pillow decode actual exported atlas PNG; SHA-256 compare all extracted frame RGBA buffers with production acceptance; direct compare action and anchor metadata; direct verify selected native PNG SHA and RGBA.",
+    "actualPackFiles": 6,
+    "nativeFramesCompared": 528,
+    "allFrameRgbaHashesMatchAcceptance": true,
+    "allActionMetadataExact": true,
+    "allAnchorsExact": true,
+    "acceptanceReportAndPackShaRecheckedBeforeWriting": true,
+    "thisIsNotProofOfNaturalCloth": true
+  },
+  "presentation": {
+    "presentation": "docs/kling-atelier-24/review/male-evening-presentation.json",
+    "presentationSha256": "34955d57e7acc8c5314ba6ba82e734adb566dcc6b91760f7d8912129d47c502f",
+    "gifs": [
+      {
+        "facing": "right",
+        "file": "docs/kling-atelier-24/review/male-evening-all-actions-right.gif",
+        "sha256": "9a61e6de29a5bf9fd0048bd504295fdb391559bbafe0cd90a0f0f53d669a0be7",
+        "bytes": 12889085,
+        "decodedFrames": 205,
+        "decodedDelaysMatchSequence": true,
+        "durationMs": 8540,
+        "loopExtensionPresent": false
+      },
+      {
+        "facing": "left",
+        "file": "docs/kling-atelier-24/review/male-evening-all-actions-left.gif",
+        "sha256": "a8fbd469c5dec3715e18ccb54a58e81ee0a657b19d65d80bb417ad728e11962c",
+        "bytes": 12893651,
+        "decodedFrames": 205,
+        "decodedDelaysMatchSequence": true,
+        "durationMs": 8540,
+        "loopExtensionPresent": false
+      }
+    ],
+    "boards": [
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-run-51-58.png",
+        "sha256": "02da2cc5e29bba3587599bfb9a641b537eaaa7f556f74e4e69aac14eae6a5e76",
+        "facing": "right",
+        "action": "run",
+        "gifFrameIndices": [
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109
+        ],
+        "sourceFrameIds": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-run-59-66.png",
+        "sha256": "7314cc05abb1f2a296c350c10ccd3c920408ad155ddf03f4e316c9fcb808a83a",
+        "facing": "right",
+        "action": "run",
+        "gifFrameIndices": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ],
+        "sourceFrameIds": [
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-jump-83-90.png",
+        "sha256": "d466ad7e3f9661b7a81860098ccb55e5d36de8edbe4acbab9d769a29f1ff8258",
+        "facing": "right",
+        "action": "jump",
+        "gifFrameIndices": [
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141
+        ],
+        "sourceFrameIds": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-jump-91-98.png",
+        "sha256": "e916933e44cb0641666eb5d49b5328338a5a1442adcd842ad142f27b948d7164",
+        "facing": "right",
+        "action": "jump",
+        "gifFrameIndices": [
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ],
+        "sourceFrameIds": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-jump-99-106.png",
+        "sha256": "c75a4df274b91fdc67275eeda8a067a03dc621d985c7112f2855756a9f2ef1a1",
+        "facing": "right",
+        "action": "jump",
+        "gifFrameIndices": [
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ],
+        "sourceFrameIds": [
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-jump-107-114.png",
+        "sha256": "ebb7c321393b60a965f5e610bdd1f22ac3cd939d4f709e7c839cfba134e0584c",
+        "facing": "right",
+        "action": "jump",
+        "gifFrameIndices": [
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165
+        ],
+        "sourceFrameIds": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/right-jump-115-121.png",
+        "sha256": "8f5394a74b142bd7362a4045db0de67b04c6cb36ddf429be62c037afcd0ed453",
+        "facing": "right",
+        "action": "jump",
+        "gifFrameIndices": [
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172
+        ],
+        "sourceFrameIds": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-run-51-58.png",
+        "sha256": "40233cb250a818703669c0d60d7fb9a78b761f9988e03608db900c8fe671d8f5",
+        "facing": "left",
+        "action": "run",
+        "gifFrameIndices": [
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109
+        ],
+        "sourceFrameIds": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-run-59-66.png",
+        "sha256": "8c0cf7f5d99d83fe9a94aa552f1c64c81c1540f548f6f96770c94103e0593b91",
+        "facing": "left",
+        "action": "run",
+        "gifFrameIndices": [
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117
+        ],
+        "sourceFrameIds": [
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-jump-83-90.png",
+        "sha256": "935a5a98c4c10e9288e9e4dac2044ac07468f587eb6bb3e93511b3b88c534fec",
+        "facing": "left",
+        "action": "jump",
+        "gifFrameIndices": [
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141
+        ],
+        "sourceFrameIds": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-jump-91-98.png",
+        "sha256": "eebf047b5278677a84e6e13afaabb401048748acd08bfcf9a6a6824a13f12111",
+        "facing": "left",
+        "action": "jump",
+        "gifFrameIndices": [
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ],
+        "sourceFrameIds": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-jump-99-106.png",
+        "sha256": "90153abdd061cb392a3ecb93aeae8ceaa8a4920b95fc6186604f740a2bb4c68e",
+        "facing": "left",
+        "action": "jump",
+        "gifFrameIndices": [
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ],
+        "sourceFrameIds": [
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-jump-107-114.png",
+        "sha256": "8ea668fc7e2f1fe807602b88953de57ce29e64c624981ce999d0f39e01f15e27",
+        "facing": "left",
+        "action": "jump",
+        "gifFrameIndices": [
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165
+        ],
+        "sourceFrameIds": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      },
+      {
+        "temporaryFile": "/tmp/atelier24-male-evening-review/left-jump-115-121.png",
+        "sha256": "182974389ba8ce7d00c7edbe185eef5a1e460ec19029a203468c219c2365b81e",
+        "facing": "left",
+        "action": "jump",
+        "gifFrameIndices": [
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172
+        ],
+        "sourceFrameIds": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "cropIn192x296DisplayPanel": [
+          0,
+          40,
+          192,
+          285
+        ],
+        "additionalResampling": false,
+        "looks": [
+          "atelier24-emerald-jacquard-v1",
+          "atelier24-ivory-rose-boutonniere-v1",
+          "atelier24-burgundy-brocade-v1",
+          "atelier24-midnight-mandarin-v1",
+          "atelier24-champagne-double-breast-v1",
+          "atelier24-silver-stage-v1"
+        ],
+        "visuallyInspected": true
+      }
+    ],
+    "decodedLeftRightReflectionChecks": {
+      "frames": 205,
+      "panels": 6,
+      "comparisons": 1230,
+      "allExact": true,
+      "labelsExcluded": true
+    }
+  },
+  "sourceComparison": {
+    "archive": "docs/kling-motion/exports/male.character.zip",
+    "archiveSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+    "sourceNativeFrameIds": [
+      56,
+      102
+    ],
+    "viewedTemporaryBoard": {
+      "file": "/tmp/atelier24-male-evening-review/source-56-102-check.png",
+      "sha256": "a2e0bc9000932e039acd2f2a1fc63bebc39473e1c5b65f79db83e582666a2a36"
+    },
+    "findings": [
+      "run 56 横跨腰前的大段肤色在原片中就是前臂/拳部遮挡，不是本批衣服漏盖肚子。",
+      "jump 102 原片脸部和身体已有运动模糊；新衣服图案较清晰，二者的锐度差仍存在。未为掩盖该差异修改原角色或动作。"
+    ]
+  },
+  "authorConclusion": {
+    "status": "reviewed-with-known-cut-limitations",
+    "newBlockingDefectObservedInInspectedScope": false,
+    "statement": "已看范围内未发现新增断开的领口、露腰空洞、复制胸花或衣纹覆盖前景手指。六款可以作为同一已批准短袖版型上的新设计继续审阅，但不宣称无接缝、所有混搭无穿帮或全新外轮廓。",
+    "remainingLimitations": [
+      "V5 固定短袖的袖根硬折、平面侧片和图案拉伸在原生尺寸仍可见；浅色衣服尤其明显。",
+      "GIF 使用固定 1/4 缩放和共享 256 色调色板；细小接缝应以原生 PNG/CharacterPack 判断。",
+      "展示 GIF 在动作间硬切，跳跃只播放一次；它不证明 run/jump 之间的游戏状态切换流畅。",
+      "左右只是原视角镜像，不是另一套侧视衣服。",
+      "衣服生成没有修改源人物动作/比例；最终展示采用报告记录的既有发型与表情，不能把其效果算作新衣服产生的新人物。"
+    ]
+  },
+  "items": [
+    {
+      "id": "atelier24-emerald-jacquard-v1",
+      "report": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/report.json",
+      "reportSha256": "4b83cf8a32f7414e6172443688b26ea18fbb24dda76f697772c6ec204b8f237b",
+      "pack": ".review-tmp/kling-atelier-24/male-evening/atelier24-emerald-jacquard-v1/export.character.zip",
+      "packSha256": "83d2a8ee51cf7a811a5a342e88894a69cb0deda8acf7a3efc816d732beb881a8",
+      "packBytes": 35468342,
+      "nativeFramesCompared": 88,
+      "allFrameRgbaHashesMatchAcceptance": true,
+      "actionMetadataExact": true,
+      "anchorExact": true,
+      "styledAppearance": {
+        "hairId": "side-part",
+        "hairColor": "espresso",
+        "faceId": "gentle-v2"
+      },
+      "nativePreviews": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/frame-0-styled.png",
+          "sha256": "c2fa558fe755b2041d5d350943deb2bb096924bb61cdf7dea7f39db8aef45395"
+        },
+        {
+          "frameId": 56,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/frame-56-styled.png",
+          "sha256": "2743f48c4ecb8c1e21821e456c6127c5bc7b063e46f4b897829af06a44b6b96d"
+        },
+        {
+          "frameId": 59,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/frame-59-styled.png",
+          "sha256": "b5a701e545b035b00fb13ddbbac05c37498cfd7fc7ea6cf56089b7f4e7bd6ffb"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/frame-86-styled.png",
+          "sha256": "598bd88844e33cfd8a162c26364e390cbb5436a1fe5aac00fd8a03133fe7be75"
+        },
+        {
+          "frameId": 102,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/frame-102-styled.png",
+          "sha256": "8919cce91300a1e9257d2efd80b1999e35c158bcb7e8f5d3d519ea2d3db8142f"
+        },
+        {
+          "frameId": 104,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-emerald-jacquard-v1/frame-104-styled.png",
+          "sha256": "7f60c48c8d2844ad0de51bf8493b7c972f2e6f97d5c4f8b420442d1e83628d4b"
+        }
+      ],
+      "nativeDetailCrop": [
+        160,
+        440,
+        650,
+        1050
+      ],
+      "nativeDetailDisplayScale": 1,
+      "nativePreviewsVisuallyInspected": true,
+      "nativeDetailBoardTemporary": {
+        "file": "/tmp/atelier24-male-evening-review/atelier24-emerald-jacquard-v1-native-details.png",
+        "sha256": "c48fc5246508bd80c40910c39fb50c0839e1cdbe9653f3add810a740a08bf866"
+      },
+      "authorVisualFindings": [
+        "批准前的大块纯绿填充已补入叶纹；最终 GIF 蹲姿 83–88、104–110 中没有再出现原先同样的整块空白矩形。",
+        "原生 1 倍图仍能看见袖根折线、部分侧片平面感，以及抬臂时叶纹变为条带的拉伸；不称为真实布料褶皱。"
+      ],
+      "saveReopenEvidence": {
+        "producer": "scripts/verify-kling-atelier-24.mjs",
+        "reportedSavedProjectAllFramesPixelExact": true,
+        "reportedSourceAndRegistrationByteExact": true,
+        "personallyReranSaveReopenInThisReview": false,
+        "editableProject": {
+          "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-emerald-jacquard-v1/project.wardrobe.zip",
+          "sha256": "32fcf14f562bed5d82aa9b5072280b96a062d5ee159d2011a586aa000eeb6355",
+          "bytes": 80855022
+        }
+      }
+    },
+    {
+      "id": "atelier24-ivory-rose-boutonniere-v1",
+      "report": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/report.json",
+      "reportSha256": "2bcde9a8e9ab7040eb49d38038627aa1ffc4a99b2e0dc6d8a3db8f8abfa51f74",
+      "pack": ".review-tmp/kling-atelier-24/male-evening/atelier24-ivory-rose-boutonniere-v1/export.character.zip",
+      "packSha256": "160c440b056e1401110a2fa124151299f85186f21d33a4bef07486f4763685a8",
+      "packBytes": 37286883,
+      "nativeFramesCompared": 88,
+      "allFrameRgbaHashesMatchAcceptance": true,
+      "actionMetadataExact": true,
+      "anchorExact": true,
+      "styledAppearance": {
+        "hairId": "soft-curls",
+        "hairColor": "chestnut",
+        "faceId": "gentle-v2"
+      },
+      "nativePreviews": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/frame-0-styled.png",
+          "sha256": "bc5fb2d4ba070d210a6086717de2f8ade3384e9eb709aab7f2d86ad718f4f82c"
+        },
+        {
+          "frameId": 56,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/frame-56-styled.png",
+          "sha256": "7f20009e00ff1ed2a1d04eac08e533f1f3f66003203201ad6207ab4c3dea058f"
+        },
+        {
+          "frameId": 59,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/frame-59-styled.png",
+          "sha256": "a938fba8b52648d36ffafeb1e59f1f2214f9d29a40df3ee2cd7d028ddf0d66d0"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/frame-86-styled.png",
+          "sha256": "d2570e788868cbfeb08398cc1dc7c16480c8d9c9049182db58f8012325366f77"
+        },
+        {
+          "frameId": 102,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/frame-102-styled.png",
+          "sha256": "d619897d178dc9bb1d8d9792d9b74956358d8641b2bf7c4192d373e276185a38"
+        },
+        {
+          "frameId": 104,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-ivory-rose-boutonniere-v1/frame-104-styled.png",
+          "sha256": "e3a68d506aacfd90f855078caef322f1def227c9d2c92dd46575b2040467b917"
+        }
+      ],
+      "nativeDetailCrop": [
+        160,
+        440,
+        650,
+        1050
+      ],
+      "nativeDetailDisplayScale": 1,
+      "nativePreviewsVisuallyInspected": true,
+      "nativeDetailBoardTemporary": {
+        "file": "/tmp/atelier24-male-evening-review/atelier24-ivory-rose-boutonniere-v1-native-details.png",
+        "sha256": "23062240d0e55865425748b7fe2ff4537a61a3e5ada938ef85a705f54b6781bc"
+      },
+      "authorVisualFindings": [
+        "主胸花保持一处；实际 GIF run 51–66 中没有再看到被拒原型在远侧袖子出现的第二朵红花。前臂遮挡主胸花属于自然遮挡，未要求每帧完整露花。",
+        "原生 1 倍图的浅色三角袖根和侧片接缝仍明显，尤其 59、102；本轮没有改变既有短袖版型。"
+      ],
+      "saveReopenEvidence": {
+        "producer": "scripts/verify-kling-atelier-24.mjs",
+        "reportedSavedProjectAllFramesPixelExact": true,
+        "reportedSourceAndRegistrationByteExact": true,
+        "personallyReranSaveReopenInThisReview": false,
+        "editableProject": {
+          "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-ivory-rose-boutonniere-v1/project.wardrobe.zip",
+          "sha256": "4838500b604f4aa2cdf42c08516ea3e782e007ee6c8d404133959f05acd91ef7",
+          "bytes": 50807658
+        }
+      }
+    },
+    {
+      "id": "atelier24-burgundy-brocade-v1",
+      "report": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/report.json",
+      "reportSha256": "990540fb2a907cd7bb3dfcd900a1e1af649fc7618e150514fe818dc8b2f2607f",
+      "pack": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/export.character.zip",
+      "packSha256": "13fdc71a4352f853401c72e41a988f3242dfe87a622c62ff0ac0d7a3077b1630",
+      "packBytes": 38699318,
+      "nativeFramesCompared": 88,
+      "allFrameRgbaHashesMatchAcceptance": true,
+      "actionMetadataExact": true,
+      "anchorExact": true,
+      "styledAppearance": {
+        "hairId": "airy-tousle",
+        "hairColor": "chestnut",
+        "faceId": "joyful-v2"
+      },
+      "nativePreviews": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-0-styled.png",
+          "sha256": "60b210d30adf89e5021ba907a0f2e9691f5e0a64e9ed287e43c57716e5779396"
+        },
+        {
+          "frameId": 56,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-56-styled.png",
+          "sha256": "da1dccdf10b460be7187c3b32dbfbce5ef4b88c553d26492da2ccc92856965bb"
+        },
+        {
+          "frameId": 59,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-59-styled.png",
+          "sha256": "cae0dd0ff10469b310b716d672159200ae9fd9f4fb0b0c3c78a832f7cd348584"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-86-styled.png",
+          "sha256": "f4b7f300dbfaaf74e33d300778ebcaefa1d1fbf0561344512946f284e574c9a0"
+        },
+        {
+          "frameId": 102,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-102-styled.png",
+          "sha256": "5649f4bc8ac9557b72dc470088674d36dc22abc6f11935c92e2d0ed6e6b641ea"
+        },
+        {
+          "frameId": 104,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-104-styled.png",
+          "sha256": "bf1d2462cc04223a800a7693ff29060951cee79cb9eb968b425dae37d9362ef6"
+        }
+      ],
+      "nativeDetailCrop": [
+        160,
+        440,
+        650,
+        1050
+      ],
+      "nativeDetailDisplayScale": 1,
+      "nativePreviewsVisuallyInspected": true,
+      "nativeDetailBoardTemporary": {
+        "file": "/tmp/atelier24-male-evening-review/atelier24-burgundy-brocade-v1-native-details.png",
+        "sha256": "811dd9bae103054963a56b478bb1a4cb356e4fb97e90c5e76351b55351d3e4b1"
+      },
+      "authorVisualFindings": [
+        "金叶图案、黑色领口及袖口在完整 run/jump 相邻帧中可辨，没有观察到新图案突然跳到手指或越过裤腰。",
+        "酒红侧片仍较平，86/102 的肩腋阴影有硬折，复杂花纹不能消除既有几何分片感。"
+      ],
+      "saveReopenEvidence": {
+        "producer": "scripts/verify-kling-atelier-24.mjs",
+        "reportedSavedProjectAllFramesPixelExact": true,
+        "reportedSourceAndRegistrationByteExact": true,
+        "personallyReranSaveReopenInThisReview": false,
+        "editableProject": {
+          "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/project.wardrobe.zip",
+          "sha256": "578f078bdc98a4f9bff41facddb8ed884b455a915774a05c884dfdbd6038a326",
+          "bytes": 51972615
+        }
+      }
+    },
+    {
+      "id": "atelier24-midnight-mandarin-v1",
+      "report": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/report.json",
+      "reportSha256": "a10f4363daeae1072556c58ee4ae19690089e08e3ec184e5ab738d1696266501",
+      "pack": ".review-tmp/kling-atelier-24/male-evening/atelier24-midnight-mandarin-v1/export.character.zip",
+      "packSha256": "bb2a184d96b3105ea276bb9e7d8881c15a3b3c355480d3022dbf3984ee309d87",
+      "packBytes": 33510546,
+      "nativeFramesCompared": 88,
+      "allFrameRgbaHashesMatchAcceptance": true,
+      "actionMetadataExact": true,
+      "anchorExact": true,
+      "styledAppearance": {
+        "hairId": "side-part",
+        "hairColor": "espresso",
+        "faceId": "gentle-v2"
+      },
+      "nativePreviews": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/frame-0-styled.png",
+          "sha256": "2e582f3570494e61d1536034a9225df4f280f15fa54e22235bbb03331030e79c"
+        },
+        {
+          "frameId": 56,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/frame-56-styled.png",
+          "sha256": "6fa2bedbacf7c8cc0c61b777de69773cb7a3a7f982865dea93f4f7c0a15fc4a9"
+        },
+        {
+          "frameId": 59,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/frame-59-styled.png",
+          "sha256": "f903aa6a2069a5d0d1f25928d66793e0de3d35949dc2432f28cb973127722cef"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/frame-86-styled.png",
+          "sha256": "9065c4dbde2e7f07a6bf489077bc991bc3ee52dfcbe066a4634321fa869aa819"
+        },
+        {
+          "frameId": 102,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/frame-102-styled.png",
+          "sha256": "9e9ddc24141e68ee5f056a26dcc6957adf6aaa5b85c1e9828e0f94fa6014394e"
+        },
+        {
+          "frameId": 104,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-midnight-mandarin-v1/frame-104-styled.png",
+          "sha256": "228cd5f10c71904f77fbaa9bc7e6269fc70f830a2e7b622f0c9d3b6378a23235"
+        }
+      ],
+      "nativeDetailCrop": [
+        160,
+        440,
+        650,
+        1050
+      ],
+      "nativeDetailDisplayScale": 1,
+      "nativePreviewsVisuallyInspected": true,
+      "nativeDetailBoardTemporary": {
+        "file": "/tmp/atelier24-male-evening-review/atelier24-midnight-mandarin-v1-native-details.png",
+        "sha256": "dae0bca2e133eee8f9f8b8439b6ded742e0140d122444d3806b6fbce4d8318c5"
+      },
+      "authorVisualFindings": [
+        "盘扣、衣摆云纹随主体连续保留；检查范围内没有出现新增露腰空洞或脱离衣身的门襟。",
+        "立领是固定领口内的绘制设计，没有增加原角色领口外轮廓；抬臂时深色袖根仍有折角。"
+      ],
+      "saveReopenEvidence": {
+        "producer": "scripts/verify-kling-atelier-24.mjs",
+        "reportedSavedProjectAllFramesPixelExact": true,
+        "reportedSourceAndRegistrationByteExact": true,
+        "personallyReranSaveReopenInThisReview": false,
+        "editableProject": {
+          "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-midnight-mandarin-v1/project.wardrobe.zip",
+          "sha256": "fefcedec1939af4b29103e65a38fe03014a6106dcd80c41e3ebaf28a9974e4bf",
+          "bytes": 78928977
+        }
+      }
+    },
+    {
+      "id": "atelier24-champagne-double-breast-v1",
+      "report": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/report.json",
+      "reportSha256": "bc04bcd510b8e7dd837a8bb0eb2a5e29e350944157f8abd70bb10876ffd494bf",
+      "pack": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/export.character.zip",
+      "packSha256": "ee1e8df7cc149ad0565225926d09a52f349398fccc80367de7261407d195fc48",
+      "packBytes": 37130938,
+      "nativeFramesCompared": 88,
+      "allFrameRgbaHashesMatchAcceptance": true,
+      "actionMetadataExact": true,
+      "anchorExact": true,
+      "styledAppearance": {
+        "hairId": "soft-curls",
+        "hairColor": "chestnut",
+        "faceId": "gentle-v2"
+      },
+      "nativePreviews": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-0-styled.png",
+          "sha256": "c5fe9c867b6147220ad2956b35cf6d588e596c78bbdd0ee4f5a7cb30b20e2406"
+        },
+        {
+          "frameId": 56,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-56-styled.png",
+          "sha256": "a91aee20f293fcc5e317e78f736a9339d9fae5b4ffb95c829d31df2cff44973f"
+        },
+        {
+          "frameId": 59,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-59-styled.png",
+          "sha256": "94344f65127e4b8c3ab179934705b4dc77742cdec4bcc7ac33cc882eafa9161e"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-86-styled.png",
+          "sha256": "9a9e3693cc0c6b50f2943b526521e60fa17d614a460adda4f6c6c32a49975265"
+        },
+        {
+          "frameId": 102,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-102-styled.png",
+          "sha256": "514e09bf19745e0a5093eb395a485724bffd164f557c7aac4c954c78fa7bc233"
+        },
+        {
+          "frameId": 104,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-104-styled.png",
+          "sha256": "03f7af7622f802118b4513bdeee481202f8e70b62174dbee28803157109f1024"
+        }
+      ],
+      "nativeDetailCrop": [
+        160,
+        440,
+        650,
+        1050
+      ],
+      "nativeDetailDisplayScale": 1,
+      "nativePreviewsVisuallyInspected": true,
+      "nativeDetailBoardTemporary": {
+        "file": "/tmp/atelier24-male-evening-review/atelier24-champagne-double-breast-v1-native-details.png",
+        "sha256": "9b9c79fdaee2805e61f6229a6bbf40be3e5da4bfefa82c9cd9aa64742d02b7a9"
+      },
+      "authorVisualFindings": [
+        "双排扣在站姿、跑步和跳跃中保持两列；没有观察到腰下重复贴一排扣子。袖口与前臂遮挡次序在检查帧中可读。",
+        "香槟色在原生 1 倍下更显露大面积纯色侧片和袖根接缝；浅色衣服的这些平面区域仍可改进。"
+      ],
+      "saveReopenEvidence": {
+        "producer": "scripts/verify-kling-atelier-24.mjs",
+        "reportedSavedProjectAllFramesPixelExact": true,
+        "reportedSourceAndRegistrationByteExact": true,
+        "personallyReranSaveReopenInThisReview": false,
+        "editableProject": {
+          "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/project.wardrobe.zip",
+          "sha256": "b29c60adb9a40f97131eacaea9820e63441dcf33aced5ea5e2cac0a26a5a1dd0",
+          "bytes": 50648021
+        }
+      }
+    },
+    {
+      "id": "atelier24-silver-stage-v1",
+      "report": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/report.json",
+      "reportSha256": "444fe3b3b5c575376aec4256d4b39472deec43780434fad989d104db9e6fcf42",
+      "pack": ".review-tmp/kling-atelier-24/male-evening/atelier24-silver-stage-v1/export.character.zip",
+      "packSha256": "fa73f72a70fe578ee9584a2f0d398ff84eb3e395cd130f1e23d7f3b5f3b8449a",
+      "packBytes": 38649013,
+      "nativeFramesCompared": 88,
+      "allFrameRgbaHashesMatchAcceptance": true,
+      "actionMetadataExact": true,
+      "anchorExact": true,
+      "styledAppearance": {
+        "hairId": "airy-tousle",
+        "hairColor": "chestnut",
+        "faceId": "joyful-v2"
+      },
+      "nativePreviews": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/frame-0-styled.png",
+          "sha256": "7e419a4d3130955ce9db908f2f4e2cc673737ba5c8402254df30623494fc333a"
+        },
+        {
+          "frameId": 56,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/frame-56-styled.png",
+          "sha256": "4d9a383784429ce99d580cad37a83d2eeae301dfb256de94d1f230d3fd0cd422"
+        },
+        {
+          "frameId": 59,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/frame-59-styled.png",
+          "sha256": "d6282ecba3c2394931d4218a112bb7d19ab8f5a7f3a91819fdbe21d84e02d8fb"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/frame-86-styled.png",
+          "sha256": "bbfd697d1c3de28afb26efb32638b5f2af0876a87486ad4d9071eb00959b01bb"
+        },
+        {
+          "frameId": 102,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/frame-102-styled.png",
+          "sha256": "8c0ac4b6ce2d6dd5ee8e5fae39a6ee8bec52b5cc4a04ee9d7f3a1b949618028c"
+        },
+        {
+          "frameId": 104,
+          "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-silver-stage-v1/frame-104-styled.png",
+          "sha256": "4a4585942498732422af93bf8d0a09298ad33b110ab8e5f66b700c1b147eaedb"
+        }
+      ],
+      "nativeDetailCrop": [
+        160,
+        440,
+        650,
+        1050
+      ],
+      "nativeDetailDisplayScale": 1,
+      "nativePreviewsVisuallyInspected": true,
+      "nativeDetailBoardTemporary": {
+        "file": "/tmp/atelier24-male-evening-review/atelier24-silver-stage-v1-native-details.png",
+        "sha256": "0a682d11b345aa72a3b0bbae0249a1845689ca2779f51a1ef932f83729574044"
+      },
+      "authorVisualFindings": [
+        "银色几何拼接及中间深色门襟在相邻 run/jump 帧中保持识别；原白鞋与配置一致。",
+        "大块银灰高光与固定阴影相接时仍有多边形折片感，特别 86/102；并非新增的物理高光或布料模拟。"
+      ],
+      "saveReopenEvidence": {
+        "producer": "scripts/verify-kling-atelier-24.mjs",
+        "reportedSavedProjectAllFramesPixelExact": true,
+        "reportedSourceAndRegistrationByteExact": true,
+        "personallyReranSaveReopenInThisReview": false,
+        "editableProject": {
+          "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-silver-stage-v1/project.wardrobe.zip",
+          "sha256": "f6e6e36d6bea63985344b0eaaafcf231920a53a543011d2d78d0fc161131f2ea",
+          "bytes": 49819692
+        }
+      }
+    }
+  ],
+  "pythonRegressionTests": {
+    "date": "2026-12-02T12:26:14.708113+00:00",
+    "environment": {
+      "PYTHONPATH": "/tmp/capsule24-python-deps",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "groups": [
+      {
+        "command": "python scripts/test_kling_dress_fit.py",
+        "exitCode": 0,
+        "tests": 4,
+        "seconds": 0.68,
+        "log": "/tmp/atelier24-ci-python-tests/test_kling_dress_fit.log",
+        "logSha256": "80144f3bf12d071a1497821467ab02765712cb11da3f547a5e2b5cf79f938e9a"
+      },
+      {
+        "command": "python scripts/test_kling_hair_ear_fit.py",
+        "exitCode": 0,
+        "tests": 6,
+        "seconds": 7.12,
+        "log": "/tmp/atelier24-ci-python-tests/test_kling_hair_ear_fit.log",
+        "logSha256": "c686f134f07832a85e5de1c58c376d8992233219c149bab774b4dfb77bb3b8f6"
+      },
+      {
+        "command": "python scripts/test_kling_hair_ear_overlap.py",
+        "exitCode": 0,
+        "tests": 8,
+        "seconds": 7.65,
+        "log": "/tmp/atelier24-ci-python-tests/test_kling_hair_ear_overlap.log",
+        "logSha256": "b7bb8b9bf4ff00e70c5189b62f9b62c2b594fe516a39cafbac390511d70329f9"
+      },
+      {
+        "command": "python scripts/test_kling_hair_expansion.py",
+        "exitCode": 0,
+        "tests": 4,
+        "seconds": 10.22,
+        "log": "/tmp/atelier24-ci-python-tests/test_kling_hair_expansion.log",
+        "logSha256": "eabd52ffe37e9ae15ee35f7d6d78a667c6e1ffd3b39ad8105268909aeddd2ed7"
+      },
+      {
+        "command": "python scripts/test_kling_garment_recipe.py",
+        "exitCode": 0,
+        "tests": 6,
+        "seconds": 0.8,
+        "log": "/tmp/atelier24-ci-python-tests/test_kling_garment_recipe.log",
+        "logSha256": "6e8c7fa54f7a343cc8e8aa0e0a860009cf92b59fc2afd0163392338176a05bee"
+      },
+      {
+        "command": "python scripts/test_coverage_export_audit.py",
+        "exitCode": 0,
+        "tests": 5,
+        "seconds": 0.57,
+        "log": "/tmp/atelier24-ci-python-tests/test_coverage_export_audit.log",
+        "logSha256": "4bfd484eecb555a9e27518c1fddc544e74e5cc1e951a04b275b10c1aad3556c9"
+      },
+      {
+        "command": "python scripts/test_wardrobe_finish_audit.py",
+        "exitCode": 0,
+        "tests": 5,
+        "seconds": 1.02,
+        "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_finish_audit.log",
+        "logSha256": "ee037b55f3336db548927950ef9764f04e060c2565cdfadd6ff4e238145deef0"
+      },
+      {
+        "command": "python scripts/test_wardrobe_finish_preservation.py",
+        "exitCode": 0,
+        "tests": 22,
+        "seconds": 0.23,
+        "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_finish_preservation.log",
+        "logSha256": "ef62cef24a1a61ac0c289b64e8c26c0765b42a293e886fc451649aed41f4965d"
+      },
+      {
+        "command": "python scripts/test_wardrobe_collection_baseline.py",
+        "exitCode": 0,
+        "tests": 4,
+        "seconds": 0.16,
+        "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_collection_baseline.log",
+        "logSha256": "7137eeba0f1475e79f6dce65a349431fdd4c73ecad493315cc596f599d3a273f"
+      },
+      {
+        "command": "python scripts/test_wardrobe_temporal_triage.py",
+        "exitCode": 0,
+        "tests": 3,
+        "seconds": 0.26,
+        "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_temporal_triage.log",
+        "logSha256": "b77b3eecbb8b58408bbf2c56825f5a7e1c3ea451dc9b20633ade6ed8a8a1e8e9"
+      }
+    ],
+    "commands": 10,
+    "tests": 67,
+    "failedGroups": []
+  },
+  "frozenInputsModified": false,
+  "temporaryInspectionFilesAreNotDeliveryAssets": true
+}

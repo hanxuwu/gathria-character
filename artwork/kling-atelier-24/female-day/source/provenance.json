@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "collection": "atelier24",
+  "group": "female-day",
+  "generatedAt": "2026-12-02",
+  "generator": "OpenAI image generation",
+  "reference": {
+    "file": "artwork/kling-appearance/source/female-reference.png",
+    "sha256": "b20b8f7c7b7e32974ab9ac986ebde7b9360b9cfe5177fe070af2117644da6408"
+  },
+  "boards": [
+    {
+      "file": "designs-a.png",
+      "sha256": "0d7b60e67fc6ac3e14001fae9eb0c4cf77d16407e6862ce083db1088ab3e8b66",
+      "prompt": "prompt-a.txt",
+      "promptSha256": "3b45f1a295056e21671b9b43fdcb46dd38649bc9f5e5a1bdb0e1910ae52fe670",
+      "originalGeneratedFile": "/workspace/generated_images/exec-f95b7318-5c86-42dc-81a5-a535fb57ef2f.png"
+    },
+    {
+      "file": "designs-b.png",
+      "sha256": "247b568daca6ff095bd63a731c86e60cf0fbfd4d21943c59c360012308f87e8a",
+      "prompt": "prompt-b.txt",
+      "promptSha256": "51a8399bea02d00a1203153b518063a396fb2aaceb00220e65731a2aec2f846a",
+      "originalGeneratedFile": "/workspace/generated_images/exec-bab85e39-3111-4850-bcd8-a3b0d662f799.png"
+    }
+  ],
+  "policy": "Generated figures are clothing design donors, not runtime screenshots. Only manually traced cloth RGB is used. Generated anatomy, heads, limbs, shoes and background are discarded. Adjacent safe cloth completes missing garment material, not hidden video layers. The reviewed source poses, ownership, alpha, collar permission and registered anchors stay exact.",
+  "fitting": {
+    "definitions": "artwork/kling-atelier-24/female-day/source/donors.json",
+    "definitionsSha256": "9f449b1d06029712e4f736324ca038662a94ba11717c063c96cab0943fe9979c",
+    "generator": "scripts/atelier24-female-day-build.py",
+    "generatorSha256": "81e1f82f330bf0fbf38f696e891d05ea3d2987622297a84d56cdd19bfbeccfcd",
+    "fitter": "scripts/capsule24-female-common.py",
+    "fitterSha256": "64a7386291f93b2a35851b19a72700b15c6ac5022afa17725b298020b1becb95",
+    "approvedPrototype": "docs/kling-atelier-24/female-day/approved",
+    "revision": "v2 cloth-only boundary correction",
+    "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+    "sourceTemplateSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0"
+  },
+  "clothTraces": [
+    {
+      "file": "designs-a-cloth-traces.png",
+      "sha256": "b2c26363b7f33bf278b7af8b4408bf811753783dfb751da68ff76642ae739956"
+    },
+    {
+      "file": "designs-b-cloth-traces.png",
+      "sha256": "b676e0f0db072e43a7cbd547be83da52cbc1fd7781a4c4bde12d3d493f8dc3fd"
+    }
+  ]
+}

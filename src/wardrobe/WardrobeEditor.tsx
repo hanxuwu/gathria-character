@@ -2213,9 +2213,14 @@ export default function WardrobeEditor({
   const recommended = (id: string) =>
     !hasRecommended || recommendedIds.includes(id);
   const moreOutfits = outfitPresets.some((p) => !recommended(p.id));
-  const newOutfitCount = outfitPresets.filter((p) =>
-    p.id.startsWith("capsule24-"),
-  ).length;
+  const outfitCollections = [
+    { prefix: "atelier24-", label: "新衣橱", testId: "atelier-outfits" },
+    { prefix: "capsule24-", label: "新套装", testId: "capsule-outfits" },
+  ].map((collection) => ({
+    ...collection,
+    count: outfitPresets.filter((p) => p.id.startsWith(collection.prefix))
+      .length,
+  }));
   const visibleOutfits = outfitPresets.filter((preset) =>
     outfitQuery.trim()
       ? outfitMatches(preset.name, outfitQuery)
@@ -2620,16 +2625,21 @@ export default function WardrobeEditor({
               </p>
             )}
             <div className="wardrobe-outfit-search">
-              {newOutfitCount > 0 && (
-                <button
-                  type="button"
-                  data-testid="capsule-outfits"
-                  aria-pressed={outfitQuery.trim() === "新套装"}
-                  onClick={() => setOutfitQuery("新套装")}
-                >
-                  新套装 · {newOutfitCount} 套
-                </button>
-              )}
+              <div className="wardrobe-outfit-collections">
+                {outfitCollections
+                  .filter((collection) => collection.count > 0)
+                  .map((collection) => (
+                    <button
+                      key={collection.prefix}
+                      type="button"
+                      data-testid={collection.testId}
+                      aria-pressed={outfitQuery.trim() === collection.label}
+                      onClick={() => setOutfitQuery(collection.label)}
+                    >
+                      {collection.label} · {collection.count} 套
+                    </button>
+                  ))}
+              </div>
               <label>
                 Find an outfit
                 <input

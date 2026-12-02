@@ -1,0 +1,33 @@
+{
+  "format": "gathria-atelier24-final-protection-unit-tests",
+  "version": 1,
+  "passed": true,
+  "tests": 26,
+  "registrySha256": "fdf90fb217e34968cfd4a6f86303116647d406fee9e202c45f253bedf44f5520",
+  "guardSha256": "c69bae4bfb11421292ba970bcaa91a7e04e0f84173791309de43d85474d86044",
+  "baselineHelperSha256": "423829bce3863f43195cce21f9a65260a4d0075d4f5a42ce61934c98ad2821ff",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "scripts/test_wardrobe_finish_preservation.py"
+      ],
+      "tests": 22,
+      "passed": true,
+      "testFileSha256": "839681a25a94ba09bdcb766786dc411808de60bc091690e998a2a242e9271f36",
+      "log": "docs/kling-atelier-24/validation/final-preservation-tests.txt",
+      "logSha256": "34ee88d48526fad89fec6a71d8ea2f10ec8e3c20b3aa7c462076516c5d355980"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/test_wardrobe_collection_baseline.py"
+      ],
+      "tests": 4,
+      "passed": true,
+      "testFileSha256": "3bdec11ecf1436eb0c1090f80a38c949c923905abe6e30fd31fb7b2395fe6562",
+      "log": "docs/kling-atelier-24/validation/final-baseline-tests.txt",
+      "logSha256": "af55efa5c3ceb122f8184c380aa405d3f3b4e7e0c1e892773d0eff31d0645c8a"
+    }
+  ]
+}

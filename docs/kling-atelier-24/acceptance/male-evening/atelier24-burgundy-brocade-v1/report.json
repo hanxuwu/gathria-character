@@ -1,0 +1,2345 @@
+{
+  "format": "gathria-atelier-complete-look-acceptance",
+  "version": 1,
+  "passed": true,
+  "group": "male-evening",
+  "id": "atelier24-burgundy-brocade-v1",
+  "name": "Burgundy brocade",
+  "cnName": "酒红金叶锦缎",
+  "character": "male",
+  "preset": {
+    "id": "atelier24-burgundy-brocade",
+    "name": "新衣橱 · 酒红金叶锦缎",
+    "selection": {
+      "top": "atelier24-burgundy-brocade-v1",
+      "bottom": "navy-suit-trousers-v1",
+      "fullBody": null,
+      "shoes": "brown-shoes"
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/male-airy-tousle.zip",
+    "sha256": "7e8d42eb1fb8cb25c3d8114b4b396af269cec990c51225b09fc40c46b5fe6d21",
+    "bankId": "kling-male-airy-tousle-expressions-refined-v2",
+    "selection": {
+      "hairId": "airy-tousle",
+      "hairColor": "chestnut",
+      "faceId": "joyful-v2"
+    }
+  },
+  "sourceTemplate": "docs/kling-wardrobe/garments/male/teal-camp-shirt-v5.zip",
+  "baselineSha256": "7f1061da764078597c7f4ac0683f5bb8405710646372766ff75c3ef2c95c07d8",
+  "garmentGeometry": {
+    "baselineId": "teal-camp-shirt-v5",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 6905856,
+    "permissionsExact": true
+  },
+  "baseCommit": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "producer": "scripts/verify-kling-atelier-24.mjs",
+  "inputSignature": "b43d890639c9bfc5820a068242fbb3e79bfa15579d0166423a74b76e931e560e",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify.mjs": "6d83821659e4900fc9be68cd49e9e6e4876d12d67ea2dfb770ade13618dd0e74",
+    "scripts/verify-kling-atelier-24.mjs": "66da5e25dfb5ee1b9fb8a1ee6662dece7b1721cf2ba9ca70b297c3ffc78b7d6b",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/male.character.zip": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+    "/docs/kling-wardrobe/registration/male-full-outfits-v1.json": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+    "docs/kling-wardrobe/garments/male/teal-camp-shirt-v5.zip": "7f1061da764078597c7f4ac0683f5bb8405710646372766ff75c3ef2c95c07d8",
+    "/docs/kling-expression-refined/banks/male-airy-tousle.zip": "7e8d42eb1fb8cb25c3d8114b4b396af269cec990c51225b09fc40c46b5fe6d21",
+    "artwork/kling-atelier-24/male-evening/source/board-a.png": "25701e01e50256a41d090046c35bd82b700a3dcc75ba4d7b17990669b1c7a8d8",
+    "docs/kling-atelier-24/assets/male-evening/atelier24-burgundy-brocade-v1.zip": "52340979a944c3b5a1dfe942f77ba3638be52984dad3cc3ade105504567820dc",
+    "/docs/kling-wardrobe/garments/male/navy-suit-trousers-v1.zip": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c",
+    "/docs/kling-wardrobe/garments/male-full-outfits-v1/brown-shoes.zip": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+  },
+  "catalogSha256AtCapture": "b243f866282fb6ad7c9c7ddfd5f05f5b8792fafb7d4671e743ebe00f4af87cfb",
+  "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+  "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+  "profileId": "kling-male-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        24,
+        26,
+        26,
+        28,
+        28,
+        30,
+        30,
+        32,
+        32,
+        34,
+        34,
+        36,
+        37,
+        37,
+        39,
+        40,
+        40,
+        42,
+        43,
+        43,
+        45,
+        46,
+        46,
+        48,
+        48,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-male-original-single-jump-v2",
+    "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+    "characterId": "male",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          24,
+          26,
+          26,
+          28,
+          28,
+          30,
+          30,
+          32,
+          32,
+          34,
+          34,
+          36,
+          37,
+          37,
+          39,
+          40,
+          40,
+          42,
+          43,
+          43,
+          45,
+          46,
+          46,
+          48,
+          48,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 26,
+        "entry": 12
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 10
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 24
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 10
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 10
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 26,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 26,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 26,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 88,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-atelier-24/thumbnails/native/male-atelier24-burgundy-brocade.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "atelier24-burgundy-brocade",
+      "sha256": "c6b12c7e48a4f35b64a9daaee2d70bd2066fb48d4a7d5e979985a5d9e5601806",
+      "bytes": 300473,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "60b210d30adf89e5021ba907a0f2e9691f5e0a64e9ed287e43c57716e5779396"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "da1dccdf10b460be7187c3b32dbfbce5ef4b88c553d26492da2ccc92856965bb"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-59-styled.png",
+      "frameId": 59,
+      "stage": "styled",
+      "sha256": "cae0dd0ff10469b310b716d672159200ae9fd9f4fb0b0c3c78a832f7cd348584"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-86-styled.png",
+      "frameId": 86,
+      "stage": "styled",
+      "sha256": "f4b7f300dbfaaf74e33d300778ebcaefa1d1fbf0561344512946f284e574c9a0"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "5649f4bc8ac9557b72dc470088674d36dc22abc6f11935c92e2d0ed6e6b641ea"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-burgundy-brocade-v1/frame-104-styled.png",
+      "frameId": 104,
+      "stage": "styled",
+      "sha256": "bf1d2462cc04223a800a7693ff29060951cee79cb9eb968b425dae37d9362ef6"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-atelier-24/thumbnails/native/male-atelier24-burgundy-brocade.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "atelier24-burgundy-brocade",
+    "sha256": "c6b12c7e48a4f35b64a9daaee2d70bd2066fb48d4a7d5e979985a5d9e5601806",
+    "bytes": 300473,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 101710,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/0.png",
+      "sha256": "c96ef97db7b0129f927c6a0f6b313a1e4601bc14fb7c6509f5cd95d134341cca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/6.png",
+      "sha256": "c92d208b5fc3b012adb2a3703fabb24be43ab5638ef3a0b841a44c263a47f00e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/12.png",
+      "sha256": "3f9018b80c6ac3a6dd5e1ac9c405adb8004b8ce96a683f0aec8be5711af1a251",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/18.png",
+      "sha256": "d18fdd47ed7f89727225fffaca8681cf7c93b16489806824e9547f8d60c502e4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/24.png",
+      "sha256": "84d64a1011400063762a42a3475c10831525c73225a1709d3c25f0bd59f6415d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/26.png",
+      "sha256": "cb4a57390b1427c06f67b9d4171d148eb09601ed643295ee2c0032d9521aa3e7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/28.png",
+      "sha256": "88ae999b0c6ca9d4a6edb3a453892953f6107d28ee1c0d826db471e6679d81f5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/30.png",
+      "sha256": "250de2d888e6a7663a2078f2f6f67fbfb85a671d051a64774cba44a6aee6c8a7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/32.png",
+      "sha256": "54708e441251ce765433238cce4ff931dd9d2f4e58cbcc99f2feb9dde4e74e1f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/34.png",
+      "sha256": "c2211a01d72ad4005b81c064930767cdff9a16bf6dc45d931b78a8cc2df32f1f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/36.png",
+      "sha256": "7f55b3a4447aaa3e457f504a0f18812886dffdfe27b7dd7f44b891d93312d8a8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/37.png",
+      "sha256": "2ff498b132f0a416b5ae87959a526093ef85f7ba5854417e3c6e35437ec96210",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/39.png",
+      "sha256": "f351c10a988a99b6eae0e0128429ebdec39da0b4ccb0149ee739c2c01ea1efd4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/40.png",
+      "sha256": "074f04a01f98ba421b5a06ba7ce52c8d3aa72625848de4a76b773bf084b1180f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 42,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/42.png",
+      "sha256": "9bc0ff265bc1f26646198854730d533e4094ae3c0b8cb52d0738349a015a5f9e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/43.png",
+      "sha256": "14953bb05eacab3799f01fd06d442638fd24140e3c27021fc2568d01ce9d5cd0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/45.png",
+      "sha256": "ad5f0868274a39e004f03359ab7b1136e3f99660d3e4bc1057b113a3eb8c0b3c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/46.png",
+      "sha256": "2b71390b9e380b7937d8d3737c22123fe4a4cf55246974381fa95c56938e41ac",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/48.png",
+      "sha256": "7f4c5f41deaaf8062339166101b751b62796b1d3bfa100fb4eebb6cf6b79701c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/50.png",
+      "sha256": "fc90e533ec06be072f724f9d78638aca433bbb0e89f1bf718e6b017b8e55a4dd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/51.png",
+      "sha256": "4b8ec41003421c4a4b9ee672f840a3f980b05421c9972bf56e1c3c81c9e22085",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/52.png",
+      "sha256": "d8fcfadd3506ec0a6a881bf3af50d20f87acf14f9d775fe4bb8e97cc6d29388f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/53.png",
+      "sha256": "63b46806c035ce11b051622a1e513411f3a4911eebbd819118fe8a214e5705a0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/54.png",
+      "sha256": "cb3d854110f54bd83b1f2a118f143106ddfbbe6c40bdbce397d3b2a2c7140667",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/55.png",
+      "sha256": "a9c1cd56d68d9e053046a3e5b304e839da6b91b16063eb86c6013fb390ff7ca6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/56.png",
+      "sha256": "5a4fcc6d48a9c2a0afb17b3b01a753a1aec7c6c45dcf3af273b1ce4761d8f923",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/57.png",
+      "sha256": "7e576d751e416672218ee8fdbb73f4f1d70f34a88b99312d6e6d85a6edf052d6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/58.png",
+      "sha256": "03f21c7c8f180a0eae9928da86cd8397e029bafeb005a23f038a31edcbe3c584",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/59.png",
+      "sha256": "31cddec8e09029f9792876d186866aa8cb2a23a40e7a2abb295277f09ede7ca0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/60.png",
+      "sha256": "0d537d8a136abc95de0f5ee998fe422f932172607f01a3236c8e51257006bc00",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/61.png",
+      "sha256": "79a442f009003b53d23b0de126048d70c9ebc69bf8ed954084020bfd32b94c00",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/62.png",
+      "sha256": "9e09c10a8e360bac9928bd00aaa8639964404938ddab75f92e5572df59c49d88",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/63.png",
+      "sha256": "de06d437ad885bc2abe35d90aede099e6b9159108cdd3da25c2a88632695e911",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/64.png",
+      "sha256": "30dfae1a6a9ad5f77c16f4f245991764081cebfd991bfb3c6a5505a0b51640ca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/65.png",
+      "sha256": "e85d99b070c2a118a12104f775e34368352ea92390884f3bba7ce8184fab9bb5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/66.png",
+      "sha256": "b6bfdd612ed2ae5c3b30daaa317c5528755f5dfdba5311312b92bc11664f175f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/67.png",
+      "sha256": "16264efe8b7a0d1f3ffef7c9120c06e8ecb0fa4e292de29df9d4aa321a99fd9f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/70.png",
+      "sha256": "e5faa45e5f0b274cf0d3df84ddd7afff955ec820b320499bbe0ec9818f5c410a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/71.png",
+      "sha256": "9d4667c38bb94b7ad9ad7d1eb44860e844f3aade32ba1f4eb6fbe39fd145528b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/72.png",
+      "sha256": "fb4c26e2579d67a2d8b7c03af13dc20c24ebe5d2d62f718626952150697c21ab",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/73.png",
+      "sha256": "627678dbbd7de173e6fc2d98902f7859966dc638427599f2804c8382dc9dad78",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/74.png",
+      "sha256": "0305bbf3fa55afe07cfc5e8d2a8ddd844d756bbe586c8471748f9877144ae184",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/75.png",
+      "sha256": "c8ca78e9eae632f7a90d8502f83c5a6ba4ef5747e21f1824be147739e59469cd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 77,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/77.png",
+      "sha256": "1a7f17564e41b1b4a3272bc06a1b5f8c9230d56048befa13cde53156bb8c0cc1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/78.png",
+      "sha256": "9b0445c7f60c7811fe3689b687f065211c582b4c58c1434076e5a8f0248e26b0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/79.png",
+      "sha256": "9a0c591787b84879f24805e24f33393069e4d55a2f947692806d0abf66cf073d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/80.png",
+      "sha256": "bdb8d307e3cba1ff10a41dd1f96230e603df1e404ddc2e96ffb8d7247e51549e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/81.png",
+      "sha256": "e83ca1fd805c1167663083897670bf7af58f2d1a048fd9ee0dd51d18c16b783e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/82.png",
+      "sha256": "2513e578b3fa174704cc4b0a720711f6ad1865cbc245b2c567502ba1f7d10f8c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/83.png",
+      "sha256": "c6efcbd28c95283eb9ef3229a68f5bf659fd303692da9979f92f49bef46ce1c7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/84.png",
+      "sha256": "ea416266508ee259600626e0fe96255979acb231cabe73af61e03ae8a3448629",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/85.png",
+      "sha256": "cf34c691d19f2de1328fa7eea63b1ec6ec8c8e47ccfe1cbc7c927a37352ef703",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/86.png",
+      "sha256": "b60c0c574fb6542b14c4570a3b40ccec8c4b92b0d3c5e52e41ba86f29b8d1685",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/87.png",
+      "sha256": "ea495ec21d26f8ef54ce333bc6c979e0a6eec24e8c72ed11145ce3c17d4da6b3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/88.png",
+      "sha256": "586a00e6fb6fdff076cc92205232054a4fa28f3bd3ee3eeab3ebe736482da0e5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/89.png",
+      "sha256": "fde8ba904caa3f9a5fae2f2e62a40a177e4e861ea3d14391ad73d2abfe889d2f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/90.png",
+      "sha256": "6cda1b2a7eb6a80195b87281bd6525238c991ca81610ed32aaa3411d150d3d96",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/91.png",
+      "sha256": "305a9b691dd6209455546271e4a074a168f7f6c1178f3940aca486c8d6283e72",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/92.png",
+      "sha256": "9b1283f5b056966b289cd5989c8dfb66aa71c8189d638b3991bfe5664488098f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/93.png",
+      "sha256": "ab906389b52908e22193ea85330001d023667b9600062b6a901befdbcf2aab6d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/94.png",
+      "sha256": "f4178c112b40654cb940af424514d96c7ff66bdc860dfadb06679e0d0ac22689",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/95.png",
+      "sha256": "cc581870b42a48bbb2dfae74b59feee42474acaed99d2902efbb5d0409490377",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/96.png",
+      "sha256": "ae9822f4e2a6355dc5f307e81eebcf8438d4125df3c750f835e136bedfb49d22",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/97.png",
+      "sha256": "bf9bf766d0955f30ea6b00c4c5dbad23fefd76f1cf5a2792f22c1d4ab3ed979e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/98.png",
+      "sha256": "4612bd657cfa5399f28e92ca08c3c52da90684436393d7ecc18320f5fe717586",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/99.png",
+      "sha256": "6437a4ab23929400753ce717d4279f02c721d67f7e799e9fb77bb0c21c210dc7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/100.png",
+      "sha256": "3bffbb99d20de21eb6744b172227ce4195058b1bce11e879c829da8c5107a8a1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/101.png",
+      "sha256": "53e1e6ab52491e37b73d223c0cdb2399073a63b1212d864e33ed7f4d9989501f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/102.png",
+      "sha256": "12358d9d95104dc043a9a7d88f00276da7f874f56eb5ee1d8ea3b2cde782834e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/103.png",
+      "sha256": "397614eb166c088c999647d944236bd3947be83cfdfa857c8fe85deb6d168f78",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/104.png",
+      "sha256": "0b2fecb01c2e4f491f11a7f412bf0895cdf36e9bf3f6e335ce1f0499ffff819b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/105.png",
+      "sha256": "1e2c307a638cbe8c62394c3d9e9c8a6e5bf2acfeb01d4eed72c41687a3bf3860",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/106.png",
+      "sha256": "b0be0dbdbd7afce532c010cdf5e37b6599f4a863b3c080c107e02aa6ebc38fca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/107.png",
+      "sha256": "884fbf105486a7559bd9e6d12ea707f13d56bbf0784bdb67a9bc20353ab0b3b2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/108.png",
+      "sha256": "927007ab77799e2fd0b841119874138c1daf7554c3bafe92bc5e6cb907bc92bc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/109.png",
+      "sha256": "889d8c29b592cbab569b1a9c36d9a12fa76aefb840d101bee18e0986240edb17",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/110.png",
+      "sha256": "91e86c9540f183744360c517871d228623651d5a1684c96eead16a4c853f89eb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/111.png",
+      "sha256": "cfbbf07532a4093c9b92cd365b1afe6ea3a3457b8913a12d6dacc698128cdda0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/112.png",
+      "sha256": "2593b69d3e469919901ecd06fbefd31070da426ef2921214bdc532da768bc3ac",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/113.png",
+      "sha256": "b0b2c52c55d624c1cf2aa34858dcef579b92467e4256911b5155819b52741fe2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/114.png",
+      "sha256": "e369afc9cd04209de66740678092bcc3310421738e357ef3a1b38ba9b0b23f86",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/115.png",
+      "sha256": "bceb053debd2f5e61edf0557076b18f6e70139c66c5887f2850cba339b7ea1c9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/116.png",
+      "sha256": "bff4e5f21924a04b46598f83df5ea58412609e2e6b2cff915b83b386d987a760",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/117.png",
+      "sha256": "9cde0f72c04b60f07ac109c6d5ceb60cc839bf1b1d7e9eccbd6c170cda933250",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/118.png",
+      "sha256": "701de05a97783cbf60c7a7908ad28570dbf3d684033611a03c5b3ddb12f14dc3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/119.png",
+      "sha256": "9e34e714b296b6859a4752017abbc81edb4d560b0019f6b1b3bb8d5e26da8be8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/120.png",
+      "sha256": "22c637fb3fc98c7867d9899bdc0fc78b18df3d2764af36620504535f1cdca160",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/compact/121.png",
+      "sha256": "f774a5e9da0c4401eaa9c33c0de1511db6d572cdf004be14a7322dd6f67ebd7c",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 88,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 56959242,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "7d16a6b91c33989426737163babc89f30f6a5929859f635e2e00ba47a4c131ad",
+        "sourcePixelsChecked": 643869
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "7b20ceee43c4dc57315796d4a9989965190c8e8d9c52f2d6273c534167ab813d",
+        "sourcePixelsChecked": 643849
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "084fadcc3730e017b81feb20a53fb61dd73430244d539d794fcc22e0513f352a",
+        "sourcePixelsChecked": 643829
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "4dbeb73ddfd085be4e6765fafeada15a198af093ccd2703acce1fa2230222f7a",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "9371d0055fd09e9b18f66dba1fb8532daa98785141518ef754d8425df650ca61",
+        "sourcePixelsChecked": 660571
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "a46a2d119acf4410219cb1ded06385dfee32dcbbb8a694eb82edc3c6c1acc373",
+        "sourcePixelsChecked": 650421
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "dbe90dbae1c1a70d0414557c03a467e538d9e19a2d83ae695248f448b75c3b27",
+        "sourcePixelsChecked": 648116
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "d3b16166829f9b4f8358dd759c8830631cb76fdd0bf5d3b374f1b83cc70bd31b",
+        "sourcePixelsChecked": 648475
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "72f57223be30e43965c800868129591a6869228c08ed01a578ff43f551d12c94",
+        "sourcePixelsChecked": 651463
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "91df870393ddda25e317b450b7b09bb0984faf458a5cb9a59226e36af4ec2ce9",
+        "sourcePixelsChecked": 654551
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "e8bb274918dd6bfbd5214b679e21cb12794c656625ebda8c9517b73fb3ba2295",
+        "sourcePixelsChecked": 654427
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "f5d36717644a3a51a6acd46bb2ed3bcfb4ae36efa2c24ff07ade89757d8dab64",
+        "sourcePixelsChecked": 653189
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "2bfae4afff51271cc60ac6f578707f2c6734820ce2eb8a08ea5ec6cb14cecd4e",
+        "sourcePixelsChecked": 655641
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "142cc2f60b1ddd6b4ef0035aafee37db8f219e65df19bf95e9fa75efac5ae2a1",
+        "sourcePixelsChecked": 655981
+      },
+      {
+        "frameId": 42,
+        "rgbaSha256": "6ff36d21280308643178f353993b685bebdc81c2b1e880695d572c7dfc432488",
+        "sourcePixelsChecked": 655885
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "bfb1d639996944ba9a2d65616d2e7e017e8667ee0476cff302e41a0442fcc1a2",
+        "sourcePixelsChecked": 656555
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "2dce5c01cbadae4ed04959dfcbfeb7a6384309540412f77c44b739928843710b",
+        "sourcePixelsChecked": 657122
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "66c089215c22c17a53b14dc3fe543b87740904d944bcaebd759b43057b9e4bc5",
+        "sourcePixelsChecked": 656528
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "d3981fc8b7bfcb03c4683182560d33a8b4ad3e3cb60557a82f02209582421d83",
+        "sourcePixelsChecked": 657806
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "67b41eb7751a339736ab2e6ebbc9a18b37f57d10d9a392ea9d89c7be2ee5f05b",
+        "sourcePixelsChecked": 663083
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "79180c1de3fc1f88b8f42fcbf91f3a8872ea3c097c72e2817939e47c317b8737",
+        "sourcePixelsChecked": 637822
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "4485081eca69bd0b134741061d6228f2fc74499c7a38467a662c546a91ba678b",
+        "sourcePixelsChecked": 639932
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "45331bf12bf3fcbb15f9c2547399f5a4c1a90664de90d4832af10994fe24b1b7",
+        "sourcePixelsChecked": 646239
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "28515031007aca4ce032bb566a440e1052a597dd625f711ce788d2dba3f210e5",
+        "sourcePixelsChecked": 661885
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "5df6d564b8974a9f2d81bc1fe266af8d5ece2a60107e44b5e268076a9599d453",
+        "sourcePixelsChecked": 669122
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "b759699efbae512a57501f18ff98b66d9de90be8536fe87b19c1d45bb17ab0d6",
+        "sourcePixelsChecked": 662985
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "29a4fdb9a06cb4023949ce7ae6214f9ffb51e121800b0e9addd5240558c1856b",
+        "sourcePixelsChecked": 653667
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "9dc08d4b6770d6a11cca9a33d476cde4165174c0d5272ad2d48dfa2916212c08",
+        "sourcePixelsChecked": 648303
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "1f0c1bc3b966efa1fa23086fa51a623fdb57e32a72a05008c9e2c2767761800e",
+        "sourcePixelsChecked": 646688
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "27d4ed0fb96428a766eab03d21b4ecde8ec29afa0eb439dd4658e5e48dd8c160",
+        "sourcePixelsChecked": 648671
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "595302575341ee3ac1cf11accd34b463b37465c35413f25a3a3d8eb384d868f9",
+        "sourcePixelsChecked": 654988
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "64c04f7ccb7c5be0ccbe76bda645cfcb295839bb188717d8cabbe7f3448b4529",
+        "sourcePixelsChecked": 661322
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "00ba814be9283528830e51e75c2a67c25ee936ae5d18459052fbf6e4b41a4ced",
+        "sourcePixelsChecked": 663584
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "f024ebc71dc1b1cb020340021c79b4a8a692fe4edf6dee3eada6345fb3f1fa01",
+        "sourcePixelsChecked": 661831
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "9e33cb4f0587733fe4512aa5328080439299be4edff20c9d7d8bd635dc33f411",
+        "sourcePixelsChecked": 645993
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "e3c6b9f1a4baaddd1ea4a44f94f69427e476e44cceafac581917b086c3a7c60e",
+        "sourcePixelsChecked": 638941
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "cdef7d07c75b9516c479a11d0db480e08f99ea3782d1c5389b751724a8b82732",
+        "sourcePixelsChecked": 640167
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "3fc4ce10f07729ee46714573cbf09fe99d20c946c1cea13ba52f7d69d8f0ad41",
+        "sourcePixelsChecked": 638618
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "0557f0a6b31312d6e106776ab5f2bb4af605b07f4c8b53d8fc2316dc013a4b31",
+        "sourcePixelsChecked": 636199
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "62afa336c4a07d18fd4c479acb8d5dd814f27807d7d4a74759b2b3d69d555801",
+        "sourcePixelsChecked": 635034
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "cdcd4d52b19d467a46206e7091c7437c163907806c45914e3d441ae12475d8b4",
+        "sourcePixelsChecked": 634727
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "9ad82cbedd042e032e25045c97190e9edaebc2d2a0166be91b7ec680cce6370e",
+        "sourcePixelsChecked": 632995
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "a605a80b15a211946510f899d25a7916f7ca2fa69b099f5ac609ee65b5368d15",
+        "sourcePixelsChecked": 632005
+      },
+      {
+        "frameId": 77,
+        "rgbaSha256": "b7054579a17691cb35b7bfb58f66065c500e511f85c4db1ad0c34d62b4724b29",
+        "sourcePixelsChecked": 632294
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "c781fb6e157a92c487a3ab08c187ee22a544825a13d0222e0dc05d763658f680",
+        "sourcePixelsChecked": 633814
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "9286a15bdfc201aaf440ea156c543d899d20ae677d4fc7b9c306455088448971",
+        "sourcePixelsChecked": 634676
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "050f598c5af6a648422b42156248b4084191525b128ae9af0c3e933f2c4a455f",
+        "sourcePixelsChecked": 635903
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "953e2c32db97e6b177dcda1f81902aedf662dc15891d99b382c8c4d04bf3c095",
+        "sourcePixelsChecked": 637776
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "c833b219e6adddcfd58798e500dec9825c365d31f9afdd262be05e2b545873f2",
+        "sourcePixelsChecked": 639066
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "0cc5656ef23daa784ad83860b7b488cd2a7dc0bf8918cd63aa32014ffdf50048",
+        "sourcePixelsChecked": 659450
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "6bebb26cf061d96e1cb19a89bb7408fedf8783ccd377962a0e2c609dff4d6e29",
+        "sourcePixelsChecked": 659678
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "0da6529ad0eaa8bb829c7ff845f0782d5fdfeeed6d39d8b6809f626a436207d5",
+        "sourcePixelsChecked": 660378
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "145e9e0386cdd8acb65c31b97a4812e15c3b59accf96c4de55b21262752c38e9",
+        "sourcePixelsChecked": 661738
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "ea109b426e945c2cae275d24a8f6868afb61fc2313ae71936deea394f3677b4f",
+        "sourcePixelsChecked": 662106
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "b1a4eedaa37f72c8962354769140e568e37d60eb5fde4cf47a19f1c7a75afd79",
+        "sourcePixelsChecked": 661311
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "c732235df9ade20664034977aea06c072a3deda055c79a114ad48fb48125227d",
+        "sourcePixelsChecked": 649138
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "91958ff7af3a766936978d4f4f8d814fb3dbb4a6b04a88a84e78247558d2a622",
+        "sourcePixelsChecked": 635617
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "19470139996351409eecd4a23b24377c2847b3694a64f2c4a779a00902500ce6",
+        "sourcePixelsChecked": 627864
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "0f38278ac507dd4826f4c426abc15c7a9daeb4c479fe0860bda4cfa04db50fac",
+        "sourcePixelsChecked": 628559
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "b9b39ff310b3a0f624b289e20ea45eecc462ab16577dfc665b2d0c35608b5c8a",
+        "sourcePixelsChecked": 631574
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "d2ec966b4a8d324a44f880796571475c952440b33bb85eb6a5e92e1b2d867cbe",
+        "sourcePixelsChecked": 636636
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "2050860818fc6828de96a472978e29163034a3e34c6c9ee2a615bec933ea2835",
+        "sourcePixelsChecked": 640203
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "9487ce2793b70988b92e0264d5e0a6c22113d34a4a32c51dec6f3c12b0f789df",
+        "sourcePixelsChecked": 642990
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "5912f4b685e36dfca539270cf71ca49c87990bebbf468af681dc45f0ee31a5d1",
+        "sourcePixelsChecked": 642601
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "8176e28c4da3e95dbd12f23b2234a4c4e847a7b47ad3839e58fd8d210ea8e5bd",
+        "sourcePixelsChecked": 639182
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "10985d242dd4cf09b639a5a6fcdccb4581c2de25ad6cf11089f1e44b55c69050",
+        "sourcePixelsChecked": 633572
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "734e9731dbc5b76f55af4f30b416bef85a22f372fff5b0933a1f93eaee036d02",
+        "sourcePixelsChecked": 629240
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "fb6a44a6aeb92db81000d1c6a49f037a1b4d49c8eac8f482f879aa08e1229252",
+        "sourcePixelsChecked": 629499
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "caff70d22f7312651f285ad3bf79cd5f6b3a0dd470f447e51423c62f07aafbda",
+        "sourcePixelsChecked": 636109
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "b2cce9002b626e5bec4cb30c296d9758612f869559c8d44f06bb1d2ce8f379d7",
+        "sourcePixelsChecked": 642988
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "9a1838a1cd3dff97d3b215e67bcccce0a757ed75f97982654dcab99f02081dd9",
+        "sourcePixelsChecked": 652073
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "0e20f2aa02d63bc4f5521f18320d705ea5e9582b163a91586b4d9dce26436a66",
+        "sourcePixelsChecked": 661344
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "e2ec3102f353ab566b4076c492759ddb276a8cc1d6690bc2d6b58c191fad18be",
+        "sourcePixelsChecked": 666215
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "9c61786ccffe29431814080d0b78f0b31e36a3424adc612fab26e1641a62d734",
+        "sourcePixelsChecked": 665738
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "8692b83b17e063c160a1d596dc9f54e62238aaef01e4a402d2b8cbf1823d5e94",
+        "sourcePixelsChecked": 662445
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "a9583d1626e34d02835c7ccc56e7c1273eac0e4f675aa2a5717e4d8e96d37a88",
+        "sourcePixelsChecked": 657478
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "eea72e47a10137b16d40569a9bc3424f49a8442c4ec8ad44340c833c41809a3c",
+        "sourcePixelsChecked": 652280
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "4e3b947815d3b6fe0d6bb7b33c9aef5b06159b2fbd2af239c5c27d0c349b00e1",
+        "sourcePixelsChecked": 647217
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "ed8c4ab4bd46280bb477f828ff29f87955dfd14e4aec76a7c04ed16cac92d85e",
+        "sourcePixelsChecked": 643526
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "453f40665666118f460f2dc4e25bb94b79b91cea05dbe58cdff4744dd057f52b",
+        "sourcePixelsChecked": 645042
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "b9b9b66dec2c7bb20ef25282449b1a0e25f8800dd680df57f26f4d08d34d9cb0",
+        "sourcePixelsChecked": 643349
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "d08721055cbe4b62c4b39b5d45067ac81de43726eb21a30e4753da2ceeb258ec",
+        "sourcePixelsChecked": 641938
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "97372c5098ff19e4448747fce21f1d42948ecd5f1b6fe96be1093a6f070e4226",
+        "sourcePixelsChecked": 640881
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "3b8ea2ba6e204b2a2f93443e0bcbd5c48313cf6d78354f1d1bd92172beb4027a",
+        "sourcePixelsChecked": 641228
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "e952d25b9ae3c64b3a9b8ade9071caabb5073ca972aaf2c68dbf3ca96f2f1c1e",
+        "sourcePixelsChecked": 641275
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "41d83d291b8aed277b51ba2e207c744f7fcc5682723e8c36f301a0c9451592a3",
+        "sourcePixelsChecked": 641616
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "5ed9d19d26cd093bd9b79d68216eefc9562383d412a96a2592d65910ccb9a1d3",
+        "sourcePixelsChecked": 642148
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "2e51d75b44439b3ea6f23a33ce0360976c6907df38a4f8131d46a6a92a042e81",
+        "sourcePixelsChecked": 642531
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "6c36b787852b98b7d77382a2d629604abafb44b2fd2198fffb0fca1ec469ed14",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "38418a211f9dd21c76b9a54b2f6d387811f1388acb519f664448df2dc9749b74",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "b8ef782af922e115eb40e5e438559e40da918ebff071a6fbaf3cac66a355f96d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "8a5681f21018eaec4ed789b045ef4630ce163786de9460bf08918ca3cdf2bc9c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "9a8056149d74a0e2aac33a037807c35e9de95ae73aceea42bacb2a25cd933735",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "0e7ec3f1dccf2b3f75585e1194184eccc018dd03e63b2ac4d1154c0e90b25f42",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "42f2499c97b7c1c17a2293ea8980ce91273d0c23f08e9e07c28f9a8f665a2854",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "47614c4695cab7fd75c84e3a3ff9250372429d290f28f804f9cf03c150100120",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "c2bcc91eace91c55ec21295e1f45be8ad029e721278c404b49c884edfdb23a36",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "e5097e28adde7238a6f75fc127ed0ba2f4c03e657087571972ec5b849eb6ef17",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "ba8d1628e227c0028d5ca63be65478c2f65da580dde7eafaa61e11ae04291985",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "569b069843477bc5a79e789a0fc909cd76168ade84889d946092083a9c3b9c6e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "e747a2f602045dc1aa7ede6892ef2a5c7861fb465df5726974db403dc8a473b6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "10fca2dab37b5b94ca515b0bc64cad389d50570507dc66b9cad6fde1b2048210",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 42,
+      "rgbaSha256": "c51f03622f5348c12bff856de95ebf24b8ea9d2c3c64aa4a131309996976bedc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "5593dcd5448bfcbee693fe4ca11fb01232e23d2be88c787d1d21cab650110a73",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "857093240c5e2011eac9f269d1dd20297c8bf7dbbe4424321b8dc69df87ff7ab",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "f2664c9d4253a200b76defe3cba21f52e307d2800754c8ae3e18270d33f27f93",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "a172b82a13727d05f7f4b3f5729ec1418e32d87905b6c94f05d78219c28657a8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "27ea6fdccdfa4b512bdd51d038b3f24602095cbe5cc7247548e76d11d6d23a93",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "34da9e2a18a526ddfaedf5f9e0cee5cf0c0772f710f427d7f09029d49aab82fb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "56ef235767006ec2fed3a2556dd6a72c97bdc64c927bd067d4eeb78243db3913",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "5ce5a41ed61742dd65ef5ee45f67128ce4f09ceaa1f5a673affb84fe1b2c82d7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "02d3cdf9afc8c57eafe14e043747fcb6ed859413b02e63648ea78586e32d0c77",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "d9dcedce7e59dddda0979f98181cdea8ebfa8b4ccd601f9f3c89d445518fe2dc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "0d50607eb4cf6ad1f3411a48dd6579221d9c2ad40301fb50819a5b4551e6a69d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "597ae570885053b4882936c29cf99c24b237ee09337d01a81fa979bf504716dd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "0802336a752ddf81147768553981f085c54b315c48b2101f3c672f2992b933c5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "00368539cdbdf2344cd915657d9fa244eabd7e15ed927734a7410c7857249599",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "ed607af5e442e4a51df0ba4e029675188ce4d98b8175c07122011cdaa003864e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "25aeebc4af67f99ea89ff03f8c8c994e23f77ef4401ec4192357902674810870",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "f880012b8b8bc99a96b07b1ce5ebbcd80285120bcb81f8e7c92a6604379289c3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "745a9e7e5df88321651dc6a27aca192dc5560859246b147f4f2f44e3f1b6ddd1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "df9adcb5ab0d53544b8a3e6b2f97a038599bf33e5e058d731dc34c8d5332bc1c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "1881b284b45fd688494a6ad5c9ff9e59503d5b2a9d6e99b6f06bb8cd9515c30c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "02c4a4ada7c74a90ca3c395832240a0c0ffcceffda4ba64f6d85da21deed4574",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "9dfa96499e32762398fe55aeab1174d49aa49d4b14add2b28e1ffed4a5f0550e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "99abdc83840ec9f7e0a117ac827f669dd58f32c3596abfaa5c9388086624428b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "9e84a6220e5ba3573d361e274ed6f756ce2f9e3e2adf1c25409d957e12f9e19b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "eca91e47dc868c6ba97b399a74967840173688926a61d1e495a3f4532b0088d4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "9000743eb73d1bc8c2216817491770d0def153fb7bd45d7b1b5cf44b4c237ae8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "f32e465805eef095b148afbf395a6fc6aaf12d64426d34bc44099fffd4f46e4b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "f7b83332d5934c169dcb92e65cc53b8b35199400061d70b11e973c49507e2337",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 77,
+      "rgbaSha256": "426e2e4ca8a56151486e01453e78c27db1d0ade4e41b96fece7c3ee40d76164e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "5297a2c0fea3df03656676ce1a88da7c667c4ab060de2220878ecc71ace86c21",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "1ed1e68c7d835277130a9adf0bf5e0de672d8392ccc077be5d8af075c7c6f2b9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "6326d17df03c5b63a0d77ed63b6c134da14f4e81cc984e392d431eae9c198dff",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "583fd2a5f74c699684ab6214d34de651c7bdd10fe4439dc9d45dd707d08180ad",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "ecff885ea58b86200047fc59fb1f1e858f6c8ccbfdaac4320bb6807dc560fea3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "93c22533566e91be3827342e8ac717bba27fe4555aea10762925be5562504536",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "f0758c757a25ea82f081f2164478571486ad2c19774c7840c727f1811c1ae06a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "aeb4b2d4e83cebe22af816b18f183047a736327efbe8623086016997efe0b640",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "a651a4296d2eb4441ae74bef961346af0668e43775192830b1a0d021ce3e4bb9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "1a7777b24ddf676cbb22563efa04d45707840b4f057b84b6881f808814e95f44",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "1d01ab426611d1f8931a70394c57c514946e181b2e5e8ebf936e909896f0cdbd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "a4e1632c8d9c1ba0a571baa0893d5e5dc0596aac5acd07c38cd8ed5d0f8e413b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "cdef936d8da6c34189373c0489fb4d512554e7cc222cddfd98453d5d18c7ecb3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "07b70abd9f26fa81931e699d6bc6d5475b98a6786b9fc5dddc8fe277f8a16759",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "1ff1f97db9f081bd9de188bfb2a5fe3f33e418dcf47d39ee70d0a42eee79dff1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "23ab430cfb6bad476dff42e5d6badebedcd9be9c21d49e61b1259e6e01a1c106",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "351f2de3c6bbd0517c2c1e69fae872360c7f7e4c951db00ae2a7b84e88059854",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "4932f8e372487791f023a428df3ff4f4d715751b5258004f153c9ea5192fab8c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "e0ca3f3c3af986674df72cc0c957f3204731f04ed9fda478b68e894ce407694e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "8c307e93f2a76fc9fad18c1a95c438f312ed308ccd88f2eaefb9b76625c5535c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "88b590a1b64cf1cc758b4d6671458bac1aaf2f54dfb810c18abf3d79a661370d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "3239ff9a7690a46a171100c5411dfbe4ecb1f3f1977641d499a4079f88b39cbc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "93685be211e3bf6991d8584de94aab0345fa1c40002eb4eec309558068eb2eb6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "039377ced2d401e7f91ea8ff8ccd37aeba3a88448d7486012dff805b6afb5ef2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "ae1c46e3ac487d3db3cbf76759452252541b291bf6b061163800fbe542948aad",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "3d06c9a93ca666542dafb89ce2c54b8bfa5bf59718abca5e828c1ae573abfda7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "5d367fcd700310ba87621800a5a79c624f409cdf5aed96db9c361f5f0a738c55",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "5628a680c81f8c5e75830e8ac614ce78d5475b2ee479793b35ec691729c8b0d6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "f83d71d0070b4392a98d67c4b4f8e11a7b4c2b1f7e414a941e70d374c1b8f68b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "bc0076349899f4d92f60b48e69ffac3f7023b94d96e057e06a6c29f1ebb25d0a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "8e1846f57e663f26c551392fb4258f2f6a2b65f4a7065a0f4acc75c6fda07542",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "1e19448a613f1ea5d4542ab1a4f3f06fc5d1857291f4bd52c389b12e071d79ac",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "f89361e96412c984084a0971659ace68dc5d26ffc6967dd983fc1d4010fc7f49",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "7a4cc2a03b906ecc05cb875f751dad9ff9bb05d5b8ef42ebd87b8efbaddcbfa2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "81aa5f76ba1a5e7f96a756274de33c30394699d5a678acdc1a1aa9b9ffa721b7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "9b0daa20ab41bd100480d174199daa06783c5aadb093446f0c5443039ba850e6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "fa2edd57c536092d28872278d9980d7c5215fb1b253a9a4f68ff607a2505e045",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "0ee77653f54f52b4e2b244a638d4f91bba7ba12f934e124bc31d7e0d16a7ab2d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "8942a66ec1edbbe2170e8932152700f4ba299d3d626b05b8f47a5173216cec49",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "4344172d24feac610411005075c1aaaea04bfcbbfb69d02837c50e59e5714d5e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "38cb11d8c00a4b1438250c6d1ef905673e81638c5ff644912f1a39947c6cf2f4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "cafe573ddc6d27d5ac9524467d74e92bf28e63ad70bd82ece61ecc380d5ebfd7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "e3504817465923870225b3fa694642e3b15e86598397416e264cdbd1cbc18b3b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "90c82a30736148ddc1117a3c4c7f64e66bd1c72c2541455cc52dbec05b8f941a",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/project.wardrobe.zip",
+      "sha256": "578f078bdc98a4f9bff41facddb8ed884b455a915774a05c884dfdbd6038a326",
+      "bytes": 51972615
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-burgundy-brocade-v1/export.character.zip",
+      "sha256": "13fdc71a4352f853401c72e41a988f3242dfe87a622c62ff0ac0d7a3077b1630",
+      "bytes": 38699318
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

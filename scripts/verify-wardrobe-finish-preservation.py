@@ -11,6 +11,8 @@ import json
 import zipfile
 from pathlib import Path
 
+from wardrobe_collection_baseline import verify_preserved_collection
+
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "artwork/wardrobe-finish/baseline-bindings.json"
 BASELINE_SHA = "ced6d00694c81d3d917fd6688c37a5f275c12b768f5c17e762d9afbf9eeac0e2"
@@ -22,6 +24,8 @@ CONTINUITY_ADDITIONS = ROOT / "artwork/core-look-continuity/accepted-additions.j
 CONTINUITY_ADDITIONS_SHA = "2b971aa7a08a4c62bc8f6e2a9462a13d9af7a85892b99e049d4f04c55617b53c"
 CAPSULE_ADDITIONS = ROOT / "artwork/kling-capsule-24/accepted-additions.json"
 CAPSULE_ADDITIONS_SHA = "860c8e221b7113574b5b9e2e5d406d938677f36946a9bf1495237e566e157b21"
+ATELIER_ADDITIONS = ROOT / "artwork/kling-atelier-24/accepted-additions.json"
+ATELIER_ADDITIONS_SHA = "fdf90fb217e34968cfd4a6f86303116647d406fee9e202c45f253bedf44f5520"
 BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
                 "frameWidth", "frameHeight")
 
@@ -140,11 +144,14 @@ def verify():
             "Reviewed continuity additions registry changed")
     require(digest(CAPSULE_ADDITIONS) == CAPSULE_ADDITIONS_SHA,
             "Reviewed capsule additions registry changed")
+    require(digest(ATELIER_ADDITIONS) == ATELIER_ADDITIONS_SHA,
+            "Reviewed atelier additions registry changed")
     followup = json.loads(FOLLOWUP_ADDITIONS.read_text())
     continuity = json.loads(CONTINUITY_ADDITIONS.read_text())
     capsule = json.loads(CAPSULE_ADDITIONS.read_text())
+    atelier = json.loads(ATELIER_ADDITIONS.read_text())
     additions = validate_additions_registries(
-        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity, capsule])
+        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity, capsule, atelier])
     for row in followup.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable followup permission changed: {row['path']}")
@@ -154,6 +161,12 @@ def verify():
     for row in capsule.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable capsule permission changed: {row['path']}")
+    for row in atelier.get("immutablePermissionFiles", []):
+        require(digest(ROOT / row["path"]) == row["sha256"],
+                f"Immutable atelier permission changed: {row['path']}")
+    previous_collection = verify_preserved_collection(
+        ROOT, atelier["preservedBaseline"], current_assets=current,
+    ) if atelier.get("preservedBaseline") else None
     verify_collection(current, baseline, additions)
     changes = []
     for old in baseline["garments"]:
@@ -186,6 +199,9 @@ def verify():
         "continuityImmutablePermissionFiles": len(continuity.get("immutablePermissionFiles", [])),
         "capsuleAdditionsRegistrySha256": CAPSULE_ADDITIONS_SHA,
         "capsuleImmutablePermissionFiles": len(capsule.get("immutablePermissionFiles", [])),
+        "atelierAdditionsRegistrySha256": ATELIER_ADDITIONS_SHA,
+        "atelierImmutablePermissionFiles": len(atelier.get("immutablePermissionFiles", [])),
+        "atelierPreservedPreviousCollection": previous_collection,
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
         "baselineGarments": len(baseline["garments"]),

@@ -1,10 +1,10 @@
 {
   "format": "gathria-outfit-preview-index",
   "version": 1,
-  "producedAt": "2026-10-24T03:00:51.493Z",
-  "commitAtCapture": "59505a0ee39075dffc434738913975beb2aa57c4",
-  "catalogSha256": "91d7c71b8029fbd1173fbdda3b5747cb31a9486c9144e41f47503e6ce53aede7",
-  "recipe": "Production UI Save current PNG at idle frame 0, right, original head. Browser Canvas draws the decoded download at width 176 with proportional height, smooth downsampling and unchanged transparency. No crop, recolor or repaint.",
+  "producedAt": "2026-12-02T12:41:25.888Z",
+  "commitAtCapture": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "catalogSha256": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+  "recipe": "Verified production clothes-only idle frame 0 PNG; Chrome Canvas smooth scale to width 176, unchanged transparency, no crop or repaint. Actual workbench downloads are independently compared in ui/report.json.",
   "previews": [
     {
       "character": "male",
@@ -2685,10 +2685,798 @@
       "nativeWidth": 704,
       "nativeHeight": 1056,
       "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-espresso-apron",
+      "name": "新衣橱 · 浓醇咖啡围裙",
+      "selection": {
+        "top": "atelier24-espresso-apron-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-espresso-apron-v1",
+          "sha256": "9cf39b3c9531a96aa143364b568864c4bf6e3428df10a218caf24e96dea9cbc4"
+        }
+      ],
+      "file": "male-atelier24-espresso-apron.png",
+      "thumbnailSha256": "499c1c8bddc26ad72ab386db5bb86776703f3a599fde79f083557e72c7ff59e8",
+      "thumbnailBytes": 39904,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-espresso-apron.png",
+      "nativeSha256": "f234e6bafa02514be97c255032563068da5963dc6983706b2ebdeb08b8aa1fcd",
+      "nativeBytes": 308711,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-cream-safari",
+      "name": "新衣橱 · 奶油旅行多袋",
+      "selection": {
+        "top": "atelier24-cream-safari-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "atelier24-cream-safari-v1",
+          "sha256": "e4a89bc054df3570663f58f7de8dbca41b51a6882c5f06e7282743fea72a7301"
+        }
+      ],
+      "file": "male-atelier24-cream-safari.png",
+      "thumbnailSha256": "f741010d2fed99adf40481f889f08749dd61d57da658091e018a471c3bd1ded1",
+      "thumbnailBytes": 40994,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-cream-safari.png",
+      "nativeSha256": "a50fbfeed2c330d25a4f959b69bb0d68712a29f12724f97aa59a737e35841748",
+      "nativeBytes": 324452,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-cobalt-varsity",
+      "name": "新衣橱 · 钴蓝学院拼片",
+      "selection": {
+        "top": "atelier24-cobalt-varsity-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-cobalt-varsity-v1",
+          "sha256": "984b51858a85b3c25e83efe6f0ba66cd30d5e0cb10deb92cc1e4220c17b741aa"
+        }
+      ],
+      "file": "male-atelier24-cobalt-varsity.png",
+      "thumbnailSha256": "57b27bc68c5b669ce533afd26e98b78ca89de785383ed52939a590274c7e2f7e",
+      "thumbnailBytes": 39732,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-cobalt-varsity.png",
+      "nativeSha256": "47c53822c0e4b6307f5c018ac56a5ac64a3bd985fb20923e72c3309a8eefdcc0",
+      "nativeBytes": 304889,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-sage-striped-knit",
+      "name": "新衣橱 · 鼠尾草绞花针织",
+      "selection": {
+        "top": "atelier24-sage-striped-knit-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "atelier24-sage-striped-knit-v1",
+          "sha256": "405cea3525ac1d18cb48c6d5a7dbd8172b11395b8cc892ff5f8489cf5b6a6290"
+        }
+      ],
+      "file": "male-atelier24-sage-striped-knit.png",
+      "thumbnailSha256": "ea61085a9859fb29db1cf5b75913940344f909ab9e1b255394c36e8411415192",
+      "thumbnailBytes": 42409,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-sage-striped-knit.png",
+      "nativeSha256": "e7101965d72b63b71460d0818f19654878f6ee111ec7208490dac9d51b2b9ef7",
+      "nativeBytes": 354889,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-sunset-patchwork",
+      "name": "新衣橱 · 落日手作拼布",
+      "selection": {
+        "top": "atelier24-sunset-patchwork-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-sunset-patchwork-v1",
+          "sha256": "bbf66982a1c30dd2d654fe5b94dc9eb58e1f00b3944bbb7482725a0f0b90b6bb"
+        }
+      ],
+      "file": "male-atelier24-sunset-patchwork.png",
+      "thumbnailSha256": "8e73be7976737d5a31d3f73a66ce5faf7001a7e6d3001065612bc7d20d4f0d83",
+      "thumbnailBytes": 40301,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-sunset-patchwork.png",
+      "nativeSha256": "f83a254b6f2a470d327bf778c3d6a57de34cadbf1ccab58c93c5eae0b950bcfa",
+      "nativeBytes": 326830,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-black-minimal-zip",
+      "name": "新衣橱 · 黑银极简都市",
+      "selection": {
+        "top": "atelier24-black-minimal-zip-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-black-minimal-zip-v1",
+          "sha256": "87ebd797cfab45a30c0939f69a23ff6bdc3bbdb70d080af6c57faf2fb48d1bd7"
+        }
+      ],
+      "file": "male-atelier24-black-minimal-zip.png",
+      "thumbnailSha256": "b93f0aaef9f67799367094f010d192e25bf9c2ba78fc1f6f59123d05945cbce6",
+      "thumbnailBytes": 39330,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-black-minimal-zip.png",
+      "nativeSha256": "d91d7586f6619968d77379e3c0fd2f3e406a32a3bc34a42d63382e7c7a6a9c87",
+      "nativeBytes": 306535,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-emerald-jacquard",
+      "name": "新衣橱 · 祖母绿织纹礼服",
+      "selection": {
+        "top": "atelier24-emerald-jacquard-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-emerald-jacquard-v1",
+          "sha256": "a98b10518b50fa03113900aa88e75e5f803852a0c51b551da48255ed34e958b5"
+        }
+      ],
+      "file": "male-atelier24-emerald-jacquard.png",
+      "thumbnailSha256": "7686b94e9ee0f399176c6487b659a5ba423037f56a283f825dfb9d3920e82009",
+      "thumbnailBytes": 39660,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-emerald-jacquard.png",
+      "nativeSha256": "815266f7bbb5aa2427c5eeef822b244402b0ae42613183b7c6a4f3bd71105314",
+      "nativeBytes": 309897,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-ivory-rose-boutonniere",
+      "name": "新衣橱 · 象牙玫瑰胸花礼服",
+      "selection": {
+        "top": "atelier24-ivory-rose-boutonniere-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-ivory-rose-boutonniere-v1",
+          "sha256": "966ed374f325f76e0d3ab0aa43cf88e20d28a54d2e5fd20bdcebc628de722ba3"
+        }
+      ],
+      "file": "male-atelier24-ivory-rose-boutonniere.png",
+      "thumbnailSha256": "145e470c10cfd666db9cef9cd72d030e26e3e1dc08594e8b566b7bc12495dc3e",
+      "thumbnailBytes": 38705,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-ivory-rose-boutonniere.png",
+      "nativeSha256": "1be5198daf912133a7985788dc6cdeb3423c8641c23c34201e0b8bf5316869c6",
+      "nativeBytes": 293466,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-burgundy-brocade",
+      "name": "新衣橱 · 酒红金叶锦缎",
+      "selection": {
+        "top": "atelier24-burgundy-brocade-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-burgundy-brocade-v1",
+          "sha256": "52340979a944c3b5a1dfe942f77ba3638be52984dad3cc3ade105504567820dc"
+        }
+      ],
+      "file": "male-atelier24-burgundy-brocade.png",
+      "thumbnailSha256": "d61c050b5a00022d1fe7050e3a0455922e06be0c32b81b1298c2f247290d5a80",
+      "thumbnailBytes": 39002,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-burgundy-brocade.png",
+      "nativeSha256": "c6b12c7e48a4f35b64a9daaee2d70bd2066fb48d4a7d5e979985a5d9e5601806",
+      "nativeBytes": 300473,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-midnight-mandarin",
+      "name": "新衣橱 · 午夜青玉盘扣衫",
+      "selection": {
+        "top": "atelier24-midnight-mandarin-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-midnight-mandarin-v1",
+          "sha256": "89df467545c131ab5d591ecac2f37c17f93e3331b32fe3ec9ea19d5d8315c79e"
+        }
+      ],
+      "file": "male-atelier24-midnight-mandarin.png",
+      "thumbnailSha256": "03d80cee1762247c6d1812a43bf9b50f1afa6964777abc7fab38c5111980d0c8",
+      "thumbnailBytes": 38437,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-midnight-mandarin.png",
+      "nativeSha256": "5c6de867b2c858f79ee9b8ae7e8815b103500cc68368e4dd9485f7899c8e6d11",
+      "nativeBytes": 292475,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-champagne-double-breast",
+      "name": "新衣橱 · 香槟双排扣礼服",
+      "selection": {
+        "top": "atelier24-champagne-double-breast-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-champagne-double-breast-v1",
+          "sha256": "9347aea84120f3ee101f8d21d54a94a6d9cf3ef77bc3d9389ff42f6a4ded1a86"
+        }
+      ],
+      "file": "male-atelier24-champagne-double-breast.png",
+      "thumbnailSha256": "bfaa2f6a5c1d8220e345286183bbe5c4b7b3316dc92ec8675b7d3deb26c914b0",
+      "thumbnailBytes": 38795,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-champagne-double-breast.png",
+      "nativeSha256": "0fae9a8a2f7a396f8f97a1e26d7441ecf0d88339ebf2fdfbe8cdef937ef745ba",
+      "nativeBytes": 291175,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-silver-stage",
+      "name": "新衣橱 · 银灰几何舞台衫",
+      "selection": {
+        "top": "atelier24-silver-stage-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-silver-stage-v1",
+          "sha256": "6559383777502829dd4cbff0f5ae1656b9ac8611b09117b937ebde8ae84f04d5"
+        }
+      ],
+      "file": "male-atelier24-silver-stage.png",
+      "thumbnailSha256": "7cce24cd4d99db2416f9940be4faf6982715a5190804742f4b994c8cd44ff048",
+      "thumbnailBytes": 39760,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-silver-stage.png",
+      "nativeSha256": "492fb27d55e3caa35f712faa8afdb3d2fffb697ba807fc8092c105febb27762d",
+      "nativeBytes": 299908,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-denim-daisy",
+      "name": "新衣橱 · 牛仔雏菊",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-denim-daisy-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-denim-daisy-v1",
+          "sha256": "3c6196ca4e1197a6f2b811dec42aa3062bc9f2ae39a950139267862ded09e9d2"
+        }
+      ],
+      "file": "female-atelier24-denim-daisy.png",
+      "thumbnailSha256": "4fce7e4ae18a3a3025fc524742f6a9cec988e1e32235c1382b92c7d22178ad0e",
+      "thumbnailBytes": 46835,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-denim-daisy.png",
+      "nativeSha256": "8aa99b7dbf19a880375c5a36f33a0b2b993e5a8c32ecaad84e4b26057ebc063e",
+      "nativeBytes": 429359,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-cocoa-bookshop",
+      "name": "新衣橱 · 可可书店",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-cocoa-bookshop-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-cocoa-bookshop-v1",
+          "sha256": "2e0881f8ac5a0a12cc137097e47aa6a27a91e1ee0ce6fa56dda1c729fffa807c"
+        }
+      ],
+      "file": "female-atelier24-cocoa-bookshop.png",
+      "thumbnailSha256": "bed5bd75754dc8accd4285063c840cb70d7e4cd8cb1ab88c6fdf9ce34a645a0b",
+      "thumbnailBytes": 45615,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-cocoa-bookshop.png",
+      "nativeSha256": "a6fc96475467ad2bcf4fcf3afca543b7b80b7ff35c80e2ee48609b69cc5de85c",
+      "nativeBytes": 387994,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-peach-scandi",
+      "name": "新衣橱 · 蜜桃花语",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-peach-scandi-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-peach-scandi-v1",
+          "sha256": "f258f19b45ddce709ba8f990f1e02bfdd2f8fa08567478a7882cf67913c89977"
+        }
+      ],
+      "file": "female-atelier24-peach-scandi.png",
+      "thumbnailSha256": "349f9bc558cb7471692544bf450999d4593702d650d44fa583dc5d371fce6399",
+      "thumbnailBytes": 45108,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-peach-scandi.png",
+      "nativeSha256": "db55e6bd858aef25410ac75e65d95f864129f486733a18421a26cf4dbfaa40e4",
+      "nativeBytes": 375502,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-sage-utility",
+      "name": "新衣橱 · 鼠尾草工装",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-sage-utility-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-sage-utility-v1",
+          "sha256": "d9aec0b95c490c53564898d0d2a96db399f6043cf5fd69ab3b1f1ed2316947ce"
+        }
+      ],
+      "file": "female-atelier24-sage-utility.png",
+      "thumbnailSha256": "b019e4d3094dfbd6e0fcc11f6df6aeef119fcd5b172301000b5f7f66cc06bd84",
+      "thumbnailBytes": 45645,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-sage-utility.png",
+      "nativeSha256": "7f6f8ee7c02a97bf5fa72f27ce1a6159d34268032f832d4015fee8a5fb142115",
+      "nativeBytes": 389697,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-azure-seaside",
+      "name": "新衣橱 · 海蓝假日",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-azure-seaside-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-azure-seaside-v1",
+          "sha256": "69b975692a5c47ea4b7cc2958b8736e5357b1b6633e77338b6012b469c61b2a4"
+        }
+      ],
+      "file": "female-atelier24-azure-seaside.png",
+      "thumbnailSha256": "20834df1250ecbc246c62abcaa772ce058a471d544692b22bd5da1beb62c6438",
+      "thumbnailBytes": 44674,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-azure-seaside.png",
+      "nativeSha256": "4b9d1772fc3fb7a3b8c73d904a6fc8f8925efd7c34ee02ae0fbf203770276fa1",
+      "nativeBytes": 372233,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-strawberry-milk",
+      "name": "新衣橱 · 草莓牛奶",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-strawberry-milk-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-strawberry-milk-v1",
+          "sha256": "dd669eb93d21d50eab1ff9677f73e6128daeda27cd3afbbc1609c99ec8beb10a"
+        }
+      ],
+      "file": "female-atelier24-strawberry-milk.png",
+      "thumbnailSha256": "50279c4faf321947080ebcf06015a00495e8cb05eaf049748ff977e3b6267aa7",
+      "thumbnailBytes": 46220,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-strawberry-milk.png",
+      "nativeSha256": "6b2f28a3903fc7d308b2aa183650c85b0756b7b020c1df4079883e83e0067bcd",
+      "nativeBytes": 401877,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-emerald-velvet",
+      "name": "新衣橱 · 翡翠丝绒",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-emerald-velvet-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-emerald-velvet-v1",
+          "sha256": "2faeb815f274f0d868511996f213a0e336f114fad699735ba6b73c11012f2438"
+        }
+      ],
+      "file": "female-atelier24-emerald-velvet.png",
+      "thumbnailSha256": "5d40da184c64c3e8f3b1fec1c3bf7d1854ded83acbc3b2a9b303dcf4429ba3a0",
+      "thumbnailBytes": 45783,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-emerald-velvet.png",
+      "nativeSha256": "7f2876a7379ef62690388b4410a669b1165735cbb960db451f9f29ba57858906",
+      "nativeBytes": 416593,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-ivory-lace",
+      "name": "新衣橱 · 象牙花礼",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-ivory-lace-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-ivory-lace-v1",
+          "sha256": "de5efda01d11484510eb6286a38f05b56c1814252d6c791d0fd3bce60ecfecba"
+        }
+      ],
+      "file": "female-atelier24-ivory-lace.png",
+      "thumbnailSha256": "8f4832f6fbc83bbcb876c8bbdeaac7aef94c55ab821420117a223c2affd4be20",
+      "thumbnailBytes": 45738,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-ivory-lace.png",
+      "nativeSha256": "6b65f5026336edc983644621312d0087b02bff471c1ac71bd06ccf3172ec049b",
+      "nativeBytes": 407665,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-sapphire-art-deco",
+      "name": "新衣橱 · 宝蓝几何",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-sapphire-art-deco-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-sapphire-art-deco-v1",
+          "sha256": "fbb693106f970dd81a12b885d2ede56d7de306fe51f167bfcb9b1a972b419ff0"
+        }
+      ],
+      "file": "female-atelier24-sapphire-art-deco.png",
+      "thumbnailSha256": "817573ed1c2ad081d1431f4356f618c7e1efb6fec0500d3b759feaab01f6f419",
+      "thumbnailBytes": 47764,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-sapphire-art-deco.png",
+      "nativeSha256": "2230e67ab1d43cdad4b34240efa2201ac9be9ba0bc84e55687268b2e5978c565",
+      "nativeBytes": 432382,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-plum-orchid",
+      "name": "新衣橱 · 梅紫兰语",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-plum-orchid-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-plum-orchid-v1",
+          "sha256": "12526a5655c06eb3c5e34860ced64a7606c033fffd50daec221dc9e81dfd186d"
+        }
+      ],
+      "file": "female-atelier24-plum-orchid.png",
+      "thumbnailSha256": "250cba647352075c57286fe7f5c4ed8303a4bbca5f83a39574ad0caeb1afe637",
+      "thumbnailBytes": 46241,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-plum-orchid.png",
+      "nativeSha256": "a58a104919e9b63f24c8a9a1faaba91ed9aec6f469d4431dd85a376ac938443c",
+      "nativeBytes": 406953,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-black-gold-baroque",
+      "name": "新衣橱 · 黑金华章",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-black-gold-baroque-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-black-gold-baroque-v1",
+          "sha256": "2f51f7368f35cec9713242bf65901003a6e36c68cb6f3b83eeb332d1d3d2de06"
+        }
+      ],
+      "file": "female-atelier24-black-gold-baroque.png",
+      "thumbnailSha256": "b7cd040998ec4548c69256c3df3f71248c7d31f1a62056b94571c9c163de6c72",
+      "thumbnailBytes": 46689,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-black-gold-baroque.png",
+      "nativeSha256": "0395b07862244c894dced192b88ca2d583ed1a41d8400e6ef55e0eeaec6a2a80",
+      "nativeBytes": 409559,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-blush-ballet",
+      "name": "新衣橱 · 芭蕾柔粉",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-blush-ballet-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-blush-ballet-v1",
+          "sha256": "ad8e0527d67ec6a8f70a31c114dcbffa8b81f0c6ba0604997ab491c15ffa728d"
+        }
+      ],
+      "file": "female-atelier24-blush-ballet.png",
+      "thumbnailSha256": "d4ace0198fffc046a6a12dba61903b0808198509fd243a131c850b0846b65446",
+      "thumbnailBytes": 45119,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-blush-ballet.png",
+      "nativeSha256": "0f83ebef03be069d8ea5bf1fe2137a69facb4bc15aa1716031b82916154ff365",
+      "nativeBytes": 388038,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
     }
   ],
   "errors": [],
-  "finishedAt": "2026-10-24T03:03:20.152Z",
+  "finishedAt": "2026-12-02T12:41:25.888Z",
   "coverageRevalidation": {
     "report": "docs/wardrobe-coverage/thumbnail-revalidation.json",
     "method": "Current WardrobeCompositor compared with retained actual-UI native PNGs; no new capture.",
