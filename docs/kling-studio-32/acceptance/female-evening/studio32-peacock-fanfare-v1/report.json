@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-studio-complete-look-acceptance",
+  "version": 2,
+  "passed": true,
+  "group": "female-evening",
+  "id": "studio32-peacock-fanfare-v1",
+  "name": "Teal peacock fan dress",
+  "cnName": "孔雀翎羽礼裙",
+  "character": "female",
+  "preset": {
+    "id": "studio32-peacock-fanfare",
+    "name": "风格系列 · 孔雀翎羽礼裙",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "studio32-peacock-fanfare-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-ribbon-pony.zip",
+    "sha256": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "bankId": "kling-female-ribbon-pony-expressions-refined-v2",
+    "selection": {
+      "hairId": "ribbon-pony",
+      "hairColor": "copper",
+      "faceId": "joyful-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "producer": "scripts/verify-kling-studio-32.mjs",
+  "inputSignature": "6ef20dbfbf0c17956d12c6772f4a9e6142342ff98f366ccfa826742c7436f9c2",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify-v2.mjs": "3ecc38ddfbc520fdc2e50a8c7f1969428e81c4162fdb46dbaa8ede13d4336f10",
+    "scripts/verify-kling-studio-32.mjs": "0c0eb6da0cf49127fead7160476a824f79a57e5ead4f3ddf78bd7da6375914bc",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-ribbon-pony.zip": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "artwork/kling-studio-32/female-evening/board-2.png": "fd9240b9a257ab4bf85aa94d7f794207c03eacff03284ebe38c6eb001ca2e107",
+    "docs/kling-studio-32/assets/female-evening/studio32-peacock-fanfare-v1.zip": "650318ced428003759e1793517dc8d258801483ad9438ffaeabb80f527d243d4"
+  },
+  "catalogSha256AtCapture": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-studio-32/thumbnails/native/female-studio32-peacock-fanfare.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "studio32-peacock-fanfare",
+      "sha256": "6a2219e9d956c0a2e26f381bb80dacff40d9a3577758fc1cc7dbbec7c7087756",
+      "bytes": 433213,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-peacock-fanfare-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "acd1616d0d89c1aebea6bcd57f69ff3e4148afb7556e43aad6ae5c0612c60a4d"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-peacock-fanfare-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "b1fe84c940f98b7d405a50070d1e8bbf124153883cbde770437cf6805f198d01"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-peacock-fanfare-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "574a9554e9ec6d8e38a489c03229bdcb7e3a1110509275aea828b011ceca45b2"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-peacock-fanfare-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "5cb081e863ad3c50757339464d749d4dd2891a567f65276d1b243a4ed57d8a8f"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-peacock-fanfare-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "5f81bcc9f6fb6e25929e4c7ce445bfb5ec41399cb362b123bc08774504a3cfb2"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-studio-32/thumbnails/native/female-studio32-peacock-fanfare.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "studio32-peacock-fanfare",
+    "sha256": "6a2219e9d956c0a2e26f381bb80dacff40d9a3577758fc1cc7dbbec7c7087756",
+    "bytes": 433213,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 728010,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/0.png",
+      "sha256": "351e3f67932e35cd94691997a23abf76462564593ac1c2329b4a5a259e4a4116",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/6.png",
+      "sha256": "22fa9ebb172e5731a5f45c3000c820d331d5af297cc49179ae22f122ab8613d5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/12.png",
+      "sha256": "e38cd220c457b273543499c6929e4298bbee7f47a3aaee9e2039f211031cf0d7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/18.png",
+      "sha256": "1bf8d065192a5e7a867d45b95da1385c3579a782c3cd1c03278b485ae2c054aa",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/24.png",
+      "sha256": "e6a792c48ee685ece7d948f590c72984882b750415418c4847e63384a0cbc4f3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/25.png",
+      "sha256": "06bc7d60533a440d180cb416b3e3d9db882d8afed55a16e8fc98c8ff02a36489",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/26.png",
+      "sha256": "ab77721b42779d063e0f3fb095d27305db0b447e9002c7fb3cd90063f2fe3e83",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/27.png",
+      "sha256": "a17231977aefa8210cdf169fd8cb921bae9c3a6ee7911fbb2f675a52c2193aec",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/28.png",
+      "sha256": "dccd96bc1303939d6f1aadd37e7b9ec9794a183c1101d7ed808f2c6dd4535e57",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/30.png",
+      "sha256": "372e27a14ad1a52b6d12c183670505b03dd29bd14e17323a4d4fbfa9c0331ba3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/31.png",
+      "sha256": "e329cacc805281ddfb2f8f95c5a38c6f1f82f1130e97155f414436135b9a8b31",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/32.png",
+      "sha256": "f3cb39f2833be23ecb13483166731e5ae778523ca8d43efe18ef89753fbdd81e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/33.png",
+      "sha256": "0cfc6984cb4cc3a57468b6ab9d79240698c9f53c5a00125530e9a9876e1b6906",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/34.png",
+      "sha256": "2488ce1fc6d8d96ab8c14e20fac733caceffd9d85a36c5724dca33ff08794fb5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/35.png",
+      "sha256": "dfe76dbf667dab2e6fd2815ab9a0978e13aa3892e9ddca433453f7e831df43a7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/36.png",
+      "sha256": "566441e8272f5e17ae650cbed4521fab8c9dbb72c422b6a31c247492d34c1611",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/37.png",
+      "sha256": "f99debe9d26e8450625d12e93416bf9c607645b26721e9ea210fb8cc9d90ef41",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/38.png",
+      "sha256": "9aa4a0c6832d0055163d2b2fdf2cad97ac04025f73c0b6d9ad26b0843f42edba",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/39.png",
+      "sha256": "c0fc0cf9a8e4ddc05c909dcc994f191f342ed98188ab0dae431f64c6b14eb319",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/40.png",
+      "sha256": "a2b91edd9233e55077ad9a2ad9dec6882ec45dde88f2573440c95d17da649996",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/41.png",
+      "sha256": "4a73f3539571e06fee7ce16d90fdbe6030f6b08f2714201b9918013117394b97",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/43.png",
+      "sha256": "697d3a7d6fb70d2a3a8ae080dedd9efd79a0d00bab8a6d6cb4b34366f0e094ce",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/44.png",
+      "sha256": "1d1ec90a3d4acf0ea42fa63d0e6374d34af2fe270527e00067fa38f04224f339",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/45.png",
+      "sha256": "b6f609b566bad9eb4e2741231432592c5ab5a42c18a6444a3c2cabb63c60e1e7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/46.png",
+      "sha256": "473e7ef1325f3011ebaf233c59f9abcbe783159aba80b814637e2d816f97a8ba",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/47.png",
+      "sha256": "0077fcc972af883a885123923fb057c07e92406a4fa46aa4fc1ef75619234f9c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/48.png",
+      "sha256": "56791be3d122e7754f5cc460e0c565568c047c19dd349f48f29804aca9051554",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/49.png",
+      "sha256": "ed3eba675eb0b4e95066afff0043b5564e651c64da0b3d7da9bf905151de0173",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/50.png",
+      "sha256": "4fad269283e0cc142a77cab41f1113e8c9a0dde5a076659281c517b58817e08b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/51.png",
+      "sha256": "836d42faaa0a3a7e9bd431f9c679bece8910184056756b7d110201dfb0a9f660",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/52.png",
+      "sha256": "848a336632607c8c5e8f3b9dde17557bab6b6d0592dab13c65be2c8bea9823fb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/53.png",
+      "sha256": "b78aec1301ed0e9f4680790edad3a3d4e01e86d8ebe169a27f5cc2de28dad5f5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/54.png",
+      "sha256": "78d7ebf41ebbdd91d68b857e28fd37564774348a5c917644a5d0ee1a88da492f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/55.png",
+      "sha256": "37d0e8c08767e48d2bac7e86f575b4b8a1634d4535f0fcf901078fedae8e8b45",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/56.png",
+      "sha256": "018a9f786ccf24c0e3eda96844bc69e1b23a5f39408393a2c2f1a5c1195077c7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/57.png",
+      "sha256": "eb3ffdfc6c29a4eb451bcf94d5a5634303e739ce668220d99b95ea83dc5b3279",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/58.png",
+      "sha256": "865b7be0502448e628c61b1149add23bc14a429bea36075cca317824d876682a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/59.png",
+      "sha256": "13fe9a1650b6bf0032c91800eec37c2d7f14d6ba5668d7448746661f02f96510",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/60.png",
+      "sha256": "efa92c76f195e19a1773bfc9ecaf20b823aea26c7605d4a6b0bbcf514a76fe59",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/61.png",
+      "sha256": "4dc4ccbba601f1afdfe85e412de990306164a56747da1d79d8ed52566686c348",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/62.png",
+      "sha256": "35657c9d1c3bdb383895ba341555de05d386106f48823fed4b8a218345738873",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/63.png",
+      "sha256": "d8d1880c0086e098df88c99d73c6ae8dd02c9532087f9200b6ed11f7ed4ad26c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/64.png",
+      "sha256": "6184eb598ad1aefe5bae88f0965f3c9190443866468e7ef05a30a84f4fd13a3a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/65.png",
+      "sha256": "83e78233be3ac9933e2a76ef4d335b56368761697f5b96c6a6414491b80e5d15",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/66.png",
+      "sha256": "4919753b036bb6c4b9f46af0011bfb648a2192b814816c67cfe2a7dea629331c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/67.png",
+      "sha256": "3c9bf9a26fadd38ef463a3a0608582222e3ebf4260be53e9daf8408b47431c6e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/70.png",
+      "sha256": "7c4024cba370c5ba0c7107ec3d2780b7b4d6f4a3834b826b0dda770b13a7d969",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/71.png",
+      "sha256": "e3be17f96e42f409836354a43bc89fd8fabcf5053b6924259fbf6a2bda48f112",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/72.png",
+      "sha256": "3e27221f4f0f5b100822fae821e6d60931829968264fa781a4bdf893dae5794d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/73.png",
+      "sha256": "e56ecfccf4f8646609f72e2320d45d199b0cfa75cd641baa4166e1b366fee4d3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/74.png",
+      "sha256": "dc341f101b942b6f900c7715ac19216525bab27d978040dd1e89647ae3edca02",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/75.png",
+      "sha256": "5f73695987ee86a9f6ad67c0070d2b961571f18523f928a236e4d2f36eaa7739",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/78.png",
+      "sha256": "039b03adcf16f3f63c65941202962ea80f1e13a1858d5627a89536948884734c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/79.png",
+      "sha256": "2bda128d7eb11c55b6ba42ecbd70bf1924308fbfce62a6b6094d20995eb403e6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/80.png",
+      "sha256": "d4d6ab25c6668cf6ef72f340a3c3054b84410eee4123282c2534e903b901ac21",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/81.png",
+      "sha256": "0d36e920fa2d24f106767c23afefda0474d61df57da0774e51a6e907164273da",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/82.png",
+      "sha256": "6bd96d89417136ad1d92ae68ccaf1cfc241ed910d5c08e75bee7214ce89a8c66",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/83.png",
+      "sha256": "65e7b2faa9306af4ee763def72e2fe475869434358331e183384520b3c091f8d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/84.png",
+      "sha256": "8751183ebad98f39d28b4527d4b7ee0b5759f1a20efce90f296163e13072ea02",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/85.png",
+      "sha256": "193c3e3cdb238b94f232799f84b6d66343c102ffcd4b5bc77ef1d2401c7f9475",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/86.png",
+      "sha256": "7be3f0ef17ff17768bd5e9480d519348de4cece3f70b765e0ab79e635e576d45",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/87.png",
+      "sha256": "c800649fada1c5a540a17894d9bad74ddd95825ee043a9e805816bd7ecec0090",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/88.png",
+      "sha256": "bceeafa206c7d20150453ae2f48e8be9f81667ff91f8d547a2ca9edc414b48e2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/89.png",
+      "sha256": "fe481cf491cd2e877db4a4817175a607f7c89f24724eb0b8034de40c0b41fa67",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/90.png",
+      "sha256": "4cbb900421152b43eac1a95e03a5b03f5520ee9875bb264aeb8872ceaac768e4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/91.png",
+      "sha256": "d932e9f9c50e3c163c8a8a133e2f3797c78d33ee578236aee6e9eef8a3aae1b7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/92.png",
+      "sha256": "dca47f0649a0ba0f72d2a00565d3198dfd782f99290e2256827b3c9fad499d67",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/93.png",
+      "sha256": "520bcd7b6e1f0e51f7c7865ce4f9888837a4b8da9a9d19ac76cdf10ca677ad10",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/94.png",
+      "sha256": "bfb9b1557e68f64962e294686cd86e83b23cfb9e408a574a21bd208b6742a0a4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/95.png",
+      "sha256": "f5468dfae756ef7d1cccd4beadff3c53c6d9e68ff5e550f8513da4f1c2c7d69a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/96.png",
+      "sha256": "0140a27271d7f8c94918eae3bcd8af47ea3f2e222cda285e749c32b6f44eef82",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/97.png",
+      "sha256": "32a6e1531a6899a95b9e3105e6657bce1a98ac598ed4cd8af067b55caa28a5fe",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/98.png",
+      "sha256": "3f6cabbf6215b6237a6792a08de080d474a9e24e2a39d6db46f57754efb6a58c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/99.png",
+      "sha256": "8820b16f006d8bf953f19c558ea34675426ee6221a63454e8394001efdfd7ec9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/100.png",
+      "sha256": "585af5b186a87db9309a3055d13f79f613f555662091e957e0915af67602d646",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/101.png",
+      "sha256": "4b161322da2243c40f800dbea5cbcc5dda89ac70631ca7aa1b396e6ebf295b35",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/102.png",
+      "sha256": "961787e28d0159c9405ed171f07fc70d2b39861997256d8502fae537ca805e52",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/103.png",
+      "sha256": "11513acc5c80c0570ed70d8102d78ff80328a6f8c5fbf70a907c00d4ad3420b2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/104.png",
+      "sha256": "0e96b9c045161fdfd34200fd5cb63b26374f594cd93f5b72d879015dcf1e49bc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/105.png",
+      "sha256": "3fda82ada6ad3e0afaffdb072dbbc7ffdf221ee2b56a01a6d00c13ce332bf06d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/106.png",
+      "sha256": "ad87642dfce036f2dabe54004cc22f741c4e3d4cbd17e2abdef81bcd4214cf4c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/107.png",
+      "sha256": "4da9948be5c7da0aa86e5618bd06e69f90abd60c892b5173c0c09dd1fd8c222b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/108.png",
+      "sha256": "c7d4cdf3893bdf82adbfaeb642f36b1785c4ed015cc62c83f8e81d9868c2e2c1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/109.png",
+      "sha256": "461eb36e13e3275e4e52b8ec8a5f2a3fda10eb52c8b95368dff0f38f67222ecf",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/110.png",
+      "sha256": "8e7ff554b4012e37fe9c9ff4552f0b97399edc2366aad1580425c27fa84d8e11",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/111.png",
+      "sha256": "a047dab5d03656b7dcf96027147791564e4056d33f194f681f110f94763135dc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/112.png",
+      "sha256": "58e14ed533f1ee2da66ce931bb676fe8a9f9de22920593dc411adb4e36870e96",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/113.png",
+      "sha256": "3aa21cc238a0883b6038422d36be81557cda6e958c61525884caa90843749102",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/114.png",
+      "sha256": "ae57a2ee31ad90b32933318e2364420f26661c1dbadaff7843d44cb7cd3e4ca9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/115.png",
+      "sha256": "3a796c06708c2a8d50c9f62f87b3daf5202bc145b4a28481afb0fe7c81281721",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/116.png",
+      "sha256": "6ab9f6839ea56e161f02c093b2d32d1ffeb9a6f2f8c73cf5b0806e5f36df5421",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/117.png",
+      "sha256": "228d3398bdccf8bc4a8091c4d2f991b51edca9411394db5a80719c28abcb136d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/118.png",
+      "sha256": "f998aa5a8bf5b9042eadca35b672b8aefcb6c4bb3451ec66ae41866d0e9f8daa",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/119.png",
+      "sha256": "517d2f1299e9f2d05f21ac331b50c01dff5968441e25d23521316c4994e00ed3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/120.png",
+      "sha256": "2c637eaaf788e4099c8920bdb3b4a2f321430125ec0c48cb3ecafe46e7483e66",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/compact/121.png",
+      "sha256": "95c36cd239644d69c18833337b821bc7bcdd592c1060304b09c1047395198cd8",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "6090c47ffea57c0c147610bda3b01e77838457870f0c6eb2fec58fe9050b8dba",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "df7ed07b985919233045dc6544546c8c3d2edb77d87e9354eebf741c4d84bcb8",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "c03121c1accd58fa4a8ce475ad0fcf701bb39dc65fa77d5e463013336ce3261c",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "a35ea0ce59ede0e7f0a82a87c3940abe15547ab8e55a9b29d6c125957613771f",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "1b806bd6240de80c7060722991fd641a41282583987c7a0caa13aca7d6ff317d",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "5dc57a99a1609c3f5617c0744022ac9cc2d48192fe23713af61615b037b6fb75",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "85b8b96b902ec676fe2a05469106975b55621b8311026926792b39e7ba07c95d",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "405ac308941a7532b36045201744bbc1f9c21c23050ce810e74ae8810a43371a",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "bff7275411addac11122a9e235cbfdca2e98cfc2cdf223c5af1a08d3920389d3",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "d23efd9b260d8bac0c90a381237b4583c75dc8395467bf7b1e7c3cdc2246d1cc",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "9c6c8398ca33916382f9ecc2e893472e2216f702eb674b5f911dfff84d7d4901",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "ac0d448ab4c1509b01e4d525dd8ab84ef871110268daa9238e5ed6c75548d2f3",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "3fc5ee0b112b81b23359a3494a9dbb2dc9209d3d20bcb27ff455d3721b63181b",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "843418c5619ef88b840940b55bb45c4ccc12215e9d25dcb8300bce50199ea82d",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "7f28ae4cbc303ac2e079c1ea57efb55e2070f11f50e8af1dfeab39093a0c30d2",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "141188c2ebc7d525e19d69c0e446ed27d649854e93726a16dcf7dd653dd54b87",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "818d8556524c08568d5006c55af7ca7d1c7035e937be80b7d2e7e04f8f635678",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "64c4e9fb149ce71a8e9d13ade824ed5f9853aa143b5c845d5167bef322051bcf",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "51956fcb3127c6896579afeda16fa2828cee001ba459caa9b449af38ca86b462",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "3265d88097a171ba1ba3ab625ef253325d585d986e719845af195a2682aa901c",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "918f9e5ac35d26bf9da8cbc628649372564fdd63333d20fbd2554f2e904ec259",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "6788944ba702cbed565a7c8116c695e2e31e1af65d4a86555e4273dbb4a46e95",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "2166ed11c085bbbe0d22a476e1886b14fd7c12d3eef5b103b37199d33690d5a0",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "55a58e4a08f99c2895d9afffb264027fdb42a8c171b106842f8666835fd57f46",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "c871accff9cb4cb7922a3443ac61ee4d7c31834fc09357c3e38e29c36becc5d8",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "d810f72c6cb75cab7ac82b867dc4589cb863d11583d28a15cf1f31eb121efed3",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "e5984d5b56a6863ad9c277723df396448cc61832a8d80597cf375c287aaf3d14",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "ecd5d98ad6976bf5023ff9cf014a0fce3f96daa9493f827fa21303b752d79437",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "b5d3137977b4749b728d67540780c3b0eae0b2647c451814d1366747c36e1d4f",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "7d95366c8a855d5623f02a1405092b74755a1ffbaaf71e6e73ac6beb0fab8a1e",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "ec2b6a4a2d68f0beaac23a1c571efd2e703fdf459314b2c7fbed58713a131abc",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "c4119f24f5d2aafce58902aea1b7f41b332e9e741783b42920d309f9240a71a8",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "cce4f4ea4e9dde8f0a206fa965ed8c670dae68a9d4d6551924ea6c9bdaef742c",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "4731e7df4ee51d33f432be0998c82741a2fcc9d688586cbae4547f5630980582",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "a74878d72e25652ae66282c0adab9a9c999f9c7085ef7bed3eebfd013618fde9",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "e0bf0ae29e6349c43922b364020f2206026e37bd56c65e81a2612acd22622966",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "673949354e5113a841cb5390f9dd02261b7a78beba9de65a5b2a2a7e2ee1776d",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "d6c64e5dadc8334bcc4bac4c92928d0a75e5857161c04ba4d0f3e91e93b89952",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "481e0bf0a010f76cee7faa3fba55baa8ff7d7e4c17a8452305804ba9eb43f9a2",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "0b6d9cf848c299a02df191ca4815b29f0ad86189c2376e50ce0d75378615a6f3",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "fcb0e5210a5c177c2aa0dd808c132411b164aaa1fa3898f30c43f9a81372afe3",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "4639cefd6a43a2e1b608d6c0d3acea69a61d78174c2406e32e034ef18798b738",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "fc77521dd81bc05e542107e00f6efa1cccc13779d6197964fcba6a1d16255488",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "a167e8ab3a7a11187a664e67f6b50cc8f2e1cd37c6659575629be46fadff3875",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "6c79d105df9a61354ff365cf9ac19907846b03f1ce2798f1a6589541a1904828",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "fe743b05fa4f0353d998718dcaf5a37ed12668232b07de081cf2c426b8de2f43",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "e9877bfa1e2c5c54a1db29b37dfd6743174c2b1391bdb810731a12440a799c26",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "7797e425c9384a556304360184fc37be0b340e9aec75f1fcf212ef9fc3a14431",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "14d8e35d92b0328aad5fd8ead33ce942e8f8cdc799105c6e6843a49598a41847",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "4cd0d16824b5b34edbaa0577f57d0748486bee54adbd9cb7982f8d669ba329c3",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "14188fd74b93e1d52d6b906879047381e246a31873cd339deb16a68efe0ae8c6",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "ee10221373e6dd617189df21c18f85abec5ea515012725827370172d7de95731",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "d111cd51ed1269119541feb3f254d4dfaa95044fe0dacc468a56904c7bf594cd",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "e9ab979289912d60e49164eea6b3e00205e5ef3d8c91eea379c089037bec7a69",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "21b032d95098953f899dad0228c6f27b78298fe4586613b65639b600da534a80",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "e256e9a14db48e2d5d500bab06bcbd86be3ffeab432c4de3beaf68cd0fffe4da",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "dcbb6194a23d9ec2869d6d87c08403d8b1f9e620dd45fc6c9d63c7ac0fc8acb8",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "011522d27bf84ed0feead72d3fcd6949eb313097837f18ae774608afe3ab3867",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "a53a533b9c4eefb82370441bd7a184b684ee44d4e3b4356dee948d6f2e022aa7",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "db3e0e88445003c9ee632cc3fd7c9e040e34afdadee9eed6fe1ec23785277754",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "dbc427cbb72e46b9972113d7397dd8e44dddc7ba1187501c60b855ee621fa252",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "150ea5348996906c8bd02a612f6a910fb7c5360d5b601d64c6f0685d57f47cd0",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "356c9300f79557743656ec1157f9ef76e3c6f5e7dadc5e8721e55bd13c63656d",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "7d4f3f161a08f258c792861d5a367659a3dfadc746fb07fb898c66cfb2b44d0e",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "365f07da7c68992c501007b9f12430dcc46b3358bb8aefbb2fb46242282eb402",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "1366b4a423136d355a6c8490d842331ee7177377da4c3302c3267705ca04c671",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "e11bc57f7f4056d1d5320e9ac3163bc2a8bacc651d15129bb7cd17cb54c49057",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "3aa76e2d6f5663294c8c4c27413f9dd7c2c4f07e89ce07627a04e081ba96531c",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "de113263010fe4d1f87faeb9c6e1ab9811adc33506dfa3b828825924802338ed",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "5b3781e5ca465d486fd0c0ec023287ddb3b0f5f0ba10c6f40949b617a7bfd624",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "84203c1fa219f2ab1b97c9fa04ec0debef81390618d2eafe901a2f75a3eabf52",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "acc4b8bc2adeec238d65c4ebe9eac99659de06fcbb2e3fac7447d696f57f9cf4",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "74582ddf5f0eb76d7fded4c6662027aca7d694dff6c9b0fbed5ac9d78775ad77",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "9ece082c5800538dc6e748c0da8dd1d10cc9e62ef90b18974849b4039ae4dace",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "9c3da4079853b8a5f1bf56bc34130b0b6a5f16576ae102af4e44d3d5d84afbe2",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "d10b9124a0e78a20980d220247e5e9e2548e21f2c9e39c2da8f4ca1a6e73af8a",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "ce94a0302ef66a40c86d9c2d5d71689c808dc17e82f6e0450a41f2fc9ac62fbd",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "9c94734a1d9f4d0b5656f955088747f50961dc0bcd7f7071c6c28a8679df24d8",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "50598348507c1a4ef6630fb66a38bf78148947ea6f4bddfedb99f94f33b95b44",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "7e791a5e9d492ae7508ea511eeb2296a976dd893adc1d58af218c25134d796a4",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "aa50e8e14fe29b50a8654fbdee7b6f9d2128b8937448805476d0629ace0abfcc",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "4972d1b3ff6551d3b1914635fe8fe2ee9c90d31a631b89bb6c15255244c1dd4a",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "f9cbd11f2115f9d1906389798bfcd0534b9d6dc699372c43aeeb14bc5b089d2d",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "c0c365a4df2fa4af415282ea616fa6c67a2a2c03dec4efc9b5d55fa2ced1c5ac",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "4b6d236e72ca9132a4a3c6c774b0b0756a195cbd0c35344b774fe966f475b1ca",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "aa08e04a29c2c194a160f997fb3d49a672537a6a7600303078373dfdef6836b3",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "dcc488d0e3ecfa7493bb3b54dc6208ae9d73b2ab6bc689a7c2150bd5f7e37bcc",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "dba65450f0bb41bb0aa7f17d82a52979afbfd55a4f729996ed09e6ebcb56ee79",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "f6db64083f43a5871cd1ba4c3f0ea951a2851ec268ca083b42d56f021b4e1e51",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "55652f14281f81c862f32baf25e92ae6fa5d23cf5cebbeeb8df4fa220555af7f",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "509110c40c1776e05b84ce2a178d900c1f87c068c381617278ce83ae172ab3a8",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "976284c284554acb4f55614debb5abd1ad3c400bd50bb81195da702906d2171e",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "27fdbeec66c78d6f01a48cca598b88c3104e2e3321ceff9b15e0b3e45c9338a7",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "812cbed3eef3acc838c7d2baaee6ef0b00b8597759d75c623220bfdfaec1097f",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "ad28154d371df92cb1ac80664e8382ca8b47b6a5ae23e2ecb8396c3bf5c8c1a8",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "a634cf203febf6c9704d6da15620584b4e44dc33f08a5761fec96ba82dbafe2d",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "f9ae2ac7b175e77315f58311af04c9f9adc993254065f9256bd9685201e7cfc6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "e9fa618bdb3e3a9871e94bec989a70376d1b0d5facb6eec0377369a6be0e81db",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "b005b769ad3c857cb712104f7743aafdea0992964f7eb3bb394f0bfbeb8d22de",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "4c099f6ee40f10b9934ce799f7f226cd721d57c7521a2078624f46b0ee733f96",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "6eb0fbf42371ef96e32bb2c6a618c7e06e1f5d601c69820f78b57bd4d3448976",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "f2911def92fd965eafb2bf2dc6dcbdc2149f89823fbefa1e40a0b2291101427d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "a01961fe8a7693683249a822ca2d36ff7d81059262e098e390b6eac2d3eb7a65",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "b88c44588635e4be64eea4619da0868d2558ea7ce9bf2d2c5dd58895b6030d91",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "a5392c6cf7bf6d73dd57e56cdba1642805cd818515e2221ba623b74748ed860f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "41011013ca9699f62e979582c9c76025f7e7d2e5ee474a3c0079d7cfeab93781",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "57b5b2380f3e9e6374bdd93dcfb68e798b67f92506d47d0b07c9c71d12fc0f15",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "65ebc0ece1cbc07e1cb17918dde4cc86411cf6d4586152f0aa5bb9e0435ee7f8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "9c5133b44a001cdd6e26b68a0135f7ea891d8e48b3b32f07a28042ba63864675",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "fca86d222342d3c8d7c60d1b8edf223cace4466a68a53cccc008168359e723d4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "ca84807a7c15765785e4edc4aa75c1df8a6f38a31f5f1c909464af3b7e17a44d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "84f049c93ef14456346f982960e2d71e17a48887d7f57e9756b6a3e89259d248",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "c7c03a3cdf4c2ee4ebf0c18623e813f64d0ad8eb76097173bdbc09a4bbe35e29",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "63d5ae72ddabdb272c15718f8bdf17a6e8154e8bb95506bc3e783c8e9351fb77",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "a9db156d799c0987b833da8261c90baa05545f93a8c41e3a283c1523e9afe963",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "3cb1813cca6f917321f17f529764bf5b00876c6e6cd4e81415803293dce43949",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "fe2f19e1d4a84a029bec56cb3365ad05f4e70e194f114311eabaab0608c726f4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "d9bfb53f011ff2d150bdcd439afc031723513dc4ca59364724cb68b8438ce096",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "e916dc8892a615605cfbb58e06d04acce874d93bc7648ec35473eb8f4265741d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "95a97558b931a0a094e93fbac4778ded81a2aefad573c67d7bc4ace727641bc9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "fe7587438550305fa5ed769425510ff5680492298e7f8f4137c5f21e9b4dce51",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "402450621dadf458cc575d1320b29a62943afb64e79470b2493ca71e7ed2eeea",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "1f3f8c9716b95d4bfed53c076eb1199c720f24525fffef5a5f002cee773bc5c0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "c8477b86434c22f17fbd302edf6f61d6e97c06393cfb0155e0994f8b6fd5d0f6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "7c7fcb9f812af0e6358f072fa3cfe840b37a3ac0aa3ae52d799b2ec9ea35cb25",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "aa24eef27c9de6a1bd34fbfdfdc4b45badaed367dd493731c7757e3ab5438d3b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "c26454d056d0ea65b1d96bd1d42248d67fc97d16b95059afb09c263a2c81bde1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "e7efd4c76141793581deaaa76a690cc57c502e5f29d3d1b6b6646de96a169891",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "142b7342472d26bb2cd86ae623f1941a4cf20dd009f1ccdcd32fe4597817f90f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "d4294e97525bfab17f36444b9c2cb873fc8ee7ad31ce79c74324854a3b34d454",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "87cf5a065a38c11d53c226d57b90c4f28b4b28e31fc96f0418697b6b7e32f24e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "877abb73cd0029caff0999418b8ef50382be44d5189b3b178322005f80f7b4ce",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "21f257b1e4715383c14dc68a35bcae49b2c83b9659dc42380688c12f86cfffc8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "7e53db94cddc8deb27368c950336672d0e38b2368c026bbb30739592faaaa029",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "fa27b8c86120591545c4d894affe45d444434294913781611b54df1804e9e212",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "2b3e72ac08ede884ec920690552577ba6c3a047bf60aa7e99fbbcc9ff58cea3a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "3c4d8865924ac1e98f2b561178c71d5235ef6dff40a36e893e172b23d96cb79e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "585f5c6ef2171af6b42d20bf330e2adbb0702da76178e285e39daf588c9f73fc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "ab155d4305ee0557be3bc7c4c5f4c39c4b40f99f896185428f12dc95142f9445",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "ba4576242530439418bf63d70319d8dde631bab3e051a31dcba42f98bc39c5c9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "d5ec44f820db8253bfe3deb2907f0ff2fced17da971fb428f0067f7ec1eb5c01",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "8a87fb3f6df2db9923021202a9c5c7f600319e23ddf0edfd060607c529f7d725",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "f537a6de4bb8dbd35bc76d8fcce0602451cd74ae5b46d21f3691b824fbc9a1c2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "1628d6896ed8826a4ad89cb775b7212cc4cf61383ee9c2438be9c548f84ecfa1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "408891f8e53fd603ac4541b21eac562657b1a034f5a260fa80753a1ba2f29d25",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "ffc7fb8d95b66b4e960fea60257a0c2ddb901992b8a5d86ae28701f0a8290141",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "607821310fcb8649e61bcca466a352548bd74875586fe5e26d6b8c2aea30a517",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "0bb18a76983e09dbf6dba7d78f996481c5b8c6ab1ef1da752e1fba47c135d9dd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "5dc3d95ef2058df27b40dd9ec30ab80d54420b1aa0f3c7fd6cca451a95b1a369",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "41fdf3d5f87689050eafb318f6391652f0b770178d31563cbfd77ed761b6793d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "cc596cad3bf61360eb32ac690091dc7bf77952799b61f7bc5763f849fa21d554",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "54054bfffd2a05ea3b23f06ca81f6be6cae47a0fbb725636c619ee03ae862b69",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "73c8e79c78221869d91290172073bcb6f70b9d4e617044994495391a1d087e2a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "18e340497b5156b397286bcda16b87efc8b624256f0ea90e0e6ac1edb67b07be",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "bf09e5b76c2ec7edc746fcc319dd449be177e81c15246b302824db48dc141157",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "44ad9780e9324eecf252ee8aaeed490aae444bfd2b0b6484b2ebde65e690a04d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "729bec5b97b44d72de6ca1b60d933cbe00b2100b1e8358c3e9ebbc0d14df6920",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "adc66a77ddd7df5fb7042ea7e4027a91c1520d23de9c7b6f50cc40a5020c7974",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "b7d7588b59a6b0323921c933ebc8f8d85799e3289986b47ae389261565dfc592",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "51047a47330b7805607a67aaa0b51084b3138b61627a968bfc390458ffa10506",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "c27b9613f7b5386c86166f1118da133f9fab978d78e3030b8c145014ae46fcbf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "9d82888d0197707a93f328490997679126b1c0fb9f0f82018d821eab8782cd32",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "d8d360a0b8f124a4961bb595337c853c634e6bacf152286900d75eb1000b1002",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "176826ec2cf70824606e4123e507d917c3201980988112f67cb331dd009e8eb9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "69df3f66c377610aed77f768fb11345b29f4ccab97a8cf1aba3c12b4edb38943",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "0ef6c370841745b02b47bd485550916ce5e5b9c848eaf4cea494a3c3a825b4fa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "957003de6dc2aef03416a20b91b2a2f58f314d037aec8f8b1c09fffac5fe01c2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "3cedd5b2fbd196fd0fa417e575f96ac7db838f0ef0ccd27504ae0366e515ff03",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "0f0b6b6d76b7cc95b7b34e41139c7888f1e3daceb483dd60a3491b63886d0389",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "3491e94cbdd3d1c1f8dc16400e0adf05d1d48bb2830e03e9a9c2be5d9d9b9b37",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "dc7052282a7fa999625030d90ab6a8a56c17cd0861e2f2c3f7fa8b9cbf124ed4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "4a567ccbc13e45b5e178fc6a9e514cb3a800f248e56204d910c045d319242180",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "2f1220d4d32f0a6e300476a43478a00569d0d537d94bd45a2f2a3e6adbc4061a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "db08f978684ef8beee555722cf1462fff08c07adc941521c30d69001ebbf242b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "258d113051dd4d4805b5c7090d47877194dbab545629b1fad5fd6244899086ad",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "8b0c2c297526b7041ec7cbd3ad2ec2003bfc9872ee120fe86b8d703720faedbe",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "d059af9571e33e9a1506fe8dfb11c43201468655512a04eb9cf22fd9fc4247cf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "abf8aad7283b32bbf7c85f46bdfa3e5b1065bb629af9b33606eddd8bc2810b57",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "daa4cf0cbc68fe9b2921bce8c02ef66abdc044e8c6337b9d6737ab539aec9db9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "1306ad8d3e1609309adb0414ad19eee424caa58d4e93c6ac956189fc092268d5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "02e540bf2147fa17d114b17cd346c3f7e8f570fd9daec3549795cc7eb02b590c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "5a589fbdc8b71722596404624af1d99db66ad86b27182de9f4a165058bd55744",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "95d5e6b68b3178a95575f15571615cad174dde94b49784dd35597b6d0d0144a2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "67880df53e1f5c4939443ce3f68acffc40288c6a1678d37e4d9ba9e36ffcf862",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "d7ba008d8065f3d1b495cd94f635aebdf43b552a0055e25ae8f71e566adbc4cc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "0aed5cf7f33a949686dcfbc2670a85ee87184c5b18a5f22ccc47bbfe1457a2f0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "b7d490afce49ea174c6b5a147a95d71a46b03ecfb0ecb9831ee57caf532568f6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "6bd9ffc87fc6fc5b663cd7fa968cc73de934ef3531525e6bb0885b3e1bdb0edb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "362944f82acebfa6fbe2600929756803603142270ab213fec90c0e29386e3176",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "8ecc1adc2059bf517ba5ba2b9eb3851d27ddf6cf527ee7dee1e8e032860d5a63",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "4403b14107b53927b4123caf2fcbe6b513356896063a383db49c938c1a68b14d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "f0fc92e1a802c3f0f25aae5f08cf0a982fc8cebd7c656d7661312d1e361eca7a",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/project.wardrobe.zip",
+      "sha256": "851f6b4dba1baaa0b3823889af8e9b9191f19ffcb519913fa1987c02ba2c017f",
+      "bytes": 81642410
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-peacock-fanfare-v1/export.character.zip",
+      "sha256": "7b05811fbd2635bf6402119f3f1172ade38612ae3d09aa9dd50f2534bc5f524b",
+      "bytes": 65473521
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

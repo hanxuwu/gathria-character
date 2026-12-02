@@ -26,6 +26,8 @@ CAPSULE_ADDITIONS = ROOT / "artwork/kling-capsule-24/accepted-additions.json"
 CAPSULE_ADDITIONS_SHA = "860c8e221b7113574b5b9e2e5d406d938677f36946a9bf1495237e566e157b21"
 ATELIER_ADDITIONS = ROOT / "artwork/kling-atelier-24/accepted-additions.json"
 ATELIER_ADDITIONS_SHA = "fdf90fb217e34968cfd4a6f86303116647d406fee9e202c45f253bedf44f5520"
+STUDIO_ADDITIONS = ROOT / "artwork/kling-studio-32/accepted-additions.json"
+STUDIO_ADDITIONS_SHA = "26d7f558c1e8c4fa6010d6ed172813189a31e569a35fc3e3fe23541749eaf425"
 BINDING_KEYS = ("slot", "characterId", "sourceSha256", "registrationSha256",
                 "frameWidth", "frameHeight")
 
@@ -146,12 +148,15 @@ def verify():
             "Reviewed capsule additions registry changed")
     require(digest(ATELIER_ADDITIONS) == ATELIER_ADDITIONS_SHA,
             "Reviewed atelier additions registry changed")
+    require(digest(STUDIO_ADDITIONS) == STUDIO_ADDITIONS_SHA,
+            "Reviewed studio additions registry changed")
     followup = json.loads(FOLLOWUP_ADDITIONS.read_text())
     continuity = json.loads(CONTINUITY_ADDITIONS.read_text())
     capsule = json.loads(CAPSULE_ADDITIONS.read_text())
     atelier = json.loads(ATELIER_ADDITIONS.read_text())
+    studio = json.loads(STUDIO_ADDITIONS.read_text())
     additions = validate_additions_registries(
-        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity, capsule, atelier])
+        baseline, [json.loads(ADDITIONS.read_text()), followup, continuity, capsule, atelier, studio])
     for row in followup.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable followup permission changed: {row['path']}")
@@ -164,6 +169,12 @@ def verify():
     for row in atelier.get("immutablePermissionFiles", []):
         require(digest(ROOT / row["path"]) == row["sha256"],
                 f"Immutable atelier permission changed: {row['path']}")
+    for row in studio.get("immutablePermissionFiles", []):
+        require(digest(ROOT / row["path"]) == row["sha256"],
+                f"Immutable studio permission changed: {row['path']}")
+    studio_previous_collection = verify_preserved_collection(
+        ROOT, studio["preservedBaseline"], current_assets=current,
+    ) if studio.get("preservedBaseline") else None
     previous_collection = verify_preserved_collection(
         ROOT, atelier["preservedBaseline"], current_assets=current,
     ) if atelier.get("preservedBaseline") else None
@@ -202,6 +213,9 @@ def verify():
         "atelierAdditionsRegistrySha256": ATELIER_ADDITIONS_SHA,
         "atelierImmutablePermissionFiles": len(atelier.get("immutablePermissionFiles", [])),
         "atelierPreservedPreviousCollection": previous_collection,
+        "studioAdditionsRegistrySha256": STUDIO_ADDITIONS_SHA,
+        "studioImmutablePermissionFiles": len(studio.get("immutablePermissionFiles", [])),
+        "studioPreservedPreviousCollection": studio_previous_collection,
         "byteExact": unchanged,
         "nativeGarmentIdentityAndFrameOrderExact": len(current),
         "baselineGarments": len(baseline["garments"]),

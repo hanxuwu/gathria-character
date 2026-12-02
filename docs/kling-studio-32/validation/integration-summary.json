@@ -1,0 +1,133 @@
+{
+  "format": "gathria-studio32-integration-summary",
+  "version": 1,
+  "passed": true,
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "catalog": {
+    "male": {
+      "garmentsBefore": 53,
+      "garmentsAfter": 69,
+      "presetsBeforeIncludingOriginal": 49,
+      "presetsAfterIncludingOriginal": 65,
+      "newGarments": 16
+    },
+    "female": {
+      "garmentsBefore": 57,
+      "garmentsAfter": 73,
+      "presetsBeforeIncludingOriginal": 56,
+      "presetsAfterIncludingOriginal": 72,
+      "newGarments": 16
+    }
+  },
+  "newGarments": 32,
+  "newNativeGarmentFrames": 2944,
+  "totalActiveGarments": 201,
+  "retainedUnpublishedCityComparison": {
+    "file": "docs/kling-studio-32/assets/female-day/studio32-city-houndstooth-v1.zip",
+    "sha256": "462b01b6fee0a7bf96dc420de4f231b0ada913eabbac310b97ae598fca358f1f",
+    "uiAvailable": false,
+    "excludedFromRuntimeGlob": true,
+    "actualDistExclusionVerifiedSeparately": "docs/kling-studio-32/validation/bundling.json"
+  },
+  "totalNativeGarmentFramePairs": 19046,
+  "expectedCompleteOutfitPreviewsFromCatalog": 135,
+  "preservedPriorGarments": 169,
+  "priorInventoryAssetRowsExact": true,
+  "priorCatalogPrefixesExact": true,
+  "priorSourcesAndRegistrationsExact": true,
+  "priorThumbnailRowsAndImagesExact": 103,
+  "priorCollectionFilesAndEnginesByteExact": {
+    "files": 1164,
+    "paths": [
+      "artwork/kling-capsule-24",
+      "docs/kling-capsule-24",
+      "artwork/kling-atelier-24",
+      "docs/kling-atelier-24",
+      "scripts/wardrobe_collection_publisher.py",
+      "scripts/publish-kling-capsule-24.py",
+      "scripts/publish-kling-atelier-24.py",
+      "scripts/lib/kling-collection-verify.mjs",
+      "scripts/lib/kling-collection-present.mjs",
+      "scripts/lib/kling_collection_overviews.py"
+    ]
+  },
+  "sourceCodecCompositorAndExportUnchanged": [
+    "src/wardrobe/contract.ts",
+    "src/wardrobe/project.ts",
+    "src/wardrobe/compositor.ts",
+    "src/core/baked-source.ts",
+    "src/core/gameplay-motion.ts",
+    "src/core/pack.ts",
+    "src/appearance/render.ts"
+  ],
+  "releaseFiles": [
+    {
+      "group": "male-day",
+      "file": "docs/kling-studio-32/male-day/release.json",
+      "sha256": "72d2f3a12c68dbe1c29311245c0ce613644d7043106f14823bfc24914e290f1a",
+      "garments": 8,
+      "nativeFrames": 704
+    },
+    {
+      "group": "male-evening",
+      "file": "docs/kling-studio-32/male-evening/release.json",
+      "sha256": "2b0f16dc243e8b84f43ef45ea2cc097e8c2c2c08d0038482b083f5e44ff60a17",
+      "garments": 8,
+      "nativeFrames": 704
+    },
+    {
+      "group": "female-day",
+      "file": "docs/kling-studio-32/female-day/release.json",
+      "sha256": "e4e1cdc7a8f54aa1834f331554594a8220403ce2fe34f8304c70e94d6449737b",
+      "garments": 8,
+      "nativeFrames": 768
+    },
+    {
+      "group": "female-evening",
+      "file": "docs/kling-studio-32/female-evening/release.json",
+      "sha256": "b02e74d8e32696ecd03867ec213f841f064d9fb6f54304139d1d19d0fc20946b",
+      "garments": 8,
+      "nativeFrames": 768
+    }
+  ],
+  "independentApprovedPrototypeFreezeChecks": [
+    {
+      "file": "docs/kling-studio-32/validation/frozen-male-day.json",
+      "sha256": "8cda74f2f30363ee62192d5cffd0e2a8b31709950dab0e840f9ad14008375905",
+      "group": "male-day"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/frozen-male-evening.json",
+      "sha256": "e2b2738ed87a9b84048f47eb085674733544f5c750085a7a8c5875cadfa2b075",
+      "group": "male-evening"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/frozen-female-day.json",
+      "sha256": "1d62aeecfca9d76b11ea4b28e24111b35e9bdae0b179975ab35d3f2c3b4bccf8",
+      "group": "female-day"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/frozen-female-evening.json",
+      "sha256": "bb2e61a3e6e02a3716a8a08451598b60a50df7f55329f1e92b0eb69a7ba58282",
+      "group": "female-evening"
+    }
+  ],
+  "validation": {
+    "pythonUnitFiles": 11,
+    "distinctPythonTests": 72,
+    "postPublicationProtectionTests": 31,
+    "ciAssetChecks": 12,
+    "ciAllPassed": true,
+    "typescriptCatalogTests": 5
+  },
+  "inputSha256": {
+    "docs/kling-wardrobe/catalog.json": "fd5b7c591c74203dafa8405f64c468a25829fdaf76eb8df243dc0ae8802ad4a7",
+    "docs/wardrobe-coverage/inventory.json": "ee5a658142c856b8a440f60e12db7a920d730564bcdfd3d0881e07f48cb2a51f",
+    "artwork/kling-studio-32/accepted-additions.json": "26d7f558c1e8c4fa6010d6ed172813189a31e569a35fc3e3fe23541749eaf425",
+    "docs/kling-studio-32/publication.json": "781ee7eec4438fb306caa2c7bf2d92860b31ed25842d64808ddac091554c6aed",
+    "docs/kling-studio-32/validation/ci-asset-checks.json": "d122b652a1ebd177c035cc9d9c273be582918c7ef1aa134fc4ea181a125ddd85",
+    "docs/kling-studio-32/validation/python-unit-tests.json": "f1216add5736ca0905f90d2fecb93c5d3fdd9dd6d1a7140d298e52029c57245d",
+    "src/wardrobe/catalog.ts": "9bc6e60dc706caf14fa7be206efb095827e74f0b439deaa5fe83ba3550667fb7"
+  },
+  "scope": "Append-only Studio32 publication, all prior169 assets and complete catalog rows retained; actual12 CI material checks and independent unit suite executions passed. Browser behavior and all-frame save/reopen/export are documented separately. Technical consistency is not a claim that every clothing seam is artistically perfect."
+}

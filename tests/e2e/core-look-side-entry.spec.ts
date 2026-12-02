@@ -13,9 +13,27 @@ async function ready(page: Page) {
   await expect(stage(page)).toBeVisible();
 }
 async function pausedRun(page: Page) {
+  await expect(stage(page)).toHaveAttribute("data-paused", /^(true|false)$/);
   if ((await stage(page).getAttribute("data-paused")) === "false")
     await side(page).getByTestId("side-play-pause").click();
+  await expect(stage(page)).toHaveAttribute("data-paused", "true");
   await side(page).getByTestId("side-action-run").click();
+  await expect(stage(page)).toHaveAttribute("data-action", "run");
+  await expect(side(page).getByTestId("side-action-run")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  // The canvas updates in rAF, then React commits the range's new bounds.
+  // Seek only after both represent the selected run clip.
+  await expect
+    .poll(async () => {
+      const [count, maximum] = await Promise.all([
+        stage(page).getAttribute("data-frame-count"),
+        side(page).getByTestId("side-frame").getAttribute("max"),
+      ]);
+      return Number(maximum) >= 4 && Number(maximum) === Number(count) - 1;
+    })
+    .toBe(true);
   await side(page).getByTestId("side-frame").fill("4");
   await expect(stage(page)).toHaveAttribute("data-frame-position", "4");
 }

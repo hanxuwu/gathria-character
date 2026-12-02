@@ -30,6 +30,7 @@ jobs:
       - run: python scripts/test_wardrobe_finish_audit.py
       - run: python scripts/test_wardrobe_finish_preservation.py
       - run: python scripts/test_wardrobe_collection_baseline.py
+      - run: python scripts/test_wardrobe_collection_publisher_v2.py
       - run: python scripts/test_wardrobe_temporal_triage.py
       - run: python scripts/verify-side-finish.py
       - run: python scripts/finish-landing-wedding-cuffs.py --check

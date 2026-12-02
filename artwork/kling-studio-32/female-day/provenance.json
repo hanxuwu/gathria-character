@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "group": "female-day",
+  "generator": "Available image_gen image generation tool",
+  "sourceType": "New isolated garment-only artwork",
+  "sourceBoards": 2,
+  "garmentsPerBoard": 4,
+  "nativeSourceSize": [
+    1774,
+    887
+  ],
+  "charactersRedrawn": false,
+  "geometryPolicy": "Immutable original-view Core Ivory V2 cut; real cloth RGB sampling only",
+  "files": [
+    {
+      "file": "source/board-a.png",
+      "sha256": "b6f97a4421b3d17d8c4ecbd151a85f804273617769f6644b33823db9e4336240",
+      "bytes": 2199580
+    },
+    {
+      "file": "source/board-b.png",
+      "sha256": "fcd0492432908cb93f0a8a9ac20036cceb79ffaef2a129bc5f7a2f7200953b3e",
+      "bytes": 2215090
+    },
+    {
+      "file": "source/prompt-a.txt",
+      "sha256": "09e6e54e8531ddca3da3fd97760e31750632a2ef544ebf2f37326e0881b26cd0",
+      "bytes": 2487
+    },
+    {
+      "file": "source/prompt-b.txt",
+      "sha256": "3cae30940cd9bc57977c57201bb08bbe50a77c39e92dc29b7765dce6ff091140",
+      "bytes": 2707
+    },
+    {
+      "file": "source/donors.json",
+      "sha256": "3c01ca491660b0f39cc3cffb14f7e1ee7f80276bb444564eeff8b1f7a90b93d8",
+      "bytes": 43214
+    }
+  ],
+  "driver": {
+    "file": "scripts/studio32-female-day-build.py",
+    "sha256": "b55f2c225e23188d61d46bb33c4f1ea4c8bda509644e77f0070259c54b0eed4e"
+  },
+  "fitter": {
+    "file": "scripts/capsule24-female-common.py",
+    "sha256": "64a7386291f93b2a35851b19a72700b15c6ac5022afa17725b298020b1becb95"
+  },
+  "limitations": [
+    "Cloth decorations are printed/painted into the existing cut, not new garment silhouettes",
+    "Hidden cloth is authored padding from adjacent cloth, not extracted video layers",
+    "Source pose motion blur and inherited skirt waist compression remain"
+  ]
+}

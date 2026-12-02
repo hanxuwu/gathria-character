@@ -1,0 +1,108 @@
+{
+  "format": "gathria-studio32-root-prototype-review",
+  "version": 1,
+  "status": "all32-prototypes-approved-after-isolated-city-correction",
+  "reviewMethod": "Actual native prototype PNGs were cropped and reduced only to make these inspection sheets. Full artwork and exports retain original pixels. Root inspected the listed poses; authors separately inspect all 14 male/16 female prototype poses.",
+  "groups": [
+    {
+      "group": "male-day",
+      "approvedForFullBuild": true,
+      "outfits": 8,
+      "inspectedNativeFrames": [
+        0,
+        51,
+        79,
+        86
+      ],
+      "detailSheet": "docs/kling-studio-32/audit/male-day-prototype-details.jpg",
+      "detailSheetSha256": "0bb452c6f6c576e2c647127b5190ee4c2bbec505650a68dad9d0b1f431607ece"
+    },
+    {
+      "group": "female-day",
+      "approvedForFullBuild": true,
+      "outfits": 8,
+      "inspectedNativeFrames": [
+        55,
+        89,
+        102
+      ],
+      "detailSheet": "docs/kling-studio-32/audit/female-day-prototype-details.jpg",
+      "detailSheetSha256": "077a561fe2f0460161810be8c47949ecf484383201378a9468535abf9fa75abc"
+    },
+    {
+      "group": "female-evening",
+      "approvedForFullBuild": true,
+      "outfits": 8,
+      "inspectedNativeFrames": [
+        0,
+        55,
+        89,
+        109
+      ],
+      "detailSheet": "docs/kling-studio-32/audit/female-evening-prototype-details.jpg",
+      "detailSheetSha256": "5b9fbcb9ffdda6be3f24b3426e3c50551bdfd638fda5b467d5c821b4ffd1511c"
+    },
+    {
+      "group": "male-evening",
+      "approvedForFullBuild": true,
+      "outfits": 8,
+      "inspectedNativeFrames": [
+        0,
+        79,
+        86
+      ],
+      "detailSheets": [
+        {
+          "file": "docs/kling-studio-32/male-evening/board-a-cloth-review.png",
+          "sha256": "ea01ec74ea25686ac4376a6f0da8f1896b052ffe2b4727844415df91be25351d"
+        },
+        {
+          "file": "docs/kling-studio-32/male-evening/board-b-cloth-review.png",
+          "sha256": "b833894a8da88dce8eb7a91a767cf03b368a61576670b853cd77d693bef18941"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Male-day side padding was expanded from tiny repeated cloth tiles to broad cloth lighting before this v2 approval.",
+    "Female-day root also inspected native0 and109 for all eight designs.",
+    "Male-evening v2 is approved after moving the bow tie inside the existing cloth region and replacing dense repeated padding with broad cloth lighting. Root inspected all eight designs at frames0/79/86.",
+    "Existing male sleeve-root folds and waist compression remain.",
+    "Female native89 visibly compresses/slants bodice artwork and waist ornaments; native109 retains old waist-side shelves. No cloth physics or flawless-motion claim.",
+    "Head/body proportions, source timing, alpha and ownership masks are not changed by these cloth designs. Full production and browser acceptance are separate pending steps."
+  ],
+  "followupHold": {
+    "group": "female-day",
+    "itemId": "studio32-city-houndstooth-v1",
+    "nativeFrame": 109,
+    "reason": "Independent inspection found a second separated dark bow tail from reflected side-completion sampling. Root treats it as a new motif artifact requiring correction, not merely an inherited cut limit.",
+    "evidence": "docs/kling-studio-32/audit/city-bow-before.png",
+    "sha256": "853db9f77509ffe6efc5d5f92db539dd958ffc2766341ee63d64560ac147ea24",
+    "oldReleaseSha256": "0374d060a96b769218f791b12a07bb70f5bcc8bc17b55e5819c6f512cc8d7a22",
+    "resolution": "Root inspected corrected 0/89/102/109 native cloth detail comparison and all 16 prototype contact panels; duplicate secondary tail removed and main bow/tail retained. Corrected prototype approved for a new full96 build. Final full/archive/browser acceptance still pending.",
+    "correctedPrototypeEvidence": {
+      "file": "docs/kling-studio-32/audit/city-bow-before-after.png",
+      "sha256": "92107805dccea410cd2806cece299ac06f103dc5417d8d914be54b374da8abf4",
+      "reviewedContactFrames": [
+        0,
+        35,
+        51,
+        55,
+        58,
+        63,
+        78,
+        86,
+        89,
+        90,
+        95,
+        99,
+        102,
+        104,
+        109,
+        112
+      ]
+    },
+    "finalReleaseSha256": "e4e1cdc7a8f54aa1834f331554594a8220403ce2fe34f8304c70e94d6449737b",
+    "finalVerification": "Corrected full96 matches the approved prototype. Canonical donor-path metadata was then independently revalidated with identical frame PNGs and both saved ZIP formats; final production GIF poses were reviewed separately."
+  }
+}
