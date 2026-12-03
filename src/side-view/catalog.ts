@@ -1,4 +1,5 @@
-import studioCatalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
+import studioCatalog from "../../docs/kling-studio-cuffs/catalog.json" with { type: "json" };
+import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
 import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
 import { wardrobeAssetUrl } from "../wardrobe/catalog-assets";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json" with { type: "json" };
@@ -463,6 +464,7 @@ export function sideProjectCollection(
   if (isLandingCandidateProject(project)) return "landing-candidate";
   for (const group of [
     ...studioCatalog.groups,
+    ...priorStudioCatalog.groups,
     ...legacyStudioCatalog.groups,
   ]) {
     if (
@@ -543,13 +545,18 @@ function embeddedStudioSelection(
 ): WardrobeSelection {
   const result = { ...selection };
   if (!project || !result.top) return result;
-  const revision = studioCatalog.revisions.find((r) => r.id === result.top);
-  if (
-    revision &&
-    !project.items.some((i) => i.manifest.id === revision.id) &&
-    project.items.some((i) => i.manifest.id === revision.previousId)
-  )
-    result.top = revision.previousId;
+  const visited = new Set<string>();
+  let id = result.top;
+  while (!visited.has(id)) {
+    if (project.items.some((i) => i.manifest.id === id)) {
+      result.top = id;
+      break;
+    }
+    visited.add(id);
+    const revision = studioCatalog.revisions.find((r) => r.id === id);
+    if (!revision) break;
+    id = revision.previousId;
+  }
   return result;
 }
 

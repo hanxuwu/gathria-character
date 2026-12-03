@@ -3,6 +3,7 @@ import hashlib,json,zipfile
 from pathlib import Path
 from wardrobe_collection_baseline import verify_preserved_collection
 from studio_shoulder_release import verify_shoulder_release
+from studio_cuff_release import verify_cuff_release
 ROOT=Path(__file__).resolve().parents[1]
 CATALOG=ROOT/'docs/kling-studio-side/catalog.json'
 REGISTRY=ROOT/'artwork/kling-studio-side/accepted-additions.json'
@@ -54,4 +55,4 @@ def verify_side_release(current):
         assert row['path']in current
         for key in ('id','sha256','slot','characterId','sourceSha256','registrationSha256','frameWidth','frameHeight','frameIds','frameCount'):
             assert current[row['path']][key]==row[key],f'Stale side inventory {row["path"]}/{key}'
-    return [*actual['additions'],*verify_shoulder_release(current)],old
+    return [*actual['additions'],*verify_shoulder_release(current),*verify_cuff_release(current)],old

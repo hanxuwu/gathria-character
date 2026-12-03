@@ -276,8 +276,8 @@ def build_inventory():
             "uiAvailability": "Side collection selector and matched-original-view links. Eight looks per group.",
         })
 
-    # The published V1 groups above remain importable. New projects use V2
-    # male shoulder material, with the same logical outfits and lower garments.
+    # V1/V2 remain importable; V3 below is the current male shirt edition.
+    # Revisions keep the same logical outfits and lower garments.
     for group in read_json("docs/kling-studio-shoulders/catalog.json")["groups"]:
         if group["character"] != "male":
             continue
@@ -289,7 +289,21 @@ def build_inventory():
             "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
             "items": group["items"],
             "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
-            "uiAvailability": "Current Studio male presets. V1 remains available in saved projects.",
+            "uiAvailability": "Archived shoulder revisions remain in self-contained V2 saves. Current male presets use the cuff catalog.",
+        })
+
+    for group in read_json("docs/kling-studio-cuffs/catalog.json")["groups"]:
+        if group["character"] != "male":
+            continue
+        add_group({
+            "id": f"side-{group['collection']}-male-cuffs-v3", "family": "side",
+            "collection": group["collection"], "character": "male", "view": "side",
+            "catalog": "docs/kling-studio-cuffs/catalog.json",
+            "sourceUrl": "docs/kling-side-workspace/assets/male.source.zip",
+            "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Current cuff revisions. V1/V2 remain in self-contained saved projects.",
         })
 
     # Each palette is its own native artwork bank. Collections can reference
