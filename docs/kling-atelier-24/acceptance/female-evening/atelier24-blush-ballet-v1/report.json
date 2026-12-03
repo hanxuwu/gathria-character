@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-atelier-complete-look-acceptance",
+  "version": 1,
+  "passed": true,
+  "group": "female-evening",
+  "id": "atelier24-blush-ballet-v1",
+  "name": "Blush ballet ribbon dress",
+  "cnName": "芭蕾柔粉",
+  "character": "female",
+  "preset": {
+    "id": "atelier24-blush-ballet",
+    "name": "新衣橱 · 芭蕾柔粉",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "atelier24-blush-ballet-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-romantic-waves.zip",
+    "sha256": "c6fa83491a6fc5e5a51ae22db8f5adb676a03a4a53c6b1ea40792532787e4c91",
+    "bankId": "kling-female-romantic-waves-expressions-refined-v2",
+    "selection": {
+      "hairId": "romantic-waves",
+      "hairColor": "espresso",
+      "faceId": "gentle-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "producer": "scripts/verify-kling-atelier-24.mjs",
+  "inputSignature": "1d48845ad6e6727e09b11689e4a14ed45cf0ec95f8749fe64c4f4988584d263d",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify.mjs": "6d83821659e4900fc9be68cd49e9e6e4876d12d67ea2dfb770ade13618dd0e74",
+    "scripts/verify-kling-atelier-24.mjs": "66da5e25dfb5ee1b9fb8a1ee6662dece7b1721cf2ba9ca70b297c3ffc78b7d6b",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-romantic-waves.zip": "c6fa83491a6fc5e5a51ae22db8f5adb676a03a4a53c6b1ea40792532787e4c91",
+    "artwork/kling-atelier-24/female-evening/board-2.png": "a4184b34aef84a3ed1b0a4af86748079e7e889956d2add10b00595d04e0b25af",
+    "docs/kling-atelier-24/assets/female-evening/atelier24-blush-ballet-v1.zip": "ad8e0527d67ec6a8f70a31c114dcbffa8b81f0c6ba0604997ab491c15ffa728d"
+  },
+  "catalogSha256AtCapture": "b243f866282fb6ad7c9c7ddfd5f05f5b8792fafb7d4671e743ebe00f4af87cfb",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-atelier-24/thumbnails/native/female-atelier24-blush-ballet.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "atelier24-blush-ballet",
+      "sha256": "0f83ebef03be069d8ea5bf1fe2137a69facb4bc15aa1716031b82916154ff365",
+      "bytes": 388038,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-evening/atelier24-blush-ballet-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "03d67beabfc5ea46a1eef5fd6843e1ce604bae309fe884919cc50cdd1df1970b"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-evening/atelier24-blush-ballet-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "f0b3fde6e8298414a1df35696ec19fbde45409d8f67bbc4300fdb94c1f5fc58d"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-evening/atelier24-blush-ballet-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "eafef55f7d406f87d5ab50f0a8f9d21d871730f4388f4ac0ee065de7c101bc44"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-evening/atelier24-blush-ballet-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "c9a04eb707b5d65e98e3921e6e3b2492567bd8e22b6d481553cfe7996d05dd0d"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-evening/atelier24-blush-ballet-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "db93c607f4606825a6d683efde0fd1ed58acc7b483b6668faade5a3a2c563827"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-atelier-24/thumbnails/native/female-atelier24-blush-ballet.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "atelier24-blush-ballet",
+    "sha256": "0f83ebef03be069d8ea5bf1fe2137a69facb4bc15aa1716031b82916154ff365",
+    "bytes": 388038,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 155699,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/0.png",
+      "sha256": "692e784fdc5ec2096b37b6d1229d3b81c90ba5ef95a4d732590cc1c598ee46d2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/6.png",
+      "sha256": "5dea0cddc342efe682783a31a8d5be21e035028ef8627c43ae366dfb14debd33",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/12.png",
+      "sha256": "c7e47fb2450e317433dbbd677dc5e4506358e642ef82ba1baf75bd44c49b0d6f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/18.png",
+      "sha256": "de1a8ff37de9a44a99c6afb5430308e81d35de43f1b2e42b52e335c1331569e2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/24.png",
+      "sha256": "c488dd541e2d0033ecbcc16298f6e861d7ee9ed642081887a2c23b7bc7614589",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/25.png",
+      "sha256": "fa5eb867f21ffb11da4f995d437b6924d1a083006b998b4addb19d2aab118099",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/26.png",
+      "sha256": "208f9b4d316405d932637ae5d10b7b14c10e4bd4b38ce1931c78212a3c869a1c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/27.png",
+      "sha256": "3f6bbf8b0258929f8b4d2fd556b9a03a844176d76f6e6ef2e848c9a0caea376b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/28.png",
+      "sha256": "9ca8a325ab02799a9760f6612ac890dc51f69699cd95ba676cb39dd1818025a6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/30.png",
+      "sha256": "e8279214b64b9d56b2c5e831540a497425c9e3c967cec66e8a3ccfe31509eec6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/31.png",
+      "sha256": "d8a574e438394b93bf35720e89f570bd881136302a7438b7b11fa2725c474ec0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/32.png",
+      "sha256": "ceace9fbb50471b9411997f5070ed502bb111d66ecf4829241ae9699ee4f33a3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/33.png",
+      "sha256": "64f2a612f2ec0ee321041ff916501c56a78feae6f43a02274e8dcbdf32b54e0f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/34.png",
+      "sha256": "bb6361b1cc8d2614a100de153b6358689e1c578d9bca25bf2c0e1722f1db0f1a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/35.png",
+      "sha256": "e14b6ad3190f344722c40adcf85f18b32184070819fc8d8f0e3d3470a94e6d10",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/36.png",
+      "sha256": "0c6920b1d8bcbc1a0031a2e9b4e0f7434647b5052a83313b53a0877f46573269",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/37.png",
+      "sha256": "04df71aba5dc853240ee4954a876762d767920c9f871c7b4428a5f0646eb8e33",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/38.png",
+      "sha256": "125714ceb5710654b4565740dd3943a3230ba8f689c10a7413ea0c62018760c9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/39.png",
+      "sha256": "ab3126b8df2599c9dedfc91ba615a903ded8d40243552b45dc7c2ba7de28afbd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/40.png",
+      "sha256": "d999b2dd5ee7032360f8e22973fb4d4774490484a89972dfe9193fb198642ba7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/41.png",
+      "sha256": "e2ff311990f05f2e5f76e4e7e3a9d6524f50510ddb002d0c5208028482688e24",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/43.png",
+      "sha256": "b79d92f3b9bf668e4ee3335eb1c1d858b112c5b4f1778fd197e99d14c04483e0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/44.png",
+      "sha256": "a7a684048adf6d86745ac05c8e6f2128df89292a0276f4fa56a18827b87fdcf6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/45.png",
+      "sha256": "5e02b3dba74c328ff02ab30115a1baacd85dae45d42ab2cfe7a72a4b63485d43",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/46.png",
+      "sha256": "d4a84031b77aeeef94bfbaa44f385c738c9cdd2a31d847978e2212648fbeaa62",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/47.png",
+      "sha256": "11d7998495b309c7cbcf4d726b7ea51da5f0b687c163ada236de776b482778bb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/48.png",
+      "sha256": "3e460d800a65545e17a0734dedc590bf3286866daaf2fb0555f59455c3f03440",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/49.png",
+      "sha256": "a557a98d9751e4ae4cdccb3d05423ba1c1098b3d5194107d05c904ad21a2f252",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/50.png",
+      "sha256": "4b11b3804fd6de4deb815d926fc4d77e7095009ed515e4224e3d066ad23f5e26",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/51.png",
+      "sha256": "cf7c686d6c3cff8dcdd1d6f899dc2d0d9d1276220d406e93e07848e3946d8687",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/52.png",
+      "sha256": "8e24add6ad178b6a3a9a9d3421a7c1cc0fa6aed54cc1bba095277fef1043411e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/53.png",
+      "sha256": "30b57a2990f7e7015440526f593a0ac8b3a8da81cfc5b3fb235d7ad7e9686d3b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/54.png",
+      "sha256": "91b0a4ea0180f64782cb82e2cf5ad0e75e083b120c89d642d258d857b3d5d655",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/55.png",
+      "sha256": "b664c2c4f15a15352ca29dfd5abfbb88e4f74dafc58b3ec9575d93bcbbb9240f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/56.png",
+      "sha256": "d78a18de8b7ad8b15fe3039a96bc2f97e004e9b5115454cfcfb70272cec7c1cf",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/57.png",
+      "sha256": "f811b18bb58a738d9dc3e0234db4f9ebd79f8a6e14eb3cd980ae096430bd3929",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/58.png",
+      "sha256": "8e0e1e1fc9ae1ec124ed78e4e0d2379ff5d746aef0816bff3fa1cf390203ad8c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/59.png",
+      "sha256": "52259a602d70ce9095011c07c6c1337d75e425cff0db18037d6e6a727ce6f189",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/60.png",
+      "sha256": "81c2eb4ef62094973c507a28e040d82a76958875aeee4d42105d608fb9f4c348",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/61.png",
+      "sha256": "63b4073fa9c4f83437ad7d5d17d0c000ab7a8c0147f6e543008fa3363712e555",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/62.png",
+      "sha256": "be8c2ed7b29c9ef9b70844f774549017bc8a915111f27da42781fa674cc95372",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/63.png",
+      "sha256": "056dd2f284ec697d66a43d576a9d99d3f063cf0d148faed556665e9d325de709",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/64.png",
+      "sha256": "d3fb61b5b5d89c1596c5967baa6513c5403beed04a022cc50bec3b31b5d5e737",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/65.png",
+      "sha256": "011d359c3fe06e75e2a753b4a8a01fe8bd36ffef1ddda9471a1345ece8d1ad8f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/66.png",
+      "sha256": "eb2a6809cdbfdd7deb816ccd55fb92c869f14bdab92bdfa170ee87cda24c7e2b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/67.png",
+      "sha256": "a99cfa27a47b54942df2bf85778ec19fa624ee2dae21b7db472243e4fa2cdd6d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/70.png",
+      "sha256": "57959a39454d996248ef82845d62a43bd6b7545d0fc4fc53e5ae258b499c1ffc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/71.png",
+      "sha256": "56e7c930a5cb9f8cd88b3f29fbcf497a3b51b67db7827a602e37bea62cc5394d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/72.png",
+      "sha256": "320f2a4019efb2ba762a849399d2ef4a86414649daaf377d328e214453bb9c76",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/73.png",
+      "sha256": "906af5109ecdc35e8b6dc64489c00e9a74ef40e075179f36a3b1c5a81b83dad7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/74.png",
+      "sha256": "52ac1f47bb0845bff4ab867a6a808cc33dfd341a288e79c843c7e5a529668b5b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/75.png",
+      "sha256": "1f9d222660f34c6db19469946f1f828f25bf468b6047a16149681c0550c15875",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/78.png",
+      "sha256": "42d2df947a6027ccb59db2f2a717e463c5d29b0b7b2fa5c5acc2e66a153ee555",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/79.png",
+      "sha256": "91e42a1fcb751146aeee6f9670bbed8d9ef212e151330953949613477298fa04",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/80.png",
+      "sha256": "1daa50057a5d51239bbcded5086631ece98f08f6f2a14ad8592cf59fb5b470da",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/81.png",
+      "sha256": "823bd53d44f02109c6350f992ed61ace26a566866eb95224ed2489dc9a0af24b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/82.png",
+      "sha256": "5ce07f3f69750f27563a1fe087fc1a7f4538fb39b03915ad3b87f2759c175399",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/83.png",
+      "sha256": "708e7c045674e1928a8d71f3beca32a028a7db379c91eec0e9f02e4a965a1691",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/84.png",
+      "sha256": "4877a6e883d25e5c7fcf94942f445bc97751885707466374ab030938350f1bc5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/85.png",
+      "sha256": "d253fe0ed37394719828e7683a309dc6189034700b8448b7bd8cbd79dde83a74",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/86.png",
+      "sha256": "1cb91c6cd50d319fea7c5995570ed15aabb1dd10f1b3a18b8771b3d51bde6709",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/87.png",
+      "sha256": "c422ddc611f4292bfd35e564c1e80ed92e62401a183b47096d192c48bd4b199c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/88.png",
+      "sha256": "4d1d646bb7bc95b592b31410ceb1836361235a29f624d18c6b39c1f0353da951",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/89.png",
+      "sha256": "a2bfa56b287397b0d2e66b3ed6dd3263a62f47cdc09c81316303dc4e1fbe1e26",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/90.png",
+      "sha256": "d895178b002752cf5bc890446fa58929dcef69bd3677ce01d7983ab07afedcb2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/91.png",
+      "sha256": "ab57c304bdea27f6f7c1df93992a907a8f2bc64a0b29c49917c1a3c16bac1959",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/92.png",
+      "sha256": "035c205a867a34dc6b21e3a0ff40eb0e9db6c25fcabd40f3eb7b81072bef0c3c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/93.png",
+      "sha256": "1cc0c72259bff8e665731c47d4a34964ea5bc536be560f3572d2489eeb513e97",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/94.png",
+      "sha256": "07039a4782f18d6b4b5574ffdd20e300e8d1557c86edf7927483802733d318ca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/95.png",
+      "sha256": "dfeb472b4d032d2430b7158172fb742698e76d7f96919d2507d7e0f770338a48",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/96.png",
+      "sha256": "686789d2599e0c5f1ae6b884b9c60935f48d0c7bc9afc0d0e633682f9b8b9a02",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/97.png",
+      "sha256": "4a3dacd2ba938314b2fb1fb2fa801fd9755f9eb9128f04a3b93ddfd24c01db16",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/98.png",
+      "sha256": "b6224eb80663689360d5e33078a81df502af82feee74c43649ad2b7769af68cf",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/99.png",
+      "sha256": "51f947be01a77b799fd578cd63e5e49c8a3cf4407e0236d0f00f951465b2a22c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/100.png",
+      "sha256": "91b980e6130420f65a86a06ebb87aa461c5c825dbc4df9574dcf2f164c9ddf9b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/101.png",
+      "sha256": "5016b084ea7d5fc7dbeb9a49b4cdab6542a8f8710fc2b9c89120395de496190d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/102.png",
+      "sha256": "e43b10e5a5b03192dcd09a160294f55bab285ba78a66effcbc9697b5af12cddd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/103.png",
+      "sha256": "f0f4d99c8e31642de0d869d45b08dc74ad4391d58eb14c4257c88405dcd91672",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/104.png",
+      "sha256": "97369c84d77ff421defaeea79f8674f73fd8ef48e3493f309155ce74d2a54701",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/105.png",
+      "sha256": "e7c03ba48f21e5c2298336203b96b855354996925e6a7fdeeb67333b58cea5b6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/106.png",
+      "sha256": "c7ab6dd49cfe4b59ff904ecf8e4096d9dbbc0d401d60f701bfcb501d31865654",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/107.png",
+      "sha256": "8e4bbe8819650fe2f2f2e0c644b7a112aca6fa865ede79ad3390699c2eab9744",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/108.png",
+      "sha256": "7e1a473cbabbbd0633f0f6163f62737304320c7edf580eb7c306f8aba58eb84a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/109.png",
+      "sha256": "3386cc32f52e4805088a6522f1a311a119a3928c8b064e167089f647fa94c2ec",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/110.png",
+      "sha256": "27f4ab69a453ad13deb8c7ee59f25314a385d28ced5abf2d7e4eed023b7a86eb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/111.png",
+      "sha256": "5f8dfac92a61c02c9977e068a7f6d6850349a2a7e2a52794eb5ac310579a2b80",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/112.png",
+      "sha256": "5422a8c5994f9c7e27d822c24cf409b8ae06eff454b7da210bbfc56ffa8dd7a0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/113.png",
+      "sha256": "87bc98e3ba41be6187e31d6f1486462e26df0a463f03cb8204e201126ba84a59",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/114.png",
+      "sha256": "3ae347aac195f11c8bb5983b0a1c0e57f5f3056b617f8e419dbaf39437924ebe",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/115.png",
+      "sha256": "64a7d4feb4083a9f515cdbb9d1ab1a4199ec6d8509770635a3b9943a9c9a2256",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/116.png",
+      "sha256": "0a1e71ecaba2c49188c00668ed256e7ade388e724d8eabdcfccbde1dc15cbe3e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/117.png",
+      "sha256": "698ae0735ad9dfddd5df7860aa0ecbe2d77075ed73860854f4bd3d80cad2056d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/118.png",
+      "sha256": "f315424d57e34d05b15c020e07a3f93fb4dfe1c98f87373ecadb81be8da21740",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/119.png",
+      "sha256": "faed905de48d5cc6933eb78845e9d27dd60b14e21023451bc70064eba3c26702",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/120.png",
+      "sha256": "e214fb001ee2e7c521cce8fdf50bf02aa174bfcd38aa2130b8107429500d25b8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/compact/121.png",
+      "sha256": "366a80035897d101684df6d39d7fb06550b1b7bfa5a8e3e0511a0d3df1125827",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "d87b2a44daa1300c9706b23e465b0dbfe9df23e6af5b398b84f2914c3f89dec2",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "6c619ef41631cc53c021a40ec4dd94463671842fae857962963935b9c94a59ba",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "b92e6dbfebd1f38a9dc0c48eb1bfc8d48d1a6706e852c6c5565a6f605e4fc102",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "961b724624882993f3d66b788d022f9623f7ceafa0dc4ae958cf46cc10886386",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "48f0129fafbdbc57ee416553bd49478874cdec2ea6f62663102f7b34392797a0",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "06d148a9a771b630d7a45578084e48cd3bde628f46e38020c7763bc1a867b473",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "066a126469965077041cc8150ac53fd1fba6f39bc07360b0bdd5e4311d3b90e4",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "06516d306c7bc03674bf643215d1c02db343912d61509c173a221cd509327d89",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "af5008d465ec2e3caa85f7b4955669f947fe46749324caec2406f93b88cad8a8",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "f807585b8f785dd2df1d4e3babfcbc43b37ee3ed2c47203539cc39174d75d4df",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "bce0fe02e0fe8711a1726c3f697b0e6d6cf9ce18868005d59fdb7aef2e36201d",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "704584db387f70fe79fb98498ec60a02fe0fc7a5d3815a4745110e8a03349e41",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "9c42a1afe9148aa4bab71ffba5c1ed732ec93e9e66169cf1c7798ceb1d2920e1",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "8120310ad1fcfba0d7c7bf3a6a7da9f08f9596e227f4467a625b94fc38d58190",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "1b2f41f5600518875f8008611e9231df8e342c20ff65c5bc75dc4845f6b628e0",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "6a62d8f8d44fa41b0cb5b734e695b8e86bc26c61e76fe28808bf5c214492410f",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "b6745548e0b226a9347ab41c5e37455588def8eba56cadcac0259286ad86c6ae",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "751e04fc53cd4f2eb8c21c6257349d14abc4a4e9e700325576af25beacda612b",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "05b544cef21dadb74fb3a0aa46f766bff8b066476bdd28d60dbb60766095317e",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "afda748c86180651b6eb02206c540386a3e1d54c1fcf578d9f08dcbee3653cc8",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "7718a9fe1fac3e63b52b887e388c0e37e43b07f199a73ee23213a4c27c0ef58b",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "d63576f407869caae50d13268907738b2ff077f3bfa67e07078de27b5690af35",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "424dea9dca125e9a54db222ca9c525b8740dd3b53239a28f560a3b3659ed12fd",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "b3f7607cf9dc7afcb321c2f208fc3b01af93226ec2b86d6d61b56661559912ef",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "5c14a21090c08386085e2f98c7644084a0ae9289bfa325769a8babf4e29886b6",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "1da8320d5efb96577718f0f0bcd165b834cdeef0f51ec86c5448631fcaabfba3",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "ac04a9c866d9f84835a50dbf525b0b67bacab289757e108ff81123c0ea440cd1",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "16a17ce439c2e43bbe6655a7bab3a3deff55bc9f78ea1aee53f4c693763a8ee6",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "32bee87e023781e8884152679203c3bfdc02bb662e2b4e76fc235b3fe0c74975",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "2a1eab156b36b90ccf2f1bc23e635e3283e11f6d7ef0e5ea4979945fbdc02628",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "a7bff0e94fb864f4655152d53eba8d5d08f626f78cac3986a833825c9d0110c0",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "2c7ae49ef14d69e4e3e86faa6c9e56e780e696a92a23c17b2f6d53c524d71cc6",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "d33579e1c5a6717cb0497282c8bf0616008b0a4b782b7cf5ca6ca36226f46673",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "41fd8e0382ac635ed9328c62e634b18ba14fb3eab4648e005dc0b337b83fe060",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "50a3655bf12ee535bc200f2e728d61412ad17637755dad9002abc568f26de6bb",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "729c271d0a426c8d6f1502774f982702afa46314d4ec6278145a2211c68756e1",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "f6e5d51cfd634828059678793b08312c9387e5fdbdf315b4951255c6c2980707",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "cd6c3c043b612d1ee286033a6dafe70a3101982f25a3ff78cbb85bbb31ffc0ea",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "171a9a88e8e68f4cfecbd1c03c39d21f4283d5907ff6d7879de1454f4ea09ed7",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "f20f69c81f609315d8e2281795818d385ebd2da2cdedc2df63cf08aa85a8d79f",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "0136e38a5d8b177b69a4bac00d2e22147653a131760af91b119650a7a22036ab",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "5ec922aff4cb8939bcc0da79cdf5ae29b08cfbc6f40f1e10d9aaac547a701d36",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "19c602994ca380424eb1eb02b86c7a5c2e3bf0db7c7dd7b8c1cb44f052a72d26",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "ead2f91ff6d685346435b9ec060926c00a82d37cdd85f672b64405b9fe16edec",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "540743672fbadb7ec58fec5816a2e70ee77f96a1290f66901275d679b736bf68",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "9cf4ca7ee81f1ed408b0a3fda9f380da97509c89c8b2d00812a57551419b642f",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "412c56d7ecf1483347e6729e6dcad2e99ff1e9eaaee19f160c214f49505beac8",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "7df5dfef554e10409e715d150e69ddcb698d82d8bd6a7067e6731b45f54adfa0",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "935b5a232db12a796dfc2c6bd0b4a2315bb8625ebfac4f1efd04adfb52ff6c08",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "538db8d7a9d069dc42699ea5432778d5afffb64f948c61fc5fb1c0045d59dc54",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "b3bbdc3c231a290c8bff6dbd9e0db71eb955f0545c4988a3204bb25f3fa18623",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "692e6ca0e2482903f614867820e1921e60a28d6db9650403b2f8fbcd6fac00a4",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "022e6d2bd103e2e4cc85d452f69826da55971611888a913e211c7487a4bf9d42",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "a17a2578f7450b48ba01f4b03acd778543b4a74e39cdb446c9d199b38e376a36",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "f25a481b16e8310ef28ee1915e49f8ca81ed7614fa1cc1e21228dc3ecd15a102",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "2995b8eff9b48dda710f888439aaca715118efbe90f7069475aca497b9e07959",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "35ecab222812d7c67aa8223fe7ac549066b612a867af2f7be757f599a6c54af5",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "da7f5fbc86f59c6900f8e3c03fc9d5c1e97739c4ee9fc55888be020d63c7723c",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "a11095db4e136f8c5ab566df9966ca9a64a0f211109036f18c851ea7695dae02",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "807ea4f88258a9cd7751b738da7b028ddbf2bfac0d79f1430a99e3be873451a7",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "c56d088ca8ae31501fbd3acd479d113838ca02663a4ac4ae45090185947f7b00",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "8c32858d43ceed82b034651e262025ba9f69ca870d841ffa936ebece1e162084",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "baa205cc8702338226eb3ff1772e4ee12a18bdbd9ae9d04d81642356d50d7a47",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "13ec4b76ab164e8ce8dfc80eedb2a4108f3b6e497540ac9828a9c88bae6d33fb",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "e97e38d403848ab94ff863692122410763599e518d3d210371143b29d5ca479b",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "0707c453a30f32eaf4a65ca8cfa23591b0cfab9638ad9ebde7b1a3d84987618d",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "88d710a2db186b7838a019e6944a552d95a6a4070323caaff25b6ccbd49cfa7c",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "8e99195fa357a3dbd3c927acbd820e4ce3dd47017ef1c6fb010ad36d5c9498da",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "63d11ee2530c83870252781f275af6ce5ec081eea31ab147e7c142b74eb5a168",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "5560afa4408ab6bcecd4137d92aa29f57f4e710ed9613cfd22ccf7be58458f3b",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "788c760a12e7399867796658f138367d670051ede152451a5ca922a194dc52de",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "194b9cbf3fe014849ac682a83fe6a3c5d3ac2798f408c6b40ff48bdccad43b38",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "0ce801f64ac4bfaf2e32a62ba62c99f7b2353923995810c3eac7bc255a54c349",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "8397d7d07d49d6f25eee86ca117a872e8a36d160f4559febb407c7b1be5f6f71",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "cc0617c5b4c36d90c0dccca112fcd338e7fe0ea6f5f44a387a000c0e4ade4e0d",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "13698a2d4b0f157c01950c1175eec6b0f0edd9c5d56b0c16031834be78090d5f",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "7b484236d19ed694aca1b9bd5373702d05f35fc771edf80e0a6646ce2b9fcc57",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "5dd2fbe944033471d5d139663ccd037ff4fadc00df047c3411c434e1abe141b8",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "4970241325b93ab8abf3b3116891c35f7efc289852a0a50c600bb1d978c7acb1",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "50b248476c460e797cc0e89cfaa3575d32cf245b679fb3fb96cb0b1d3ee8dc47",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "df7bc0816e0a763af3a598f137ac2f8ef27d77e62efad5d7b6c1816b84659091",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "baf61032b28244822f0c205ad04bcecaeef530103e89288d28a094ff5b4be948",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "64d24050e5cf28d3ba84d88058f5378d74fe07e1cfdaf34154f6ea4fe78dab87",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "c613b8d593e4505150939a65a26d90a21ed7a6f4b8493c8596b3060c517c2ad9",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "f154f4e65c62801c0abe94538046b2918cf02838d029eea8c28f00668e1c5aa7",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "6f757ad95688a21a7ad794794ef92cfee22763e39066275e9f6d785f77ba8cc1",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "faf26450708548781d6950cbf31e2fe1385269f01da1ac8300456510e16be17c",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "063be2cc8cd76a476eac6eae9a3feec9becdc28d84bdf56cfa6bf5da4e254e27",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "f8e339cb2ef8545b6f88acf3b69447bbec606c193e3181fe1626c90c15534827",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "43fa401992bac4241c55052a5966f9e9f3dbf7278856257694488e20b8216e30",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "01b17f566299fa4e7b47b4d9b811f30f0b29c314d7b260e7ea8cc8c1127497a1",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "0fa30de82516ec17dd57572aae44c03baf48f18cfb71046fd350b1426d38f826",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "2cafabb2c1a3ff1e6746a6897cf946fe3c963cdb8cacf4ac9705cd47c84ef498",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "54aa77ab89a809ef843b7a7b25f424b2d41493b9898f3d8b2d3fde791176e652",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "54e66c06911d8d63cd853be5aa8688fc21dae872b16af4972352a95f074df665",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "6a587cb95e922fb6d71d34cca1febadafd535acc38b5c38343c07eb643e27820",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "47f73e916cdd7b5b3dce794dbbe68f6dd6706cbdd79acc20cac99235d834f1d9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "cd78adddb8d093ef375f2e371ab101635afbacceb38c1e2623b82609dcaa5570",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "2f1fc1a8c96945cd3fcb1eee7ed0418bf9665d1e9c24d8975fe80943a3b8a2dd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "5eccba949886f7a9016c27ba950f0ef61892dee6d580a27a1a820eca39654928",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "6ad13a953e616643a73ee3645d1f97ec6bc05bd360aac2210eb0e066946028b8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "770e010673b4342fb96906fc2f7b50f2c22c9dfe3c4eefd0394e2ae9cbafb249",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "cf59c8045111845dc7d20e5e0d0397607d75ab70e558a342a217e70a3ec976d1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "efde20f7dcbe1605ddd87d7a6fbcb48790e29f4750f4a66e1b210fcefa8630af",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "0b40338b1ab24935ec34e4ed5f997f2a6e393e91b51adb73935b3b2c716af725",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "a05241e00de8a0755da1fc200d2a808a2fe94acc4e47050d3edc808f144ed8be",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "a2d9a8ac44efbe793ba42aab96c87fdc83e4f8a9aaca1cee77389fb04d09f321",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "3d46af94107cad6849559c7882f9463692138fa1ffd9c75d496c91eaea234a9f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "79b99d9070d35b9f37d2eafa1f73e855ebf1ff042ec983d45ea4d2d3c2ba43fa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "0aa8d37f434805b5f9945f2aa49158386b1fdc7351241d97ba21b18898b6007e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "54706dc9cecab31e13b32834093e4345e3d01d25475a03e05aa3f606144c3538",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "987af89855a762a0b2bb0ce9a805635019f7e423dc80d463a0ee98b9e82b8e2b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "747baf57c1f0a989c9081067e1155354e45fb09aee3bbcaeef51b1359acabcc1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "79e73c0011daee1f3eecdb279792a2ac42592e1b1419f4bc2cded86b09ff5602",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "bc0dde934a87b2091c2fd1f7a51d563491bc2bd8ad72e61ed1fad7fd5b632f34",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "f714c668fab23c7a7fb17d1d6d72341050a80b7f02e8ced96c148c3450fc94b8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "37222c0a3ba6f5c3910e572269035e1886561e7593610c64be6f4c8e5efa7be5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "a92f3ae31ef431cef0499cfbd5f51fd82c4fa737ef0eb2a458c4a9331a8039d6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "1922c8e247a51646fba9d2d793a290444c3e0f1288ccd20d8663741d211d835f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "d657510270b2d5e88f941d251d6c585b0fecec613e5cbfba82f1f91cf392abe3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "b3056d51129f81ae275c3b503ad93f810efb2e9d7572c7c972b69dc6c85778b3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "c9a9adc2521c45aa460e6b7e3ec78271e1ba987507fa398c012621dc5f8d0272",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "d01ae204df74064e026aa2608ceb760fd2309e5e23e6dc13af09f6df6ab7425b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "6d0539f4f66a849349e55ef383a1f8b846f4f1cc37064c5f1eeffad824db17cc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "90b334020c5d9d21906368a08b62cdd7545824b6f7c2484672e98a34f9b51da0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "1e65929d0d8bcf6618f655f947e864ffe5c41a2176d1ae7297d5a9502eab0073",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "80bf6383e93d66c31361986207129156755914d1f09537007bbc1b3b6746c2ef",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "6f3d3bdb81a7ba4df21904ceef6b5bbf121f594fe1f029f0485b08e182c01c8f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "8e2b972e37682abe396dced047bd18feea398cdb50ea9bc028d603e6e08091fd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "e627f7fab9e1151f984f4d7dd9f2f4b45e89ebe097bb336407fae6f9affe6614",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "01408cbe36fef6e574b2ce5495eaea04e745d86326b715fda03c0929ea37d6bf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "466c715b47291612e81c59e39beeaaea8272e121b2c66f341ed7c140b537e83f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "d077195711668a0e4be138e6edf8a20d502ffeae9d3385397a5738a6d86ee13b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "9cd5212f4e02886c5f308a28edfd5ca7ed044b990a36b657140c353b7cd4f83b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "15c031c1d5866a3dcc49a6cee1457a0a85c224b52d92c1aada37497f85f83703",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "13839f052f526e1eb2f4a29bf14021387d21f1957e434211e2523648064425ae",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "e397ba9897225a116110716e104eba82f7e83a3e3965197ef49645f1cf2e7f26",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "a2dbd0b2d513da37910f4305ba530a4a8a9b35a5ff7a11d657509b7b41d998c0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "6bd7213ede02f81075340ae663bddb681cc8be572de40a304ba633c5ccc9de19",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "f1975f24bd8f8bd2dd91e8c81a6303fc70adbcccfe35d94c9f5e6f41c0f0cb4c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "d0c4a8199e5a196b3e880ec4acf614c94ca1e62a181c73223f748a9720d152b8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "cea7030f55ed92f7b8fbb31715faf14c0ec58d870076b4c5602d29ba7b6af2ce",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "7f86e5b44247e3cd5619d6097e4fa945f77a7c146baca7500e5e22a5b9ddbb73",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "41e4991f67fde27d283b0e61aa6f9ebd6039143f116c1d4dd426d1cc3063e092",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "8b6d4860a755956d68d5e80169c69a6c0e16809cc48320234b77faf8bf6b0ce9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "8a76f5ec4aeb158b7d0822779d6591514aecaae0c7966821771ad29911548ba1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "7afea6c53f0060a5b4f75934f32f4d77b761bae4f79af3a85d855ca28327a58a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "07e2a454684a56ebbc86a2cc31024e63b947879ed3ad0f51a5b6beb7e2221353",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "3ad8836d21ebe42bf93bd06c2835f50eca83ac4db6b822beb90bcbd188d10834",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "d2a5a61828203603b395a46eed57145711487186b7b87e40dfeed5660f791f72",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "dea1e25c8e46cbab5c4ab1b5afaaf5d60cd986b443d1b24a52148ffa12ad4ecb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "40e2f68c32b5f0b9ed504c26c61e93c1402bd99ad7943dc7febad7c5aac75f7c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "0d5d78f7539b2aedddd1f3a433f2577c0f430e5d9d884cf6d0f07ea8e517a22a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "862c8e06823f3e946deae644ba11189614502253724e2d29c60a40791bdcc6df",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "4b934788cd6503d32287e72e4cfec440f6a08cb0d8bc9a6f7959311fd21dbed3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "f4a808f63c68726bda1107cbbb34cf7028cb897b6c1cd071fc1001a86f558cba",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "b97b5f0894338e0712ebb20659f2c0c126cef9b26f157bfbb4cc1d0c05320a57",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "ccbdcfb8b3e5fd4ab0b4e34720191d2cbddb51e4eedd3b59230f83ea1ea58db6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "5bd4c3ba42b906ea234a43301266eeebb1b2517a522ea13208d3c8de6ad90286",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "35721b2094e6142aa9d8fb1ba8df42a55179d50d1247d741b4e443a53289b92e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "3bc8ac839b032b1f5ecde95b248d2d79985f384e3ad4ca3182663a19aae5b74c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "1d1b16b9ee3e8d5cecbd54ae6d658a3a2e07be1e8d018437e30728299159983b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "a574cde9dde3db67bd5a34ea7ed9d36e4923075c4580125be6b87df6d2e4c9d3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "4e38b08f9c1942c4efdc6192f5e292eec34bc508fe64f03adbfd124b92020587",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "40ec18d0ab694210d71262005bdc29b9e8e4abb86ffa66083b7483e668f5e414",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "b8ad0d079ada1e222c2c2969cb97118cd640e8e9aa21127105f7b21091574a82",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "73e83f7bddfd17737917cf820ed36393b30ce0f2ee232b7a375088a58f37e59d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "a8c013dfce823fd7ddaf39cccc70411e38959828b1d394366f3e25690053f56d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "04130a914e6d7ddabfdc9a772582e8c0967183c4b30328129f302347164fccc0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "0fdeb00a780f9e3103ef42eee27bcda184e4e07c4cb6bdbc5983baf29aae05b5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "5a6e0299a08e7c4b9bb101dabe61977829b4f95e67b91ad3663658982dd8f3bb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "f5e9e9e101923c65e48f2ce00dddca6f1e0d22cada97d4f64f8b47fe79306423",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "2e088db752aa1486cd80856766bf382c7d22061dc8db227bc84e3fde200d8c5a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "5b18ebbd308416e8a36627ed933056178e2386f0d7facbc220cd22d61b75a41a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "a2542bb3673924a2fabc2efa63fca9a59c3c64f0fba9bc578e617cceb0ca3365",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "84d15aad0fc477d239a810e82a8b3d0f81f707b9f95bcc916a66c75db018aac0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "39b6830a3520a37f147426e855e8d223160d29d6d85dc8bf35c2fa11b8bd47e1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "5862727e075b4c94bce3e5529b7f443d79b47ae81c9ccc25ec60bde817660a4f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "d8b2ba56245e7a7a633f6d3469f93ce0e0ffecd29b30649c22864aa1ba65ff13",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "3f263951e9e83570cc699b50f26f86b00fc9caff6c21332ace247e8719ced7c5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "0c759d600ed8d58f609c599689217d03f5da943a8b4077d40ebce76f8eaa7c98",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "bd456c0a9df88791435f1bd75f07cf2532ebdc14f2670c58afad618947428569",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "fc86b461b309f23ca07639389877118065611e271ff5711f972294a94cca7747",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "a6f5f936c55a71d24433e1583270c2777f9f945d7311906d71a7e533a3577262",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "ba70f136db6dc9e7a7fd9fa30b061e3f5a8d8c07b9a24f8eec19cfa4d1bf9cce",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "83661df88268a4e4ffdc62e2d7b963d4ea4a34383e74058b635fbc4cc40222e4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "c997d6beac7bf70a7432ff539c674cb88007f289ae6020bf8d4a5604d719db43",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "2f76e5cc2a10e4b22d84e0cf8fe069850f3c2223a42cb37ef88a551dde5cab1d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "ebc652ee74232b956e35f4321f7565a2e9c6a5193fa93a69f8774b4f271ec7f3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "b8029a9c9dd996f379c84e0c9a256045b848b80301e01243a8410f367a5a3209",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "d05d4aa6b49753cab7bd6db52620d791bbe7bdba8b3fe05a7891fbf6f70fb3dc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "eb645a145c44d81ffcbf1ff832d7b48a3467e7feb897d6276a41552e5f50df53",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/project.wardrobe.zip",
+      "sha256": "2fd1a9c127f6271ed82aa65f33a7f45eae1292fa0e5bcdf6089b86b9e024c6e2",
+      "bytes": 76102722
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-atelier-24/female-evening/atelier24-blush-ballet-v1/export.character.zip",
+      "sha256": "04b678074087f66b01c8a0ebbf2731c0b015ca1615becbe109d429cbaddf6358",
+      "bytes": 56998601
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

@@ -1,5 +1,15 @@
 # Gathria Character
 
+**风格系列 32 套现已补齐侧视适配。** 在工作台的侧视服装组中选择「日常旅行」或「节庆礼服」，男女各 16 套；原视角与侧视都有同款跳转入口。[侧视图鉴、左右 GIF 和使用说明](docs/kling-studio-side/README.md)。
+
+风格系列新增32套原视角搭配：男女各16套，包含运动旅行、工装叠穿、童话田园和节庆礼服，完整搭配图鉴累计135套。在换装工作台点击 **风格系列 · 16 套**，此前两批仍保留各自筛选入口。[32套图鉴、实际GIF与适配范围](docs/kling-studio-32/README.md)。
+
+新衣橱系列24套原视角搭配：男女各12套，包含都市日常、宴会礼服、休闲花园和约会婚礼。在换装工作台点击 **新衣橱 · 12 套**。[新衣橱图鉴、实际GIF与适配范围](docs/kling-atelier-24/README.md)。
+
+上一批原视角男女各12套服装设计：在换装工作台点击 **新套装 · 12 套** 试穿。包含都市度假、学院礼服、城市花园和度假晚宴四组，保留现有发型、表情、混搭及旧工程。[24套图鉴、实际GIF与验收范围](docs/kling-capsule-24/README.md)。
+
+最新核心造型修订：女版侧视跑跳袖型与婚纱肩带，保留旧服装和保存工程。[使用入口、实际 GIF 与验收范围](docs/core-look-continuity/README.md)。
+
 A browser-local workspace focused on the two approved **Kling male and female
 characters**. Their source-video artwork is the visual baseline. This repository
 contains their original playback, portable export and the separate male and female native

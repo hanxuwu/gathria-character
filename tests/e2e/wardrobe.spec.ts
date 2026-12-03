@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { strToU8, strFromU8, unzipSync, zipSync } from "fflate";
 import { importWardrobeProject } from "../../src/wardrobe/project";
 import { readPortableCharacterPackArchive } from "../../src/core/pack";
+import { readGameplayMotion } from "../../src/core/gameplay-motion";
 import { decodeSourceRgbaPng } from "../../src/core/baked-source";
 import { installWardrobeFixture } from "./wardrobe-fixture";
 
@@ -169,6 +170,9 @@ test("wardrobe saves, reopens, exports every action, and restores the independen
     saved.archive.manifest.animations.run,
   );
   expect(pack.manifest.anchor).toEqual(saved.archive.manifest.anchor);
+  // Imported sources without a reviewed binding keep their original clips;
+  // the editor must not assign a profile just because this is the female tab.
+  expect(readGameplayMotion(pack.manifest, pack.config)).toBeNull();
   await page.close();
   const player = await context.newPage();
   await player.goto("/player.html");

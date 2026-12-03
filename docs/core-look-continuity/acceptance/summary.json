@@ -1,0 +1,53 @@
+{
+  "format": "gathria-core-look-release-acceptance",
+  "version": 1,
+  "producer": "scripts/core-look-acceptance.mjs",
+  "baseCommit": "d39abe307ab05cf5d84bc9ae26a4ecad2f029cce",
+  "plan": "docs/core-look-continuity/acceptance-plan.json",
+  "planSha256": "5c11c934793f42a1cb03a5556f2e8838992cd892da0fc6c71138e1fcf3051ad5",
+  "codeSha256": {
+    "scripts/core-look-acceptance.mjs": "e74e7434309b0d219037637dcb6ff85d4c007997822030fd95e5b4a2fe925623",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/compositor.ts": "feba152ae4312e472c1e2f280c26686ebd440924fbadabc4e96959403e223e27",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/action-flow-gif.ts": "c0bc808f19969a10e40f047674b0351e128d14dbc956a2b8ee7e9afdaf4ada13",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/baked-source.ts": "d6fa35129c188297e016bdb90a73543b9b71c91b0a28558774853ba9afc3399a",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50"
+  },
+  "scope": "Actual production compositor and exporters. All native frames, editable save/reopen, independent baked atlas parsing, source-bound gameplay actions and decoded GIF reflection/timing. No browser interaction or visual perfection is inferred.",
+  "completePlan": true,
+  "cases": 2,
+  "nativeFrames": 198,
+  "actionGifs": 22,
+  "allTechnicalChecksPassed": true,
+  "records": [
+    {
+      "id": "female-original-wedding",
+      "inputSignature": "6d9e384420d6e3ad69a30625ab9e94ee87f5d576c358944adf44fde5bbe10892",
+      "report": "female-original-wedding/report.json",
+      "nativeFrames": 96,
+      "gifs": 12,
+      "wardrobeSha256": "c1f6b26d57136f39fa350979f20ccd64bdbffa4c3349a0f385a7969d6be9df70",
+      "packSha256": "4a392679e7c7b064a7266554b1a7c1a58d4d51f9f34f18c3465b596768b4b55c"
+    },
+    {
+      "id": "female-side-daily",
+      "inputSignature": "d27a7d5095c01ec0010aa1a24d5c2e1c82b580aecac0b23ce19b2f9a6180417b",
+      "report": "female-side-daily/report.json",
+      "nativeFrames": 102,
+      "gifs": 10,
+      "wardrobeSha256": "2ad270a1016c414b59c9a7ea57f3bf2b092af670a663333977e8908841493804",
+      "packSha256": "2d0b4212a1eff4aab48c812cab26f4d8ccf904388aebfb67837075bda28b6bdc"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { studioOriginalPreset } from "../wardrobe/studio-side-links";
 import {
   lazy,
   Suspense,
@@ -12,6 +13,8 @@ import {
   type KlingCharacterId,
 } from "../consumer/kling-catalog";
 import { MainNavigation } from "./MainNavigation";
+import { CoreLookCollection } from "../collection/CoreLookCollection";
+import { coreLookFromQuery } from "../collection/core-looks";
 import type { SideWorkspaceIdentity } from "./SideWorkspace";
 import "./workspace.css";
 
@@ -31,6 +34,7 @@ export function CharacterWorkbench() {
   // Read the entry once. URL updates describe the active document; they must
   // never remount another tool or replace an unsaved session.
   const [query] = useState(() => new URLSearchParams(window.location.search));
+  const [entryLook] = useState(() => coreLookFromQuery(query));
   const [character] = useState(
     () =>
       KLING_CHARACTERS.find(
@@ -85,11 +89,18 @@ export function CharacterWorkbench() {
   const [sideEntry, setSideEntry] = useState<SideWorkspaceIdentity>({
     character: character.id,
     collection:
-      query.get("collection") === "landing-candidate" && character.id === "male"
-        ? "landing-candidate"
-        : query.get("collection") === "tailored"
-          ? ("tailored" as const)
-          : ("material" as const),
+      query.get("collection") === "studio-day"
+        ? ("studio-day" as const)
+        : query.get("collection") === "studio-evening"
+          ? ("studio-evening" as const)
+          : query.get("collection") === "landing-candidate" &&
+              character.id === "male"
+            ? "landing-candidate"
+            : query.get("collection") === "core-daily"
+              ? ("core-daily" as const)
+              : query.get("collection") === "tailored"
+                ? ("tailored" as const)
+                : ("material" as const),
   });
   const [sideIdentity, setSideIdentity] = useState(sideEntry);
   const lastOriginalTool = useRef<"original" | "wardrobe">(
@@ -214,6 +225,10 @@ export function CharacterWorkbench() {
     if (tab === "paired") url.searchParams.set("view", pairedView);
     else url.searchParams.delete("view");
     url.searchParams.delete("study");
+    // Entry look is a one-time command. Do not advertise it as the current
+    // look after imported documents or unsaved selections take ownership.
+    url.searchParams.delete("look");
+    url.searchParams.delete("outfit");
     window.history.replaceState(window.history.state, "", url);
   }, [
     tab,
@@ -345,6 +360,7 @@ export function CharacterWorkbench() {
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
+        <CoreLookCollection preserveSession />
         <div className="workbench-context">
           <label className="workbench-source">
             人物素材
@@ -502,6 +518,7 @@ export function CharacterWorkbench() {
               <SideWorkspace
                 initialCharacter={sideEntry.character}
                 initialCollection={sideEntry.collection}
+                initialLook={query.get("look") ?? undefined}
                 active={tab === "side-view"}
                 onIdentityChange={setSideIdentity}
               />
@@ -593,6 +610,12 @@ export function CharacterWorkbench() {
             >
               <WardrobeEditor
                 initialCharacter={wardrobeEntry}
+                initialPresetId={
+                  entryLook?.mode === "wardrobe" &&
+                  entryLook.character === wardrobeEntry
+                    ? entryLook.presetId
+                    : studioOriginalPreset(wardrobeEntry, query.get("outfit"))
+                }
                 active={tab === "wardrobe"}
                 onCharacterChange={setWardrobeCharacter}
               />

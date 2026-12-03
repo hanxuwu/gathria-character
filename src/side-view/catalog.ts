@@ -1,3 +1,8 @@
+import studioCatalog from "../../docs/kling-studio-pose-fit/catalog.json" with { type: "json" };
+import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json" with { type: "json" };
+import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
+import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
+import { wardrobeAssetUrl } from "../wardrobe/catalog-assets";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json" with { type: "json" };
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json" with { type: "json" };
 import landingEditions from "./landing-candidate-editions.json" with { type: "json" };
@@ -9,8 +14,30 @@ import {
 import { fetchSideAsset, SideSourceCache } from "./source-cache";
 
 export type SideCharacterId = "male" | "female";
-export type SideCollection = "material" | "tailored" | "landing-candidate";
-export type SideLookId = "original" | "daily" | "wedding";
+export type SideCollection =
+  | "material"
+  | "tailored"
+  | "core-daily"
+  | "studio-day"
+  | "studio-evening"
+  | "landing-candidate";
+export type SideLookId =
+  | "original"
+  | "daily"
+  | "wedding"
+  | `studio32-${string}`;
+
+export function isStudioSideCollection(collection: SideCollection): boolean {
+  return collection === "studio-day" || collection === "studio-evening";
+}
+function studioGroup(id: SideCharacterId, collection: SideCollection) {
+  const group = studioCatalog.groups.find(
+    (g) => g.character === id && g.collection === collection,
+  );
+  if (!group) throw Error("无法识别这组侧视风格服装。");
+  return group;
+}
+
 export interface SideLookPreset {
   id: SideLookId;
   name: string;
@@ -120,6 +147,45 @@ const tailored = {
   },
 } as const;
 
+// New sleeve revisions share the accepted source, registration, lower garments
+// and appearance bank. Older tailored projects remain self-contained and unchanged.
+const coreDaily = {
+  male: {
+    ...tailored.male,
+    garments: [
+      new URL(
+        "../../docs/core-look-release/side/assets/male-shirt.garment.zip",
+        import.meta.url,
+      ).href,
+      tailored.male.garments[1],
+    ],
+  },
+  female: {
+    ...tailored.female,
+    garments: [
+      new URL(
+        "../../docs/core-look-followup/side/assets/female-sleeve-root.garment.zip",
+        import.meta.url,
+      ).href,
+      new URL(
+        "../../docs/core-look-continuity/side/assets/female-continuous-sleeve.garment.zip",
+        import.meta.url,
+      ).href,
+      tailored.female.garments[1],
+    ],
+  },
+} as const;
+const coreDailyTops = {
+  male: "core-side-male-shirt-v1",
+  female: "core-side-female-continuous-sleeve-v3",
+} as const;
+// New catalog projects offer both revisions. An older self-contained project
+// keeps its own available core garment, including after restoring Original.
+const coreDailyTopEditions: Record<SideCharacterId, readonly string[]> = {
+  male: [coreDailyTops.male],
+  female: [coreDailyTops.female, "core-side-female-sleeve-root-v2"],
+};
+
 const LANDING_CHARACTER_ID = "kling-male-side-landing-candidate-v1";
 const landing = {
   source: new URL(
@@ -190,6 +256,8 @@ export function sideCollectionAvailable(
     (id === "male" || id === "female") &&
     (collection === "material" ||
       collection === "tailored" ||
+      collection === "core-daily" ||
+      isStudioSideCollection(collection) ||
       (collection === "landing-candidate" && id === "male"))
   );
 }
@@ -215,14 +283,24 @@ export async function loadSideProject(
   assertSideCollection(id, collection);
   signal?.throwIfAborted();
   const candidate = collection === "landing-candidate";
-  const asset = candidate
-    ? landing
-    : collection === "tailored"
-      ? tailored[id]
-      : files[id];
+  const studio = isStudioSideCollection(collection)
+    ? studioGroup(id, collection)
+    : null;
+  const asset = studio
+    ? {
+        registration: tailored[id].registration,
+        garments: studio.items.map((item) => wardrobeAssetUrl(item.url)),
+      }
+    : candidate
+      ? landing
+      : collection === "core-daily"
+        ? coreDaily[id]
+        : collection === "tailored"
+          ? tailored[id]
+          : files[id];
   const appearanceUrl = candidate
     ? landing.appearance
-    : collection === "tailored"
+    : collection === "tailored" || collection === "core-daily" || !!studio
       ? tailored[id].appearance
       : undefined;
   const controller = new AbortController();
@@ -253,6 +331,23 @@ export async function loadSideProject(
         signal: controller.signal,
       },
     );
+    if (studio) {
+      if (
+        project.document.sourceSha256 !== studio.sourceSha256 ||
+        project.document.registrationSha256 !== studio.registrationSha256 ||
+        project.items.length !== studio.items.length ||
+        studio.items.some(
+          (expected) =>
+            !project.items.some(
+              (item) =>
+                item.manifest.id === expected.id &&
+                item.manifest.slot === expected.slot &&
+                item.sha256 === expected.sha256,
+            ),
+        )
+      )
+        throw Error("侧视风格服装与人物素材的绑定不匹配。");
+    }
     if (candidate) {
       if (!isCurrentLandingCandidateProject(project))
         throw Error("落地补帧候选的原片或定位绑定不匹配。");
@@ -287,19 +382,31 @@ export function sideLookSelection(
 ): WardrobeSelection {
   assertSideCollection(id, collection);
   if (collection === "landing-candidate") {
-    const selection = landingCatalog.presets[look];
+    const selection =
+      landingCatalog.presets[look as keyof typeof landingCatalog.presets];
     if (!selection) throw Error("无法识别这个候选搭配。");
     return { ...selection };
   }
   if (look === "original")
     return { top: null, bottom: null, shoes: null, fullBody: null };
+  if (isStudioSideCollection(collection)) {
+    const group = studioGroup(id, collection);
+    const preset =
+      look === "daily"
+        ? group.presets[0]
+        : group.presets.find((p) => p.id === look);
+    if (!preset) throw Error("这组侧视服装没有对应搭配。");
+    return { ...preset.selection };
+  }
   if (look !== "daily") throw Error("这组服装没有对应的婚礼搭配。");
-  if (collection === "tailored")
+  if (collection === "tailored" || collection === "core-daily")
     return {
       top:
-        id === "male"
-          ? "side-male-oxford-shirt-v1"
-          : "side-female-cream-blouse-v1",
+        collection === "core-daily"
+          ? coreDailyTops[id]
+          : id === "male"
+            ? "side-male-oxford-shirt-v1"
+            : "side-female-cream-blouse-v1",
       bottom:
         id === "male"
           ? "side-male-stone-trousers-v1"
@@ -319,20 +426,34 @@ export function sideLookSelection(
 export function sideLookPresets(
   id: SideCharacterId,
   collection: SideCollection = "material",
+  project?: WardrobeProject,
 ): SideLookPreset[] {
   assertSideCollection(id, collection);
+  if (isStudioSideCollection(collection))
+    return [
+      {
+        id: "original",
+        name: "原片服装",
+        selection: { top: null, bottom: null, shoes: null, fullBody: null },
+      },
+      ...studioGroup(id, collection).presets.map((p) => ({
+        ...p,
+        id: p.id as SideLookId,
+        selection: embeddedStudioSelection(project, p.selection),
+      })),
+    ];
   const looks: SideLookId[] =
     collection === "landing-candidate"
       ? ["original", "daily", "wedding"]
       : ["original", "daily"];
-  const names: Record<SideLookId, string> = {
+  const names: Record<"original" | "daily" | "wedding", string> = {
     original: "原版基础造型",
     daily: "日常搭配",
     wedding: "婚礼搭配",
   };
   return looks.map((look) => ({
     id: look,
-    name: names[look],
+    name: names[look as keyof typeof names],
     selection: sideLookSelection(id, collection, look),
   }));
 }
@@ -342,6 +463,34 @@ export function sideProjectCollection(
   project: WardrobeProject,
 ): SideCollection {
   if (isLandingCandidateProject(project)) return "landing-candidate";
+  for (const group of [
+    ...studioCatalog.groups,
+    ...priorStudioCatalog.groups,
+    ...priorCuffCatalog.groups,
+    ...legacyStudioCatalog.groups,
+  ]) {
+    if (
+      project.document.sourceSha256 === group.sourceSha256 &&
+      project.document.registrationSha256 === group.registrationSha256 &&
+      group.presets.some((p) =>
+        project.items.some(
+          (item) =>
+            item.manifest.id === (p.selection.top ?? p.selection.fullBody),
+        ),
+      )
+    )
+      return group.collection as SideCollection;
+  }
+  for (const { id } of SIDE_CHARACTERS) {
+    if (
+      project.document.sourceSha256 === bindings[id].sha256 &&
+      project.archive.config.characterId === `kling-${id}-side-workspace-v1` &&
+      project.items.some((item) =>
+        coreDailyTopEditions[id].includes(item.manifest.id),
+      )
+    )
+      return "core-daily";
+  }
   return project.items.some((item) =>
     [
       "side-male-oxford-shirt-v1",
@@ -352,6 +501,65 @@ export function sideProjectCollection(
   )
     ? "tailored"
     : "material";
+}
+
+/** Use the best reviewed core revision actually embedded in this project.
+ * Importing an old save never fetches a newer garment or disables its old daily
+ * preset merely because the current catalog offers another revision. */
+export function sideProjectLookSelection(
+  project: WardrobeProject,
+  look: SideLookId = "daily",
+): WardrobeSelection {
+  const id = sideIdentityOf(project);
+  const collection = sideProjectCollection(project);
+  if (isStudioSideCollection(collection) && look === "daily") {
+    const available = sideLookPresets(id, collection, project).filter(
+      (p) =>
+        p.id !== "original" &&
+        Object.values(p.selection).every(
+          (v) => v === null || project.items.some((i) => i.manifest.id === v),
+        ),
+    );
+    const current = available.find((p) =>
+      (Object.keys(p.selection) as (keyof WardrobeSelection)[]).every(
+        (slot) => p.selection[slot] === project.document.selection[slot],
+      ),
+    );
+    if (current ?? available[0])
+      return { ...(current ?? available[0]).selection };
+  }
+  const selection = sideLookSelection(id, collection, look);
+  if (collection === "core-daily" && look === "daily") {
+    const embedded = coreDailyTopEditions[id].find((edition) =>
+      project.items.some((item) => item.manifest.id === edition),
+    );
+    if (embedded) selection.top = embedded;
+  }
+  return isStudioSideCollection(collection)
+    ? embeddedStudioSelection(project, selection)
+    : selection;
+}
+
+/** A saved V1 project stays self-contained. No automatic asset migration or fetch. */
+function embeddedStudioSelection(
+  project: WardrobeProject | undefined,
+  selection: WardrobeSelection,
+): WardrobeSelection {
+  const result = { ...selection };
+  if (!project || !result.top) return result;
+  const visited = new Set<string>();
+  let id = result.top;
+  while (!visited.has(id)) {
+    if (project.items.some((i) => i.manifest.id === id)) {
+      result.top = id;
+      break;
+    }
+    visited.add(id);
+    const revision = studioCatalog.revisions.find((r) => r.id === id);
+    if (!revision) break;
+    id = revision.previousId;
+  }
+  return result;
 }
 
 /** Call after the existing project importer has verified embedded bytes. */

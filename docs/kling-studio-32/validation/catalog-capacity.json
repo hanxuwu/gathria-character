@@ -1,0 +1,34 @@
+{
+  "format": "gathria-studio32-catalog-capacity",
+  "version": 1,
+  "passed": true,
+  "catalogMetadataLimitPerCharacter": 128,
+  "embeddedGarmentLimit": 16,
+  "embeddedProjectMiB": 128,
+  "itemArchiveMiB": 64,
+  "catalogNetworkKiB": 256,
+  "expectedAfterStudio": {
+    "maleGarments": 69,
+    "femaleGarments": 73,
+    "completeOutfitPreviews": 135,
+    "allGarmentArchives": 201
+  },
+  "validator": "src/wardrobe/catalog.ts",
+  "filesSha256": {
+    "src/wardrobe/catalog.ts": "9bc6e60dc706caf14fa7be206efb095827e74f0b439deaa5fe83ba3550667fb7",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170"
+  },
+  "checks": {
+    "unitCommand": "npx vitest run src/wardrobe/catalog.test.ts --maxWorkers=1",
+    "passedTests": 5,
+    "log": "docs/kling-studio-32/validation/catalog-tests.txt",
+    "logSha256": "b43da10d48d6d88460059ca9fd3785f97292032cc5a90b7557ddd553b8897774",
+    "typecheckCommand": "npm run typecheck",
+    "typecheckPassed": true,
+    "typecheckLog": "docs/kling-studio-32/validation/capacity-typecheck.txt"
+  },
+  "scope": "The former readCatalog validation moved unchanged into a pure module with the same application URL resolver. Only the lazy metadata item cap increases from64 to128. Boundary tests preserve the last choice through128, reject129 before asset resolution, reject malformed rows beyond64 and demonstrate17 actual embedded items and item-16.zip still fail admission. File budgets, project decoder, source PNG codec and compositor are not modified."
+}

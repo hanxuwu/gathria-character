@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
+import studioCatalog from "../../docs/kling-studio-pose-fit/catalog.json";
+import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json";
+import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json";
+import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json";
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json";
 import landingEditions from "./landing-candidate-editions.json";
 import type { WardrobeProject } from "../wardrobe/contract";
@@ -28,6 +32,7 @@ import {
   sideLookPresets,
   sideLookSelection,
   sideProjectCollection,
+  sideProjectLookSelection,
 } from "./catalog";
 
 function candidate(
@@ -58,6 +63,147 @@ beforeEach(() => {
   mocked.asset.mockResolvedValue(new Uint8Array([2]));
   mocked.create.mockResolvedValue(candidate());
   mocked.appearance.mockImplementation(async (project) => project);
+});
+
+describe("core daily revisions", () => {
+  it.each(["male", "female"] as const)(
+    "loads %s sleeve revisions without replacing source, lower garments or older presets",
+    async (id) => {
+      const old = sideLookSelection(id, "tailored");
+      const revised = sideLookSelection(id, "core-daily");
+      expect(revised.bottom).toBe(old.bottom);
+      expect(revised.top).toBe(
+        id === "male"
+          ? "core-side-male-shirt-v1"
+          : "core-side-female-continuous-sleeve-v3",
+      );
+      expect(sideLookSelection(id, "tailored")).toEqual(old);
+      await loadSideProject(id, undefined, "core-daily");
+      expect(mocked.source).toHaveBeenCalledWith(
+        expect.stringContaining(
+          `/kling-side-workspace/assets/${id}.source.zip`,
+        ),
+        bindings[id].sha256,
+        expect.any(AbortSignal),
+      );
+      const urls = mocked.asset.mock.calls.map(([url]) => url as string);
+      expect(urls).toContainEqual(
+        expect.stringContaining(
+          id === "male"
+            ? "/core-look-release/side/assets/male-shirt.garment.zip"
+            : "/core-look-followup/side/assets/female-sleeve-root.garment.zip",
+        ),
+      );
+      expect(urls).toContainEqual(
+        expect.stringContaining(
+          `/kling-side-expansion/assets/${id}-${id === "male" ? "trousers" : "skirt"}.garment.zip`,
+        ),
+      );
+      if (id === "female") {
+        expect(urls).toContainEqual(
+          expect.stringContaining(
+            "/core-look-continuity/side/assets/female-continuous-sleeve.garment.zip",
+          ),
+        );
+      }
+      expect(mocked.appearance).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("keeps an offline V2-only save usable while new projects offer V3 and its older revision", () => {
+    const project = candidate();
+    project.archive.config.characterId = "kling-female-side-workspace-v1";
+    project.document.sourceSha256 = bindings.female.sha256;
+    project.items = [
+      {
+        manifest: { id: "core-side-female-sleeve-root-v2" },
+        bytes: new Uint8Array([9, 8, 7]),
+      },
+      {
+        manifest: { id: "side-female-rose-skirt-v1" },
+        bytes: new Uint8Array([6, 5, 4]),
+      },
+    ] as unknown as WardrobeProject["items"];
+    project.document.selection = {
+      top: "core-side-female-sleeve-root-v2",
+      bottom: "side-female-rose-skirt-v1",
+      fullBody: null,
+      shoes: null,
+    };
+    const old = structuredClone(project);
+    expect(sideProjectCollection(project)).toBe("core-daily");
+    expect(sideProjectLookSelection(project)).toEqual(old.document.selection);
+    expect(sideProjectLookSelection(project, "original")).toEqual({
+      top: null,
+      bottom: null,
+      fullBody: null,
+      shoes: null,
+    });
+    expect(project).toEqual(old);
+    expect(mocked.source).not.toHaveBeenCalled();
+    expect(mocked.asset).not.toHaveBeenCalled();
+
+    // An imported project with both assets may still keep V2 selected. Merely
+    // offering the current daily button must not mutate that saved selection.
+    project.items.push({
+      manifest: { id: "core-side-female-continuous-sleeve-v3" },
+    } as WardrobeProject["items"][number]);
+    expect(sideProjectLookSelection(project).top).toBe(
+      "core-side-female-continuous-sleeve-v3",
+    );
+    expect(project.document.selection).toEqual(old.document.selection);
+    expect(project.items[0]).toEqual(old.items[0]);
+  });
+
+  it("does not expose the rejected female sleeve study as a built-in collection", async () => {
+    expect(sideCollectionAvailable("female", "core-daily")).toBe(true);
+    await loadSideProject("female", undefined, "core-daily");
+    expect(
+      mocked.asset.mock.calls.map(([url]) => url as string),
+    ).not.toContainEqual(
+      expect.stringContaining(
+        "/core-look-release/side/assets/female-blouse.garment.zip",
+      ),
+    );
+    const project = candidate();
+    project.archive.config.characterId = "kling-female-side-workspace-v1";
+    project.document.sourceSha256 = bindings.female.sha256;
+    project.items = [
+      { manifest: { id: "core-side-female-blouse-v1" } },
+    ] as WardrobeProject["items"];
+    expect(sideProjectCollection(project)).toBe("material");
+  });
+
+  it("does not turn an imported female garment name collision into a male-only collection", () => {
+    const project = candidate();
+    project.archive.config.characterId = "kling-female-side-workspace-v1";
+    project.document.sourceSha256 = bindings.female.sha256;
+    project.items = [
+      { manifest: { id: "core-side-male-shirt-v1" } },
+    ] as WardrobeProject["items"];
+    expect(sideIdentityOf(project)).toBe("female");
+    expect(sideProjectCollection(project)).toBe("material");
+    expect(() =>
+      sideLookSelection("female", sideProjectCollection(project)),
+    ).not.toThrow();
+  });
+
+  it.each(["male", "female"] as const)(
+    "recognizes a reopened %s revised collection before its shared lower garment",
+    (id) => {
+      const project = candidate();
+      project.archive.config.characterId = `kling-${id}-side-workspace-v1`;
+      project.document.sourceSha256 = bindings[id].sha256;
+      project.items = [
+        sideLookSelection(id, "core-daily").bottom,
+        sideLookSelection(id, "core-daily").top,
+      ].map((id) => ({ manifest: { id } })) as WardrobeProject["items"];
+      expect(sideIdentityOf(project)).toBe(id);
+      expect(sideProjectCollection(project)).toBe("core-daily");
+      project.items.pop();
+      expect(sideProjectCollection(project)).toBe("tailored");
+    },
+  );
 });
 
 describe("optional landing candidate catalog", () => {
@@ -231,3 +377,169 @@ describe("optional landing candidate catalog", () => {
     expect(mocked.appearance).not.toHaveBeenCalled();
   });
 });
+
+describe("Studio32 native side outfits", () => {
+  it.each(["studio-day", "studio-evening"] as const)(
+    "keeps V3 %s saves usable after V4 pose fitting",
+    (collection) => {
+      const group = priorCuffCatalog.groups.find(
+        (g) => g.character === "male" && g.collection === collection,
+      )!;
+      const project = {
+        archive: { config: { characterId: "kling-male-side-workspace-v1" } },
+        document: {
+          sourceSha256: group.sourceSha256,
+          registrationSha256: group.registrationSha256,
+          selection: { ...group.presets[7].selection },
+        },
+        items: group.items.map((i) => ({
+          manifest: { id: i.id, slot: i.slot },
+        })),
+      } as unknown as WardrobeProject;
+      const before = structuredClone(project);
+      expect(sideProjectCollection(project)).toBe(collection);
+      expect(sideProjectLookSelection(project)).toEqual(
+        before.document.selection,
+      );
+      for (const p of group.presets)
+        expect(
+          sideProjectLookSelection(project, p.id as `studio32-${string}`),
+        ).toEqual(p.selection);
+      expect(project).toEqual(before);
+      expect(mocked.asset).not.toHaveBeenCalled();
+    },
+  );
+  it("keeps V2 shoulder saves usable after V3 contour publication", () => {
+    const group = priorStudioCatalog.groups.find(
+      (g) => g.character === "male" && g.collection === "studio-evening",
+    )!;
+    const project = {
+      archive: { config: { characterId: "kling-male-side-workspace-v1" } },
+      document: {
+        sourceSha256: group.sourceSha256,
+        registrationSha256: group.registrationSha256,
+        selection: { ...group.presets[7].selection },
+      },
+      items: group.items.map((i) => ({ manifest: { id: i.id, slot: i.slot } })),
+    } as unknown as WardrobeProject;
+    const before = structuredClone(project);
+    expect(sideProjectCollection(project)).toBe("studio-evening");
+    expect(sideProjectLookSelection(project)).toEqual(
+      before.document.selection,
+    );
+    for (const p of group.presets)
+      expect(
+        sideProjectLookSelection(project, p.id as `studio32-${string}`),
+      ).toEqual(p.selection);
+    expect(project).toEqual(before);
+    expect(mocked.asset).not.toHaveBeenCalled();
+  });
+  it.each(["studio-day", "studio-evening"] as const)(
+    "%s preserves every preset in a self-contained V1 project without downloading new garment editions",
+    (collection) => {
+      const group = legacyStudioCatalog.groups.find(
+        (g) => g.character === "male" && g.collection === collection,
+      )!;
+      const project = {
+        archive: { config: { characterId: "kling-male-side-workspace-v1" } },
+        document: {
+          sourceSha256: group.sourceSha256,
+          registrationSha256: group.registrationSha256,
+          selection: { ...group.presets[3].selection },
+        },
+        items: group.items.map((i) => ({
+          manifest: { id: i.id, slot: i.slot },
+        })),
+      } as unknown as WardrobeProject;
+      const before = structuredClone(project);
+      expect(sideProjectCollection(project)).toBe(collection);
+      expect(sideProjectLookSelection(project)).toEqual(
+        before.document.selection,
+      );
+      for (const preset of sideLookPresets("male", collection, project).filter(
+        (p) => p.id !== "original",
+      )) {
+        const legacy = group.presets.find((p) => p.id === preset.id)!;
+        expect(preset.selection).toEqual(legacy.selection);
+        expect(sideProjectLookSelection(project, preset.id)).toEqual(
+          legacy.selection,
+        );
+        expect(sideLookSelection("male", collection, preset.id).top).toMatch(
+          /-v4$/,
+        );
+      }
+      expect(project).toEqual(before);
+      expect(mocked.asset).not.toHaveBeenCalled();
+      expect(mocked.source).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["male", "female"] as const)(
+    "offers sixteen independently selectable %s styles",
+    (character) => {
+      const day = sideLookPresets(character, "studio-day");
+      const evening = sideLookPresets(character, "studio-evening");
+      expect(day).toHaveLength(9);
+      expect(evening).toHaveLength(9);
+      const choices = [...day, ...evening].filter((p) => p.id !== "original");
+      expect(new Set(choices.map((p) => p.id)).size).toBe(16);
+      for (const collection of ["studio-day", "studio-evening"] as const) {
+        expect(sideCollectionAvailable(character, collection)).toBe(true);
+        for (const preset of sideLookPresets(character, collection)) {
+          expect(sideLookSelection(character, collection, preset.id)).toEqual(
+            preset.selection,
+          );
+          if (preset.id !== "original")
+            expect(
+              preset.selection[character === "male" ? "top" : "fullBody"],
+            ).toMatch(/^studio32-side-/);
+        }
+      }
+    },
+  );
+  it("rejects a look from the wrong collection instead of substituting another design", () => {
+    const look = sideLookPresets("female", "studio-evening")[1].id;
+    expect(() => sideLookSelection("female", "studio-day", look)).toThrow(
+      /对应搭配/,
+    );
+    expect(() => sideLookSelection("male", "studio-evening", look)).toThrow(
+      /对应搭配/,
+    );
+    expect(() => sideLookSelection("male", "landing-candidate", look)).toThrow(
+      /候选搭配/,
+    );
+  });
+  it("rejects a fresh collection load with mismatched source bindings", async () => {
+    mocked.create.mockResolvedValue(candidate());
+    await expect(
+      loadSideProject("female", undefined, "studio-day"),
+    ).rejects.toThrow(/绑定不匹配/);
+  });
+});
+
+it.each(["male", "female"] as const)(
+  "pins %s Studio garment bytes as well as native bindings",
+  async (character) => {
+    const group = studioCatalog.groups.find(
+      (g) => g.character === character && g.collection === "studio-day",
+    )!;
+    const project = {
+      document: {
+        sourceSha256: group.sourceSha256,
+        registrationSha256: group.registrationSha256,
+      },
+      items: group.items.map((item) => ({
+        manifest: { id: item.id, slot: item.slot },
+        sha256: item.sha256,
+      })),
+    } as unknown as WardrobeProject;
+    mocked.create.mockResolvedValue(project);
+    expect(await loadSideProject(character, undefined, "studio-day")).toBe(
+      project,
+    );
+    project.items[0].sha256 = "0".repeat(64);
+    await expect(
+      loadSideProject(character, undefined, "studio-day"),
+    ).rejects.toThrow("绑定不匹配");
+  },
+);

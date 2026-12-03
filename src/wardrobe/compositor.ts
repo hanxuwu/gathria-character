@@ -11,6 +11,7 @@ import {
   decodeSourceRgbaPng,
   encodeSourceRgbaPng,
   encodeSourceRgbaPngAsync,
+  encodeSourceRgbaPngOptimizedAsync,
   type RgbaPng,
 } from "../core/baked-source";
 import {
@@ -55,7 +56,11 @@ import {
   type ProtectionRows,
 } from "./protection";
 import { decodedGarmentPage, type DecodedGarmentPage } from "./garment-pages";
-import { necklinePermissionProfileSha256 } from "./neckline-permissions";
+import {
+  prepareAuthoredCollarOcclusion,
+  isCollarOcclusionProfile,
+  necklinePermissionProfileSha256,
+} from "./neckline-permissions";
 import { SourcePageCache } from "./source-page-cache";
 
 const MAX_TEXT_BYTES = 256 * 1024;
@@ -297,6 +302,10 @@ class RegisteredWardrobeCompositor {
     sourceY: number,
   ): void {
     for (const selected of this.selected) {
+      const collarRows = prepareAuthoredCollarOcclusion(
+        selected.item.manifest,
+        frame.id,
+      );
       const protectedRegions =
         selected.reviewedProtection.get(frame.id) ??
         this.protection.get(frame.id)!;
@@ -313,6 +322,7 @@ class RegisteredWardrobeCompositor {
       for (let y = 0; y < crop.rect.height; y++) {
         const fy = crop.offset.y + y;
         const rowProtection = protectedRegions.get(fy);
+        const collarSpans = collarRows?.(fy);
         let index = ((crop.rect.y + y) * patch.width + crop.rect.x) * 4;
         let outputIndex =
           ((outputY + fy) * outputWidth + outputX + crop.offset.x) * 4;
@@ -325,6 +335,14 @@ class RegisteredWardrobeCompositor {
         ) {
           if (ownership[index / 4] !== 255) continue;
           const fx = crop.offset.x + x;
+          if (
+            collarSpans?.some(([left, right]) => fx >= left && fx <= right) &&
+            (source.pixels[sourceIndex + 3] === 0 ||
+              patch.pixels[index + 3] !== source.pixels[sourceIndex + 3])
+          )
+            throw Error(
+              `Garment ${selected.item.manifest.id} must retain source alpha in authored collar coverage at frame ${frame.id}, ${fx},${fy}.`,
+            );
           if (source.pixels[sourceIndex + 3] !== 0) {
             const label = protectedClothingAt(
               frame.id,
@@ -552,6 +570,8 @@ export interface WardrobeExportOptions {
   onProgress?: (progress: {
     completedPages: number;
     totalPages: number;
+    /** A budget-triggered lossless retry starts a fresh page pass. */
+    phase?: "compressing";
   }) => void;
 }
 
@@ -597,9 +617,13 @@ async function exportMetadata(
   )
     ? `${originalNote} Selected garment hand-boundary reviews permit clothing only in the reviewed part of an oversized hand region while retaining the actual hand. These item-scoped boundaries can cover a sleeve, trousers or a skirt; details are recorded per item below. Shared source registration and other garments keep their original protection.`
     : originalNote;
-  const clothingNote = selected.some((item) => item.manifest.version === 3)
-    ? `${handNote} Selected V3 garments explicitly opt into a shipped source-bound neckline cloth permission profile. Only reviewed cloth pixels accidentally enclosed by the original head polygon may be replaced; all remaining head pixels and applicable hand protection stay intact. Profile IDs and any item-scoped hand reviews are recorded below. Shared source registration and appearance protection remain unchanged.`
-    : handNote;
+  const clothingNote = selected.some((item) =>
+    isCollarOcclusionProfile(item.manifest.necklinePermissionProfile),
+  )
+    ? `${handNote} Selected V3 garments explicitly opt into a shipped source-bound authored collar coverage profile. New collar artwork intentionally covers only the reviewed lower-neck pixels, retaining their native source alpha, together with the inherited original-cloth permissions. New collar coverage is a clothing design, not extracted original shirt material or regenerated skin. All other head pixels and applicable hand protection stay intact. Profile kind, purpose, ID and digest are recorded below. Shared source registration and appearance protection remain unchanged.`
+    : selected.some((item) => item.manifest.version === 3)
+      ? `${handNote} Selected V3 garments explicitly opt into a shipped source-bound neckline cloth permission profile. Only reviewed cloth pixels accidentally enclosed by the original head polygon may be replaced; all remaining head pixels and applicable hand protection stay intact. Profile IDs and any item-scoped hand reviews are recorded below. Shared source registration and appearance protection remain unchanged.`
+      : handNote;
   const note = gameplayMotion
     ? `${clothingNote.replace(/Frame IDs, action order, FPS, loop flags and source-frame\/time mapping are unchanged\./, "Frame pixels, frame IDs, native FPS and source-frame/time mapping are unchanged.").replace(/Original frame rectangles, action frame order, FPS, loop flags, source-frame\/time mapping and anchor are unchanged\./, "Original frame rectangles, frame pixels, native FPS, source-frame/time mapping and anchor are unchanged.")} Gameplay profile ${gameplayMotion.id}: the basic jump uses one reviewed complete native takeoff/landing sequence. The complete original source archive remains unchanged in the editable project. Action frame selection and transitions follow sourceMetadata.gameplayMotion; no interpolated, blended or re-centered frame artwork is introduced.`
     : clothingNote;
@@ -662,6 +686,14 @@ async function exportMetadata(
             necklinePermissionProfileSha256: necklinePermissionProfileSha256(
               item.manifest.necklinePermissionProfile!,
             ),
+            ...(isCollarOcclusionProfile(
+              item.manifest.necklinePermissionProfile,
+            )
+              ? {
+                  necklinePermissionKind: "gathria-neckline-collar-occlusion",
+                  necklineReviewPurpose: "authored-collar-coverage",
+                }
+              : {}),
           }
         : {}),
     })),
@@ -763,26 +795,53 @@ export async function exportWardrobeCharacterPack(
     ...(manifest.schemaVersion === 3 ? manifest.additionalSheets : []),
   ];
   const files: Record<string, Uint8Array | [Uint8Array, { level: 0 }]> = {};
-  let pngBytes = 0;
-  try {
-    options.onProgress?.({ completedPages: 0, totalPages: sheets.length });
-    for (const [page, sheet] of sheets.entries()) {
-      await new Promise<void>((resolve) => setTimeout(resolve, 0));
-      const png = await encodeSourceRgbaPngAsync(compositor.renderPage(page));
-      pngBytes += png.length;
-      if (pngBytes > BAKED_MAX_ARCHIVE_BYTES)
-        throw Error(
-          "Wardrobe PNG pages exceed the 64 MiB CharacterPack budget.",
-        );
-      files[sheet.file] = [png, { level: 0 }];
+  // Preserve the default encoder and its exact bytes for ordinary exports.
+  // A rare budget retry renders one page at a time instead of retaining every
+  // decoded atlas. Never discard frames or raise the portable-pack limits.
+  const encodeSheets = async (optimize = false): Promise<boolean> => {
+    const renderer = optimize
+      ? new RegisteredWardrobeCompositor(verified)
+      : compositor;
+    let pngBytes = 0;
+    const progress = (completedPages: number) =>
       options.onProgress?.({
-        completedPages: page + 1,
+        completedPages,
         totalPages: sheets.length,
+        ...(optimize ? { phase: "compressing" as const } : {}),
       });
+    try {
+      progress(0);
+      for (const [page, sheet] of sheets.entries()) {
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        const image = renderer.renderPage(page);
+        const previous = files[sheet.file];
+        const standard =
+          optimize && Array.isArray(previous)
+            ? previous[0]
+            : await encodeSourceRgbaPngAsync(image);
+        const candidate = optimize
+          ? await encodeSourceRgbaPngOptimizedAsync(image)
+          : standard;
+        // The adaptive filter is a heuristic; a page may already compress
+        // better with the original Up filter. Both representations are lossless.
+        const png = candidate.length < standard.length ? candidate : standard;
+        pngBytes += png.length;
+        if (pngBytes > BAKED_MAX_ARCHIVE_BYTES) return false;
+        files[sheet.file] = [png, { level: 0 }];
+        progress(page + 1);
+      }
+      return true;
+    } finally {
+      renderer.dispose();
     }
-  } finally {
-    compositor.dispose();
-  }
+  };
+  let optimized = false;
+  const optimizeSheets = async () => {
+    optimized = true;
+    if (!(await encodeSheets(true)))
+      throw Error("Wardrobe PNG pages exceed the 64 MiB CharacterPack budget.");
+  };
+  if (!(await encodeSheets())) await optimizeSheets();
   const text = {
     "manifest.json": JSON.stringify(manifest, null, 2),
     "character.json": JSON.stringify(config, null, 2),
@@ -831,10 +890,19 @@ export async function exportWardrobeCharacterPack(
   }
   // ZIP stores local calendar fields. Construct fixed wall time at export, so
   // UTC and other browser time zones produce the same archive bytes.
-  const archive = zipSync(files, {
-    level: 6,
-    mtime: new Date(2020, 0, 1, 0, 0, 0),
-  });
+  const createArchive = () =>
+    zipSync(files, {
+      level: 6,
+      mtime: new Date(2020, 0, 1, 0, 0, 0),
+    });
+  let archive = createArchive();
+  // Text entries and ZIP headers also count toward the archive budget, even
+  // when the PNG bytes alone fit. Retry once, then retain the final hard limit.
+  if (archive.length > BAKED_MAX_ARCHIVE_BYTES && !optimized) {
+    archive = new Uint8Array(); // Release the failed ZIP while retrying pages.
+    await optimizeSheets();
+    archive = createArchive();
+  }
   if (archive.length > BAKED_MAX_ARCHIVE_BYTES)
     throw Error("Wardrobe CharacterPack exceeds the 64 MiB archive limit.");
   readPortableCharacterPackArchive(archive);

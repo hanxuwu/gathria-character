@@ -59,8 +59,8 @@ export function protectedAt(
     if (x >= span.left && x <= span.right) return span.label;
 }
 
-/** An explicit V3 garment may replace only source-bound, pre-reviewed cloth
- * pixels inside the original head polygon. Overlapping hands remain protected.
+/** Explicit V3 garments may replace only source-bound cloth remnants or the
+ * separately reviewed authored collar pixels. Overlapping hands stay protected.
  * No profile changes the shared registration or appearance-layer protection. */
 export function protectedClothingAt(
   frameId: number,

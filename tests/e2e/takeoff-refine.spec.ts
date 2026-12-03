@@ -18,6 +18,7 @@ type Sample = {
   frame: number;
   elapsed: number;
 };
+type RepeatedJump = Sample & { returnAction: string };
 
 async function ready(page: Page) {
   await expect(page.getByTestId("dual-wardrobe")).toHaveAttribute(
@@ -78,10 +79,16 @@ async function observe(canvas: Locator) {
       takeoffSamples: Sample[];
       takeoffObserver?: MutationObserver;
       takeoffRequestedAt: number;
+      takeoffRepeatedJump: RepeatedJump | null;
     };
     win.takeoffObserver?.disconnect();
     win.takeoffSamples = [];
     win.takeoffRequestedAt = 0;
+    win.takeoffRepeatedJump = null;
+    const jumpButton = document.querySelector<HTMLButtonElement>(
+      '[data-testid="dual-jump-once"]',
+    );
+    if (!jumpButton) throw Error("Missing single-jump control");
     const capture = () => {
       const value = {
         at: performance.now(),
@@ -98,6 +105,21 @@ async function observe(canvas: Locator) {
         prior.frame !== value.frame
       )
         win.takeoffSamples.push(value);
+      // Press again in the task that observes a native airborne drawing.
+      // Playwright polling and a later click can cross the landing boundary.
+      if (
+        !win.takeoffRepeatedJump &&
+        value.action === "jump" &&
+        value.position >= 9 &&
+        value.position < 23 &&
+        node.dataset.leadIn !== "true"
+      ) {
+        win.takeoffRepeatedJump = {
+          ...value,
+          returnAction: node.dataset.returnAction ?? "",
+        };
+        jumpButton.click();
+      }
     };
     win.takeoffObserver = new MutationObserver(capture);
     win.takeoffObserver.observe(node, { attributes: true });
@@ -123,9 +145,14 @@ async function observations(canvas: Locator) {
       takeoffSamples: Sample[];
       takeoffObserver?: MutationObserver;
       takeoffRequestedAt: number;
+      takeoffRepeatedJump: RepeatedJump | null;
     };
     win.takeoffObserver?.disconnect();
-    return { records: win.takeoffSamples, requestedAt: win.takeoffRequestedAt };
+    return {
+      records: win.takeoffSamples,
+      requestedAt: win.takeoffRequestedAt,
+      repeatedJump: win.takeoffRepeatedJump,
+    };
   });
 }
 // Only the independent player's animation clock is controlled. Asset loading,
@@ -318,16 +345,28 @@ for (const character of ["male", "female"] as const) {
       // This starts the paused inspected run phase and queues a single jump in
       // one actual button handler. No test-only controller call is involved.
       await button.click();
-      await expect(stage(page)).toHaveAttribute("data-action", "jump", {
-        timeout: 5000,
-      });
-      await expect(stage(page)).toHaveAttribute("data-return-action", "run");
-      await button.click();
+      await page.waitForFunction(
+        () =>
+          Boolean(
+            (window as unknown as { takeoffRepeatedJump: RepeatedJump | null })
+              .takeoffRepeatedJump,
+          ),
+        undefined,
+        { timeout: 5000 },
+      );
       await expect(stage(page)).toHaveAttribute("data-action", "run", {
         timeout: 5000,
       });
       await pause(page);
       const result = await observations(stage(page));
+      expect(result.repeatedJump).not.toBeNull();
+      expect(result.repeatedJump!.action).toBe("jump");
+      expect(result.repeatedJump!.returnAction).toBe("run");
+      expect(result.repeatedJump!.position).toBeGreaterThanOrEqual(9);
+      expect(result.repeatedJump!.position).toBeLessThan(23);
+      expect(result.repeatedJump!.frame).toBe(
+        profile.actions.jump.frames[result.repeatedJump!.position],
+      );
       expect(phases(result.records)).toEqual(["run", "jump", "run"]);
       const firstJump = result.records.find((row) => row.action === "jump")!;
       const approachFrames = item.approachFrames;

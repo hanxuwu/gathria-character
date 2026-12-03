@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { KLING_CHARACTERS } from "../consumer/kling-catalog";
 import { MainNavigation } from "./MainNavigation";
+import { CoreLookCollection } from "../collection/CoreLookCollection";
 import "./workspace.css";
 import "./library-unified.css";
 
@@ -30,6 +31,8 @@ export function CharacterLibrary() {
             </span>
           </div>
         </section>
+
+        <CoreLookCollection />
 
         <section
           aria-labelledby="originals-heading"

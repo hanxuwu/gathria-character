@@ -183,7 +183,7 @@ def build_inventory():
     # These direct URL imports are not JSON catalog entries. The guard below
     # fails when the runtime adds/removes a bank instead of silently omitting it.
     for sex in ("male", "female"):
-        for collection in ("material", "tailored"):
+        for collection in ("material", "tailored", "core-daily"):
             source = f"docs/kling-side-workspace/assets/{sex}.source.zip"
             if collection == "material":
                 registration = f"docs/kling-side-workspace/assets/{sex}.registration.json"
@@ -198,6 +198,15 @@ def build_inventory():
                     {"url": f"docs/kling-side-expansion/assets/{sex}-{cut}.garment.zip"}
                     for cut in cuts
                 ]
+            if collection == "core-daily":
+                items[0] = {"url": (
+                    "docs/core-look-release/side/assets/male-shirt.garment.zip"
+                    if sex == "male" else
+                    "docs/core-look-followup/side/assets/female-sleeve-root.garment.zip"
+                )}
+                if sex == "female":
+                    items.insert(1, {"url":
+                        "docs/core-look-continuity/side/assets/female-continuous-sleeve.garment.zip"})
             selection = dict.fromkeys(SLOTS)
             for item in items:
                 data = manifest(item["url"])
@@ -251,6 +260,65 @@ def build_inventory():
         raise ValueError("Side catalog imports changed; update inventory mapping: " + str(
             sorted(imported_side_banks ^ inventoried_side_banks)
         ))
+
+    # New Studio designs share a logical outfit with the original view but use
+    # separate side-source garment archives. Keep the legacy import guard above.
+    for group in read_json("docs/kling-studio-side/catalog.json")["groups"]:
+        sex = group["character"]
+        add_group({
+            "id": f"side-{group['collection']}-{sex}", "family": "side",
+            "collection": group["collection"], "character": sex, "view": "side",
+            "catalog": "docs/kling-studio-side/catalog.json",
+            "sourceUrl": f"docs/kling-side-workspace/assets/{sex}.source.zip",
+            "registrationUrl": f"artwork/kling-side-expansion/templates/{sex}.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Side collection selector and matched-original-view links. Eight looks per group.",
+        })
+
+    # V1/V2 remain importable; V4 below is the current male shirt edition.
+    # Revisions keep the same logical outfits and lower garments.
+    for group in read_json("docs/kling-studio-shoulders/catalog.json")["groups"]:
+        if group["character"] != "male":
+            continue
+        add_group({
+            "id": f"side-{group['collection']}-male-shoulders-v2", "family": "side",
+            "collection": group["collection"], "character": "male", "view": "side",
+            "catalog": "docs/kling-studio-shoulders/catalog.json",
+            "sourceUrl": "docs/kling-side-workspace/assets/male.source.zip",
+            "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Archived shoulder revisions remain in self-contained V2 saves. Current male presets use the pose-fit catalog.",
+        })
+
+    for group in read_json("docs/kling-studio-cuffs/catalog.json")["groups"]:
+        if group["character"] != "male":
+            continue
+        add_group({
+            "id": f"side-{group['collection']}-male-cuffs-v3", "family": "side",
+            "collection": group["collection"], "character": "male", "view": "side",
+            "catalog": "docs/kling-studio-cuffs/catalog.json",
+            "sourceUrl": "docs/kling-side-workspace/assets/male.source.zip",
+            "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Archived V3 cuff revisions retained in saved projects. Current male presets use the pose-fit catalog.",
+        })
+
+    for group in read_json("docs/kling-studio-pose-fit/catalog.json")["groups"]:
+        if group["character"] != "male":
+            continue
+        add_group({
+            "id": f"side-{group['collection']}-male-pose-fit-v4", "family": "side",
+            "collection": group["collection"], "character": "male", "view": "side",
+            "catalog": "docs/kling-studio-pose-fit/catalog.json",
+            "sourceUrl": "docs/kling-side-workspace/assets/male.source.zip",
+            "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Current pose revisions. V1/V2/V3 remain in self-contained saved projects.",
+        })
 
     # Each palette is its own native artwork bank. Collections can reference
     # the same ZIP: e.g. female complete-day original == tailored-day original.

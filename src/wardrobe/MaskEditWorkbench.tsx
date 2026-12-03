@@ -18,6 +18,7 @@ import {
   type MaskEditSession,
 } from "./mask-edit";
 import { useRetainedDialog } from "./retained-dialog";
+import { isCollarOcclusionProfile } from "./neckline-permissions";
 import "./mask-edit.css";
 
 interface Props {
@@ -97,6 +98,7 @@ export default function MaskEditWorkbench({
     [project, itemId],
   );
   const inheritedReview = Boolean(item?.manifest.necklinePermissionProfile);
+  const collarCoverage = isCollarOcclusionProfile(profile);
   const [reviewedCloth, setReviewedCloth] = useState(inheritedReview);
   const [session, setSession] = useState<MaskEditSession | null>(null);
   const [view, setView] = useState<PoseView | null>(null);
@@ -673,13 +675,14 @@ export default function MaskEditWorkbench({
               disabled={busy || hasEdits || inheritedReview}
               onChange={(event) => setReviewedCloth(event.target.checked)}
             />{" "}
-            Include reviewed neckline cloth
+            {collarCoverage
+              ? "Retain reviewed collar coverage"
+              : "Include reviewed neckline cloth"}
           </label>
           <p>
-            Allows only the traced original cloth in the six reviewed neckline
-            poses. Existing head and hand protection stays in place outside the
-            traced cloth pixels. Choose this before editing or reopening a draft
-            that uses those areas.
+            {collarCoverage
+              ? "This garment's reviewed collar covers a small part of the original lower neck. Keep the inherited coverage and native source alpha; all other head pixels and hand protection remain intact. This is new clothing, not replacement skin."
+              : "Allows only the traced original cloth in the six reviewed neckline poses. Existing head and hand protection stays in place outside the traced cloth pixels. Choose this before editing or reopening a draft that uses those areas."}
           </p>
         </div>
       )}
@@ -790,7 +793,9 @@ export default function MaskEditWorkbench({
         <span className="mask-edit-own">Teal: owned cloth</span>
         <span className="mask-edit-lock">Red: locked area</span>
         <span className="mask-edit-reviewed">
-          Amber: reviewed neckline cloth
+          {collarCoverage
+            ? "Amber: reviewed collar coverage"
+            : "Amber: reviewed neckline cloth"}
         </span>
       </p>
       <p className="mask-edit-help">

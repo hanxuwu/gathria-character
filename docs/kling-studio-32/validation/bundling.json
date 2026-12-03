@@ -1,0 +1,36 @@
+{
+  "format": "gathria-studio32-bundling-check",
+  "version": 1,
+  "passed": true,
+  "stage": "production-build",
+  "runtimeModule": {
+    "file": "src/wardrobe/catalog-assets.ts",
+    "sha256": "0a5a786d4b0faf0cfcf2eb9fb473affdc2ef3358b1b4f480ab36e2bcb0066c4f"
+  },
+  "catalog": {
+    "file": "docs/kling-wardrobe/catalog.json",
+    "sha256": "fd5b7c591c74203dafa8405f64c468a25829fdaf76eb8df243dc0ae8802ad4a7"
+  },
+  "registeredOriginalViewGarments": 142,
+  "registeredStudioGarments": 32,
+  "allRegisteredGarmentUrlsMatchActualGlobs": true,
+  "acceptedCity": {
+    "file": "docs/kling-studio-32/assets/female-day/city-v2/studio32-city-houndstooth-v1.zip",
+    "sha256": "e15fca5e6d1fcbf200f0c0cd94bb7e526db899c9373b1373119a2840a5f9bf10",
+    "includedByGlob": true
+  },
+  "rejectedCity": {
+    "file": "docs/kling-studio-32/assets/female-day/studio32-city-houndstooth-v1.zip",
+    "sha256": "462b01b6fee0a7bf96dc420de4f231b0ada913eabbac310b97ae598fca358f1f",
+    "excludedByGlob": true,
+    "retainedOnlyForBeforeEvidence": true
+  },
+  "production": {
+    "allRegisteredGarmentArchiveBytesPresent": true,
+    "registeredArchiveCount": 142,
+    "acceptedCityFiles": [
+      "dist/assets/studio32-city-houndstooth-v1-CpVwthWH.zip"
+    ],
+    "rejectedCityArchiveAbsent": true
+  }
+}

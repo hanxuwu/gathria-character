@@ -1,0 +1,160 @@
+{
+  "format": "gathria-atelier24-ci-asset-checks",
+  "version": 1,
+  "passed": true,
+  "expectedCommands": 12,
+  "environment": {
+    "PYTHONPATH": "/tmp/capsule24-python-deps"
+  },
+  "workflowSha256": "b77f4d1bc97d1ce8bf76218b057507623fffdc8c68a1255eaa08806d9728b34c",
+  "inputSha256": {
+    "docs/kling-wardrobe/catalog.json": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+    "docs/wardrobe-coverage/inventory.json": "ace733537e25a140b263282fa597234a292bec53bed6cce731cfdf5ea3d588f5",
+    "artwork/kling-atelier-24/accepted-additions.json": "fdf90fb217e34968cfd4a6f86303116647d406fee9e202c45f253bedf44f5520",
+    "artwork/kling-atelier-24/preserved-baseline.json": "948d57324f935b271fcc70455532f41d627e9c32dc66e0c240e1de730b3b52ce"
+  },
+  "checks": [
+    {
+      "command": [
+        "python",
+        "scripts/verify-side-finish.py"
+      ],
+      "exitCode": 0,
+      "seconds": 51.09,
+      "scriptSha256": "ae4b7fb2d40546db871f3c3ffc55f67378e295e06e53f84cdf6706ee59b4074c",
+      "log": "docs/kling-atelier-24/validation/asset-checks/01-verify-side-finish.txt",
+      "logSha256": "40b25cb48577f0dcaa8a3b4dc99e8085418faf822c79a06ba10e9793ecc027a8"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/finish-landing-wedding-cuffs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 32.265,
+      "scriptSha256": "1f7ce683b6cb850a3859ece283d159cca86b30d9f96ff51ca23cc111135298d0",
+      "log": "docs/kling-atelier-24/validation/asset-checks/02-finish-landing-wedding-cuffs.txt",
+      "logSha256": "ded4055bc5ce3c9b13bc8c81109a6469ea722cd34028140f1ba158dec8930007"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-landing-production-assets.py",
+        "--input",
+        "artwork/kling-landing-production/body/inputs.json",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 4.322,
+      "scriptSha256": "4ee01bc3a5b7559d284f9c5655e46ed705b72b0dc5c830b4cfc83da2d56fce2e",
+      "log": "docs/kling-atelier-24/validation/asset-checks/03-build-landing-production-assets.txt",
+      "logSha256": "27688755247b5c4ed1b3cf7d417845c0bc6b597cf1da8bacacf29849a5f43c62"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-contour-assets.py"
+      ],
+      "exitCode": 0,
+      "seconds": 104.443,
+      "scriptSha256": "adcf748b3bd6484d2ceecfb10b9861e9d2bf95800409ca688ed3d96643bcdaf5",
+      "log": "docs/kling-atelier-24/validation/asset-checks/04-verify-kling-contour-assets.txt",
+      "logSha256": "e6aa89d4c4c2314f55b6ed980a80e55eb9469bf060cb8d205d615d9f9be849e1"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-male-repair.py"
+      ],
+      "exitCode": 0,
+      "seconds": 17.264,
+      "scriptSha256": "406b80a1c68f8283724a24382f55d8eda04b79a7484994c76b2eacc13914f1e1",
+      "log": "docs/kling-atelier-24/validation/asset-checks/05-verify-kling-male-repair.txt",
+      "logSha256": "3dfc48a6ec66db46ee4fd34c8f83279c6d5c4fd3eadda9db601b61882e8aef54"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-female-repair.py"
+      ],
+      "exitCode": 0,
+      "seconds": 42.848,
+      "scriptSha256": "15737e3ed9bf4a186dba008036cc36af6d6cb35c246c6243c453b0b29d1e1f37",
+      "log": "docs/kling-atelier-24/validation/asset-checks/06-verify-kling-female-repair.txt",
+      "logSha256": "40db57f0b68def2c3d57eb757f514736e072a708343296f6955e3b1c8b85a26b"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-wardrobe-neckline-profiles.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 7.16,
+      "scriptSha256": "4c17aebd9f4fa9e2987b547c2bff86ccdd339d831b93360cfc001866f4d94919",
+      "log": "docs/kling-atelier-24/validation/asset-checks/07-build-wardrobe-neckline-profiles.txt",
+      "logSha256": "25a5bf78257f9f5ea28ac7cbe064c9c1898568b4a21505cfc0de0c391516e83c"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/refresh-wardrobe-coverage-catalogs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 3.871,
+      "scriptSha256": "d0958280635f116415d04f70cc85f77d37a156975d5a6e160f9241a54b8569df",
+      "log": "docs/kling-atelier-24/validation/asset-checks/08-refresh-wardrobe-coverage-catalogs.txt",
+      "logSha256": "57f4ca47e4bc20373c57aa2b9515b5ac897e2afdfabe6f9e82767ef0ccee9461"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/inventory-wardrobe-coverage.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 2.491,
+      "scriptSha256": "842ae2e7ff7bb60c207616a53fe369836831f0fce21d85c8e72da15c4f693740",
+      "log": "docs/kling-atelier-24/validation/asset-checks/09-inventory-wardrobe-coverage.txt",
+      "logSha256": "e24e02cefb723f7ba5458eb429df9806ea0968b765526cd009a8144c9f7a6297"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-wardrobe-finish-preservation.py"
+      ],
+      "exitCode": 0,
+      "seconds": 2.415,
+      "scriptSha256": "c69bae4bfb11421292ba970bcaa91a7e04e0f84173791309de43d85474d86044",
+      "log": "docs/kling-atelier-24/validation/asset-checks/10-verify-wardrobe-finish-preservation.txt",
+      "logSha256": "31056631c09df3e1f6c8af66dac0772f53a1f328c8ce8eaabaf1d2c966ce88b3"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-paired-garment-revisions.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 0.144,
+      "scriptSha256": "6f65aee5d3865eaca7371c200329648f1fa34897a8f725916e0047292a41b836",
+      "log": "docs/kling-atelier-24/validation/asset-checks/11-build-paired-garment-revisions.txt",
+      "logSha256": "12c5d1dd29e6ff19a47f285e1ce36e34221a952f1e0f215b6e16a50e711f665c"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/assemble-paired-polish-catalog.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 172.036,
+      "scriptSha256": "c454ab4ec8dd2f67fbe61e24afa10c98677c008fe436b37d98146538dd0e7c3f",
+      "log": "docs/kling-atelier-24/validation/asset-checks/12-assemble-paired-polish-catalog.txt",
+      "logSha256": "d39be377a34e9ee164bfa8f3eb685f7429ea33024fcda4f5ed89a9d01802fbe9"
+    }
+  ],
+  "inputsUnchanged": true
+}
