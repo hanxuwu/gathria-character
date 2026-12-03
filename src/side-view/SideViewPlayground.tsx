@@ -1519,7 +1519,11 @@ export default function SideViewPlayground({
     );
   const candidatePresets =
     landingCandidate || isStudioSideCollection(collection)
-      ? sideLookPresets(session?.character ?? initialCharacter, collection)
+      ? sideLookPresets(
+          session?.character ?? initialCharacter,
+          collection,
+          session?.project,
+        )
       : [];
   const matchingOriginal = isStudioSideCollection(collection)
     ? candidatePresets.find(

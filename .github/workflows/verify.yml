@@ -32,6 +32,7 @@ jobs:
       - run: python scripts/test_wardrobe_collection_baseline.py
       - run: python scripts/test_studio_side_permissions.py
       - run: python scripts/verify-studio32-side-coordinates.py
+      - run: python scripts/studio_shoulder_release.py --pixels
       - run: python scripts/test_wardrobe_collection_publisher_v2.py
       - run: python scripts/test_wardrobe_temporal_triage.py
       - run: python scripts/verify-side-finish.py

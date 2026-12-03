@@ -1,4 +1,5 @@
-import studioCatalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
+import studioCatalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
+import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
 import { wardrobeAssetUrl } from "../wardrobe/catalog-assets";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json" with { type: "json" };
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json" with { type: "json" };
@@ -423,6 +424,7 @@ export function sideLookSelection(
 export function sideLookPresets(
   id: SideCharacterId,
   collection: SideCollection = "material",
+  project?: WardrobeProject,
 ): SideLookPreset[] {
   assertSideCollection(id, collection);
   if (isStudioSideCollection(collection))
@@ -435,7 +437,7 @@ export function sideLookPresets(
       ...studioGroup(id, collection).presets.map((p) => ({
         ...p,
         id: p.id as SideLookId,
-        selection: { ...p.selection },
+        selection: embeddedStudioSelection(project, p.selection),
       })),
     ];
   const looks: SideLookId[] =
@@ -459,7 +461,10 @@ export function sideProjectCollection(
   project: WardrobeProject,
 ): SideCollection {
   if (isLandingCandidateProject(project)) return "landing-candidate";
-  for (const group of studioCatalog.groups) {
+  for (const group of [
+    ...studioCatalog.groups,
+    ...legacyStudioCatalog.groups,
+  ]) {
     if (
       project.document.sourceSha256 === group.sourceSha256 &&
       project.document.registrationSha256 === group.registrationSha256 &&
@@ -504,7 +509,7 @@ export function sideProjectLookSelection(
   const id = sideIdentityOf(project);
   const collection = sideProjectCollection(project);
   if (isStudioSideCollection(collection) && look === "daily") {
-    const available = sideLookPresets(id, collection).filter(
+    const available = sideLookPresets(id, collection, project).filter(
       (p) =>
         p.id !== "original" &&
         Object.values(p.selection).every(
@@ -526,7 +531,26 @@ export function sideProjectLookSelection(
     );
     if (embedded) selection.top = embedded;
   }
-  return selection;
+  return isStudioSideCollection(collection)
+    ? embeddedStudioSelection(project, selection)
+    : selection;
+}
+
+/** A saved V1 project stays self-contained. No automatic asset migration or fetch. */
+function embeddedStudioSelection(
+  project: WardrobeProject | undefined,
+  selection: WardrobeSelection,
+): WardrobeSelection {
+  const result = { ...selection };
+  if (!project || !result.top) return result;
+  const revision = studioCatalog.revisions.find((r) => r.id === result.top);
+  if (
+    revision &&
+    !project.items.some((i) => i.manifest.id === revision.id) &&
+    project.items.some((i) => i.manifest.id === revision.previousId)
+  )
+    result.top = revision.previousId;
+  return result;
 }
 
 /** Call after the existing project importer has verified embedded bytes. */

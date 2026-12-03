@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import catalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
+import catalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
 const side = (page: Page) =>
   page.locator('[data-testid="side-session"][data-active="true"]');
 async function ready(page: Page) {

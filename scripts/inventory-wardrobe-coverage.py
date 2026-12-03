@@ -276,6 +276,22 @@ def build_inventory():
             "uiAvailability": "Side collection selector and matched-original-view links. Eight looks per group.",
         })
 
+    # The published V1 groups above remain importable. New projects use V2
+    # male shoulder material, with the same logical outfits and lower garments.
+    for group in read_json("docs/kling-studio-shoulders/catalog.json")["groups"]:
+        if group["character"] != "male":
+            continue
+        add_group({
+            "id": f"side-{group['collection']}-male-shoulders-v2", "family": "side",
+            "collection": group["collection"], "character": "male", "view": "side",
+            "catalog": "docs/kling-studio-shoulders/catalog.json",
+            "sourceUrl": "docs/kling-side-workspace/assets/male.source.zip",
+            "registrationUrl": "artwork/kling-side-expansion/templates/male.registration.json",
+            "items": group["items"],
+            "presets": [{"id": "original", "selection": dict.fromkeys(SLOTS)}, *group["presets"]],
+            "uiAvailability": "Current Studio male presets. V1 remains available in saved projects.",
+        })
+
     # Each palette is its own native artwork bank. Collections can reference
     # the same ZIP: e.g. female complete-day original == tailored-day original.
     for collection, path in DUAL_CATALOGS.items():

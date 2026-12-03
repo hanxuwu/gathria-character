@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
-import studioCatalog from "../../docs/kling-studio-side/catalog.json";
+import studioCatalog from "../../docs/kling-studio-shoulders/catalog.json";
+import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json";
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json";
 import landingEditions from "./landing-candidate-editions.json";
 import type { WardrobeProject } from "../wardrobe/contract";
@@ -376,6 +377,46 @@ describe("optional landing candidate catalog", () => {
 });
 
 describe("Studio32 native side outfits", () => {
+  it.each(["studio-day", "studio-evening"] as const)(
+    "%s preserves every preset in a self-contained V1 project without downloading V2",
+    (collection) => {
+      const group = legacyStudioCatalog.groups.find(
+        (g) => g.character === "male" && g.collection === collection,
+      )!;
+      const project = {
+        archive: { config: { characterId: "kling-male-side-workspace-v1" } },
+        document: {
+          sourceSha256: group.sourceSha256,
+          registrationSha256: group.registrationSha256,
+          selection: { ...group.presets[3].selection },
+        },
+        items: group.items.map((i) => ({
+          manifest: { id: i.id, slot: i.slot },
+        })),
+      } as unknown as WardrobeProject;
+      const before = structuredClone(project);
+      expect(sideProjectCollection(project)).toBe(collection);
+      expect(sideProjectLookSelection(project)).toEqual(
+        before.document.selection,
+      );
+      for (const preset of sideLookPresets("male", collection, project).filter(
+        (p) => p.id !== "original",
+      )) {
+        const legacy = group.presets.find((p) => p.id === preset.id)!;
+        expect(preset.selection).toEqual(legacy.selection);
+        expect(sideProjectLookSelection(project, preset.id)).toEqual(
+          legacy.selection,
+        );
+        expect(sideLookSelection("male", collection, preset.id).top).toMatch(
+          /-v2$/,
+        );
+      }
+      expect(project).toEqual(before);
+      expect(mocked.asset).not.toHaveBeenCalled();
+      expect(mocked.source).not.toHaveBeenCalled();
+    },
+  );
+
   it.each(["male", "female"] as const)(
     "offers sixteen independently selectable %s styles",
     (character) => {
