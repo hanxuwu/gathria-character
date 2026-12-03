@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
-import studioCatalog from "../../docs/kling-studio-cuffs/catalog.json";
+import studioCatalog from "../../docs/kling-studio-pose-fit/catalog.json";
+import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json";
 import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json";
 import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json";
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json";
@@ -378,6 +379,36 @@ describe("optional landing candidate catalog", () => {
 });
 
 describe("Studio32 native side outfits", () => {
+  it.each(["studio-day", "studio-evening"] as const)(
+    "keeps V3 %s saves usable after V4 pose fitting",
+    (collection) => {
+      const group = priorCuffCatalog.groups.find(
+        (g) => g.character === "male" && g.collection === collection,
+      )!;
+      const project = {
+        archive: { config: { characterId: "kling-male-side-workspace-v1" } },
+        document: {
+          sourceSha256: group.sourceSha256,
+          registrationSha256: group.registrationSha256,
+          selection: { ...group.presets[7].selection },
+        },
+        items: group.items.map((i) => ({
+          manifest: { id: i.id, slot: i.slot },
+        })),
+      } as unknown as WardrobeProject;
+      const before = structuredClone(project);
+      expect(sideProjectCollection(project)).toBe(collection);
+      expect(sideProjectLookSelection(project)).toEqual(
+        before.document.selection,
+      );
+      for (const p of group.presets)
+        expect(
+          sideProjectLookSelection(project, p.id as `studio32-${string}`),
+        ).toEqual(p.selection);
+      expect(project).toEqual(before);
+      expect(mocked.asset).not.toHaveBeenCalled();
+    },
+  );
   it("keeps V2 shoulder saves usable after V3 contour publication", () => {
     const group = priorStudioCatalog.groups.find(
       (g) => g.character === "male" && g.collection === "studio-evening",
@@ -434,7 +465,7 @@ describe("Studio32 native side outfits", () => {
           legacy.selection,
         );
         expect(sideLookSelection("male", collection, preset.id).top).toMatch(
-          /-v3$/,
+          /-v4$/,
         );
       }
       expect(project).toEqual(before);

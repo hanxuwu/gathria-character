@@ -1,0 +1,85 @@
+{
+  "format": "gathria-studio-pose-fit-verification",
+  "version": 1,
+  "technicalChecksPassed": true,
+  "newShirtArchives": 16,
+  "nativeFramesSavedReopenedAndIndependentlyExported": 1712,
+  "revisedPosePairs": 528,
+  "unchangedPosePairs": 1184,
+  "preservedPreviousArchivesByteExact": 268,
+  "builtCurrentArchivesByteExact": 35,
+  "sourceAndSharedRegistrationUnchanged": true,
+  "headAndHandsUnchanged": true,
+  "noOriginalTankReexposed": true,
+  "changedPixelsAcrossAllOutfits": 3282950,
+  "catalogUnitTests": 31,
+  "browserRegressions": 2,
+  "actualUiSelections": 16,
+  "actualUiMixedExportFrames": 107,
+  "legacyEditions": [
+    {
+      "folder": "kling-studio-side",
+      "nativePngExact": true,
+      "presetSelectable": true,
+      "newClothingRequests": 0
+    },
+    {
+      "folder": "kling-studio-shoulders",
+      "nativePngExact": true,
+      "presetSelectable": true,
+      "newClothingRequests": 0
+    },
+    {
+      "folder": "kling-studio-cuffs",
+      "nativePngExact": true,
+      "presetSelectable": true,
+      "newClothingRequests": 0
+    }
+  ],
+  "gifOutputs": [
+    {
+      "file": "docs/kling-studio-pose-fit/review/sleeves-jump-before-after-right.gif",
+      "sha256": "bd7f9a8a090a0fbc3e443c91126592a979c16eb3c66a90dae3d9385880d9a40b",
+      "frames": 28,
+      "durationMs": 1170,
+      "loop": false
+    },
+    {
+      "file": "docs/kling-studio-pose-fit/review/outfits-run-jump-run-before-after-right.gif",
+      "sha256": "061ec2ba8df21c1afae36f086c7a8af3da8d35e6a4c2c66486f46abcd94bb6d9",
+      "frames": 77,
+      "durationMs": 3210,
+      "loop": true
+    },
+    {
+      "file": "docs/kling-studio-pose-fit/review/outfits-run-jump-run-before-after-left.gif",
+      "sha256": "7db9373156de5e2cc08fd738b73b7aa33a6148ad3ed8d79366a0e4d8baa12e5a",
+      "frames": 77,
+      "durationMs": 3210,
+      "loop": true
+    }
+  ],
+  "visualReview": {
+    "status": "bounded-improvement-with-remaining-limits",
+    "reviewed": "Difficult poses in sixteen shirts, consecutive representative jump poses, decoded production GIFs and actual mixed-hair workbench output.",
+    "improved": [
+      "Visible left sleeve follows the native upper arm with a curved cuff, removing large rectangular cuts.",
+      "Old distal sleeve pixels restore source skin without a detached cloth stripe.",
+      "Lower torso UV reaches the visible hem instead of repeating a clamped waist row."
+    ],
+    "remaining": [
+      "Right/far sleeve and old collar corners remain.",
+      "Some root fabric folds and deep crouch compressions still need manual finishing.",
+      "Source video blur remains; second-hop native poses91–106 are intentionally unchanged.",
+      "This is not cloth simulation or universal visual acceptance."
+    ]
+  },
+  "evidenceSha256": {
+    "docs/kling-studio-pose-fit/release.json": "d41ce293e67740bae7ad6b2b27106be6afb5a0ba09a3c3b7939d8bbb83608fbd",
+    "docs/kling-studio-pose-fit/scope.json": "d7e530072468d15af2c7acc73198f370cd3dbecda8d0f71984e77b909e80e8e0",
+    "docs/kling-studio-pose-fit/ui/report.json": "018a61d0b690f91c66f77b06ae69a846e26b5850a2537d138641df36174ace8b",
+    "docs/kling-studio-pose-fit/review/presentation.json": "f80c19e27f9eccf5eb9d8a148311f4e74788e639e6898372c4d73600eff2819e",
+    "docs/kling-studio-pose-fit/acceptance/summary-studio-day.json": "e6dd49d4f63851095b61630fdaa88d04f7a151d43426d49d319fc7a1bc4ab777",
+    "docs/kling-studio-pose-fit/acceptance/summary-studio-evening.json": "222146ec533a4c3f5bd7c07575342b9370b3b4e89c7bfe34a927de14148c1cf6"
+  }
+}
