@@ -82,6 +82,7 @@ import {
 } from "./motion";
 import { sideKeyboardIntent } from "./input";
 import { sideInspectionPose } from "./inspection-pose";
+import { updateSideStageReadout } from "./stage-readout";
 import SideReviewPanel from "./SideReviewPanel";
 import { type ReviewNote, type ReviewRate } from "./review";
 import "./side-view.css";
@@ -507,10 +508,13 @@ export default function SideViewPlayground({
         const restored = gameplay
           ? restoreSidePlaybackCheckpoint(saved.playback, gameplay)
           : null;
-        if (restored) {
-          const nextPreferences = {
+        // A source position can be in the second jump, outside the gameplay clip.
+        // Bind it to the source mode even when this browser last used single jump.
+        const sourcePosition = saved.position;
+        if (restored || sourcePosition !== undefined) {
+          const nextPreferences: Preferences = {
             ...preferencesRef.current,
-            playbackMode: "single-jump" as const,
+            playbackMode: restored ? "single-jump" : "source",
           };
           preferencesRef.current = nextPreferences;
           setPreferences(nextPreferences);
@@ -519,7 +523,12 @@ export default function SideViewPlayground({
           ...createSideGameplayState(),
           action,
           facing: saved.facing,
-          paused: reviewRef.current.open,
+          elapsedMs:
+            sourcePosition === undefined
+              ? 0
+              : (sourcePosition * 1000) /
+                renderer.manifest.animations[action]!.fps,
+          paused: sourcePosition !== undefined || reviewRef.current.open,
         };
         runJumpPreviewRef.current = null;
         pendingKeyboardSyncRef.current = false;
@@ -666,7 +675,7 @@ export default function SideViewPlayground({
       await prepare(candidate, controller, token, true);
       if (live(token, controller))
         setStatus(
-          "项目已打开，搭配、动作和朝向已恢复；保存的单次跳跃帧位与暂停状态会一同恢复。",
+          "项目已打开，搭配、动作和朝向已恢复。项目中保存的暂停帧会一同恢复。",
         );
     } catch (failure) {
       if (live(token, controller))
@@ -1037,17 +1046,18 @@ export default function SideViewPlayground({
             : "正在准备下载…",
     );
     try {
+      const profile = playbackProfile(open);
       const project = updateWardrobePreview(open.project, {
         action: motion.action,
         facing: motion.facing,
-        ...(playbackProfile(open)
-          ? {
-              playback: createSidePlaybackCheckpoint(
-                motion,
-                playbackProfile(open)!,
-              ),
-            }
-          : {}),
+        ...(profile
+          ? { playback: createSidePlaybackCheckpoint(motion, profile) }
+          : motion.paused
+            ? {
+                position: sideMotionFeedback(motion, open.renderer.manifest)
+                  .frameIndex,
+              }
+            : {}),
       });
       let bytes: Uint8Array;
       let filename: string;
@@ -1125,7 +1135,7 @@ export default function SideViewPlayground({
       if (kind === "project") setSavedProject(open.project);
       setStatus(
         kind === "project"
-          ? "项目已保存，包含原片、服装、当前搭配及动作朝向；单次跳跃帧位、衔接与暂停状态可在此恢复。"
+          ? "项目已保存，包含原片、服装、当前搭配及动作朝向。重新打开时可恢复暂停帧和单次跳跃衔接。"
           : kind === "pack"
             ? "角色包已导出，包含当前搭配的全部动作，可独立播放。"
             : kind === "flow-gif"
@@ -1326,45 +1336,49 @@ export default function SideViewPlayground({
         const transitionMs = gameplay
           ? gameplayTransitionWait(gameplay, sideGameplayState(motion))
           : (feedback.transition?.remainingMs ?? null);
-        canvas.dataset.action = motion.action;
-        canvas.dataset.frame = String(frame);
-        canvas.dataset.frameIndex = String(index);
-        canvas.dataset.frameId = String(frame);
-        canvas.dataset.framePosition = String(index);
-        canvas.dataset.facing = motion.facing;
-        canvas.dataset.mode = prefs.mode;
-        canvas.dataset.position = motion.worldX.toFixed(3);
-        canvas.dataset.camera = prefs.mode === "travel" ? "follow" : "fixed";
-        canvas.dataset.groundOffset = (
-          prefs.mode === "travel" ? -motion.worldX : 0
-        ).toFixed(3);
-        if (travelReadoutRef.current)
-          travelReadoutRef.current.textContent = `${motion.worldX >= 0 ? "+" : ""}${Math.round(motion.worldX).toLocaleString()} px`;
-        canvas.dataset.elapsedMs = motion.elapsedMs.toFixed(3);
-        canvas.dataset.leadIn = String(!!motion.leadIn);
-        canvas.dataset.leadInElapsedMs = String(motion.leadIn?.elapsedMs ?? 0);
-        canvas.dataset.fps = String(clip.fps);
-        canvas.dataset.timing = rate === 1 ? "native-1x" : `review-${rate}x`;
-        canvas.dataset.previewRate = String(rate);
-        canvas.dataset.paused = String(motion.paused);
-        canvas.dataset.pending = pending ?? "";
-        canvas.dataset.playbackMode = gameplay ? "single-jump" : "source";
-        canvas.dataset.frameCount = String(clip.frames.length);
-        canvas.dataset.ended = String(ended);
-        canvas.dataset.character = open.character;
-        canvas.dataset.collection = sideProjectCollection(open.project);
-        canvas.dataset.flow = runJumpPreviewRef.current ? "run-jump-run" : "";
         const bridge = motion.leadIn
           ? motion.leadIn.from === "jump"
             ? "landing-recovery"
             : "takeoff"
           : null;
-        canvas.dataset.phase = bridge ?? feedback.phase;
-        canvas.dataset.appearance = JSON.stringify(
-          getWardrobeAppearanceSelection(open.project),
-        );
-        canvas.dataset.selection = JSON.stringify(
-          open.project.document.selection,
+        updateSideStageReadout(
+          canvas,
+          {
+            action: motion.action,
+            frame: String(frame),
+            frameIndex: String(index),
+            frameId: String(frame),
+            framePosition: String(index),
+            facing: motion.facing,
+            mode: prefs.mode,
+            position: motion.worldX.toFixed(3),
+            camera: prefs.mode === "travel" ? "follow" : "fixed",
+            groundOffset: (prefs.mode === "travel"
+              ? -motion.worldX
+              : 0
+            ).toFixed(3),
+            elapsedMs: motion.elapsedMs.toFixed(3),
+            leadIn: String(!!motion.leadIn),
+            leadInElapsedMs: String(motion.leadIn?.elapsedMs ?? 0),
+            fps: String(clip.fps),
+            timing: rate === 1 ? "native-1x" : `review-${rate}x`,
+            previewRate: String(rate),
+            paused: String(motion.paused),
+            pending: pending ?? "",
+            playbackMode: gameplay ? "single-jump" : "source",
+            frameCount: String(clip.frames.length),
+            ended: String(ended),
+            character: open.character,
+            collection: sideProjectCollection(open.project),
+            flow: runJumpPreviewRef.current ? "run-jump-run" : "",
+            phase: bridge ?? feedback.phase,
+            appearance: JSON.stringify(
+              getWardrobeAppearanceSelection(open.project),
+            ),
+            selection: JSON.stringify(open.project.document.selection),
+          },
+          travelReadoutRef.current,
+          `${motion.worldX >= 0 ? "+" : ""}${Math.round(motion.worldX).toLocaleString()} px`,
         );
         const readoutKey = [
           open.character,

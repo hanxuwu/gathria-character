@@ -45,6 +45,7 @@ import {
   createDualViewWardrobe,
   exportDualViewWardrobe,
   importDualViewWardrobe,
+  nativeWardrobePose,
   type DualView,
   type DualViewCharacter,
   type DualViewPreview,
@@ -872,11 +873,7 @@ export default function DualViewWardrobe({
               profile,
             )
           : undefined;
-      const project = updateWardrobePreview(pair.projects[source], {
-        action: previews[source].action,
-        facing: previews[source].facing,
-        ...(playback ? { playback } : {}),
-      });
+      const project = pair.projects[source];
       const prefix = `kling-${pair.character}-${source}`;
       let bytes: Uint8Array;
       let name: string;
@@ -887,9 +884,23 @@ export default function DualViewWardrobe({
         });
         name = `kling-${pair.character}-dual-view.wardrobe.zip`;
       } else if (kind === "native-project") {
-        bytes = await exportWardrobeProject(project, {
-          signal: request.controller.signal,
-        });
+        const pose = playback
+          ? {
+              action: previews[source].action,
+              facing: previews[source].facing,
+              playback,
+            }
+          : nativeWardrobePose(
+              project.archive.manifest,
+              previews[source],
+              profile ? gameplayFrameId(profile, state) : undefined,
+            );
+        bytes = await exportWardrobeProject(
+          updateWardrobePreview(project, pose),
+          {
+            signal: request.controller.signal,
+          },
+        );
         name = `${prefix}.wardrobe.zip`;
       } else if (kind === "pack") {
         bytes = await exportWardrobeCharacterPack(project, {
@@ -957,7 +968,7 @@ export default function DualViewWardrobe({
           : kind === "native-project"
             ? playback
               ? "已下载当前侧视换装素材，保留当前帧位、衔接与暂停状态。"
-              : "已下载当前视角换装素材。单次跳跃设置保存在双视角项目中。"
+              : "已下载当前视角换装素材，重新打开时会停在当前原片帧。"
             : profile
               ? "已发起当前视角下载，保留原始画面，使用单次跳跃与原帧播放节奏。"
               : "已发起当前视角下载，原始帧与动作时长保持不变。",

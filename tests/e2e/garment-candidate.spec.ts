@@ -115,7 +115,11 @@ test("clothing candidate preview isolates its poses, discards without history, a
     new Uint8Array(await readFile(savedPath)),
   );
   expect(saved.document.selection.top).toBe("candidate-top-v2");
-  expect(saved.document.preview).toEqual({ action: "run", facing: "left" });
+  expect(saved.document.preview).toEqual({
+    action: "run",
+    facing: "left",
+    position: 1,
+  });
   expect(
     saved.items.find((i) => i.manifest.id === "candidate-top-v2")!.bytes,
   ).toEqual(new Uint8Array(bytes));
@@ -128,7 +132,9 @@ test("clothing candidate preview isolates its poses, discards without history, a
   await expect(status).toContainText(
     "Saved outfit and action settings restored",
   );
-  await p.getByLabel("Wardrobe frame", { exact: true }).fill("1");
+  await expect(p.getByLabel("Wardrobe frame", { exact: true })).toHaveValue(
+    "1",
+  );
   expect(await pixels(p)).toBe(changed);
   const packEvent = page.waitForEvent("download");
   await p

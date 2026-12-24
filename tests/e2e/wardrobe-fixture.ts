@@ -300,10 +300,13 @@ export async function installWardrobeFixture(
     files.set(fixture.entry.registrationUrl, fixture.registrationBytes);
     for (const item of fixture.items) files.set(item.url, item.bytes);
   }
-  await page.route("**/docs/kling-wardrobe/catalog.json", (route) =>
-    route.fulfill({
-      json: { version: 1, characters: [male.entry, female.entry] },
-    }),
+  // The preview build emits the same catalog at a content-hashed URL.
+  await page.route(
+    /\/(?:docs\/kling-wardrobe\/catalog|assets\/catalog-[\w-]{8})\.json$/,
+    (route) =>
+      route.fulfill({
+        json: { version: 1, characters: [male.entry, female.entry] },
+      }),
   );
   await page.route("**/fixture-wardrobe/**", (route) => {
     const bytes = files.get(new URL(route.request().url()).pathname);

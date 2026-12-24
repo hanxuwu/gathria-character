@@ -436,7 +436,7 @@ export default function WardrobeEditor({
       const clip = project.archive.manifest.animations[action]!;
       const position = preserveMotion
         ? Math.min(tick.current, clip.frames.length - 1)
-        : 0;
+        : (project.document.preview.position ?? 0);
       // Decode and compose before replacing the accepted session. A bad item must
       // not leave the user looking at a blank preview or lose their open outfit.
       renderer.renderFrame(clip.frames[position]);
@@ -468,7 +468,11 @@ export default function WardrobeEditor({
       previous?.renderer.dispose();
       rendered.current = null;
       if (!preserveMotion) {
-        motion.current = { action, elapsedMs: 0, pending: null };
+        motion.current = {
+          action,
+          elapsedMs: (position * 1000) / clip.fps,
+          pending: null,
+        };
         setPlaying(false);
       }
       tick.current = position;
@@ -1044,11 +1048,20 @@ export default function WardrobeEditor({
       }
     }
   }
+  function withDisplayedPreview(project: WardrobeProject) {
+    // Source-action positions distinguish repeated drawings. Preserve the
+    // legacy default encoding when the paused preview is at its first frame.
+    return updateWardrobePreview(project, {
+      action: shownAction,
+      facing,
+      ...(frameIndex > 0 ? { position: frameIndex } : {}),
+    });
+  }
   async function saveAppearanceCopy(candidate: WardrobeProject) {
     const character = current.current?.character;
     if (!character)
       throw Error("Open a character before saving an updated copy.");
-    const bytes = await exportWardrobeProject(candidate);
+    const bytes = await exportWardrobeProject(withDisplayedPreview(candidate));
     saveBytes(
       bytes,
       `${safeFilename(`kling-${character}-wardrobe`)}-appearance-updated.wardrobe.zip`,
@@ -1832,7 +1845,10 @@ export default function WardrobeEditor({
     try {
       const stem = safeFilename(`kling-${open.character}-wardrobe`);
       if (kind === "project") {
-        const bytes = await exportWardrobeProject(open.project, {
+        // Save the displayed source-action position, not a pending action or
+        // the first occurrence of this drawing in a clip with repeated IDs.
+        const snapshot = withDisplayedPreview(open.project);
+        const bytes = await exportWardrobeProject(snapshot, {
           signal: controller.signal,
         });
         if (token !== request.current || controller.signal.aborted) return;

@@ -689,6 +689,81 @@ describe("self-contained wardrobe projects", () => {
     ]);
     expect(await exportWardrobeProject(restored)).toEqual(a);
   });
+  it("retains the exact source-action position with repeated drawing IDs and clears it on action changes", async () => {
+    const f = await fixture();
+    const top = garment(f.registration, f.registrationBytes);
+    const bottom = garment(f.registration, f.registrationBytes, "bottom");
+    let project = await createWardrobeProject(f.source, f.registrationBytes, [
+      top.bytes,
+      bottom.bytes,
+    ]);
+    project = selectWardrobeGarment(project, "top", top.manifest.id);
+    project = selectWardrobeGarment(project, "bottom", bottom.manifest.id);
+    project = updateWardrobePreview(project, {
+      action: "walk",
+      facing: "left",
+      position: 2,
+    });
+    expect(project.archive.manifest.animations.walk.frames).toEqual([
+      19, 7, 19,
+    ]);
+    const bytes = await exportWardrobeProject(project);
+    const reopened = await importWardrobeProject(bytes);
+    expect(reopened.document.preview).toEqual({
+      action: "walk",
+      facing: "left",
+      position: 2,
+    });
+    expect(reopened.document.selection).toEqual(project.document.selection);
+    expect(reopened.source).toEqual(f.source);
+    expect(await exportWardrobeProject(reopened)).toEqual(bytes);
+    const changed = updateWardrobePreview(reopened, {
+      action: "idle",
+      facing: "left",
+    });
+    expect(changed.document.preview).toEqual({
+      action: "idle",
+      facing: "left",
+    });
+    const legacyBytes = await exportWardrobeProject(changed);
+    const legacy = await importWardrobeProject(legacyBytes);
+    expect(legacy.document.preview).not.toHaveProperty("position");
+    expect(await exportWardrobeProject(legacy)).toEqual(legacyBytes);
+  });
+  it("rejects invalid source-action positions and ambiguous controller checkpoints on import", async () => {
+    const f = await fixture();
+    const project = await createWardrobeProject(
+      f.source,
+      f.registrationBytes,
+      [],
+    );
+    const files = unzipSync(await exportWardrobeProject(project));
+    for (const position of [-1, 0.5, 3, "2", null]) {
+      const preview = { action: "walk", facing: "left", position };
+      await expect(
+        importWardrobeProject(
+          zipSync({
+            ...files,
+            "document.json": json({ ...project.document, preview }),
+          }),
+        ),
+      ).rejects.toThrow(/Preview position/);
+    }
+    expect(() =>
+      validateWardrobeDocument(
+        {
+          ...project.document,
+          preview: {
+            action: "walk",
+            facing: "left",
+            position: 1,
+            playback: {},
+          },
+        },
+        project,
+      ),
+    ).toThrow(/without a playback checkpoint/);
+  });
   it("resolves dress versus separates explicitly and rejects incompatible slots", async () => {
     const f = await fixture(),
       top = garment(f.registration, f.registrationBytes),

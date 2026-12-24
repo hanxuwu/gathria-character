@@ -126,7 +126,11 @@ for (const character of ["male", "female"] as const) {
       Buffer.from(entries["document.json"]).toString(),
     );
     expect(document.selection).toEqual({ ...selection, top: null });
-    expect(document.preview).toEqual({ action: "run", facing: "left" });
+    expect(document.preview).toEqual({
+      action: "run",
+      facing: "left",
+      position: 4,
+    });
     expect(entries["source.character.zip"].byteLength).toBeGreaterThan(
       1_000_000,
     );
@@ -136,17 +140,24 @@ for (const character of ["male", "female"] as const) {
     expect(registration.frames).toHaveLength(character === "male" ? 107 : 102);
     await page.reload();
     await ready(page);
+    const playback = side(page).getByTestId("side-playback-mode");
+    await playback.selectOption("single-jump");
+    await expect(stage(page)).toHaveAttribute(
+      "data-playback-mode",
+      "single-jump",
+    );
     await side(page)
       .getByTestId("side-project-input")
       .setInputFiles(saved.path);
+    await expect(playback).toHaveValue("source", { timeout: 120_000 });
     await ready(page);
     await expect(stage(page)).toHaveAttribute("data-action", "run");
     await expect(stage(page)).toHaveAttribute("data-facing", "left");
     expect(
       JSON.parse((await stage(page).getAttribute("data-selection"))!),
     ).toEqual(document.selection);
-    await pause(page);
-    await frame(page, 4);
+    await expect(stage(page)).toHaveAttribute("data-paused", "true");
+    await expect(stage(page)).toHaveAttribute("data-frame-position", "4");
     const savedPose = await download(page, "side-export-png");
     expect(savedPose.bytes).toEqual(mixedPose.bytes);
     await side(page)

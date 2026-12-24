@@ -30,6 +30,7 @@ import {
   createDualViewWardrobe,
   exportDualViewWardrobe,
   importDualViewWardrobe,
+  nativeWardrobePose,
   validateDualViewWardrobe,
   type DualView,
   type DualViewCharacter,
@@ -229,6 +230,19 @@ async function pair() {
 }
 
 describe("source-bound dual-view wardrobe persistence", () => {
+  it("retains held drawings and maps transition frames to the native clip", async () => {
+    const { archive } = await project("side");
+    const pose = { action: "jump", facing: "left", position: 2 } as const;
+    expect(nativeWardrobePose(archive.manifest, pose, 7)).toEqual(pose);
+    expect(nativeWardrobePose(archive.manifest, pose)).toEqual(pose);
+    const manifest = structuredClone(archive.manifest);
+    manifest.animations.jump!.frames = [7, 19, 29];
+    expect(
+      nativeWardrobePose(manifest, { ...pose, action: "run", position: 0 }, 29),
+    ).toEqual(pose);
+    expect(() => nativeWardrobePose(manifest, pose, 99)).toThrow(/missing/);
+  });
+
   it("round-trips both complete native projects, mixed clothing and independent action capabilities exactly", async () => {
     const initial = await pair();
     const before = initial.projects.original.document.preview;
