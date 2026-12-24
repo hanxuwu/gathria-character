@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import catalog from "../../docs/kling-studio-seam-finish/catalog.json" with { type: "json" };
+import { readFile } from "node:fs/promises";
+import { parseGIF, decompressFrames } from "gifuct-js";
+import { unzipSync } from "fflate";
+import catalog from "../../docs/kling-studio-jaw-fit/catalog.json" with { type: "json" };
 const side = (page: Page) =>
   page.locator('[data-testid="side-session"][data-active="true"]');
 async function ready(page: Page) {
@@ -10,6 +13,69 @@ async function ready(page: Page) {
   );
   await expect(side(page).getByRole("alert")).toHaveCount(0);
 }
+
+test("a new Studio shirt retains the second source jump and its GIF timing across reload", async ({
+  page,
+}) => {
+  test.setTimeout(360_000);
+  const look = "studio32-chalk-sailor";
+  const top = "studio32-side-chalk-sailor-v6";
+  const stage = side(page).getByTestId("side-stage");
+  const download = async (id: string) => {
+    const next = page.waitForEvent("download", { timeout: 180_000 });
+    await side(page).getByTestId(id).click();
+    const path = (await (await next).path())!;
+    await ready(page);
+    return { path, bytes: await readFile(path) };
+  };
+  await page.goto(
+    `/workbench.html?character=male&mode=side-view&collection=studio-day&look=${look}`,
+  );
+  await ready(page);
+  await expect(side(page).getByTestId("side-top")).toHaveValue(top);
+  await side(page).getByTestId("side-playback-mode").selectOption("source");
+  if ((await stage.getAttribute("data-paused")) === "false")
+    await side(page).getByTestId("side-play-pause").click();
+  await side(page).getByTestId("side-action-jump").click();
+  await side(page).getByTestId("side-frame").fill("46");
+  await expect(stage).toHaveAttribute("data-frame-id", "103");
+  const before = await download("side-export-png");
+  const saved = await download("side-save-project");
+  const files = unzipSync(saved.bytes, {
+    filter: (entry) => entry.name === "document.json",
+  });
+  const document = JSON.parse(new TextDecoder().decode(files["document.json"]));
+  expect(document.selection.top).toBe(top);
+  expect(document.preview).toEqual({
+    action: "jump",
+    facing: "right",
+    position: 46,
+  });
+  await page.reload();
+  await ready(page);
+  await side(page)
+    .getByTestId("side-playback-mode")
+    .selectOption("single-jump");
+  await side(page).getByTestId("side-project-input").setInputFiles(saved.path);
+  await expect(stage).toHaveAttribute("data-frame-id", "103", {
+    timeout: 180_000,
+  });
+  await ready(page);
+  await expect(stage).toHaveAttribute("data-paused", "true");
+  await expect(stage).toHaveAttribute("data-playback-mode", "source");
+  await expect(side(page).getByTestId("side-top")).toHaveValue(top);
+  expect((await download("side-export-png")).bytes.equals(before.bytes)).toBe(
+    true,
+  );
+  const gif = await download("side-export-gif");
+  const parsed = parseGIF(new Uint8Array(gif.bytes).buffer);
+  expect(parsed.lsd).toMatchObject({ width: 256, height: 384 });
+  const frames = decompressFrames(parsed, true);
+  expect(frames).toHaveLength(50);
+  expect(frames.reduce((sum, f) => sum + f.delay, 0)).toBe(2080);
+  await expect(stage).toHaveAttribute("data-frame-id", "103");
+});
+
 for (const character of ["male", "female"] as const)
   test(`${character}: matched Studio route and retained side outfit`, async ({
     page,

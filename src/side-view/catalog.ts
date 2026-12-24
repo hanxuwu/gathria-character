@@ -1,8 +1,4 @@
-import studioCatalog from "../../docs/kling-studio-seam-finish/catalog.json" with { type: "json" };
-import priorPoseCatalog from "../../docs/kling-studio-pose-fit/catalog.json" with { type: "json" };
-import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json" with { type: "json" };
-import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
-import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
+import studioCatalog from "../../docs/kling-studio-jaw-fit/catalog.json" with { type: "json" };
 import { wardrobeAssetUrl } from "../wardrobe/catalog-assets";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json" with { type: "json" };
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json" with { type: "json" };
@@ -38,6 +34,24 @@ function studioGroup(id: SideCharacterId, collection: SideCollection) {
   if (!group) throw Error("无法识别这组侧视风格服装。");
   return group;
 }
+
+// Current presets carry the complete revision chain. Resolve it once so a
+// paused or playing session needn't search every historical catalog per tick.
+const previousEdition = new Map(
+  studioCatalog.revisions.map(({ id, previousId }) => [id, previousId]),
+);
+const studioGroups = studioCatalog.groups.map((group) => {
+  const garments = new Set<string>();
+  for (const { selection } of group.presets) {
+    let id: string | undefined =
+      selection.top ?? selection.fullBody ?? undefined;
+    while (id && !garments.has(id)) {
+      garments.add(id);
+      id = previousEdition.get(id);
+    }
+  }
+  return { group, garments };
+});
 
 export interface SideLookPreset {
   id: SideLookId;
@@ -464,25 +478,24 @@ export function sideProjectCollection(
   project: WardrobeProject,
 ): SideCollection {
   if (isLandingCandidateProject(project)) return "landing-candidate";
-  for (const group of [
-    ...studioCatalog.groups,
-    ...priorStudioCatalog.groups,
-    ...priorCuffCatalog.groups,
-    ...priorPoseCatalog.groups,
-    ...legacyStudioCatalog.groups,
-  ]) {
+  const selected =
+    project.document.selection?.top ?? project.document.selection?.fullBody;
+  let fallback: SideCollection | undefined;
+  for (const { group, garments } of studioGroups) {
     if (
-      project.document.sourceSha256 === group.sourceSha256 &&
-      project.document.registrationSha256 === group.registrationSha256 &&
-      group.presets.some((p) =>
-        project.items.some(
-          (item) =>
-            item.manifest.id === (p.selection.top ?? p.selection.fullBody),
-        ),
-      )
+      project.document.sourceSha256 !== group.sourceSha256 ||
+      project.document.registrationSha256 !== group.registrationSha256
     )
-      return group.collection as SideCollection;
+      continue;
+    // A self-contained save may contain both groups. Only use the inventory
+    // as a fallback when the user is no longer wearing a Studio outfit.
+    for (const { manifest } of project.items) {
+      if (!garments.has(manifest.id)) continue;
+      if (manifest.id === selected) return group.collection as SideCollection;
+      fallback ??= group.collection as SideCollection;
+    }
   }
+  if (fallback) return fallback;
   for (const { id } of SIDE_CHARACTERS) {
     if (
       project.document.sourceSha256 === bindings[id].sha256 &&
@@ -564,9 +577,9 @@ function embeddedStudioSelection(
       }
     }
     visited.add(id);
-    const revision = studioCatalog.revisions.find((r) => r.id === id);
-    if (!revision) break;
-    id = revision.previousId;
+    const previous = previousEdition.get(id);
+    if (!previous) break;
+    id = previous;
   }
   if (available) result.top = available;
   return result;

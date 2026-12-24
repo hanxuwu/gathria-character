@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
-import studioCatalog from "../../docs/kling-studio-seam-finish/catalog.json";
+import studioCatalog from "../../docs/kling-studio-jaw-fit/catalog.json";
+import priorSeamCatalog from "../../docs/kling-studio-seam-finish/catalog.json";
 import priorPoseCatalog from "../../docs/kling-studio-pose-fit/catalog.json";
 import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json";
 import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json";
@@ -27,6 +28,7 @@ vi.mock("../wardrobe/project", () => ({
 }));
 
 import {
+  type SideLookId,
   loadSideProject,
   sideCollectionAvailable,
   sideIdentityOf,
@@ -381,10 +383,59 @@ describe("optional landing candidate catalog", () => {
 
 describe("Studio32 native side outfits", () => {
   it.each([
+    ["male", legacyStudioCatalog],
+    ["male", priorPoseCatalog],
+    ["male", priorSeamCatalog],
+    ["male", studioCatalog],
+    ["female", studioCatalog],
+  ] as const)(
+    "follows the selected %s outfit across two embedded Studio groups",
+    (character, saved) => {
+      const day = studioCatalog.groups.find(
+        (g) => g.character === character && g.collection === "studio-day",
+      )!;
+      const evening = saved.groups.find(
+        (g) => g.character === character && g.collection === "studio-evening",
+      )!;
+      const looks = [day.presets[0], evening.presets[2]];
+      const selected = new Set(
+        looks.flatMap((p) => Object.values(p.selection)),
+      );
+      const project = {
+        archive: {
+          config: { characterId: `kling-${character}-side-workspace-v1` },
+        },
+        document: {
+          sourceSha256: evening.sourceSha256,
+          registrationSha256: evening.registrationSha256,
+          selection: { ...looks[1].selection },
+        },
+        items: [...new Set([...day.items, ...evening.items].map((i) => i.id))]
+          .filter((id) => selected.has(id))
+          .map((id) => ({ manifest: { id } })),
+      } as unknown as WardrobeProject;
+      const before = structuredClone(project);
+      expect(sideProjectCollection(project)).toBe("studio-evening");
+      expect(sideProjectLookSelection(project)).toEqual(looks[1].selection);
+      expect(
+        sideProjectLookSelection(project, looks[1].id as SideLookId),
+      ).toEqual(looks[1].selection);
+      expect(project).toEqual(before);
+      project.items.reverse();
+      project.document.selection = { ...looks[0].selection };
+      expect(sideProjectCollection(project)).toBe("studio-day");
+      expect(sideProjectLookSelection(project)).toEqual(looks[0].selection);
+      project.document.registrationSha256 = "a".repeat(64);
+      expect(sideProjectCollection(project)).toBe("material");
+      expect(mocked.asset).not.toHaveBeenCalled();
+    },
+  );
+  it.each([
     legacyStudioCatalog,
     priorStudioCatalog,
     priorCuffCatalog,
     priorPoseCatalog,
+    priorSeamCatalog,
   ])(
     "keeps an explicitly selected older edition when the latest edition is also embedded",
     (catalog) => {
@@ -438,8 +489,10 @@ describe("Studio32 native side outfits", () => {
     ["V3", priorCuffCatalog, "studio-evening"],
     ["V4", priorPoseCatalog, "studio-day"],
     ["V4", priorPoseCatalog, "studio-evening"],
+    ["V5", priorSeamCatalog, "studio-day"],
+    ["V5", priorSeamCatalog, "studio-evening"],
   ] as const)(
-    "keeps %s saves usable after V5 seam fitting",
+    "keeps %s saves usable after V6 jaw fitting",
     (_edition, catalog, collection) => {
       const group = catalog.groups.find(
         (g) => g.character === "male" && g.collection === collection,
@@ -524,7 +577,7 @@ describe("Studio32 native side outfits", () => {
           legacy.selection,
         );
         expect(sideLookSelection("male", collection, preset.id).top).toMatch(
-          /-v5$/,
+          /-v6$/,
         );
       }
       expect(project).toEqual(before);

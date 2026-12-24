@@ -1,6 +1,6 @@
 # PR #63 后续审计：换装、保存导出与旧工程
 
-后续的袖口修订与领口复核见 [Studio V5 审计](../kling-studio-seam-finish/README.md)：65–90 帧右侧袖口进入新版本，领口试修因新增断纹而被拒绝，保留待修状态。下文保留上一轮流程审计的原始范围和验证记录。
+后续的袖口修订与领口纹理复核见 [Studio V5 审计](../kling-studio-seam-finish/README.md)。[Studio V6 审计](../kling-studio-jaw-fit/README.md)记录了两次跳跃的下巴轮廓与前臂碎片修正、原片暂停帧恢复和跨系列存档回归。下文保留上一轮流程审计的原始范围和验证记录。
 
 本轮从 `feat/core-look-release` 的 `80f8d52987a345f299d3e45b1ddb28e8792fb7fe` 继续，对应 [PR #63](https://github.com/hanxuwu/gathria-character/pull/63)。检查重点是换装选择、保存与独立导出、旧工程兼容，以及下载和导入导出的资源处理。
 
