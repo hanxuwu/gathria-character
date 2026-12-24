@@ -1821,8 +1821,8 @@ export default function WardrobeEditor({
   async function exportFile(kind: "project" | "pack" | "png") {
     const open = current.current;
     if (!open || busy || modalOpen || frameId === undefined) return;
+    const { token, controller } = beginPreparation();
     setBusy(true);
-    setCancellable(false);
     setError("");
     setStatus(
       kind === "pack"
@@ -1832,32 +1832,35 @@ export default function WardrobeEditor({
     try {
       const stem = safeFilename(`kling-${open.character}-wardrobe`);
       if (kind === "project") {
-        saveBytes(
-          await exportWardrobeProject(open.project),
-          `${stem}.wardrobe.zip`,
-        );
+        const bytes = await exportWardrobeProject(open.project, {
+          signal: controller.signal,
+        });
+        if (token !== request.current || controller.signal.aborted) return;
+        saveBytes(bytes, `${stem}.wardrobe.zip`);
         remember({ ...open, dirty: false });
         setStatus(
           "Wardrobe project saved with the original character and clothing. Reopen it here to keep editing.",
         );
       } else if (kind === "pack") {
-        saveBytes(
-          await exportWardrobeCharacterPack(open.project, {
-            gameplayMotion:
-              resolveGameplayMotion(
-                open.project.archive.manifest,
-                open.project.document.sourceSha256,
-                open.project.archive.config,
-              ) ?? undefined,
-            onProgress: ({ completedPages, totalPages, phase }) =>
+        const bytes = await exportWardrobeCharacterPack(open.project, {
+          signal: controller.signal,
+          gameplayMotion:
+            resolveGameplayMotion(
+              open.project.archive.manifest,
+              open.project.document.sourceSha256,
+              open.project.archive.config,
+            ) ?? undefined,
+          onProgress: ({ completedPages, totalPages, phase }) => {
+            if (token === request.current && !controller.signal.aborted)
               setStatus(
                 phase === "compressing"
                   ? `Optimizing export size without changing artwork: ${completedPages} / ${totalPages} pages…`
                   : `Building character pack: ${completedPages} / ${totalPages} pages…`,
-              ),
-          }),
-          `${stem}.character.zip`,
-        );
+              );
+          },
+        });
+        if (token !== request.current || controller.signal.aborted) return;
+        saveBytes(bytes, `${stem}.character.zip`);
         setStatus(
           "CharacterPack exported with all actions. It can play independently after this editor is closed.",
         );
@@ -1871,9 +1874,13 @@ export default function WardrobeEditor({
         setStatus("Transparent frame saved without the preview guides.");
       }
     } catch (failure) {
-      setError(failureText(failure));
+      if (token === request.current && !controller.signal.aborted)
+        setError(failureText(failure));
     } finally {
-      setBusy(false);
+      if (token === request.current) {
+        setBusy(false);
+        setCancellable(false);
+      }
     }
   }
 

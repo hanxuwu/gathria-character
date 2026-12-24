@@ -378,9 +378,7 @@ export async function exportDualViewWardrobe(
   for (const view of DUAL_VIEWS) {
     assertSourcePreparationActive(options);
     const project = projects[view];
-    // Keep the existing portable project writer, including its full native
-    // validation. An abort is checked again before any envelope is published.
-    const bytes = await exportWardrobeProject(project);
+    const bytes = await exportWardrobeProject(project, options);
     assertSourcePreparationActive(options);
     total += bytes.length;
     if (total > DUAL_VIEW_MAX_BYTES)

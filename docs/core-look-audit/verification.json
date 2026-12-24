@@ -1,0 +1,73 @@
+{
+  "format": "gathria-core-look-audit",
+  "version": 1,
+  "baselineCommit": "80f8d52987a345f299d3e45b1ddb28e8792fb7fe",
+  "branch": "feat/core-look-release",
+  "pullRequest": 63,
+  "checks": {
+    "unitTests": {
+      "files": 85,
+      "passed": 1062,
+      "failed": 0,
+      "log": "checks/unit-final.log"
+    },
+    "selectedBrowserTests": {
+      "passed": 34,
+      "failed": 0,
+      "batches": [
+        {
+          "passed": 9,
+          "log": "checks/entries-e2e.log"
+        },
+        {
+          "passed": 25,
+          "log": "checks/persistence-e2e.log"
+        }
+      ],
+      "fullBrowserSuiteRun": false
+    },
+    "pythonChecks": {
+      "passed": 28,
+      "failed": 0,
+      "commands": "checks/python-results.json",
+      "separatePixelCheck": "checks/studio-pixels.log"
+    },
+    "catalog": {
+      "garments": 22,
+      "nativeFrames": 2234,
+      "passed": true,
+      "log": "checks/catalog-check-retry.log"
+    },
+    "typecheckAndBuild": {
+      "passed": true,
+      "log": "checks/build-final.log"
+    },
+    "format": {
+      "passed": true,
+      "log": "checks/format-final.log"
+    }
+  },
+  "preservation": {
+    "artworkAndMotionFilesChanged": false,
+    "registeredAssetEditions": 284,
+    "studioV4": {
+      "garments": 16,
+      "nativeFrames": 1712,
+      "revisedPosePairs": 528,
+      "unchangedPosePairs": 1184
+    },
+    "nativePausedSidePngByteExact": true,
+    "nativePausedSideEvidence": "checks/paused-side-roundtrip.json"
+  },
+  "limits": [
+    "Selected browser regressions, not every browser spec.",
+    "No new garment pixel revisions or universal visual acceptance. Existing sleeve/collar/source-blur issues remain.",
+    "Download cap bounds one asset, not total process memory.",
+    "Cancellation is cooperative at validation/page/PNG-row boundaries; individual synchronous ZIP/render operations are not preempted.",
+    "Native side checkpoints retain supported current profiles. Legacy dual-view transitions remain in the full dual-view project.",
+    "Remote CI is reported separately from these local checks."
+  ],
+  "environmentNotes": [
+    "Initial read-only catalog check hit sandbox EPERM in its local git subprocess; permitted retry passed without validator changes."
+  ]
+}

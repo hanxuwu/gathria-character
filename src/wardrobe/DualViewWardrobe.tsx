@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Download, FolderOpen, Pause, Play, Save } from "lucide-react";
 import { APPEARANCE_HAIR_COLORS } from "../appearance/contract";
 import type { Facing, PortableAnimationName } from "../core/types";
+import { createSidePlaybackCheckpoint } from "../side-view/gameplay";
 import { encodeSourceRgbaPng, type RgbaPng } from "../core/baked-source";
 import {
   advanceGameplayMotion,
@@ -838,12 +839,44 @@ export default function DualViewWardrobe({
         previews,
         activeView: source,
       });
-      const project = updateWardrobePreview(pair.projects[source], {
-        action: preview.action,
-        facing: preview.facing,
-      });
       const renderer = open.renderers[source];
       const profile = open.profiles[source];
+      const state = motion.current[source];
+      // Historical dual envelopes may retain an older transition declaration.
+      // Native wardrobe checkpoints resolve their own source's current profile;
+      // keep those older envelopes exportable without reinterpreting their clock.
+      const nativeProfile =
+        kind === "native-project" && source === "side"
+          ? resolveGameplayMotion(
+              pair.projects[source].archive.manifest,
+              pair.projects[source].document.sourceSha256,
+              pair.projects[source].archive.config,
+            )
+          : null;
+      const playback =
+        kind === "native-project" &&
+        source === "side" &&
+        profile &&
+        nativeProfile?.id === profile.id &&
+        state.action !== "celebrate" &&
+        state.pending !== "celebrate"
+          ? createSidePlaybackCheckpoint(
+              {
+                ...state,
+                action: state.action,
+                pending: state.pending,
+                worldX: 0,
+                facing: previews[source].facing,
+                paused: !playingRef.current[source],
+              },
+              profile,
+            )
+          : undefined;
+      const project = updateWardrobePreview(pair.projects[source], {
+        action: previews[source].action,
+        facing: previews[source].facing,
+        ...(playback ? { playback } : {}),
+      });
       const prefix = `kling-${pair.character}-${source}`;
       let bytes: Uint8Array;
       let name: string;
@@ -854,10 +887,13 @@ export default function DualViewWardrobe({
         });
         name = `kling-${pair.character}-dual-view.wardrobe.zip`;
       } else if (kind === "native-project") {
-        bytes = await exportWardrobeProject(project);
+        bytes = await exportWardrobeProject(project, {
+          signal: request.controller.signal,
+        });
         name = `${prefix}.wardrobe.zip`;
       } else if (kind === "pack") {
         bytes = await exportWardrobeCharacterPack(project, {
+          signal: request.controller.signal,
           gameplayMotion: profile ?? undefined,
           // The polish revises side assets only. Keep the unchanged original
           // pack's collection name (and bytes) stable across this explicit upgrade.
@@ -919,7 +955,9 @@ export default function DualViewWardrobe({
         kind === "project"
           ? "已发起双视角项目下载，重新打开可继续换装。"
           : kind === "native-project"
-            ? "已下载当前视角换装素材。单次跳跃设置保存在双视角项目中。"
+            ? playback
+              ? "已下载当前侧视换装素材，保留当前帧位、衔接与暂停状态。"
+              : "已下载当前视角换装素材。单次跳跃设置保存在双视角项目中。"
             : profile
               ? "已发起当前视角下载，保留原始画面，使用单次跳跃与原帧播放节奏。"
               : "已发起当前视角下载，原始帧与动作时长保持不变。",

@@ -161,6 +161,7 @@ describe("side asset transport bounds", () => {
 
   it("rejects excessive declared length before reading the response body", async () => {
     const body = vi.fn();
+    const cancel = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -168,10 +169,85 @@ describe("side asset transport bounds", () => {
         headers: new Headers({
           "content-length": String(64 * 1024 * 1024 + 1),
         }),
+        body: { cancel },
         arrayBuffer: body,
       }),
     );
     await expect(fetchSideAsset("large.zip")).rejects.toThrow("超出");
     expect(body).not.toHaveBeenCalled();
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([undefined, "1"])(
+    "stops an over-budget stream with content-length %s at the first excessive chunk",
+    async (length) => {
+      const chunk = new Uint8Array(1024 * 1024 + 1);
+      const cancel = vi.fn();
+      let reads = 0;
+      const body = new ReadableStream<Uint8Array>(
+        {
+          pull(controller) {
+            reads++;
+            controller.enqueue(chunk);
+            if (reads === 66) controller.close();
+          },
+          cancel,
+        },
+        { highWaterMark: 0 },
+      );
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          new Response(body, {
+            headers: length ? { "content-length": length } : undefined,
+          }),
+        ),
+      );
+      await expect(fetchSideAsset("chunked.zip")).rejects.toThrow("超出");
+      expect(reads).toBe(64);
+      expect(cancel).toHaveBeenCalledTimes(1);
+      expect(body.locked).toBe(false);
+    },
+  );
+
+  it("assembles valid streamed bytes without changing their order", async () => {
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new Uint8Array([1, 2]));
+        controller.enqueue(new Uint8Array([3]));
+        controller.close();
+      },
+    });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(body)));
+    expect(await fetchSideAsset("small.zip")).toEqual(
+      new Uint8Array([1, 2, 3]),
+    );
+    expect(body.locked).toBe(false);
+  });
+
+  it("cancels a pending stream read and releases its reader on abort", async () => {
+    const waiting = deferred<void>();
+    const cancel = vi.fn();
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull() {
+          waiting.resolve();
+          return new Promise<void>(() => {});
+        },
+        cancel,
+      },
+      { highWaterMark: 0 },
+    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(body)));
+    const controller = new AbortController();
+    const loading = fetchSideAsset("stalled.zip", controller.signal);
+    const rejection = expect(loading).rejects.toMatchObject({
+      name: "AbortError",
+    });
+    await waiting.promise;
+    controller.abort();
+    await rejection;
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(body.locked).toBe(false);
   });
 });

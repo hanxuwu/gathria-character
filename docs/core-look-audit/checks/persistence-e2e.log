@@ -1,0 +1,40 @@
+
+> gathria-character@0.1.0 test:e2e
+> playwright test tests/e2e/persistence-audit.spec.ts tests/e2e/wardrobe.spec.ts tests/e2e/wardrobe-loading.spec.ts tests/e2e/wardrobe-history.spec.ts tests/e2e/wardrobe-gif.spec.ts tests/e2e/side-fitting-legacy.spec.ts tests/e2e/side-refinement-recovery.spec.ts tests/e2e/side-loading-workers.spec.ts tests/e2e/side-busy-release.spec.ts tests/e2e/paired-playback-cache.spec.ts --workers=1
+
+[WebServer] (node:9230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:9249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/paired-playback-cache.spec.ts:402:3 › male: paired approach frames, saved checkpoints and airborne state retain native timing (3.1m)
+  ✓   2 tests/e2e/paired-playback-cache.spec.ts:402:3 › female: paired approach frames, saved checkpoints and airborne state retain native timing (2.6m)
+  ✓   3 tests/e2e/persistence-audit.spec.ts:7:3 › original editor cancels Save wardrobe without a late download (3.6s)
+  ✓   4 tests/e2e/persistence-audit.spec.ts:7:3 › original editor cancels Export CharacterPack without a late download (3.1s)
+  ✓   5 tests/e2e/persistence-audit.spec.ts:79:1 › paired native side save reopens the exact paused jump pose (32.1s)
+  ✓   6 tests/e2e/side-busy-release.spec.ts:3:1 › releasing movement during a landing save updates live intent without changing button-driven playback (14.3s)
+  ✓   7 tests/e2e/side-fitting-legacy.spec.ts:43:3 › male: PR53 polished project preserves its embedded art and bindings across fitting (25.7s)
+  ✓   8 tests/e2e/side-fitting-legacy.spec.ts:43:3 › female: PR53 polished project preserves its embedded art and bindings across fitting (25.2s)
+  ✓   9 tests/e2e/side-loading-workers.spec.ts:5:1 › real preparation workers cancel independently and preserve strict fallback parity (590ms)
+  ✓  10 tests/e2e/side-refinement-recovery.spec.ts:36:3 › male: PR54 native artwork survives refinement, worker fallback and malformed garment recovery (29.4s)
+  ✓  11 tests/e2e/side-refinement-recovery.spec.ts:36:3 › female: PR54 native artwork survives refinement and project roundtrip (24.5s)
+  ✓  12 tests/e2e/wardrobe-gif.spec.ts:6:1 › exports labeled original/current GIF panels at source speed and retains left/right panel order (4.1s)
+  ✓  13 tests/e2e/wardrobe-gif.spec.ts:64:1 › downloads actual dressed actions in both directions and a one-shot GIF without changing the outfit (3.3s)
+  ✓  14 tests/e2e/wardrobe-gif.spec.ts:126:1 › canceling GIF preparation keeps the current outfit and emits no download (2.4s)
+  ✓  15 tests/e2e/wardrobe-history.spec.ts:4:1 › undo/redo restores exact styled pixels without changing the current pose and isolates character histories (4.7s)
+  ✓  16 tests/e2e/wardrobe-history.spec.ts:58:1 › failed imports and canceled selection do not lose the redo branch; reopening resets history (4.2s)
+  ✓  17 tests/e2e/wardrobe-loading.spec.ts:53:1 › cold preparation waits for real workers before enabling the exact source preview (2.3s)
+  ✓  18 tests/e2e/wardrobe-loading.spec.ts:109:1 › a browser without Worker keeps the same checked source pixels and wardrobe flow (2.7s)
+  ✓  19 tests/e2e/wardrobe-loading.spec.ts:156:1 › worker pixel validation rejects a corrupt source before playback and Retry recovers (2.6s)
+  ✓  20 tests/e2e/wardrobe.spec.ts:10:1 › wardrobe selects registered outfits, retains sessions, and rejects incompatible clothing atomically (5.2s)
+  ✓  21 tests/e2e/wardrobe.spec.ts:79:1 › wardrobe saves, reopens, exports every action, and restores the independent character without the workbench (7.4s)
+  ✓  22 tests/e2e/wardrobe.spec.ts:186:1 › corrupt saved projects retain the current outfit and the wardrobe fits a narrow screen (3.4s)
+  ✓  23 tests/e2e/wardrobe.spec.ts:235:1 › a clothing file that touches the head in a later pose is rejected before replacing the outfit (2.6s)
+  ✓  24 tests/e2e/wardrobe.spec.ts:272:1 › a completed direct-playback jump can be replayed without a separate restart (2.8s)
+  ✓  25 tests/e2e/wardrobe.spec.ts:308:1 › an outfit preflight keeps the queued landing, current pose and facing intact (3.5s)
+
+  Slow test file: tests/e2e/paired-playback-cache.spec.ts (5.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  25 passed (9.3m)

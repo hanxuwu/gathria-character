@@ -45,6 +45,29 @@ function independentlyInflate(png: Uint8Array): Buffer {
 }
 
 describe("transparent appearance PNG export", () => {
+  it.each([
+    ["standard", encodeSourceRgbaPngAsync],
+    ["optimized", encodeSourceRgbaPngOptimizedAsync],
+  ] as const)(
+    "cancels %s encoding at row yields without changing input",
+    async (_name, encode) => {
+      const image = paddedAppearance(256);
+      const pixels = image.pixels.slice();
+      const controller = new AbortController();
+      const pending = encode(image, { signal: controller.signal });
+      controller.abort();
+      await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+      await expect(
+        encode(image, { signal: controller.signal }),
+      ).rejects.toMatchObject({ name: "AbortError" });
+      expect(Buffer.from(image.pixels).equals(Buffer.from(pixels))).toBe(true);
+      expect(
+        Buffer.from(decodeSourceRgbaPng(await encode(image)).pixels).equals(
+          Buffer.from(pixels),
+        ),
+      ).toBe(true);
+    },
+  );
   it("encodes the actual sparse RGBA regression without invalid deflate distances", () => {
     const image = paddedAppearance();
     const png = encodeSourceRgbaPng(image);

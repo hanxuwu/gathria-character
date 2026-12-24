@@ -662,11 +662,20 @@ export function encodeSourceRgbaPng(image: RgbaPng): Uint8Array {
   while (!next.done) next = rows.next();
   return next.value;
 }
-async function encodeAtlasPng(image: RgbaPng): Promise<Uint8Array> {
+async function encodeAtlasPng(
+  image: RgbaPng,
+  options: { signal?: AbortSignal } = {},
+): Promise<Uint8Array> {
+  const check = () => {
+    if (options.signal?.aborted)
+      throw new DOMException("PNG encoding cancelled.", "AbortError");
+  };
+  check();
   const rows = encodeRgbaRows(image);
   let next = rows.next();
   while (!next.done) {
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    check();
     next = rows.next();
   }
   return next.value;
@@ -682,11 +691,18 @@ export { encodeAtlasPng as encodeSourceRgbaPngAsync };
  * when retrying an already encoded page against an archive budget. */
 export async function encodeSourceRgbaPngOptimizedAsync(
   image: RgbaPng,
+  options: { signal?: AbortSignal } = {},
 ): Promise<Uint8Array> {
+  const check = () => {
+    if (options.signal?.aborted)
+      throw new DOMException("PNG encoding cancelled.", "AbortError");
+  };
+  check();
   const rows = encodeRgbaRows(image, true);
   let next = rows.next();
   while (!next.done) {
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    check();
     next = rows.next();
   }
   return next.value;

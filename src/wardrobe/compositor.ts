@@ -563,7 +563,7 @@ export async function exportWardrobeFramePng(
   }
 }
 
-export interface WardrobeExportOptions {
+export interface WardrobeExportOptions extends SourcePreparationOptions {
   name?: string;
   /** Reviewed clip selection and transitions; never rewrites the bound source. */
   gameplayMotion?: GameplayMotion;
@@ -747,7 +747,8 @@ export async function exportWardrobeCharacterPack(
   project: WardrobeProject,
   options: WardrobeExportOptions = {},
 ): Promise<Uint8Array> {
-  const verified = await validateWardrobeProject(project);
+  const verified = await validateWardrobeProject(project, options);
+  assertSourcePreparationActive(options);
   const gameplayMotion = options.gameplayMotion;
   if (gameplayMotion) {
     const expected = resolveGameplayMotion(
@@ -813,15 +814,17 @@ export async function exportWardrobeCharacterPack(
       progress(0);
       for (const [page, sheet] of sheets.entries()) {
         await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        assertSourcePreparationActive(options);
         const image = renderer.renderPage(page);
         const previous = files[sheet.file];
         const standard =
           optimize && Array.isArray(previous)
             ? previous[0]
-            : await encodeSourceRgbaPngAsync(image);
+            : await encodeSourceRgbaPngAsync(image, options);
         const candidate = optimize
-          ? await encodeSourceRgbaPngOptimizedAsync(image)
+          ? await encodeSourceRgbaPngOptimizedAsync(image, options)
           : standard;
+        assertSourcePreparationActive(options);
         // The adaptive filter is a heuristic; a page may already compress
         // better with the original Up filter. Both representations are lossless.
         const png = candidate.length < standard.length ? candidate : standard;
@@ -829,6 +832,7 @@ export async function exportWardrobeCharacterPack(
         if (pngBytes > BAKED_MAX_ARCHIVE_BYTES) return false;
         files[sheet.file] = [png, { level: 0 }];
         progress(page + 1);
+        assertSourcePreparationActive(options);
       }
       return true;
     } finally {
@@ -890,11 +894,13 @@ export async function exportWardrobeCharacterPack(
   }
   // ZIP stores local calendar fields. Construct fixed wall time at export, so
   // UTC and other browser time zones produce the same archive bytes.
-  const createArchive = () =>
-    zipSync(files, {
+  const createArchive = () => {
+    assertSourcePreparationActive(options);
+    return zipSync(files, {
       level: 6,
       mtime: new Date(2020, 0, 1, 0, 0, 0),
     });
+  };
   let archive = createArchive();
   // Text entries and ZIP headers also count toward the archive budget, even
   // when the PNG bytes alone fit. Retry once, then retain the final hard limit.
@@ -906,5 +912,6 @@ export async function exportWardrobeCharacterPack(
   if (archive.length > BAKED_MAX_ARCHIVE_BYTES)
     throw Error("Wardrobe CharacterPack exceeds the 64 MiB archive limit.");
   readPortableCharacterPackArchive(archive);
+  assertSourcePreparationActive(options);
   return archive;
 }

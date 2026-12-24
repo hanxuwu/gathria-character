@@ -1,0 +1,190 @@
+
+> gathria-character@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/gathria-character
+
+ ✓ src/skeletal/native-study.test.ts (14 tests) 36243ms
+   ✓ native source registration and deterministic composition > reconstructs the actual native source from fifteen parts with unchanged RGBA  445ms
+   ✓ native source registration and deterministic composition > renders all four derived poses deterministically and mirrors complete native frames  3218ms
+   ✓ native source registration and deterministic composition > partitions the already-deformed near arm without resampling seams or double alpha  1594ms
+   ✓ native source registration and deterministic composition > holds proximal shoulder vertices on the body and tapers to the unchanged limb  573ms
+   ✓ native study validation and editable portable project > updates a pose with registered bone lengths, saves and reopens source PNG bytes  4741ms
+   ✓ native study validation and editable portable project > rejects unknown ZIP paths, corrupted checksums and changed reference identity  407ms
+   ✓ native study validation and editable portable project > exports four honest native V2 static holds with explicit derived provenance  5648ms
+   ✓ female native registration and portable output > keeps the approved female source and independent anatomy, with no male substitution  380ms
+   ✓ female native registration and portable output > preserves alpha and the full frame through four poses, mirrors and ankle parenting  4429ms
+   ✓ female native registration and portable output > roundtrips edited female joints and identity with unchanged source parts  4648ms
+   ✓ female native registration and portable output > exports identity-correct V2 holds whose four frames match the female renderer  5244ms
+ ✓ src/wardrobe/outfit-previews.test.ts (137 tests) 14702ms
+   ✓ 'male':'capsule24-indigo-sashiko' has a decodable, source-bound thumbnail and native export  312ms
+ ✓ src/wardrobe/catalog-budget.test.ts (1 test) 10158ms
+   ✓ fits each shipped outfit / separates mix with every hair and face into the bounded per-frame page cache  10156ms
+ ✓ src/themes/catalog-assets.test.ts (8 tests) 73938ms
+   ✓ published authored theme assets use the real runtime parser > accepts the actual female:kling-original@1 theme and both complete looks  37186ms
+   ✓ published authored theme assets use the real runtime parser > accepts the actual female:pixel-storybook@2 theme and both complete looks  2051ms
+   ✓ published authored theme assets use the real runtime parser > accepts the actual female:pixel-storybook@1 theme and both complete looks  1388ms
+   ✓ published authored theme assets use the real runtime parser > accepts the actual male:kling-original@1 theme and both complete looks  30550ms
+   ✓ published authored theme assets use the real runtime parser > accepts the actual male:pixel-storybook@2 theme and both complete looks  936ms
+   ✓ published authored theme assets use the real runtime parser > accepts the actual male:pixel-storybook@1 theme and both complete looks  738ms
+   ✓ published authored theme assets use the real runtime parser > rejects a real authored pack whose mandatory provenance entry was omitted  1011ms
+ ✓ src/core/sprite-actions.test.ts (6 tests) 20964ms
+   ✓ sprite action project contract > edits actual Kling male V3 timing while preserving every atlas byte and source mapping  10452ms
+   ✓ sprite action project contract > edits actual Kling female V3 timing while preserving every atlas byte and source mapping  10173ms
+ ✓ src/wardrobe/action-flow-gif.test.ts (19 tests) 11247ms
+   ✓ single native jump exports > male exports forward recovery and a complete run cycle while retaining the historical basic jump  752ms
+   ✓ single native jump exports > female exports forward recovery and a complete run cycle while retaining the historical basic jump  623ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-male-original-single-jump-v2'  735ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-female-original-single-jump-v2'  806ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-male-side-single-jump-v7'  749ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-female-side-single-jump-v6'  892ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-male-side-landing-candidate-v1'  1106ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-male-side-landing-candidate-v2'  801ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-male-side-landing-candidate-v3'  792ms
+   ✓ single native jump exports > exports one complete run/jump/run sequence for 'kling-male-side-landing-candidate-v4'  778ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-male-original-single-jump-v2'  350ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-female-original-single-jump-v2'  396ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-male-side-single-jump-v7'  408ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-female-side-single-jump-v6'  350ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-male-side-landing-candidate-v1'  415ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-male-side-landing-candidate-v2'  496ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-male-side-landing-candidate-v3'  343ms
+   ✓ single native jump exports > exports only the selected jump while leaving source clips intact: 'kling-male-side-landing-candidate-v4'  404ms
+ ✓ src/wardrobe/neckline-permissions.test.ts (6 tests) 3810ms
+   ✓ source-bound neckline cloth permissions > round-trips an explicit V3 garment through the existing strict archive loader  3559ms
+ ✓ src/wardrobe/playback-checkpoint.test.ts (3 tests) 6316ms
+   ✓ source-bound wardrobe playback checkpoints > saves and reopens a paused recovery with its fractional clock and pending release  2274ms
+   ✓ source-bound wardrobe playback checkpoints > rejects an edited checkpoint on ZIP import and preserves old previews without one  2839ms
+ ✓ src/core/png-export.test.ts (11 tests) 5897ms
+   ✓ transparent appearance PNG export > streams a larger repeated padded atlas through sync and yielding encoders losslessly  342ms
+   ✓ transparent appearance PNG export > adaptively filters raw RGBA, preserving hidden RGB and color chunks losslessly  985ms
+   ✓ transparent appearance PNG export > handles single-pixel rows and sparse transparent atlas gaps without conversion  4108ms
+ ✓ src/side-view/landing-candidate.test.ts (12 tests) 3516ms
+   ✓ landing candidate project ZIP checkpoints > saves and reopens paused recovery tick0 without losing release intent  1438ms
+   ✓ landing candidate project ZIP checkpoints > saves and reopens paused recovery tick1 without losing release intent  527ms
+ ✓ src/wardrobe/compositor.test.ts (30 tests) 3016ms
+   ✓ lossless wardrobe export budget retry > retries zip-overhead overflow without changing RGBA, anchors, frames or timing  457ms
+   ✓ lossless wardrobe export budget retry > rejects remaining zip-overhead overflow after one retry without returning a partial pack  968ms
+ ✓ src/wardrobe/dual-view-catalog.test.ts (25 tests) 8533ms
+   ✓ paired collection source and inventory transitions > reopens a shipped old pair offline and preserves embedded art through views, palettes and re-save  1276ms
+   ✓ paired collection source and inventory transitions > keeps the previous tailored project byte-exact when a reviewed collection changes garment revisions  826ms
+   ✓ paired collection source and inventory transitions > publishes polished-day separately and never changes old outfits while migrating a bare project  731ms
+   ✓ paired collection source and inventory transitions > keeps legacy cotton defaults and portable bytes through an unchanged selection  440ms
+   ✓ paired collection source and inventory transitions > loads each new native registration and preserves exact source clocks and preview positions  492ms
+   ✓ paired collection source and inventory transitions > rejects another source revision before fetching or changing either view  337ms
+   ✓ paired collection source and inventory transitions > rejects an attached appearance bank with another registration before fetching and preserves the saved pair  528ms
+   ✓ paired collection source and inventory transitions > retains compatible appearance artwork and selection through a clothing-group change and offline reopen  657ms
+   ✓ paired collection source and inventory transitions > a missing side bank or failed digest leaves the accepted pair byte-identical  619ms
+ ✓ src/core/baked-source.test.ts (41 tests) 2269ms
+   ✓ Unified source archive adapter > preserves source hashes, atlas pixels and export metadata without Web Crypto  548ms
+ ✓ src/wardrobe/dual-view-appearance.test.ts (16 tests) 4862ms
+   ✓ reviewed dual-view appearance choices > explicitly clears both embedded head banks to the exact original V1 pair without altering the accepted look  691ms
+   ✓ reviewed dual-view appearance choices > keeps the original embedded appearance when a complete-look preparation fails after a staged clear  306ms
+   ✓ reviewed dual-view appearance choices > maps one shared look to distinct native styles and round-trips all colors offline without changing clothes or source clocks  1615ms
+   ✓ reviewed dual-view appearance choices > describes unknown embedded artwork without blocking import or silently resetting it, and replaces it only on explicit apply  328ms
+ ✓ src/wardrobe/neckline-coverage-permissions.test.ts (5 tests) 1117ms
+   ✓ additional exact-source neckline cloth reviews > female-original-tailored-neckline-cloth-v1: replaces only approved cloth, preserving neighboring head and all hands  391ms
+   ✓ additional exact-source neckline cloth reviews > female-side-tailored-neckline-cloth-v1: replaces only approved cloth, preserving neighboring head and all hands  326ms
+   ✓ additional exact-source neckline cloth reviews > female-side-polished-neckline-cloth-v1: replaces only approved cloth, preserving neighboring head and all hands  349ms
+ ✓ src/wardrobe/dual-view.test.ts (19 tests) 2508ms
+   ✓ source-bound dual-view wardrobe persistence > round-trips both complete native projects, mixed clothing and independent action capabilities exactly  669ms
+ ✓ src/wardrobe/combination-review.test.ts (11 tests) 2408ms
+   ✓ bounded combination review > exhaustively covers valid combinations and deduplicates bald colors without changing source or preview  634ms
+   ✓ bounded combination review > renders same-appearance controls as zero and measures actual mirrored clothes without editing source head pixels  404ms
+   ✓ bounded combination review > returns a cancellable completed prefix and restores manual decisions without accepting mismatched reports  327ms
+ ✓ src/wardrobe/mask-edit-inherited-neckline.test.ts (12 tests) 1222ms
+   ✓ mask workbench preserves embedded neckline permission revisions > keeps the actual female-neckline-cloth-v2 garment profile when opening the repair editor  369ms
+ ✓ src/wardrobe/garment-authoring.test.ts (5 tests) 1353ms
+   ✓ browser complete-bank clothing creation > uses the canonical compositor for previews and rejects protected source ownership and unused-only changes  517ms
+   ✓ browser complete-bank clothing creation > saves exact base/reference and restores output-bound decisions even with different current clothing  311ms
+ ✓ src/wardrobe/project.test.ts (38 tests) 3600ms
+   ✓ source-bound wardrobe registration and assets > keeps editions with shared character and garment IDs independent across ZIP reopen  431ms
+   ✓ browser native painting round-trip > rejects invalid identity kits atomically  447ms
+ ✓ src/appearance/upgrade.test.ts (12 tests) 1961ms
+   ✓ explicit source-bound appearance upgrade copies > validates release descriptors and pins bundled releases to actual file hashes  1020ms
+ ✓ src/side-view/fitting-temporal.test.ts (11 tests) 1175ms
+   ✓ anatomy-aligned temporal clothing diagnostics > reports unchanged art as stable and does not mutate pixels or anchors  875ms
+ ✓ src/core/gameplay-motion.test.ts (30 tests) 1530ms
+ ✓ src/wardrobe/neckline-finish-permissions.test.ts (3 tests) 1106ms
+   ✓ immutable neckline finish revisions > female-neckline-cloth-v2: a saved V1 garment never inherits the new edge permissions  674ms
+   ✓ immutable neckline finish revisions > female-original-tailored-neckline-cloth-v2: a saved V1 garment never inherits the new edge permissions  381ms
+ ✓ src/pixel/refine.test.ts (19 tests) 859ms
+   ✓ shared perceptual pixel palette > fits the same bounded source-color palette regardless of frame order  523ms
+ ✓ src/pixel/pack.test.ts (10 tests) 1680ms
+   ✓ pixel candidate archive bridge > versions the opt-in 6:1 cluster finish without changing source clocks, IDs, derivation or alpha  628ms
+ ✓ src/themes/theme.test.ts (27 tests) 1560ms
+ ✓ src/wardrobe/repair-candidate.test.ts (6 tests) 270ms
+ ✓ src/wardrobe/mask-edit.test.ts (10 tests) 1540ms
+   ✓ native mask repair drafts > clones only owned cloth, preserves source alpha/head, restores source and leaves its input immutable  534ms
+   ✓ native mask repair drafts > counts propagation seed snapshots in the same live and restored work budget  455ms
+ ✓ src/core/bounded-inflate.test.ts (23 tests) 317ms
+ ✓ src/core/sha256.test.ts (3 tests) 1157ms
+   ✓ SHA-256: Web Crypto > matches independent SHA-256 for empty, padding-boundary, binary and frame-sized inputs  310ms
+   ✓ SHA-256: HTTP without subtle > matches independent SHA-256 for empty, padding-boundary, binary and frame-sized inputs  471ms
+   ✓ SHA-256: no crypto object > matches independent SHA-256 for empty, padding-boundary, binary and frame-sized inputs  372ms
+ ✓ src/wardrobe/paired-polish-assets.test.ts (1 test) 515ms
+   ✓ published polished-day asset delivery > fits the actual loader limits with exact registration and archive metadata  513ms
+ ✓ src/side-view/fitting-template.test.ts (6 tests) 1327ms
+   ✓ source-bound reusable side fitting templates > reopens a native review plan on another garment without changing either look  700ms
+ ✓ src/themes/media.test.ts (5 tests) 273ms
+ ✓ src/wardrobe/action-gif.test.ts (5 tests) 235ms
+ ✓ src/wardrobe/review-sheets.test.ts (9 tests) 268ms
+ ✓ src/core/pack-v4.test.ts (6 tests) 169ms
+ ✓ src/wardrobe/garment-page-preparation.test.ts (10 tests) 234ms
+ ✓ src/core/pack-v3.test.ts (20 tests) 187ms
+ ✓ src/core/pack-v2.test.ts (30 tests) 267ms
+ ✓ src/appearance/bank.test.ts (15 tests) 466ms
+ ✓ src/core/takeoff-motion.test.ts (6 tests) 67ms
+ ✓ src/wardrobe/coverage-review.test.ts (6 tests) 60ms
+ ✓ src/side-view/review.test.ts (7 tests) 171ms
+ ✓ src/wardrobe/catalog.test.ts (5 tests) 97ms
+ ✓ src/side-view/source-cache.test.ts (14 tests) 72ms
+ ✓ src/core/source-preparation.test.ts (11 tests) 375ms
+ ✓ src/wardrobe/review-document.test.ts (22 tests) 110ms
+ ✓ src/side-view/fitting-analysis.test.ts (6 tests) 140ms
+ ✓ src/core/takeoff-bridge.test.ts (22 tests) 165ms
+ ✓ src/core/landing-bridge.test.ts (14 tests) 64ms
+ ✓ src/side-view/motion.test.ts (27 tests) 149ms
+ ✓ src/skeletal/geometry.test.ts (3 tests) 35ms
+ ✓ src/appearance/render.test.ts (7 tests) 121ms
+ ✓ src/wardrobe/motion-review.test.ts (10 tests) 74ms
+ ✓ src/themes/motion-phase.test.ts (6 tests) 12ms
+ ✓ src/wardrobe/review-transfer.test.ts (7 tests) 25ms
+ ✓ src/side-view/landing-candidate-editions.test.ts (14 tests) 96ms
+ ✓ src/side-view/catalog.test.ts (34 tests) 49ms
+ ✓ src/wardrobe/download-cache.test.ts (3 tests) 68ms
+ ✓ src/wardrobe/review-analysis.test.ts (10 tests) 66ms
+ ✓ src/wardrobe/dual-view-appearance-catalog.test.ts (6 tests) 86ms
+ ✓ src/side-view/gameplay.test.ts (10 tests) 35ms
+ ✓ src/consumer/player.test.ts (15 tests) 28ms
+ ✓ src/wardrobe/studio-side-links.test.ts (2 tests) 23ms
+ ✓ src/consumer/kling-packs.test.ts (6 tests) 23ms
+ ✓ src/collection/core-looks.test.ts (13 tests) 11ms
+ ✓ src/wardrobe/look-comparison.test.ts (2 tests) 39ms
+ ✓ src/themes/preview-budget.test.ts (4 tests) 25ms
+ ✓ src/wardrobe/look-history.test.ts (3 tests) 37ms
+ ✓ src/appearance/catalog.test.ts (7 tests) 35ms
+ ✓ src/side-view/inspection-pose.test.ts (7 tests) 10ms
+ ✓ src/consumer/motion-flow.test.ts (11 tests) 24ms
+ ✓ src/wardrobe/dual-view-comparison.test.ts (3 tests) 49ms
+ ✓ src/wardrobe/display-frame-cache.test.ts (6 tests) 19ms
+ ✓ src/themes/comparison.test.ts (5 tests) 13ms
+ ✓ src/consumer/playback-clock.test.ts (8 tests) 44ms
+ ✓ src/wardrobe/studio-side-permissions.test.ts (2 tests) 15ms
+ ✓ src/wardrobe/pose-neighborhood.test.ts (1 test) 21ms
+ ✓ src/core/cooperative-yield.test.ts (4 tests) 33ms
+ ✓ src/wardrobe/source-page-cache.test.ts (3 tests) 16ms
+ ✓ src/wardrobe/named-looks.test.ts (3 tests) 24ms
+ ✓ src/side-view/input.test.ts (4 tests) 18ms
+ ✓ src/wardrobe/library-inventory.test.ts (2 tests) 11ms
+ ✓ src/wardrobe/neckline-collar-permissions.test.ts (21 tests) 176151ms
+   ✓ collar coverage through real source composition and portable export > rejects alpha 0 rather than erasing or thinning source neck pixels  419ms
+   ✓ collar coverage through real source composition and portable export > rejects alpha 128 rather than erasing or thinning source neck pixels  454ms
+   ✓ collar coverage through real source composition and portable export > preserves collar coverage with real hair/expression through save/reopen and records its honest kind, purpose, and digest in export  130125ms
+   ✓ collar coverage through real source composition and portable export > keeps an old garment export byte-identical when the new collar is only in the unselected inventory  33051ms
+
+ Test Files  85 passed (85)
+      Tests  1062 passed (1062)
+   Start at  22:12:06
+   Duration  178.71s (transform 7.36s, setup 0ms, collect 27.57s, tests 413.58s, environment 85ms, prepare 17.04s)

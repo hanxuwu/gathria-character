@@ -549,16 +549,24 @@ function embeddedStudioSelection(
   if (!project || !result.top) return result;
   const visited = new Set<string>();
   let id = result.top;
+  let available: string | undefined;
   while (!visited.has(id)) {
     if (project.items.some((i) => i.manifest.id === id)) {
-      result.top = id;
-      break;
+      available ??= id;
+      // A project can embed both old and new editions for comparison. Its
+      // selected artwork still identifies this preset; recognizing the style
+      // must not silently replace it with a newer embedded garment.
+      if (project.document.selection.top === id) {
+        available = id;
+        break;
+      }
     }
     visited.add(id);
     const revision = studioCatalog.revisions.find((r) => r.id === id);
     if (!revision) break;
     id = revision.previousId;
   }
+  if (available) result.top = available;
   return result;
 }
 

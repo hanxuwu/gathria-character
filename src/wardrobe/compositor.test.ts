@@ -1248,6 +1248,50 @@ it("does not bypass gameplay source validation when an undressed project could o
 describe("lossless wardrobe export budget retry", () => {
   afterEach(() => vi.restoreAllMocks());
 
+  it.each([0, 1, 2])(
+    "cancels after %i pages without publishing or changing a retry",
+    async (cancelAfter) => {
+      const project = await dressedFixture();
+      const baseline = await exportWardrobeCharacterPack(project);
+      const controller = new AbortController();
+      const pages: number[] = [];
+      await expect(
+        exportWardrobeCharacterPack(project, {
+          signal: controller.signal,
+          onProgress: ({ completedPages }) => {
+            pages.push(completedPages);
+            if (completedPages === cancelAfter) controller.abort();
+          },
+        }),
+      ).rejects.toMatchObject({ name: "AbortError" });
+      expect(pages).toEqual(
+        Array.from({ length: cancelAfter + 1 }, (_, i) => i),
+      );
+      expect(await exportWardrobeCharacterPack(project)).toEqual(baseline);
+      await expect(
+        exportWardrobeCharacterPack(project, { signal: controller.signal }),
+      ).rejects.toMatchObject({ name: "AbortError" });
+    },
+  );
+
+  it("cancels a lossless budget retry before another atlas is encoded", async () => {
+    const project = await dressedFixture();
+    vi.spyOn(sourcePng, "encodeSourceRgbaPngAsync").mockResolvedValue(
+      new Uint8Array(BAKED_MAX_ARCHIVE_BYTES),
+    );
+    const optimized = vi.spyOn(sourcePng, "encodeSourceRgbaPngOptimizedAsync");
+    const controller = new AbortController();
+    await expect(
+      exportWardrobeCharacterPack(project, {
+        signal: controller.signal,
+        onProgress: ({ phase }) => {
+          if (phase === "compressing") controller.abort();
+        },
+      }),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(optimized).not.toHaveBeenCalled();
+  });
+
   async function dressedFixture() {
     const original = await fixture();
     return selectWardrobeGarment(

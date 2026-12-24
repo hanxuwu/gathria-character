@@ -379,6 +379,54 @@ describe("optional landing candidate catalog", () => {
 });
 
 describe("Studio32 native side outfits", () => {
+  it.each([legacyStudioCatalog, priorStudioCatalog, priorCuffCatalog])(
+    "keeps an explicitly selected older edition when the latest edition is also embedded",
+    (catalog) => {
+      const current = studioCatalog.groups.find(
+        (g) => g.character === "male" && g.collection === "studio-day",
+      )!;
+      const previous = catalog.groups.find(
+        (g) => g.character === "male" && g.collection === "studio-day",
+      )!;
+      const saved = previous.presets[3];
+      const project = {
+        archive: { config: { characterId: "kling-male-side-workspace-v1" } },
+        document: {
+          sourceSha256: current.sourceSha256,
+          registrationSha256: current.registrationSha256,
+          selection: { ...saved.selection },
+        },
+        items: [
+          ...current.items,
+          previous.items.find((i) => i.id === saved.selection.top)!,
+        ].map((i) => ({ manifest: { id: i.id, slot: i.slot } })),
+      } as unknown as WardrobeProject;
+      const before = structuredClone(project);
+      const presets = sideLookPresets("male", "studio-day", project);
+      expect(presets.find((p) => p.id === saved.id)!.selection).toEqual(
+        saved.selection,
+      );
+      expect(sideProjectLookSelection(project)).toEqual(saved.selection);
+      expect(
+        sideProjectLookSelection(project, saved.id as `studio32-${string}`),
+      ).toEqual(saved.selection);
+      // A different style still uses its own current edition; fresh catalog
+      // choices are not downgraded by the presence of one older garment.
+      const other = current.presets[4];
+      expect(
+        sideProjectLookSelection(project, other.id as `studio32-${string}`),
+      ).toEqual(other.selection);
+      expect(
+        sideLookSelection(
+          "male",
+          "studio-day",
+          saved.id as `studio32-${string}`,
+        ),
+      ).toEqual(current.presets.find((p) => p.id === saved.id)!.selection);
+      expect(project).toEqual(before);
+      expect(mocked.asset).not.toHaveBeenCalled();
+    },
+  );
   it.each(["studio-day", "studio-evening"] as const)(
     "keeps V3 %s saves usable after V4 pose fitting",
     (collection) => {

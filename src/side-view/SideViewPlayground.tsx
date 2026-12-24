@@ -1053,10 +1053,13 @@ export default function SideViewPlayground({
       let filename: string;
       let mime = "application/zip";
       if (kind === "project") {
-        bytes = await exportWardrobeProject(project);
+        bytes = await exportWardrobeProject(project, {
+          signal: controller.signal,
+        });
         filename = `${stem}.wardrobe.zip`;
       } else if (kind === "pack") {
         bytes = await exportWardrobeCharacterPack(project, {
+          signal: controller.signal,
           gameplayMotion: playbackProfile(open) ?? undefined,
           onProgress: ({ completedPages, totalPages }) => {
             if (live(token, controller))
