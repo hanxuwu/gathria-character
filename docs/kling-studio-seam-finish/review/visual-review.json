@@ -1,0 +1,169 @@
+{
+  "format": "gathria-studio-seam-bounded-visual-review",
+  "version": 1,
+  "presentation": {
+    "file": "docs/kling-studio-seam-finish/review/presentation.json",
+    "sha256": "c97d929e405a181eb011f09095055c89b3abab92582b58da1a5c11a984f11aa5"
+  },
+  "decision": "Accept the inspected local sleeve improvement with the explicit limits below; no new regression requiring an asset edit was observed.",
+  "method": "Frame-by-frame inspection of decoded final production boundary GIFs and integer-2x native PNG contact-sheet crops, with V4 and final V5 side by side. Initial-candidate boundary evidence was also retained for the endpoint comparison. This is not a measured real-time playback assessment.",
+  "designs": [
+    "studio32-chalk-sailor",
+    "studio32-cocoa-leather",
+    "studio32-celestial-chart"
+  ],
+  "inspectedNativeFrameIds": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    73,
+    75,
+    81,
+    84,
+    87,
+    88,
+    89,
+    90,
+    91
+  ],
+  "inspectedTransitions": [
+    [
+      64,
+      65
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      90,
+      91
+    ]
+  ],
+  "inspectedArtifacts": [
+    {
+      "file": "docs/kling-studio-seam-finish/review/studio32-chalk-sailor-native-keyframes.png",
+      "sha256": "10ac38a2a36dcd86089bf924736e2b6e79124dd36781cae1665c7e59909f6d23"
+    },
+    {
+      "file": "docs/kling-studio-seam-finish/review/studio32-cocoa-leather-native-keyframes.png",
+      "sha256": "3360fd7dfaef2f61a39873d4a96f9591138c8b761f99d02162e6fbd850c7d04c"
+    },
+    {
+      "file": "docs/kling-studio-seam-finish/review/studio32-celestial-chart-native-keyframes.png",
+      "sha256": "d62346a3536803958fc40576e52a4c699d97282030c12ebbdf435879c24367ce"
+    },
+    {
+      "file": "docs/kling-studio-seam-finish/review/source-boundary-64-to-65-before-after-right.gif",
+      "sha256": "bc03c5a0108e41c06f80f1bc4ea06b155b20ef5ac1b0413e6c3d9b6d04389d2a"
+    },
+    {
+      "file": "docs/kling-studio-seam-finish/review/source-boundary-90-to-91-before-after-right.gif",
+      "sha256": "856d8f39192b7722293bd63cb356f6969592e3ee2a46a77f73b9ff8ab14fd81f"
+    }
+  ],
+  "findings": [
+    {
+      "scope": "Endpoint65-67",
+      "observation": "The final taper substantially reduces the initial-candidate one-frame bright cuff-stripe onset at65 in chalk-sailor. Cuff shortening approaches the revised contour over adjacent frames; cocoa-leather and celestial-chart also show the more conservative onset."
+    },
+    {
+      "scope": "Endpoint88-90",
+      "observation": "The final screen-right cuff approaches the retained V4 coverage before91. Its added boundary reversion is smaller than in the initial candidate. No doubled silhouette edge or detached trim was seen in the inspected endpoint and inner-taper transitions."
+    },
+    {
+      "scope": "Native73,75,81,84",
+      "observation": "The local far-cuff fit follows the visible forearm more closely in all three inspected designs. Chalk73 trim remains connected to the sleeve. The previously observed detached distal tabs at81/84 are absent in the final inspected frames."
+    },
+    {
+      "scope": "Inner transitions67-68 and87-88",
+      "observation": "No new doubled edge or detached cuff trim appeared when the taper reaches or leaves full correction. The original pose and cloth changes remain visible; this finding does not certify seamless animation."
+    }
+  ],
+  "inheritedAndUnresolvedLimits": [
+    "The large screen-left sleeve silhouette and texture change at90-to-91 exists in V4 and remains in V5. Native91-106 is the retained second source hop and is outside the sleeve correction. These diagnostic source frames are not the standalone gameplay Jump.",
+    "The collar is deliberately unchanged. Repeated cloth texture and hard collar plateaus in some72-90 poses remain unresolved after the collar fitting candidates were rejected.",
+    "The throat opening at67 is source skin outside garment ownership and is intentionally preserved; it is not filled or recolored as missing cloth.",
+    "Source motion blur, inherited creases, and cloth outside the recorded local sleeve scope remain. In particular, the native90 blur and existing67-to-68 pose change are retained.",
+    "This review covers three representative designs and the listed native IDs. It does not certify every clothing combination, every pose, or every animation as visually flawless."
+  ],
+  "technicalChecksSeparateFromVisualJudgment": {
+    "all11PresentationArtifactHashesMatch": true,
+    "all16RuntimeReportHashesAndCurrentInputsMatch": true,
+    "boundaryGifChecks": [
+      {
+        "file": "docs/kling-studio-seam-finish/review/source-boundary-64-to-65-before-after-right.gif",
+        "sha256": "bc03c5a0108e41c06f80f1bc4ea06b155b20ef5ac1b0413e6c3d9b6d04389d2a",
+        "initialCandidateSha256": "4959dd1e04619ba15d4eeaebd0403e5830a8540f538e7383296a48280b88cf68",
+        "frames": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "durations": [
+          40,
+          40,
+          40,
+          50,
+          40,
+          40,
+          40
+        ],
+        "loop": false
+      },
+      {
+        "file": "docs/kling-studio-seam-finish/review/source-boundary-90-to-91-before-after-right.gif",
+        "sha256": "856d8f39192b7722293bd63cb356f6969592e3ee2a46a77f73b9ff8ab14fd81f",
+        "initialCandidateSha256": "f1f33a47760de496e3052dfe7ab6bb852a69e629cae906a83ce84582cd8dc895",
+        "frames": [
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94
+        ],
+        "durations": [
+          40,
+          40,
+          40,
+          50,
+          40,
+          40,
+          40,
+          40
+        ],
+        "loop": false
+      }
+    ],
+    "scopeOfTechnicalEvidence": "Decoded GIF duration/order checks and file hashes establish provenance and cadence metadata, not perceptual smoothness. Raw RGBA/ownership preservation, all-frame save/export parity and all16-look checks belong to the separate authoring/runtime validation reports."
+  }
+}

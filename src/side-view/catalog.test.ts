@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
-import studioCatalog from "../../docs/kling-studio-pose-fit/catalog.json";
+import studioCatalog from "../../docs/kling-studio-seam-finish/catalog.json";
+import priorPoseCatalog from "../../docs/kling-studio-pose-fit/catalog.json";
 import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json";
 import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json";
 import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json";
@@ -379,7 +380,12 @@ describe("optional landing candidate catalog", () => {
 });
 
 describe("Studio32 native side outfits", () => {
-  it.each([legacyStudioCatalog, priorStudioCatalog, priorCuffCatalog])(
+  it.each([
+    legacyStudioCatalog,
+    priorStudioCatalog,
+    priorCuffCatalog,
+    priorPoseCatalog,
+  ])(
     "keeps an explicitly selected older edition when the latest edition is also embedded",
     (catalog) => {
       const current = studioCatalog.groups.find(
@@ -427,10 +433,15 @@ describe("Studio32 native side outfits", () => {
       expect(mocked.asset).not.toHaveBeenCalled();
     },
   );
-  it.each(["studio-day", "studio-evening"] as const)(
-    "keeps V3 %s saves usable after V4 pose fitting",
-    (collection) => {
-      const group = priorCuffCatalog.groups.find(
+  it.each([
+    ["V3", priorCuffCatalog, "studio-day"],
+    ["V3", priorCuffCatalog, "studio-evening"],
+    ["V4", priorPoseCatalog, "studio-day"],
+    ["V4", priorPoseCatalog, "studio-evening"],
+  ] as const)(
+    "keeps %s saves usable after V5 seam fitting",
+    (_edition, catalog, collection) => {
+      const group = catalog.groups.find(
         (g) => g.character === "male" && g.collection === collection,
       )!;
       const project = {
@@ -513,7 +524,7 @@ describe("Studio32 native side outfits", () => {
           legacy.selection,
         );
         expect(sideLookSelection("male", collection, preset.id).top).toMatch(
-          /-v4$/,
+          /-v5$/,
         );
       }
       expect(project).toEqual(before);

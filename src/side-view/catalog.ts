@@ -1,4 +1,5 @@
-import studioCatalog from "../../docs/kling-studio-pose-fit/catalog.json" with { type: "json" };
+import studioCatalog from "../../docs/kling-studio-seam-finish/catalog.json" with { type: "json" };
+import priorPoseCatalog from "../../docs/kling-studio-pose-fit/catalog.json" with { type: "json" };
 import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json" with { type: "json" };
 import priorStudioCatalog from "../../docs/kling-studio-shoulders/catalog.json" with { type: "json" };
 import legacyStudioCatalog from "../../docs/kling-studio-side/catalog.json" with { type: "json" };
@@ -467,6 +468,7 @@ export function sideProjectCollection(
     ...studioCatalog.groups,
     ...priorStudioCatalog.groups,
     ...priorCuffCatalog.groups,
+    ...priorPoseCatalog.groups,
     ...legacyStudioCatalog.groups,
   ]) {
     if (

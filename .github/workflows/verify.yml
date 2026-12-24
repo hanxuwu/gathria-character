@@ -35,6 +35,7 @@ jobs:
       - run: python scripts/studio_shoulder_release.py --pixels
       - run: python scripts/studio_cuff_release.py --pixels
       - run: python scripts/studio_pose_release.py --pixels
+      - run: python scripts/studio_seam_release.py --pixels
       - run: python scripts/test_wardrobe_collection_publisher_v2.py
       - run: python scripts/test_wardrobe_temporal_triage.py
       - run: python scripts/verify-side-finish.py
