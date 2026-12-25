@@ -1,17 +1,68 @@
 // Compare actual production button downloads with the independent Node renders.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { chromium, expect } from "@playwright/test";
 import { preview } from "vite";
-import catalog from "../docs/kling-studio-jaw-fit/catalog.json" with { type: "json" };
-import release from "../docs/kling-studio-jaw-fit/release.json" with { type: "json" };
 
+const root = fileURLToPath(new URL("../", import.meta.url));
+const { values } = parseArgs({
+  options: { revision: { type: "string", default: "v6" } },
+});
+assert(["v6", "v7"].includes(values.revision), "Use --revision v6 or v7");
+const detail = values.revision === "v7";
+const directory = detail ? "kling-studio-detail-fit" : "kling-studio-jaw-fit";
+const read = (path) => readFile(resolve(root, path.replace(/^\//, "")));
+const load = async (path) => JSON.parse(await read(path));
+const catalogPath = `docs/${directory}/catalog.json`;
+const releasePath = `docs/${directory}/release.json`;
+const catalog = await load(catalogPath);
+const release = await load(releasePath);
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const pins = new Map();
+async function pin(path, expected) {
+  const digest = sha(await read(path));
+  if (expected) assert.equal(digest, expected, `Stale browser input: ${path}`);
+  if (pins.has(path))
+    assert.equal(digest, pins.get(path), `Changed input: ${path}`);
+  pins.set(path, digest);
+  return digest;
+}
+const reports = new Map();
+if (detail) {
+  await pin("scripts/verify-studio-jaw-ui.mjs");
+  await pin(catalogPath);
+  await pin(releasePath);
+  const summaryPath = `.review-tmp/${directory}/summary-all.json`;
+  const summary = await load(summaryPath);
+  await pin(summaryPath);
+  assert.equal(summary.cases, 16);
+  assert.equal(summary.allTechnicalChecksPassed, true);
+  for (const [path, digest] of Object.entries(summary.codeSha256))
+    await pin(path, digest);
+  for (const item of summary.reports) {
+    await pin(item.report, item.reportSha256);
+    const report = await load(item.report);
+    assert.deepEqual(report.codeSha256, summary.codeSha256);
+    for (const [path, digest] of Object.entries(report.inputsSha256))
+      await pin(path, digest);
+    reports.set(item.id, { report, reportSha256: item.reportSha256 });
+  }
+  assert.equal(reports.size, 16);
+  const builtFiles = (
+    await readdir(resolve(root, "dist"), { recursive: true })
+  ).filter((path) => /\.(?:html|js|css)$/.test(path));
+  assert(builtFiles.includes("workbench.html"));
+  for (const path of builtFiles) await pin(`dist/${path}`);
+}
 const check = expect.configure({ timeout: 120_000 });
 const results = [];
 const errors = [];
 const server = await preview({
+  root,
   preview: { host: "127.0.0.1", port: 0, open: false },
 });
 try {
@@ -47,66 +98,140 @@ try {
       if ((await stage.getAttribute("data-paused")) === "false")
         await control("side-play-pause").click();
       await control("side-action-jump").click();
+      if (detail) {
+        await control("side-facing-right").click();
+        for (const guide of ["side-ground", "side-comparison", "side-anchors"])
+          await control(guide).check();
+      }
       for (const preset of group.presets) {
         const shirt = release.items.find(
           (item) => item.id === preset.selection.top,
         );
-        const report = JSON.parse(
-          await readFile(
-            `.review-tmp/kling-studio-jaw-fit/${preset.id}/report.json`,
-            "utf8",
-          ),
-        );
+        assert(shirt, `Missing release item: ${preset.id}`);
+        const report =
+          reports.get(preset.id)?.report ??
+          (await load(`.review-tmp/${directory}/${preset.id}/report.json`));
         assert.equal(report.comparison.afterGarment.sha256, shirt.sha256);
+        assert.deepEqual(report.comparison.afterSelection, preset.selection);
         const button = control("side-look-" + preset.id);
         await button.click();
         await ready();
         await check(button).toHaveAttribute("aria-pressed", "true");
         await check(control("side-top")).toHaveValue(shirt.id);
+        if (detail) {
+          await check(control("side-playback-mode")).toHaveValue("source");
+          await check(control("side-facing-right")).toHaveAttribute(
+            "aria-pressed",
+            "true",
+          );
+          for (const guide of [
+            "side-ground",
+            "side-comparison",
+            "side-anchors",
+          ])
+            await check(control(guide)).toBeChecked();
+        }
         await check(control("studio-matching-original")).toHaveAttribute(
           "href",
           `./workbench.html?character=male&mode=wardrobe&outfit=${preset.id}`,
         );
         const digest = createHash("sha256");
-        for (const { frameId } of shirt.frames) {
-          const position = report.sourceActions.jump.frames.indexOf(frameId);
+        const frameIds = detail
+          ? [
+              ...new Set([...shirt.frames.map((frame) => frame.frameId), 98]),
+            ].sort((a, b) => a - b)
+          : shirt.frames.map((frame) => frame.frameId);
+        const checkedFrames = [];
+        const hashes = new Map(
+          report.frameHashes.map((frame) => [frame.frameId, frame]),
+        );
+        for (const frameId of frameIds) {
+          const action = detail
+            ? ["idle", "walk", "run", "jump"].find((name) =>
+                report.sourceActions[name]?.frames.includes(frameId),
+              )
+            : "jump";
+          assert(action, `No source action for ${preset.id} frame ${frameId}`);
+          const position = report.sourceActions[action].frames.indexOf(frameId);
           assert(position >= 0);
+          if (detail) {
+            await control(`side-action-${action}`).click();
+            await check(stage).toHaveAttribute("data-action", action);
+            const count = report.sourceActions[action].frames.length;
+            await check(stage).toHaveAttribute(
+              "data-frame-count",
+              String(count),
+            );
+            await check(control("side-frame")).toHaveAttribute(
+              "max",
+              String(count - 1),
+            );
+          }
           await control("side-frame").fill(String(position));
           await check(stage).toHaveAttribute("data-frame-id", String(frameId));
           await check(stage).toHaveAttribute("data-paused", "true");
           const waiting = page.waitForEvent("download");
           await control("side-export-png").click();
           const download = await waiting;
+          assert.equal(await download.failure(), null);
           const bytes = await readFile(await download.path());
           assert.equal(
             sha(bytes),
-            report.frameHashes[frameId].pngSha256,
+            hashes.get(frameId)?.pngSha256,
             `${preset.id} frame ${frameId}`,
           );
           digest.update(bytes);
+          checkedFrames.push({ frameId, action, pngSha256: sha(bytes) });
           await ready();
         }
         results.push({
           id: preset.id,
-          matchedPngs: shirt.frames.length,
+          matchedPngs: frameIds.length,
           concatenatedPngSha256: digest.digest("hex"),
+          ...(detail
+            ? {
+                reportSha256: reports.get(preset.id).reportSha256,
+                frames: checkedFrames,
+                guidesEnabledAndExcludedFromNativePng: true,
+              }
+            : {}),
         });
-        console.log(preset.id, shirt.frames.length, "native PNGs matched");
+        console.log(preset.id, frameIds.length, "native PNGs matched");
       }
       await page.close();
     }
     assert.equal(results.length, 16);
     assert.deepEqual(errors, []);
+    for (const [path, digest] of pins)
+      assert.equal(
+        sha(await read(path)),
+        digest,
+        `Changed during browser verification: ${path}`,
+      );
     await writeFile(
-      "docs/kling-studio-jaw-fit/browser.json",
+      resolve(root, `docs/${directory}/browser.json`),
       JSON.stringify(
         {
-          releaseSha256: sha(
-            await readFile("docs/kling-studio-jaw-fit/release.json"),
-          ),
+          releaseSha256: sha(await read(releasePath)),
           browser: browser.version(),
-          frameIds: release.items[0].frames.map((f) => f.frameId),
-          sourceJump: true,
+          frameIds: detail
+            ? [
+                ...new Set(
+                  results.flatMap((result) =>
+                    result.frames.map((frame) => frame.frameId),
+                  ),
+                ),
+              ].sort((a, b) => a - b)
+            : release.items[0].frames.map((f) => f.frameId),
+          ...(detail
+            ? {
+                sourceNativeActions: true,
+                facing: "right",
+                inputsSha256: Object.fromEntries(
+                  [...pins].sort(([a], [b]) => a.localeCompare(b)),
+                ),
+              }
+            : { sourceJump: true }),
           matchedOriginalLinks: results.length,
           errors,
           results,

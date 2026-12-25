@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json";
-import studioCatalog from "../../docs/kling-studio-jaw-fit/catalog.json";
+import studioCatalog from "../../docs/kling-studio-detail-fit/catalog.json";
+import priorJawCatalog from "../../docs/kling-studio-jaw-fit/catalog.json";
 import priorSeamCatalog from "../../docs/kling-studio-seam-finish/catalog.json";
 import priorPoseCatalog from "../../docs/kling-studio-pose-fit/catalog.json";
 import priorCuffCatalog from "../../docs/kling-studio-cuffs/catalog.json";
@@ -386,6 +387,7 @@ describe("Studio32 native side outfits", () => {
     ["male", legacyStudioCatalog],
     ["male", priorPoseCatalog],
     ["male", priorSeamCatalog],
+    ["male", priorJawCatalog],
     ["male", studioCatalog],
     ["female", studioCatalog],
   ] as const)(
@@ -436,6 +438,7 @@ describe("Studio32 native side outfits", () => {
     priorCuffCatalog,
     priorPoseCatalog,
     priorSeamCatalog,
+    priorJawCatalog,
   ])(
     "keeps an explicitly selected older edition when the latest edition is also embedded",
     (catalog) => {
@@ -491,8 +494,10 @@ describe("Studio32 native side outfits", () => {
     ["V4", priorPoseCatalog, "studio-evening"],
     ["V5", priorSeamCatalog, "studio-day"],
     ["V5", priorSeamCatalog, "studio-evening"],
+    ["V6", priorJawCatalog, "studio-day"],
+    ["V6", priorJawCatalog, "studio-evening"],
   ] as const)(
-    "keeps %s saves usable after V6 jaw fitting",
+    "keeps %s saves usable after V7 collar and sleeve fitting",
     (_edition, catalog, collection) => {
       const group = catalog.groups.find(
         (g) => g.character === "male" && g.collection === collection,
@@ -577,7 +582,7 @@ describe("Studio32 native side outfits", () => {
           legacy.selection,
         );
         expect(sideLookSelection("male", collection, preset.id).top).toMatch(
-          /-v6$/,
+          /-v7$/,
         );
       }
       expect(project).toEqual(before);

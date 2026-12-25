@@ -1,6 +1,6 @@
 # Gathria Character
 
-**侧视男装 V6** 修正 16 件上衣在两次跳跃中遮住下巴和前臂的布片。已有项目继续使用内嵌衣服，原片模式暂停后保存也能回到同一帧。[逐帧对照、存档回归和已知限制](docs/kling-studio-jaw-fit/README.md)。
+**侧视男装 V7** 调整 16 件 Studio 上衣的领口纹理、袖根重影和第二跳第 98 帧的袖长。旧工程保留内嵌版本，原片的造型与动作沿用此前数据。[逐帧对照、保存导出和已知限制](docs/kling-studio-detail-fit/README.md) · [V6 下巴与前臂修复](docs/kling-studio-jaw-fit/README.md)
 
 **风格系列 32 套现已补齐侧视适配。** 在工作台的侧视服装组中选择「日常旅行」或「节庆礼服」，男女各 16 套；原视角与侧视都有同款跳转入口。[侧视图鉴、左右 GIF 和使用说明](docs/kling-studio-side/README.md)。
 

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { parseGIF, decompressFrames } from "gifuct-js";
 import { unzipSync } from "fflate";
-import catalog from "../../docs/kling-studio-jaw-fit/catalog.json" with { type: "json" };
+import catalog from "../../docs/kling-studio-detail-fit/catalog.json" with { type: "json" };
 const side = (page: Page) =>
   page.locator('[data-testid="side-session"][data-active="true"]');
 async function ready(page: Page) {
@@ -19,7 +19,7 @@ test("a new Studio shirt retains the second source jump and its GIF timing acros
 }) => {
   test.setTimeout(360_000);
   const look = "studio32-chalk-sailor";
-  const top = "studio32-side-chalk-sailor-v6";
+  const top = "studio32-side-chalk-sailor-v7";
   const stage = side(page).getByTestId("side-stage");
   const download = async (id: string) => {
     const next = page.waitForEvent("download", { timeout: 180_000 });
@@ -34,11 +34,20 @@ test("a new Studio shirt retains the second source jump and its GIF timing acros
   await ready(page);
   await expect(side(page).getByTestId("side-top")).toHaveValue(top);
   await side(page).getByTestId("side-playback-mode").selectOption("source");
+  await expect(stage).toHaveAttribute("data-playback-mode", "source");
   if ((await stage.getAttribute("data-paused")) === "false")
     await side(page).getByTestId("side-play-pause").click();
+  await expect(stage).toHaveAttribute("data-paused", "true");
   await side(page).getByTestId("side-action-jump").click();
+  await expect(stage).toHaveAttribute("data-action", "jump");
+  await expect(side(page).getByTestId("side-frame")).toHaveAttribute(
+    "max",
+    "49",
+  );
   await side(page).getByTestId("side-frame").fill("46");
   await expect(stage).toHaveAttribute("data-frame-id", "103");
+  await side(page).getByTestId("side-frame").fill("41");
+  await expect(stage).toHaveAttribute("data-frame-id", "98");
   const before = await download("side-export-png");
   const saved = await download("side-save-project");
   const files = unzipSync(saved.bytes, {
@@ -49,7 +58,7 @@ test("a new Studio shirt retains the second source jump and its GIF timing acros
   expect(document.preview).toEqual({
     action: "jump",
     facing: "right",
-    position: 46,
+    position: 41,
   });
   await page.reload();
   await ready(page);
@@ -57,7 +66,7 @@ test("a new Studio shirt retains the second source jump and its GIF timing acros
     .getByTestId("side-playback-mode")
     .selectOption("single-jump");
   await side(page).getByTestId("side-project-input").setInputFiles(saved.path);
-  await expect(stage).toHaveAttribute("data-frame-id", "103", {
+  await expect(stage).toHaveAttribute("data-frame-id", "98", {
     timeout: 180_000,
   });
   await ready(page);
@@ -73,7 +82,7 @@ test("a new Studio shirt retains the second source jump and its GIF timing acros
   const frames = decompressFrames(parsed, true);
   expect(frames).toHaveLength(50);
   expect(frames.reduce((sum, f) => sum + f.delay, 0)).toBe(2080);
-  await expect(stage).toHaveAttribute("data-frame-id", "103");
+  await expect(stage).toHaveAttribute("data-frame-id", "98");
 });
 
 for (const character of ["male", "female"] as const)

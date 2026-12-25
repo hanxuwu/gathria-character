@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fresh V5/V6 production renders and lossless export checks. Art review is separate.
+// Fresh production renders and lossless export checks. Defaults to V5/V6.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -12,16 +12,27 @@ import { build } from "esbuild";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const { values } = parseArgs({
   options: {
+    revision: { type: "string", default: "v6" },
     collection: { type: "string" },
     look: { type: "string" },
     shard: { type: "string" },
     merge: { type: "boolean", default: false },
     "allowed-changed-frames": {
       type: "string",
-      default: "68,70,80,81,82,83,84,85,86,87,102,103",
     },
   },
 });
+assert(["v6", "v7"].includes(values.revision), "Use --revision v6 or v7");
+const detail = values.revision === "v7";
+const editions = detail ? ["v6", "v7"] : ["v5", "v6"];
+const directories = detail
+  ? ["kling-studio-jaw-fit", "kling-studio-detail-fit"]
+  : ["kling-studio-seam-finish", "kling-studio-jaw-fit"];
+const releasePath = detail ? `docs/${directories[1]}/release.json` : null;
+assert(
+  !detail || values["allowed-changed-frames"] === undefined,
+  "V7 scope comes from its per-style release rows",
+);
 const shard = values.shard?.split("/").map(Number);
 if (shard)
   assert(
@@ -36,11 +47,15 @@ assert(
   !values.merge || (!values.look && !values.collection && !shard),
   "Merge checks all sixteen looks",
 );
-const allowed =
-  values["allowed-changed-frames"] === undefined
-    ? null
-    : new Set(
-        values["allowed-changed-frames"].split(",").map((id) => {
+let allowed = detail
+  ? null
+  : new Set(
+      (
+        values["allowed-changed-frames"] ??
+        "68,70,80,81,82,83,84,85,86,87,102,103"
+      )
+        .split(",")
+        .map((id) => {
           assert(
             /^\d+$/.test(id),
             "Allowed frame IDs must be comma-separated integers",
@@ -49,12 +64,11 @@ const allowed =
           assert(frame >= 0 && frame < 107);
           return frame;
         }),
-      );
-const output = resolve(root, ".review-tmp/kling-studio-jaw-fit");
-const catalogPaths = [
-  "docs/kling-studio-seam-finish/catalog.json",
-  "docs/kling-studio-jaw-fit/catalog.json",
-];
+    );
+const output = resolve(root, `.review-tmp/${directories[1]}`);
+const catalogPaths = directories.map(
+  (directory) => `docs/${directory}/catalog.json`,
+);
 const read = async (path) =>
   new Uint8Array(await readFile(resolve(root, path.replace(/^\//, ""))));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -65,6 +79,29 @@ const catalogs = await Promise.all(
     JSON.parse(new TextDecoder().decode(await read(path))),
   ),
 );
+const release = detail
+  ? JSON.parse(new TextDecoder().decode(await read(releasePath)))
+  : null;
+const releaseScopes = new Map();
+if (release) {
+  assert.equal(release.items.length, 16);
+  for (const item of release.items) {
+    assert(!releaseScopes.has(item.id), `Duplicate release item ${item.id}`);
+    const frames = item.frames.map((frame) => frame.frameId);
+    assert.equal(new Set(frames).size, frames.length, item.id);
+    assert(
+      frames.every((id) => Number.isSafeInteger(id) && id >= 0 && id < 107),
+    );
+    releaseScopes.set(item.id, new Set(frames.sort((a, b) => a - b)));
+  }
+  allowed = new Set(
+    [...releaseScopes.values()]
+      .flatMap((frames) => [...frames])
+      .sort((a, b) => a - b),
+  );
+  for (const [path, digest] of Object.entries(release.inputsSha256))
+    assert.equal(sha(await read(path)), digest, `Release input ${path}`);
+}
 const maleGroups = (catalog) =>
   catalog.groups.filter((group) => group.character === "male");
 assert.equal(
@@ -110,6 +147,7 @@ const codePaths = [
   ...new Set([
     "scripts/verify-studio-jaw-fit.mjs",
     ...catalogPaths,
+    ...(release ? [releasePath, ...Object.keys(release.inputsSha256)] : []),
     ...Object.keys(bundle.metafile.inputs).filter((path) => path !== "<stdin>"),
   ]),
 ].sort();
@@ -138,12 +176,16 @@ const selectedCases = allCases
   )
   .filter((_, index) => !shard || index % shard[1] === shard[0]);
 const selectedIds = new Set(selectedCases.map(({ preset }) => preset.id));
-assert(selectedIds.size > 0, "No matching V6 looks");
-const representatives = new Set([
-  "studio32-chalk-sailor",
-  "studio32-cocoa-leather",
-  "studio32-celestial-chart",
-]);
+assert(selectedIds.size > 0, `No matching ${editions[1]} looks`);
+const representatives = new Set(
+  detail
+    ? []
+    : [
+        "studio32-chalk-sailor",
+        "studio32-cocoa-leather",
+        "studio32-celestial-chart",
+      ],
+);
 const reports = [];
 await mkdir(output, { recursive: true });
 
@@ -292,6 +334,42 @@ function joined(rows) {
     );
     for (const preset of group.presets) {
       if (!selectedIds.has(preset.id)) continue;
+      const beforePreset = oldGroup.presets.find(
+        (previous) => previous.id === preset.id,
+      );
+      assert(beforePreset);
+      assert(preset.selection.top.endsWith(`-${editions[1]}`));
+      assert.equal(
+        preset.selection.top.replace(
+          new RegExp(`-${editions[1]}$`),
+          `-${editions[0]}`,
+        ),
+        beforePreset.selection.top,
+      );
+      assert.deepEqual(
+        { ...preset.selection, top: null },
+        { ...beforePreset.selection, top: null },
+      );
+      const lookAllowed = release
+        ? releaseScopes.get(preset.selection.top)
+        : allowed;
+      if (release) {
+        assert(lookAllowed, `${preset.id}: missing release scope`);
+        const item = release.items.find(
+          (item) => item.id === preset.selection.top,
+        );
+        assert.equal(item.previousId, beforePreset.selection.top);
+        const catalogItem = group.items.find(
+          (candidate) => candidate.id === preset.selection.top,
+        );
+        assert(catalogItem);
+        for (const key of ["id", "slot", "url", "sha256", "bytes"])
+          assert.equal(
+            item[key],
+            catalogItem[key],
+            `${preset.id}: release ${key}`,
+          );
+      }
       if (values.merge) {
         const path = resolve(output, preset.id, "report.json");
         const report = JSON.parse(await readFile(path, "utf8"));
@@ -300,7 +378,7 @@ function joined(rows) {
         assert.deepEqual(report.runtime, runtime);
         assert.deepEqual(
           report.allowedChangedFrames,
-          allowed ? [...allowed] : null,
+          lookAllowed ? [...lookAllowed] : null,
         );
         assert.equal(report.nativeFrames, 107);
         assert.equal(report.frameHashes.length, 107);
@@ -353,19 +431,6 @@ function joined(rows) {
         continue;
       }
       const started = performance.now();
-      const beforePreset = oldGroup.presets.find(
-        (previous) => previous.id === preset.id,
-      );
-      assert(beforePreset);
-      assert(preset.selection.top.endsWith("-v6"));
-      assert.equal(
-        preset.selection.top.replace(/-v6$/, "-v5"),
-        beforePreset.selection.top,
-      );
-      assert.deepEqual(
-        { ...preset.selection, top: null },
-        { ...beforePreset.selection, top: null },
-      );
       const folder = resolve(output, preset.id),
         beforeDirectory = resolve(folder, "before-frames"),
         afterDirectory = resolve(folder, "frames");
@@ -462,13 +527,13 @@ function joined(rows) {
           const before = beforeRenderer.renderFrame(frame.id),
             after = renderer.renderFrame(frame.id),
             stats = differences(before, after);
-          if (stats.changedPixels && allowed)
+          if (stats.changedPixels && lookAllowed)
             assert(
-              allowed.has(frame.id),
+              lookAllowed.has(frame.id),
               `${preset.id}: changed frame ${frame.id} outside allowed set`,
             );
           const afterPng = encodeSourceRgbaPng(after);
-          // Compare every raw pixel above, but do not recompress identical V5.
+          // Compare every raw pixel above, but do not recompress identical baseline.
           const beforePng = stats.changedPixels
             ? encodeSourceRgbaPng(before)
             : afterPng;
@@ -545,10 +610,13 @@ function joined(rows) {
           .map((frame) => frame.frameId);
         assert(
           changedFrameIds.length > 0,
-          `${preset.id}: V6 must have an actual rendered correction`,
+          `${preset.id}: ${editions[1]} must have an actual rendered correction`,
         );
+        const pngReviewIds = detail
+          ? [...lookAllowed, ...changedFrameIds, 98]
+          : changedFrameIds;
         const pngDecodedFrameIds = [
-          ...new Set(changedFrameIds.flatMap((id) => [id - 1, id, id + 1])),
+          ...new Set(pngReviewIds.flatMap((id) => [id - 1, id, id + 1])),
         ]
           .filter((id) => native.some((frame) => frame.id === id))
           .sort((a, b) => a - b);
@@ -665,7 +733,7 @@ function joined(rows) {
             `${path}: changed during verification`,
           );
         const report = {
-          format: "gathria-studio-jaw-fit-runtime",
+          format: `gathria-studio-${detail ? "detail" : "jaw"}-fit-runtime`,
           version: 1,
           id: preset.id,
           collection: group.collection,
@@ -693,7 +761,7 @@ function joined(rows) {
           nativeFrames: 107,
           changedFrameIds,
           unchangedFrames: 107 - changedFrameIds.length,
-          allowedChangedFrames: allowed ? [...allowed] : null,
+          allowedChangedFrames: lookAllowed ? [...lookAllowed] : null,
           actions: motion.actions,
           sourceActions: renderer.sourceManifest.animations,
           anchor: renderer.manifest.anchor,
@@ -723,7 +791,7 @@ function joined(rows) {
             },
           },
           visualComparison: {
-            columns: ["V5", "V6"],
+            columns: editions.map((edition) => edition.toUpperCase()),
             jawRows: jawRows.length
               ? [80, 81, 82, 83, 84, 85, 86, 87, 102, 103]
               : [],
@@ -736,7 +804,7 @@ function joined(rows) {
         await json(resolve(folder, "report.json"), report);
         reports.push(await compact(report));
         console.log(
-          `${preset.id}: 107 V5/V6 PNGs, editable reopens, independent pack exact; ${changedFrameIds.length} changed frames`,
+          `${preset.id}: 107 ${editions.join("/").toUpperCase()} PNGs, editable reopens, independent pack exact; ${changedFrameIds.length} changed frames`,
         );
       } finally {
         beforeRenderer?.dispose();
@@ -757,7 +825,7 @@ function joined(rows) {
       `${path}: code changed during verification`,
     );
   const summary = {
-    format: "gathria-studio-jaw-fit-runtime-summary",
+    format: `gathria-studio-${detail ? "detail" : "jaw"}-fit-runtime-summary`,
     version: 1,
     producer: "scripts/verify-studio-jaw-fit.mjs",
     baseCommit,
@@ -768,8 +836,7 @@ function joined(rows) {
     cases: reports.length,
     nativeFrames: reports.length * 107,
     freshlyReconstructedBaselineFrames: reports.length * 107,
-    scope:
-      "Fresh V5/V6 production compositor, PNG decode, editable project save/reopen and independent atlas decode. Browser and visual review are separate.",
+    scope: `Fresh ${editions.join("/").toUpperCase()} production compositor, PNG decode, editable project save/reopen and independent atlas decode. Browser and visual review are separate.`,
     reports,
   };
   await json(

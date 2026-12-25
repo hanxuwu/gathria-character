@@ -1,4 +1,5 @@
 """Cross-check the production exports against the raw garment deltas and make native QA sheets."""
+import argparse
 import hashlib
 import json
 
@@ -44,32 +45,43 @@ def sheets(name, frames, ctx):
     return ctx
 
 
-def main():
-    verify_jaw_release()
-    summary = read_json(WORK / 'summary-all.json')
+def main(detail=False):
+    if detail:
+        from studio_detail_release import verify_detail_release
+        import studio_detail_review as review
+        verify_detail_release()
+        work, out = review.WORK, review.OUT
+    else:
+        verify_jaw_release()
+        work, out = WORK, OUT
+    summary = read_json(work / 'summary-all.json')
     assert summary['cases'] == 16 and summary['allTechnicalChecksPassed']
     for path, digest in summary['codeSha256'].items():
         assert sha(ROOT / path) == digest, path
-    release = {r['id']: r for r in read_json(OUT / 'release.json')['items']}
-    records, ctx = [], None
-    decoded = sorted({i + offset for i in POSES for offset in (-1, 0, 1)})
+    release = {r['id']: r for r in read_json(out / 'release.json')['items']}
+    records, ctx, reports = [], None, {}
+    all_poses, decoded = set(), set()
     for item in summary['reports']:
         name = item['id']
-        path = WORK / name / 'report.json'
+        path = work / name / 'report.json'
         assert sha(path) == item['reportSha256']
         report = read_json(path)
         assert report['codeSha256'] == summary['codeSha256'] and report['id'] == name
-        assert report['changedFrameIds'] == list(POSES)
         shirt = release.pop(item['afterGarment']['id'])
         assert shirt['sha256'] == item['afterGarment']['sha256']
         counts = {f['frameId']: f['changedPixels'] for f in shirt['frames']}
+        poses = list(counts)
+        assert report['changedFrameIds'] == poses
+        all_poses.update(poses)
+        neighbors = {i + offset for i in poses for offset in (-1, 0, 1)} & set(FRAMES)
+        decoded.update(neighbors)
         frames = report['frameHashes']
         assert [f['frameId'] for f in frames] == list(FRAMES)
         for f in frames:
             assert f['changedPixels'] == counts.get(f['frameId'], 0)
-            assert (f['beforeRgbaSha256'] == f['rgbaSha256']) == (f['frameId'] not in POSES)
+            assert (f['beforeRgbaSha256'] == f['rgbaSha256']) == (f['frameId'] not in counts)
         trip = report['roundTrip']
-        assert trip['pngDecodedRgbaExact'] and trip['pngDecodedFrameIds'] == decoded
+        assert trip['pngDecodedRgbaExact'] and trip['pngDecodedFrameIds'] == sorted(neighbors)
         for key in ('savedProjectAllFramesPixelExact', 'sourceRegistrationAndEmbeddedGarmentsByteExact',
                     'deterministicResaveExact', 'independentPackAllFramesPixelExact',
                     'independentGameplayAndGeometryExact', 'independentFacingAndSourceIdentityExact'):
@@ -77,25 +89,38 @@ def main():
         record = {k: item[k] for k in ('id', 'changedFrames', 'unchangedFrames', 'changedPixels',
                                        'beforeAggregateSha256', 'afterAggregateSha256', 'renderedFrameHashesSha256')}
         digest = hashlib.sha256()
-        for fid in POSES:
-            digest.update((WORK / name / 'frames' / f'{fid}.png').read_bytes())
+        for fid in poses:
+            data = (work / name / 'frames' / f'{fid}.png').read_bytes()
+            assert hashlib.sha256(data).hexdigest() == frames[fid]['pngSha256']
+            digest.update(data)
         record['revisedPngsSha256'] = digest.hexdigest()
+        if detail:
+            reports[name] = frames
+            record['reportSha256'] = item['reportSha256']
+            record['revisedPngHashes'] = [frames[fid]['pngSha256'] for fid in poses]
+            restored, edges = review.check_rendered_scope(name, frames, shirt)
+            record['restoredSourcePixels'] = restored
+            record['stationaryCollarEdgesV6V7'] = edges
         for kind in ('editableProject', 'characterPack'):
             path = ROOT / trip[kind]['file']
             assert sha(path) == trip[kind]['sha256']
             record[kind + 'Sha256'] = trip[kind]['sha256']
         records.append(record)
-        if name in SAMPLES:
+        if not detail and name in SAMPLES:
             ctx = sheets(name, frames, ctx)
     assert not release
-    proof = {'releaseSha256': sha(OUT / 'release.json'), 'verifierSha256': sha(ROOT / summary['producer']),
-             'nativeFrames': len(records) * len(FRAMES), 'revisedFrameIds': list(POSES),
-             'pngDecodedFrameIds': decoded,
+    if detail:
+        review.sheets(reports)
+    proof = {'releaseSha256': sha(out / 'release.json'), 'verifierSha256': sha(ROOT / summary['producer']),
+             'nativeFrames': len(records) * len(FRAMES), 'revisedFrameIds': sorted(all_poses),
+             'pngDecodedFrameIds': sorted(decoded),
              'checks': 'All native RGBA frames compared before and after, after project reopen and in the decoded standalone atlas. Embedded archives and deterministic resave matched.',
              'records': records}
-    (OUT / 'verification.json').write_text(json.dumps(proof, indent=2) + '\n')
+    (out / 'verification.json').write_text(json.dumps(proof, indent=2) + '\n')
     print(f"Verified {len(records)} outfits and {proof['nativeFrames']} native frames.")
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--revision', choices=['v6', 'v7'], default='v6')
+    main(parser.parse_args().revision == 'v7')

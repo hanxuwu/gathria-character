@@ -283,7 +283,8 @@ def build_inventory():
         ("cuffs", "cuffs-v3", "Archived V3 cuff revisions retained in saved projects."),
         ("pose-fit", "pose-fit-v4", "Archived V4 pose revisions retained in self-contained saved projects."),
         ("seam-finish", "seams-v5", "Archived V5 sleeve revisions retained in saved projects."),
-        ("jaw-fit", "jaw-fit-v6", "Current V6 jaw and detached sleeve repairs. V1–V5 remain in saved projects."),
+        ("jaw-fit", "jaw-fit-v6", "Archived V6 jaw and detached sleeve repairs retained in saved projects."),
+        ("detail-fit", "detail-fit-v7", "Current V7 collar and sleeve fitting. V1–V6 remain in saved projects."),
     ]:
         path = f"docs/kling-studio-{directory}/catalog.json"
         for group in read_json(path)["groups"]:

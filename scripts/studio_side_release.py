@@ -7,6 +7,7 @@ from studio_cuff_release import verify_cuff_release
 from studio_pose_release import verify_pose_release
 from studio_seam_release import verify_seam_release
 from studio_jaw_release import verify_jaw_release
+from studio_detail_release import verify_detail_release
 ROOT=Path(__file__).resolve().parents[1]
 CATALOG=ROOT/'docs/kling-studio-side/catalog.json'
 REGISTRY=ROOT/'artwork/kling-studio-side/accepted-additions.json'
@@ -61,4 +62,5 @@ def verify_side_release(current):
     return [
         *actual['additions'], *verify_shoulder_release(current), *verify_cuff_release(current),
         *verify_pose_release(current), *verify_seam_release(current), *verify_jaw_release(current),
+        *verify_detail_release(current),
     ], old

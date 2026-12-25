@@ -1,4 +1,4 @@
-import studioCatalog from "../../docs/kling-studio-jaw-fit/catalog.json" with { type: "json" };
+import studioCatalog from "../../docs/kling-studio-detail-fit/catalog.json" with { type: "json" };
 import { wardrobeAssetUrl } from "../wardrobe/catalog-assets";
 import bindings from "../../docs/kling-side-workspace/assets/source-bindings.json" with { type: "json" };
 import landingCatalog from "../../docs/kling-landing-production/assets/catalog.json" with { type: "json" };

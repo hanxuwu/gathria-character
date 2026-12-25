@@ -37,19 +37,19 @@ def inputs():
     )}
 
 
-def shirts():
-    tops = [item for group in read_json(PREVIOUS)['groups'] if group['character'] == 'male'
+def shirts(source=PREVIOUS, previous='-v5', suffix='-v6'):
+    tops = [item for group in read_json(source)['groups'] if group['character'] == 'male'
             for item in group['items'] if item['slot'] == 'top']
     assert len(tops) == len({item['id'] for item in tops}) == 16
     for item in tops:
-        assert item['id'].endswith('-v5')
+        assert item['id'].endswith(previous)
         before = ASSETS / (item['id'] + '.zip')
         assert before == ROOT / item['url'].lstrip('/') and sha(before) == item['sha256']
-        yield before, ASSETS / (item['id'].removesuffix('-v5') + '-v6.zip')
+        yield before, ASSETS / (item['id'].removesuffix(previous) + suffix + '.zip')
 
 
-def catalog(rows):
-    value = read_json(PREVIOUS)
+def catalog(rows, source=PREVIOUS):
+    value = read_json(source)
     revisions = {row['previousId']: row for row in rows}
     fields = ('id', 'url', 'slot', 'sha256', 'bytes')
     for group in value['groups']:
@@ -142,14 +142,22 @@ def build():
         assert inputs() == bindings
         base.write_json(Path(tmp) / 'catalog.json', catalog(rows))
         base.write_json(Path(tmp) / 'release.json', {'inputsSha256': bindings, 'items': rows})
-        OUT.mkdir(parents=True, exist_ok=True)
-        for path in Path(tmp).iterdir():
-            dest = (ASSETS if path.suffix == '.zip' else OUT) / path.name
-            if dest.exists():
-                assert sha(dest) == sha(path), f'Refusing to replace different published bytes: {dest}'
-            else:
-                dest.write_bytes(path.read_bytes())
-    print('Registry SHA256', sha(OUT / 'release.json'))
+        publish(Path(tmp), OUT)
+
+
+def publish(staging, out):
+    out.mkdir(parents=True, exist_ok=True)
+    additions = []
+    for path in staging.iterdir():
+        dest = (ASSETS if path.suffix == '.zip' else out) / path.name
+        if dest.exists():
+            assert sha(dest) == sha(path), f'Refusing to replace different published bytes: {dest}'
+        else:
+            additions.append((path, dest))
+    for path, dest in additions:
+        with dest.open('xb') as handle:
+            handle.write(path.read_bytes())
+    print('Registry SHA256', sha(out / 'release.json'))
 
 
 def verify_jaw_release(current=None, pixels=False):
@@ -157,10 +165,13 @@ def verify_jaw_release(current=None, pixels=False):
     release = read_json(OUT / 'release.json')
     assert inputs() == release['inputsSha256']
     assert read_json(OUT / 'catalog.json') == catalog(release['items'])
-    if pixels:
-        tools = authoring()
+    tools = authoring() if pixels else None
+    return verify_archives(current, release, shirts(), OUT, tools, check_pixels, POSES)
+
+
+def verify_archives(current, release, pairs, out, tools, checker, poses=None):
     verified = []
-    for (before, path), row in zip(shirts(), release['items'], strict=True):
+    for (before, path), row in zip(pairs, release['items'], strict=True):
         assert row['id'] == path.stem and row['previousId'] == before.stem
         assert row['slot'] == 'top' and row['url'] == '/' + str(path.relative_to(ROOT))
         assert row['sha256'] == sha(path) and row['bytes'] == path.stat().st_size
@@ -172,9 +183,12 @@ def verify_jaw_release(current=None, pixels=False):
         assert {k: v for k, v in prior.items() if k not in mutable} == {
             k: v for k, v in manifest.items() if k not in mutable}
         assert [f['frameId'] for f in manifest['frames']] == list(FRAMES)
-        assert [f['frameId'] for f in row['frames']] == list(POSES)
-        if pixels:
-            assert check_pixels(*tools, before, path) == row['frames'], path
+        ids = [f['frameId'] for f in row['frames']]
+        assert ids and ids == sorted(set(ids)) and set(ids) <= set(FRAMES)
+        if poses is not None:
+            assert ids == list(poses)
+        if tools:
+            assert checker(*tools, before, path) == row['frames'], path
         item = {k: manifest[k] for k in ('id', 'slot', 'characterId', 'sourceSha256',
                                         'registrationSha256', 'frameWidth', 'frameHeight')}
         item.update(path=str(path.relative_to(ROOT)), sha256=row['sha256'], frameIds=list(FRAMES),
@@ -182,7 +196,7 @@ def verify_jaw_release(current=None, pixels=False):
         if current is not None:
             for key, value in item.items():
                 assert current[item['path']][key] == value, (item['path'], key)
-        item['review'] = 'docs/kling-studio-jaw-fit/README.md'
+        item['review'] = str((out / 'README.md').relative_to(ROOT))
         verified.append(item)
     return verified
 
