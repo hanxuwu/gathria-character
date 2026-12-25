@@ -1,0 +1,83 @@
+{
+  "format": "gathria-studio-shoulder-verification",
+  "version": 1,
+  "technicalChecksPassed": true,
+  "scope": "Sixteen male Studio side shirts. Source frames, original-view outfits, female outfits and garment alpha/ownership unchanged.",
+  "newShirtArchives": 16,
+  "preservedPreviousArchivesByteExact": 236,
+  "allNativeFramesSavedReopenedAndIndependentlyExported": 1712,
+  "sourceAndRegistrationByteExact": true,
+  "headAndHandsExact": true,
+  "ownershipAndAlphaExact": true,
+  "unitTests": {
+    "uniqueCases": 1044,
+    "initialPassed": 1043,
+    "initialTimeouts": 1,
+    "timeoutFile": "src/wardrobe/neckline-permissions.test.ts",
+    "isolatedRerunPassedCases": 6,
+    "rerunPassedFiles": 1,
+    "note": "One existing 5-second test timed out during parallel asset validation; the complete affected file passed in isolation. No timeout setting or test expectation was relaxed."
+  },
+  "browserRegressionCasesPassed": 2,
+  "actualUiSelectedAndDownloadedLooks": 16,
+  "actualUiMixedProjectSavedReopenedAndExportedFrames": 107,
+  "oldV1SaveUsableWithoutUpgradeOrFetch": {
+    "presetStillSelectable": true,
+    "nativePngExact": true,
+    "newClothingRequests": 0
+  },
+  "builtCurrentArchivesByteExact": 35,
+  "gifs": [
+    {
+      "file": "docs/kling-studio-shoulders/review/shoulders-run-before-after-right.gif",
+      "sha256": "35712f89f684c1d1aaab62ba0217bcb970b60451abf996689b20f4a1e8cde359",
+      "frames": 18,
+      "durationMs": 750,
+      "loop": true
+    },
+    {
+      "file": "docs/kling-studio-shoulders/review/shoulders-jump-before-after-right.gif",
+      "sha256": "4e20043776255e6b469d824fc1ca0bad63b4bd8b3308904ec93c698b2cc0a0e6",
+      "frames": 28,
+      "durationMs": 1170,
+      "loop": false
+    },
+    {
+      "file": "docs/kling-studio-shoulders/review/outfits-run-jump-run-before-after-right.gif",
+      "sha256": "0ff90d733abf01bd73424e633bc1f7980d4183d1b149426994b22f770b48d849",
+      "frames": 77,
+      "durationMs": 3210,
+      "loop": true
+    },
+    {
+      "file": "docs/kling-studio-shoulders/review/outfits-run-jump-run-before-after-left.gif",
+      "sha256": "e99a732e8ef0bb8cf7691fafc0caa91da245abf8d329378f65dd33996a0ea0aa",
+      "frames": 77,
+      "durationMs": 3210,
+      "loop": true
+    }
+  ],
+  "visualReview": {
+    "status": "bounded-improvement-with-known-limits",
+    "reviewed": "All sixteen shirts at standing/walking/running/crouched/raised key poses; actual decoded GIF samples for three representative designs and full run-jump-run sequences. Actual built UI screenshot with existing hair and alternate trousers.",
+    "improvements": [
+      "Removed stretched collar-row stripes across raised shoulder caps.",
+      "Continued sleeve cloth across the visible cap and softened the material junction within existing coverage.",
+      "Retained contrasting sleeve fabrics and front collar/placket details."
+    ],
+    "remaining": [
+      "Existing sleeve silhouette/cuff corners and small axilla gaps are unchanged.",
+      "Deep-crouch texture compression and source blur remain.",
+      "No claim of cloth physics or exhaustive visual certification of every frame and arbitrary mix."
+    ]
+  },
+  "evidenceSha256": {
+    "docs/kling-studio-shoulders/release.json": "cd2fa1bf061bf779bd304c2edd9ac973a4d21b4a9b126a7ed50888626a391b85",
+    "docs/kling-studio-shoulders/catalog.json": "1a1ddc369016d318f9bd6e1999579c8b990b5a70c17229f58fbabd96722f1573",
+    "docs/kling-studio-shoulders/bundling.json": "810722e40aed43691a0664e24d018d28939bd8f7910b87e014384d361d634c17",
+    "docs/kling-studio-shoulders/ui/report.json": "f8899ea121f3200e20ef215be2b2ee8f74e88c5e4a781aaaa6eb4cbbf1163898",
+    "docs/kling-studio-shoulders/review/presentation.json": "8ba54bcb5baed46398c7203360585d9fd07d318694838bbb2eb9bb36d7451866",
+    "docs/kling-studio-shoulders/acceptance/summary-studio-day.json": "60fb112079a3e9770b36f521ffafd34bca418a9ee045fb3aa8aaf15abad3e806",
+    "docs/kling-studio-shoulders/acceptance/summary-studio-evening.json": "eb55ab3026b622f0160c69ce97b163149aaf3aee3204bfce9576742f90494cac"
+  }
+}

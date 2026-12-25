@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-atelier-complete-look-acceptance",
+  "version": 1,
+  "passed": true,
+  "group": "female-day",
+  "id": "atelier24-cocoa-bookshop-v1",
+  "name": "Cocoa bookshop dress",
+  "cnName": "可可书店",
+  "character": "female",
+  "preset": {
+    "id": "atelier24-cocoa-bookshop",
+    "name": "新衣橱 · 可可书店",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "atelier24-cocoa-bookshop-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-ribbon-pony.zip",
+    "sha256": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "bankId": "kling-female-ribbon-pony-expressions-refined-v2",
+    "selection": {
+      "hairId": "ribbon-pony",
+      "hairColor": "copper",
+      "faceId": "joyful-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "producer": "scripts/verify-kling-atelier-24.mjs",
+  "inputSignature": "69049c11848be2c0f0f2f482cbd3ce2fd230ab92b3e46c0db1db74bdc65630a9",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify.mjs": "6d83821659e4900fc9be68cd49e9e6e4876d12d67ea2dfb770ade13618dd0e74",
+    "scripts/verify-kling-atelier-24.mjs": "66da5e25dfb5ee1b9fb8a1ee6662dece7b1721cf2ba9ca70b297c3ffc78b7d6b",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-ribbon-pony.zip": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "artwork/kling-atelier-24/female-day/source/designs-a.png": "0d7b60e67fc6ac3e14001fae9eb0c4cf77d16407e6862ce083db1088ab3e8b66",
+    "docs/kling-atelier-24/assets/female-day/atelier24-cocoa-bookshop-v1.zip": "2e0881f8ac5a0a12cc137097e47aa6a27a91e1ee0ce6fa56dda1c729fffa807c"
+  },
+  "catalogSha256AtCapture": "b243f866282fb6ad7c9c7ddfd5f05f5b8792fafb7d4671e743ebe00f4af87cfb",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-atelier-24/thumbnails/native/female-atelier24-cocoa-bookshop.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "atelier24-cocoa-bookshop",
+      "sha256": "a6fc96475467ad2bcf4fcf3afca543b7b80b7ff35c80e2ee48609b69cc5de85c",
+      "bytes": 387994,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-cocoa-bookshop-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "befb578025d83efbd9d11dd7721dee4674667d665203c8c51817afbb0d744d8f"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-cocoa-bookshop-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "0c494cf0fff371417cd95e1e7bb7144f436ef0a86a8ec22750a473cadba8ead8"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-cocoa-bookshop-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "4bf29bd815135d235b50f315bf748ad2616a3579a9276bb0b97364479080ff23"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-cocoa-bookshop-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "404c91c02156a5694df36a413094aed4099306d88b029d30293b9619ee8c0a60"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-cocoa-bookshop-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "646c9b7c4b5cbd3be7b517fe15c4a0cc3101d7e919b581a054cd12cd7a29a739"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-atelier-24/thumbnails/native/female-atelier24-cocoa-bookshop.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "atelier24-cocoa-bookshop",
+    "sha256": "a6fc96475467ad2bcf4fcf3afca543b7b80b7ff35c80e2ee48609b69cc5de85c",
+    "bytes": 387994,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 284489,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/0.png",
+      "sha256": "fb7f06514f3dac27b23568e5bfb3f549ea4dce771f98589be6caeae42b12baea",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/6.png",
+      "sha256": "a179657c7992963bc8712f6b0656f841b03a115f94cb7deddf8907a470750704",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/12.png",
+      "sha256": "da7364f33fa607fe2f6ab2096e649dd083fa0e36d7df6b77aa2db4b734f9bb4a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/18.png",
+      "sha256": "7258273438473fe59d51d30f49bd6d7cc1ea8c4bcdbc6fe6fc02a44e5104c951",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/24.png",
+      "sha256": "83348fe3c3b7acae1a035805db8cf09393092995a537d4f9b9373f2d96545dbb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/25.png",
+      "sha256": "8e4d0e4ba3065441241258cd82e518940f8accf25bb6bed04d03e1fdde628678",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/26.png",
+      "sha256": "f45d79b52a034745ced92651097e8e8532a4d10cedf73601ce5db345f6633e79",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/27.png",
+      "sha256": "96749274cd5fd3b5949adfcebf16c5c5f2f34a965ab22986a9a4bc0b4c9dfd4b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/28.png",
+      "sha256": "66e2deda53efc5a2554ae3e98a17b07a6bccb8f9c6ae272c6b6223faaf6dd204",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/30.png",
+      "sha256": "24c1b7f0f63a17fc0ccd563b0b57e140b5fffaa6f6281319e1684d5be86ed3ea",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/31.png",
+      "sha256": "4dd9bac5e00ce21f2b0409df8aa759a5320c3faf89b934d2e2a8fca1a6e1e1ce",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/32.png",
+      "sha256": "0d6f6c81ebb535238ec76ef7fd79f31571d08c14251f06a23a4aca41f955398d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/33.png",
+      "sha256": "254f50b9678bede7c22bd7724afae8a535bc2d52641835bde286917c54955e6b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/34.png",
+      "sha256": "9ae8e333a4a8030c2a45db73b710a9cebc12839ab2c870205cc25776b70aede9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/35.png",
+      "sha256": "cb1fbe2deb9381417dfe723140c5ef5af633040a4a00ddfc65cebafd3a665532",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/36.png",
+      "sha256": "36955568cb28276a4d3b4e1d565aefad12946335bb0bf5eb3382ffef8f536547",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/37.png",
+      "sha256": "0fd629bf764daa2c439de7f0a79f3ec31cde0ff516a1acaee65d8a11e7ed286c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/38.png",
+      "sha256": "7aa9a41f69705c7c2c241f55239ad8d0f2c58870f40d40986477b930ffc52e51",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/39.png",
+      "sha256": "161cb60c12ff8f342b31ec8529dc9acf13af244b00415b7595659bec2dd49336",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/40.png",
+      "sha256": "4d7bda6662319aff92806d8573a453fcb91f8092614ea3660892e0e892e555ac",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/41.png",
+      "sha256": "575f27d8274b4bb8fad2ad6b9a1a40f7ecc040e3bbe694f2df1aee12b7b4f4ff",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/43.png",
+      "sha256": "b542710c400618f299fc78d3e721aa1fc30c6da7f795c0619dd2acdbab3df24a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/44.png",
+      "sha256": "4435b2550ec00fc8f88dab1dad623705f62712895c7be784188122eafe829069",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/45.png",
+      "sha256": "5e46c039df51044fe667ef6591fd19639be66d7469b8690d052996531a1307d1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/46.png",
+      "sha256": "e08539dc0255a61e010a720b1d0b9f4dfb0cf3c0473dd574c023d781be37035a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/47.png",
+      "sha256": "051d0b5864d7d721b546f61c448f287b6a60436fe35571e8683e050c51525950",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/48.png",
+      "sha256": "ec170d12d62a2084ecfffdb781a246628686a76800f82331de586d37f36f62d6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/49.png",
+      "sha256": "674d61c1b29ecb6055422c874c66c828cb63740f8e4cffbd59236244f78b10fc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/50.png",
+      "sha256": "3efc0fd524ad610814178cdd56bd6da57a0228dcf2bbf2a6f2b24cb0889c71a4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/51.png",
+      "sha256": "09a1c21c5f5a36227d36dcf1fb60ddbfa52658bf77c9b7fcde695a597233de62",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/52.png",
+      "sha256": "2207218b661c257a801b8149c0cf94c2d3fe2add46ef4d562447516eaebcb93c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/53.png",
+      "sha256": "2e34b21d8299e74ca030ba31b4cf50a70d6bafd40e997c4b88ca35fd064846fd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/54.png",
+      "sha256": "8d0c0d17432903ea55d55e6c53ca353e40a84d2ab9abc4b9902e34c7274a7a05",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/55.png",
+      "sha256": "00dc6bcc30d5da1ee44e4238354d67b2fb7158364ae1feb99497a335d2ca7e88",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/56.png",
+      "sha256": "401883485872a3b820cf93841e03af43dc6caa80f8ad010f7fb60032329ccad3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/57.png",
+      "sha256": "a994989e5908221c6003faf1dc83a8ff9bc22c0a72185756f28c55d3393ac1e3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/58.png",
+      "sha256": "f8bee8961c8eb2b376c42d34ae6874c781968280443d9c7dd80db3fe6fb0ff2b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/59.png",
+      "sha256": "64b78091f514513bbc1fa493f70fde6b8eed73a9dc51b5a3fe792635051c17ff",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/60.png",
+      "sha256": "d4e78a01d0f8b66135e39598966e3b5f5c6c857cdb03fd11a7ce5e76f55ffbcd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/61.png",
+      "sha256": "fb526664bd0091bddfd8a2250a1e78658b79f9525137ddab23ee443fb56c6e92",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/62.png",
+      "sha256": "cfa04cb4858b1aed15d56ddc3c25e06a9b756a5615d644c9fb7fce7f3c35037c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/63.png",
+      "sha256": "25be3dca7ef4fe62fb2c97a25721ef49b194592ed65a26cca125bf5d9fc9b472",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/64.png",
+      "sha256": "f57658c35e3ac2d951c331e9bb1cd7eb3a37a9fa5a9a711a24bc63e3d8bbbb8d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/65.png",
+      "sha256": "9e5ed865c8e85745a6ffdf4923febd1a7665835cb9a217d5fb3bbbcc34fdc7fc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/66.png",
+      "sha256": "8858e6d13e44d9107182807d2c256950c7bf7c1a0a4ccd04d2f7d81e770ba892",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/67.png",
+      "sha256": "5636d3ac0a5beb262f342ef722ef31b1de9db3bf91c0324555891d9d738e1ccb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/70.png",
+      "sha256": "d502dc1ca8988ec483a0a3b1484b8400d8298bb7a045c15dfa404572bd6f3155",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/71.png",
+      "sha256": "bbd571ba6fd31344e46d587a8f185bec674793ce700940c5a495b2b67e8317da",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/72.png",
+      "sha256": "d1f5baaf804789abcc1f17e70279251d8432d684e0cd8bb3dbac487110a6f34d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/73.png",
+      "sha256": "d540ba1dd48e52b1dbe4635f44279b34466821a7878295e05b4ba536ed602c60",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/74.png",
+      "sha256": "a0f30d3d1e464c4faf7aede70a87282b98a750f122eb80a2da0aa89f925eba98",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/75.png",
+      "sha256": "fe92dfe303cb136720a9ad2b8348bc646b433455910475d4639d9b0ae56ab316",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/78.png",
+      "sha256": "8c25cd8a21485542a7b1dbea98be194c564d5aeb8165e85a6b44164fbb11b30d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/79.png",
+      "sha256": "3d905190f8d36c0110e23dc179da90687092ffe013e9acd6f2f91101d0964a64",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/80.png",
+      "sha256": "6645f1372eaa1ddf36a7a853e76d1a52c2c82913885384ccfa6b567c725f3354",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/81.png",
+      "sha256": "b1613a9cfba94aadbadf0c89f4f179c9b17143239f364db1b078961377180be2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/82.png",
+      "sha256": "55fbcdde026e47faf76fa2ab8141cdc98d9527b957d15353cea8a30109cf117f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/83.png",
+      "sha256": "e164b913d6289bbd7d154325c333a479e0893bab0b744c43564b9ec0282a3c70",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/84.png",
+      "sha256": "9fbecbbaa3adcc79e484c9826d7fdc537245f7a8044b2d48fee7d5bde657be3c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/85.png",
+      "sha256": "c675641c1207b7c56687c8ebffa1136eb4063726f5372e7c5fef353f72e7f870",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/86.png",
+      "sha256": "8abd1d043a282748c124609fe890f668eb24be49f5e0e906b5eec2c5583e2ff0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/87.png",
+      "sha256": "e1f8848657ee1037368971b092bf11fcde06e2e33b5012f9e7367497f415c989",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/88.png",
+      "sha256": "495b67b5c84c806fef4d9b4c38326d18e8de3cb6835c493cae9ac6f97a2ca5de",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/89.png",
+      "sha256": "9eb3ceccf66dfd6a0395494f06e9c6b3fe54de9b202146504001c9bcdc6de025",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/90.png",
+      "sha256": "252132a722d1dceaf93244d278a8cda21e55e0feba659542358972233e557d93",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/91.png",
+      "sha256": "4339bbed09eb758c9aa22aca5ffb6b08c0fb406e11a0bac6f3045af128d7004f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/92.png",
+      "sha256": "a1358b8a1bf84cc9170df73257b20baa628de71a90cf4af2d796b8a3a45f6ee4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/93.png",
+      "sha256": "704e18c2639c948dc5ef1ab62ea124ca2a358bbdc788c044fd655647ce690ed2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/94.png",
+      "sha256": "277957ee537c21f2654f2a3ecb11194584b05ec05dbba5f25ee9cd1584dfd76d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/95.png",
+      "sha256": "de7ca42c0093808239e0ee20e39dff24b39731026ec30574af52cc8986e93722",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/96.png",
+      "sha256": "0f6a842451c6b2fe37a437c610925739da9388d7d9c0b3c5ba86f4e6f8cf5cd2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/97.png",
+      "sha256": "f0bb9ab7826edbee41bc9a7a98499d0d362885aedf21f4ac45873c3e66c7448e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/98.png",
+      "sha256": "34415be9bbdc7de6b69cdae5c161eadebae58168616e6cc82211b6bdf85d2138",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/99.png",
+      "sha256": "7d7b96ca3cc07b69ea3ed4b55c4a056300fbecdee1b601484a3087ffdf0b8e21",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/100.png",
+      "sha256": "9d4e46b8f56c2be27679c73ae56316cc21eb18ec7de4fb0401a154e1248db0bd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/101.png",
+      "sha256": "1a0f5f95b434b00bf3505e59aaaeb6bbe24bcb11bcbda9bf11863bd71a938d4d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/102.png",
+      "sha256": "8db803349baeee285efbf813d894ce90c4374516f81b4e720beefb8cc2beea15",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/103.png",
+      "sha256": "21f357a5c984a7392a7e83177b55ad0b5c34c595adae9739fe12be5dc3eb6f42",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/104.png",
+      "sha256": "b07a5a18a91bc6da08de747f403f1208c2b70adb77ffdfa0f14f255fc128db6b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/105.png",
+      "sha256": "48954112745145a2b5d63b1f8299b967f993393abc6155584089c9ea351f7974",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/106.png",
+      "sha256": "a918e37d17cc56d5b507e7e0c09e890d02114b1e0377a07c1134ff6a9a53e510",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/107.png",
+      "sha256": "17c526db3df160c61aab0ecf7a46c3135bf7f43bb8af2c0b292f3907927950f7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/108.png",
+      "sha256": "8c34b41dea618c19b64e9b8e84eff960dbc2d471500350e2dbe51027a075257b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/109.png",
+      "sha256": "bab33ddaa800963d348fda072b3d12e6a0c16bae6e59747c1b90fb709bd0c394",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/110.png",
+      "sha256": "e5391fff003299132af6ce081f8117eadddd246ed8160575789d1e72d3725719",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/111.png",
+      "sha256": "dee1f510b2a1305517ee645e50663e363135d612fcb233cc279ce5d4d76f1b15",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/112.png",
+      "sha256": "6cbff91c1fa5c7cdb4dfe11e0577aa10f9aec45454dae2d5696bee1e7b7f154c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/113.png",
+      "sha256": "037c2da367525fb93546033ddf38140b1e2b55265b261881eba975f8531f5879",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/114.png",
+      "sha256": "1e0a67676b1ed21936ff6f7b63c2a4dae83014b67f9faf12937611ad582fd9bb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/115.png",
+      "sha256": "b62e0d012a7addf61c8524eb0be50cc5a41f873ad591c63e488f1ec55130f92d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/116.png",
+      "sha256": "0900ad487ad73d16d9321ed8adf9f542941672fe9198d20eb3bf07c3a6bac6a3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/117.png",
+      "sha256": "23f734962a58980a3c5f6f754c2a46932cee6d32ae5a0821677ef829342fcad0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/118.png",
+      "sha256": "a88f2584037e0ba0316748a73f948e6564184f4fa852008052af5e34ae5fd428",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/119.png",
+      "sha256": "09d923b2d1d94eefcec451eabcd362c778f0dba168bb28ef347001f79b93a167",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/120.png",
+      "sha256": "561f96c1b1c393175a6588ab2889958e0fcbab2bb842a8f3127d4b357fd175d4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/compact/121.png",
+      "sha256": "c12cd9ebdcf67b1fc957e819646b85240142e7a3731ea7c9c9804a9613080d36",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "8232002f97c2acbdd53607591d791e7758b805f57b441b1dc78142a98f8241fc",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "58e09791979e09589a8980003c20d3c7dd44d00d0104feabe6e78d8237d95fb1",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "59c9a06a9712351b53b4ca950b2b32cb9cb4b4f8878d0b24cc164ac96f42110c",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "bde04ebb1a7c613c6a67b761dbb4db38d84ab1561e5c3fddef2ecd5ec7fcbea9",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "8919bb47e16c790c81bc3b860aa7028a9024e70880d3e87c04a5c6d6a2598e6f",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "274dcb50126cc98ce111c8a0ecb9caee9d6ef520d4791c550910b7eca4560213",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "f31cd042b1444254e409616534141f61d8c743a28eca0dd0d7cc79e76d01d7b3",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "e3e166100b97ea49c11bb6642028025581bc43607a1bb5f2bf18d93500eaab3b",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "391907168e4fc4290ff5e7edac505c481bcfbea68de194c2f32fda277ea22370",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "2a514318de512a6665ab956b26a23d2cc6d077b89b7703d9324a755baf562f31",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "2c6072a99cc8ecfae6d495b1eb04258b6d7a8ba01ebb857413d0820a9d9253ee",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "a7df9b0eaad972117718f72894e62aaab5316dcc03b5928742a1573356323827",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "edc3133357fa61efa49141ba9ed9bff67e23e8bcf9f52ab0e0a73515d54dcf8d",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "25309e8219fa861ea5447cabda287d27365b3c93e598544610221418783c38d5",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "1a9cbe839b722cc48c2c10575dc31ee531cb6bd967578d042c12248fd6f6aa06",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "31881f8a9764539873c72ff31ae34e085b15cf39700ecc7ea3919fc6bbb98ce0",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "d65e96aacbdaf7fb1a667a23aa51bdc3c1442bfb165a73242808fc73e6cbeda1",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "ce3f1b7891130493466f8c24ac0895c53ca14014a779c12bb5849c40cea24660",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "bbad94a74ccb298f52a5dff603f0dec12e3331b4c0ff0913f2b8ec7ce2b229c0",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "d59bfb148842043373ae0a20126fc17f051d80533535c4bb2c619de85fea3fdf",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "b7ef7bd9584b2806c2454ba45e04ed09ff4f303da7b9c11bebbd196e97b0ff54",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "cd0f69d0eedc63b38bbe947b194680955a1af925d7db03245bc469b1c6a01754",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "7e44b4d852c7eddc16b4cef441cb806dcfd7d3ecdd3ba24c5550281a1d58164b",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "855148b733122bf9c0113d57219850f963c4ad43c0f2de83953f3ca8a5f260ed",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "e945f6878ad741b653509bf44c390750c66b9c0c9d4f911b76fc69ef3365e1ee",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "47dd5e7c85fc3bfb3c4cfcc1300c9c8b44784401a9513483b586c940b90e6119",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "aa00961585ef6add463b429e981e3a05a071e234470a8e62eee1b739f2b0c4e2",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "49df1666b2bdd72f21fcd224ba396c3de15a443df5997d78068f718705e8657e",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "de692e6de3665364c5f0c58dbf0a5f57d1778c6b0ed30a4078c5ca19a08498b7",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "d82ac441c57819494e428a0cce2328bc59f46a7e7a956184ed3a9d2111ad4e16",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "b6a3d797c878b309c8d831ae224df49b3dbde428dba5395e94929c6dada44287",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "700827fd61ff3f53f6475f9d6a855817b54d7bf6d709adb75059d25390bfa9f0",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "46a54c63ac16d578314fa6ef45b7318d516026e23e4a6787a5050adfb4ad55d4",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "f20f9a778edb7b99270fb4ea54be78c51bd3492dd16080545434df8dcf56b5b8",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "db2effd196ef91da3791e66bd83387746c89bac332654c3d72b9b1486d0c1d4b",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "e2841ab40bddbbc1e9a42bef76a63b9f51a225a069b4dfc13987bc515f9ab86d",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "455fd3df31692d9d918684a34f1e80d7cf5ce502967ba0eb48c1cbe427e483ea",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "d782df9c15596542fab2c22a9b544c37099e67932bb7b36a9bc9fca4b68d14c9",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "0bc09c7d03c2836466441b4a074e72f9a6b29c5d0f52b5bf57ddd154ce766f40",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "b8b107aebe34cc34ca4c68e96c85d7c2477208ade50ea466018789b19220addb",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "a02e1b7303f8aacd88a5de7348fbe21871e43602b4bd6d26382890d34b62cc6c",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "2645227e56f607bac5f99c89d33cb35375bba29ff8e81bb3ca40d3db3ddbaf45",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "721ca6c7fecb7acf1830ac4cc10d202cf59dc0247a9a841976998cdf0fefcc93",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "7b96ca51a161899ed7c560a875e38785946e4f9cbd7cb2aac0c6fc5a6794df66",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "28a23d968f421d85c311ab7a23344c24f11bb84b79cb6948c539aa7e36a51962",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "4c65577b6ea2bd7beef48f763273b239e2d6ad0c6a256fecd76aba029733c59c",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "652a79e41e6c48a473620dc54a8371fdb994a0772752b944f5ec37cbc5802d1a",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "90250df191f10d0e2c93f6c5f585a647fbd3caf4e42cca6d71ec55c691ab8232",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "25715a5ad4c8bb7ddf1f42104e3613de1201000a7309f599ea7fe6a9e62090cc",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "f0d5c42ab916fe1d75d7616a0e82fbd5c588c42ef31f89f60db7b69bf395a25b",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "7cbd8a25674314001e106fa8344458fa1f8e91555102b0c33852a14ab429bbb5",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "7fb280072b5b9475134e23ea0484df6890978f019cf9fc8a77884d9dc400d6af",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "b7d3a1d2274fcfd547899c0e97a07de9958a5bd8967ef0b642524cc7c1dbdef1",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "6ef09ba0274dce66586c2bb45f053559662f14b63f7eb92c9d35b1c5d04a47f1",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "a1709a1eb50c249172ec25f0b7702d00e5eaa789985aae35ae3549569e435910",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "5cb7b7349af05ece6c9dd5bf26b80f97934586711c53b2021f6352ed8e7ce04b",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "d6e177c27949dd330e5cd23954f45b66763ac3cf6968cf908aa48428a656de1c",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "1b2654e22aa55e8006286767e1e04c29b13cbf2095ccca2cb6b2c6ea5f43a527",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "390c718d2d01982d745d56989f4c6c96a64eabea67ca10d13ecb79d5e3e3f38c",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "8d435b225522e83fee85b90cd22de9d2b859008d005f9f3b7ebf248cc67886f7",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "4bdd136f0c74d5ea66677425e3780b9c3b76271d1b19863d41a7ce32c516e918",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "9c2ace15756b2ee0f0f7940d892ba1150ad75153a54801325f9bb2bf24dea394",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "504df194e017dc01d3d14f639cb89f18b43a3f981c71318f427371faafb39b21",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "d94b78eaf8e8b8b011c1c2c64ac83b6b787b96b0a1f97ef6eee6a97036d6f7d6",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "5dc6b24132477485c39ad451d532bf642e35023b404cef692172d474375b14d7",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "59f4da9ae1697be87a3ae649b955a83f1e87904b9c7462f01ac36d9ef7376008",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "067df98c2389e4286d946527b610f37f07d8d15c7e078e43369a279dc4309ab4",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "195f80306e523bae6101124ac46401cf285937bf49d9b05c5b4e1454180f2d7b",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "e52bc7b9e30985dd7d971c173b68031e1a42c194cbec23336d6386694f8d9c89",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "a9fe1b039a6df78fdcba02e00b778f227569ab81c33d9bb9736236f64187f950",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "e122054e82b6fefb793a39c33b69ee8eeaa8b1ce5a8286720fe7a8166c19a3c3",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "967be981cee36100078c97bfd166e58f45bdcf74e1a4d56e619c6402e2c88a35",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "91f78a203cc7f5a69c4c5025243195dcf0d3ce7664a3d5d242bd864109db7a82",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "6915283f8f377d0e1720772ee23c4f160dca318eacb9d30b85ddaf69b8a8fe09",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "8279db5d24937a2d7cc61d2829242e3ddfb4a5a3190c2e19948887147829450e",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "6782c1d09bb34e501c326618882f4cc9a8ee357b41b869e72420efda44955757",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "83cb6516fd5d891c187eaa0b1e672359ec28308a884906ba9cc45cd1f83e1d03",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "f5ed0dc97cb4628113fa1d3624e965233287fba881cad2c179cdf65c3e17fdb0",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "975efcfb07d93ef8ac9520268ce9f04dd1f61a61afbcf50814dc520108835b6d",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "8dcfe790186ffdffa718f22e38ccb608b0351d4e9501d37aa0073566d9a32006",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "9b44caa475cf04271c6479596eb9fd77b1c7a7e8a1cb6ae3d6cb49ddd16cbb25",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "dd2480e4f8055ffc975f6ce0382c3f04ecadcc9be60dd3b188d058e2cf3e8bbb",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "5702a7ab4b3733e9629e8ab846f8fb69403a7a6bc723d3f21dfec8c0f6550a25",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "7da3b5db4f7b1f4dca104faeb97264aa93d3b2a04ffd165a8bf14a4ab1ba8da2",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "7efefe3ec06a23689724cbbacda7378de59857d14e07a749d00ad12492b3c43e",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "dfa1cfa71f7acdce43f8a359af0a7f561aa718b7c9aded12244d831ff4ff1d93",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "8389f566a12897e1905ff17e09611a3d4501fc6486b1559003581f05ac611995",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "3cd42f5e6894619cf601c92fdbecb718f322d0d658b0b4c1433729c0e16d7e19",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "daefae7316e3067a16c48a9088e228d17136f355a3345d1a7673487dcd283a55",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "097dfe87abb10aca7c3053b9c972575814e1b8370b0f724d9a253c1d43f60f98",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "e62336539595d378d3ad3a6104549d68f86f7246e5da0a7a5376ff27641f14f1",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "6f11b76c42b7fab2ff8e9eb5df48af92b241105fe8b1f17475300f6785b2710e",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "24f8021ba5c2fdcd807142779b566a2854a2e03f840b42bdb0be26c85728f560",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "c85eaca195101dae86289c2d9c883b6afac884172ca8fbeec8e989ca7abdb4bb",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "9b4687e08c10c64a2a8e66dd6f1ff038240a72ed9ba62a75330163dc758d8a24",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "5ec162296901a87114cc2379d6f06b33cbefce1a045e57e5b839a12c77696cfe",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "580b9596f46aae86b74d3f71e14de444b3f2ce0cb34f3ace3fb2843b30db36be",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "d164f1e2472fccee665da213b7db8913a8c8091577ea1622b25a833559836e1f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "474048e3deeade87789b75bfb5c6edf4bc5d6d167a6ac23a569a489ebabeecf7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "9bb9ea812905b31ed601a76396284196c59e260c73f803056cceba2fe127c153",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "f551cb91602e5ca1039e2cc9466840e7c6db2ba033f9d03c81deaee8783b40ca",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "ff6fa81f3d2cb98ebcbb6ff29357c6b5c1b7ddf276d2974a5224c1a4ff2e5f8d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "53f6c54817e840c592e3ab8ce1bb0db891449562b598567fef320d97f86ad112",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "8a59ebe6aee852f441b34352d58a91eed33864383e86787ad7c1adfb3ed9f7d3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "c1941d9873ea326814aced8f2488bd4a8eb67652ff9fabf4398a6291440be671",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "a61057fd74075d5a47f5cfe51775b314bfadf588972ce4eccf85081154ca1c91",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "a38bc48ee2afa518c4f5d57ac1b8edee70bc5e55411e97104ba3abb8f9c99ac3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "f2f318d01c9e47dace5783d2e9abaaef33b0c7d0165c0502286836fd03ebab0a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "5555dd0392715a6b6df73da35493743249cf48960f363c561a697fa6730c9df3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "74467f7f86d27c772ac7d0575a0a227344ea4254dba5c61f29eb7ae2f5437d82",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "321eb46051dc2f71b04c1bfaa8a6808cf49bf2d7fdeccd1730f01159636802b3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "9dcadc0bff290bd3406098422b8714c6fc3131f7bdc58410eab069c0b6554364",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "70f4e92a318d1301a12ed95039344ab1e6d4d0ee4895294fa34423906feacad6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "0641558801d9fd5f8fb5c5752d9997d3d208173cd7981700612de64b439adca7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "4e288c85017fa3a51060b59015f5d74ff96f43c954cc314ef54dcf8ec871c6db",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "ae3d8dbf6e7ada1595011cd3b2e53ebe6c55596c64b0464409bfdad53316429e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "b74776444a0268ebc9d3b59c64bbb2d5431d314d862aa6d136ec6ac36ebb2e60",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "8a6844918393c2c99dc901eac351a966c59a792e4daf6cfda46713411c5361b6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "769912f9bb04606d6693620f59f1d5cfca7c2623f2f33f760c5ef0fe40d59369",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "6613db4fc6b0cbc7acf7b2c04523b4bfeefefa2cef4c0b8da0f01847865e5745",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "51ae1884b0b9079183d0047ce5ba4b87086600a833df9d2ec323b54b2ee9b3ae",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "9fea7d31c7d2f15e55cd5e7c75a87bdabb3acd3b19b1d404fe26f336a482002c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "763919190aec272fd2f6c338310e68f95107dd473dc37ab98ac6f8e179daa29e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "a8ece5c6ae2c6d6841ee57d91695d7a511e19a519dbe686b4686feb010d07962",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "4e654697c8f6c55c9c6862c8ae5f796518e4a8d22e5a05acac5e456afb88e782",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "41b9bc259843c42738bfd2b5f61103b72dfca1a8804ca987fa836abb7566b3cc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "b100c062bb294c8a888b28c5d59fa3abb2ea7685f6b29124ca03123ad92ce8ad",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "6e8c63a8cd77912f97a6a286d84a249d2fa47378f3686df7547824c1a1489300",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "104ac327f0ca5ca496995d44d18db09e6c6ba9b32cec97403232eea42332f23a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "42c0ca74ee4be296fe1f761430be83ef7a588aae9a25f8675b3e86062fc4d5e5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "3eff2efc0d47a03888170e317a21443bc745358d443ac73a95f63001b649b610",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "064f3196d8e66fd85010d8ed2382c6298f7a2f88257a0352d46cd709df97f1c2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "213d343203830c436ee22d22da8ab6ae519d1e0d1f6859a74eeea024a6380ed1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "f1d2320fe1c82393a66f20b3198f58f656f33e6dd2ec61014e6723ecbee21347",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "96e3c1207076aa26f6dc8ea27f32db349060be07b37464e10d0d5c97cec58065",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "9a2ad8d7f3031f7227ff5043ceba06a1f87803e1b66ac8f86a9280a15a0d8287",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "811215b24449a0cfa7d61e1589cac8e8156bed0b69d50424edc0285a4e3a2c64",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "51378c2a366024c87fe5142a8aa20475c414560de179308785610a8440a1b2c3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "244fdcf3173be4ffba27c886b467a64378919f141e12edfad52d7923ef5b04f8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "5991217c9f5371bda8e1f4b89335800aef27df79ee46fdbe944f6af9e1923972",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "fcadf8aec3cfd0e37d457fe3b57835ecf5223cdd7c9baddfc905f9f2d4151315",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "c93d82deeccd5136ba001ecc03e107c395308f9abce1f412c4ba11756f402894",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "e7cdac6323b9e60660a4cf309270bb7a889f3af61c5579d8cedfbd91930a8032",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "db220b2301c15688a2576a227e41e35542ddccd2b7e4a483845f9dbfb31a1239",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "157a461e35cc96c00eca849e625dd8f2c1eec85b68d61db0a6992557cabcb54f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "189a5868f44985c431106c54c02c5b0866a5abd65bb31ac52f7e1d9ff9fdbd85",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "9eff67de5980e28be88b7a87461dd709f4b2eeba501da843db832c2d3d69b77c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "c7458bf9b20865bd663fdc401208b3a5e5a6ca9cb0dd3df8bf4abd0fb2d10704",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "54aa899d3d386387b2b3ac546e8177f772c513111011d4beda9f5a28496df5fc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "050c87f1d899ff56687aba325d3be0b80a402d1be1a410db5f82adb3ded6f0e3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "55362a8e4913310a9f1828631384bd25ec4a8e975cabd3d097769b5532352c2b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "268ce776dc440eca13a602c5c9024b55b6a3c0e42e4421173f6328c3060c3667",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "32ce529233f6bb5786ce196656d339b120488c79cb32409aebf85bf76873e33b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "42142497c8cdf09a10054fd8aec31022a2ed46f607b304474c2257e90b2edf37",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "480cf2cd24c574a84212450af4ba33ffaae10afbe3968ea2f5e6a5a56f21108f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "159df2e2609f20830ade4b62f7df44c327a9a88a638b476042b0dcc0f40ac1bf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "1d85c10500f0fd3a2dc9ddd9ba8690df5b4cdcddc90660fc72be40a8d0710557",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "b568b5da47915e86170465ce0b286760e8ef22b5f1eeb905ac7dcb59cac8bbdf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "0d10126f6c190ad836ce8be1fb27143fa61a25e2b2b5f23d9b26b6d00b2c83cd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "ca20212aad64b5b559f4017a0bc84751bbca7894e28f240a025451d739f41c28",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "a3aa5df16ede5a8880634a721082ab3b94b85ed48280b28dae562292f573e985",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "4f9af317529ebad4e601f683f0489b9506048cc26cb84d8072d855f14f6d2ea6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "6c2c33b1d5e9d70c182b0ea121c05056ec702e273b5b3e359bece07f407578a5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "8cb647dd22292dd73c38fe133508febb352e2c0b0e28c2b544082e751758b151",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "41e7d8853dc00139a590e47f0c111fee2f39377e3d25864f77fd5540684290b5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "d227e8bc3ebf12089e7b0b3e88ffdab944518de2b3bc1adf8033c9fe7253c966",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "7ede2bc45d2c15bf77f92dccdadc6316c90d14d6275d3175d87260571262dc5d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "115dcdc38cf0df060da7da0ead7f83ed98b828d1fc627df8e63ea8b6864e8643",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "b8baf4cc101a861321a054b4559d237b7ee7fc38fa5d27c1621b864f44671fcb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "7af60b182a05f568aef7e558063ac6bf21e632e3105f69a8f82a980f991408f4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "e46367437ee8d5604677b8eee46fb97d3ed73f4462015df365808d8bdba5cdd2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "beff92b2ec80ebb81e73299c1b407c79f0a15f0a59c6ea87dfea9d94631100fa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "0aa5d7675c871dbcf268306a67cb0c73984d5284bf67115b4db5b7bb82a77155",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "d28d1e3fb8aab6a2981f39fd56ff5021aae77dcb323b4c041803a78fb4d35473",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "6ba4fec6dea10897be4932364a905ca72b1562418c4913d640ca373660fdef85",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "f3a587729e8448405b681d02f938da1a0660c72154ea9579b94d0478f9aa2905",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "351b716c52aaed6bf4e5e004d09cdcca4e3c9d07fd814c8bc3e96534ae2dfc3e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "e95c16f1cb7d9958c02de30c4b0cbb8ab8296f56e5ab1a86842e109d88e06689",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "655c5500ab939338dd9bc153d1b9fc9415914bb8040448f51cd9f4a2d24d183d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "09b8cc7e40fd02ff38e5c09cf2483c02863ab023f4c68dd4d93c23032f027ceb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "023d8221515f5530540a76e47530007bc99a71eb64fc3f023066ae3914c9dc32",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "0c6c106d4fcf9d2ef30fdbcadf8601f3323136fdd2dda47dc328b1bda866aef1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "b5ce3fbf351bb4d221ba601a9f3047c8b8220059dc27f9187e51d083e19aecd0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "0dfab001bcdc987f35893e22f8a7897d6d383d9a9743fb6728605630d029bcfe",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "db1862387ffc9d1ad04f07dae504968ae2abbe43cc45e66c7c9c9510bffd0ce3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "43384964e3447d268995e860258ad18b7b8382070919ac1e27e526518fc11b85",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "1e66dde767f82a0084ccbe7a56bd3f8f4e38aa0b0ef4e856d73e29c511f8d764",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "b48375e87c190c4bcc7d7a5332ee619c27c1fd0dcf1b1c8b36442414e5ea019e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "62cc41146e1efbd5a1dbd27af6c2b9df117090039ca847c014cee54968c503ef",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "f1ac926b7fb7144297b3ea6178c6d03c4398989d0938305c49c6be1c2304b91a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "ac57ba5ea6710922d63e884a72149ed5721f61070ce45a8d71a4890d5c1c9cdc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "ef43dcff8e1e514393b5997c20c1a4970c6e132dd59ab5f154204d4a0672b9e8",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/project.wardrobe.zip",
+      "sha256": "7e709c089b8992957aff0451241fb8a7852ea4546e4aaa3bfd9a806d2b71e0d2",
+      "bytes": 77513116
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-cocoa-bookshop-v1/export.character.zip",
+      "sha256": "1972a6aa6bc759d46b88ea83bc033c8a5b0e3d8f73f76a661a3c49d632b6d321",
+      "bytes": 63153951
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

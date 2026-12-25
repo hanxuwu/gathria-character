@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-studio-complete-look-acceptance",
+  "version": 2,
+  "passed": true,
+  "group": "female-day",
+  "id": "studio32-city-houndstooth-v1",
+  "name": "City Houndstooth",
+  "cnName": "都会千鸟格连衣裙",
+  "character": "female",
+  "preset": {
+    "id": "studio32-city-houndstooth",
+    "name": "风格系列 · 都会千鸟格连衣裙",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "studio32-city-houndstooth-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-ribbon-pony.zip",
+    "sha256": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "bankId": "kling-female-ribbon-pony-expressions-refined-v2",
+    "selection": {
+      "hairId": "ribbon-pony",
+      "hairColor": "copper",
+      "faceId": "joyful-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "producer": "scripts/verify-kling-studio-32.mjs",
+  "inputSignature": "f6b0b3eea2afc659b9837f46a1627079fbf85914d623ada660c3397d76b528ca",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify-v2.mjs": "3ecc38ddfbc520fdc2e50a8c7f1969428e81c4162fdb46dbaa8ede13d4336f10",
+    "scripts/verify-kling-studio-32.mjs": "0c0eb6da0cf49127fead7160476a824f79a57e5ead4f3ddf78bd7da6375914bc",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-ribbon-pony.zip": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "artwork/kling-studio-32/female-day/source/board-b.png": "fcd0492432908cb93f0a8a9ac20036cceb79ffaef2a129bc5f7a2f7200953b3e",
+    "docs/kling-studio-32/assets/female-day/city-v2/studio32-city-houndstooth-v1.zip": "e15fca5e6d1fcbf200f0c0cd94bb7e526db899c9373b1373119a2840a5f9bf10"
+  },
+  "catalogSha256AtCapture": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-studio-32/thumbnails/native/female-studio32-city-houndstooth.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "studio32-city-houndstooth",
+      "sha256": "2f60ec74fc860ecc84cf0e47df7d8127104b56677edfae3b1297840187be2ed4",
+      "bytes": 458293,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-city-houndstooth-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "d85f946a154ebd7b2a5803cd7fd5e914b6ddfdc30fc5b3ec63728313207d65e3"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-city-houndstooth-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "2a7feb81e3b46248fb0b99767c35e113b0c8485164a3bf4dae02f3a6c802a467"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-city-houndstooth-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "0a04a1cf8a21b4155bbfd8a10b0bd580c1336728e46badfa6ef04460d22c7ce2"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-city-houndstooth-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "9746513ade93186efcf0d21b70ea18539ae77893999562ddb9822367783317f0"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-city-houndstooth-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "f98e739846fc654f473f4557d4040e62885064ba4654483ffd9a9ccee3a41d50"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-studio-32/thumbnails/native/female-studio32-city-houndstooth.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "studio32-city-houndstooth",
+    "sha256": "2f60ec74fc860ecc84cf0e47df7d8127104b56677edfae3b1297840187be2ed4",
+    "bytes": 458293,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 341481,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/0.png",
+      "sha256": "dfa0971d0981c37dc1f4000b7edf750b6df94427b12fb2c818f99b780b63fae8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/6.png",
+      "sha256": "51426d891eb28ba6a375d30d9e1ef7e378b31349640262bb9ff3d2b40442b4b6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/12.png",
+      "sha256": "762bb7ef03dea527c24597cfebb5278af49541b34ca72ace207fd045c7180c1e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/18.png",
+      "sha256": "7c1c0a88303296614cce1fdc6e46b54ece721992f56747fef8c0a48529d757e4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/24.png",
+      "sha256": "dafcaffc2bfb97b65784e10b7c89a2d7065014216f5096326bbd2651f3704d34",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/25.png",
+      "sha256": "e3321c16a303349bf551d235354b51064be1a772e35a1bf8b7d66416514c1ffe",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/26.png",
+      "sha256": "9c43092863d08c4ffc0fb377b3245158184a49a07123153c47cad9f9f75e801e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/27.png",
+      "sha256": "9db2c36d6a7e9e21972b898a860d5c8975e6f524ce965c89a6394453b1c05789",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/28.png",
+      "sha256": "20f1388fa1ef2a08a57381bbb0b930d1ab1c9dfcfa0f9719a0cb61b30af9c9f1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/30.png",
+      "sha256": "58c0be5d8851642ba49bf4648d5fce661dc23e075d35443a86cc0eaf8e20f188",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/31.png",
+      "sha256": "6aed9f4bb16c457ce8664dba83df75540b24bad467c8c4afcdc20a539414d84a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/32.png",
+      "sha256": "08f5c51c8fee480f7e971414ca7e0f0010aea1e5959ef706330afca13a90a613",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/33.png",
+      "sha256": "a36aa8dddf1769f47d45a04f496599d71324aa47685057d3f813bd2ca07d2870",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/34.png",
+      "sha256": "0ba98f40ee92eda74d7bb23c5d43daec28f5baa60183d6d889d6e574af1c6008",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/35.png",
+      "sha256": "bbf094d26f2c02543234a4c2ec306442303d3eb2dd88fcd15aa9dbc9104f5a9c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/36.png",
+      "sha256": "f0fdcdbb23153b17b137f6f1f46521e8858ffa723dbe6f6b22d61d687beb01f0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/37.png",
+      "sha256": "b97fbac9c2ba5e0861ceccec05b0ed3248107e60a251edb4c563a86ec50a04ee",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/38.png",
+      "sha256": "958c6df82c760deb7a0f1c6cb5afb342f99f871e3499377676018cf6f7ac051d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/39.png",
+      "sha256": "d597a8e2111b9944e8404668c99fad57764cfcec6d864594a3421b401a8cfa65",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/40.png",
+      "sha256": "20e771edd99d9093fbbd994809c94a520d259c3fe9908a2ea97c84b45588b0a9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/41.png",
+      "sha256": "efadad1b024fc68430ba7f1e573caee6af47d0835576cbc52be61548102624ba",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/43.png",
+      "sha256": "9fc041fd1a974e075bc9ede20eacc531b7557455eae501b6430b085246e0682b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/44.png",
+      "sha256": "8adafc3a73002a513b66e0729fd3297f4b85e0acfd0a392476a90cae9e1850b6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/45.png",
+      "sha256": "c82c1278c6e9f62f785ebaa701de2bffef7cdb47fbf7276dc0897df114466f34",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/46.png",
+      "sha256": "d0ac725d886b4eb4e2e544b6aca6eb4cbfe3c35389c3d5bde67093923d22167b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/47.png",
+      "sha256": "54f2d28ce3a9ef9918abde65564c06e242421fa0ebaafe2c0219042602ba58ef",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/48.png",
+      "sha256": "722a2b172bbcce79348c86cfcc6de03a9e803c413706a0956b0c7d77ab0592e7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/49.png",
+      "sha256": "f6f29cda8a2fa7d74e99db900561957af77e7dc52164e1bd6e304c9c1c7f769f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/50.png",
+      "sha256": "2aade6ee736109f8b8c3ad0ef45cc376a6744bcd679c979b6874b9e67aaaa521",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/51.png",
+      "sha256": "58513dcc7eb001f34fdcb581de9d850452ffdafb3e2cbbee054546e38b2f1106",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/52.png",
+      "sha256": "580d988660afd988501384100ee78ce664892883b4bc6b67222813e5484cc39c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/53.png",
+      "sha256": "f7f56145a396fdbf1f3cf75948a9a0f90ffab848838fd2ea4bf92298253f20dd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/54.png",
+      "sha256": "5dad278c9b3c2aec489146175fe0aee9e95bfea37b761a7bc95fc104cd50d12a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/55.png",
+      "sha256": "df4d0f96fcb0cf4d942948dbaa4bff777b4154e7a4883255ec3d738b8ff8fc0e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/56.png",
+      "sha256": "36b07b82de527edb50dfb42a76075c8dc2a4377f1d8122f552da216bdf0fbb1a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/57.png",
+      "sha256": "5dd8816a1ab339a5dd0d96ce9f6b291ce67b5a9386e6d7ddf3c1b63b89b170fe",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/58.png",
+      "sha256": "f159fa1e335a2d079c2c0baa813c6f60560284035d104215d49be89b6970ded2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/59.png",
+      "sha256": "02173aa8558928e615543294966a71b90c93aa9105ada1535947379338a816e3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/60.png",
+      "sha256": "7d61e2801df9b81042a3a64b8e7b691482513be48204de4409439c7ff7ba896c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/61.png",
+      "sha256": "7aa50296cef21c29323340fc8ae1bf8f8d3b237bd527a6c8b037b283698003eb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/62.png",
+      "sha256": "090a94eff06ca66ec0952ea4006f045e7a8cfab2170500946830b5213974d6dd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/63.png",
+      "sha256": "0a4950748d0378ed8c7da15bf0f6283b5f3d698e1020dbe73deb12552c0247c4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/64.png",
+      "sha256": "c377a843fe1abc16cd1182e124937a154c0dfdf77144c8f999244cf20c39a150",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/65.png",
+      "sha256": "d0cd510fd3c322badb9d98f59d1810d062deb212be8aaa52605ff6f74ae83804",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/66.png",
+      "sha256": "109ddfeb53d82287d5b8ac26928753d2b10eb5517795b432cf408e1141d30f47",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/67.png",
+      "sha256": "3fea5487d6fe780a2bc1f5dd26ca3b55803cad8342976091af659c7b70366467",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/70.png",
+      "sha256": "458ef5bedc271a0b12d076eeac64a5ecb930f69af870915e8d79413d2d5a0236",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/71.png",
+      "sha256": "30cadb95215790a24d52be83b20230109453ca50082ebe10535d746983ae3cd6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/72.png",
+      "sha256": "fd995d4c5e6042a005115875870eca46325af2de9b8aba4e88c47d66d48afe83",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/73.png",
+      "sha256": "1108805511d58d59d9dcf452db720df7ff8635416313a3ec93e2ef608b822e55",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/74.png",
+      "sha256": "69259abb4ba0eca8006bc3ccaa489d6cafaa25ff2d9d9b1c26f4f5480e301366",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/75.png",
+      "sha256": "eb4bae22947eff36daf7d2d32649be30a1284ac444f7cb35cc4d5cef84c84d68",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/78.png",
+      "sha256": "acb59a33e4b4e16cb8d158ef3196e27db0295601e551adb52cd7c3904915f221",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/79.png",
+      "sha256": "8498ff1ecc123c2258dd0509e983c03075f7884ed9c10197a5c706924f33488e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/80.png",
+      "sha256": "9646135ceae3d1927035c2cbaab18f5f2962267f1172cc2fff2c64342dae741f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/81.png",
+      "sha256": "d8bbe7957beb87eb7fef6377e10c8ecf215bf8d4b236d10b8c8f5fa11aba489e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/82.png",
+      "sha256": "e04e67808ac858e5c23f2a4f0d120dd6b0b3c929f59cbe544d6b1f9bb1d31d24",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/83.png",
+      "sha256": "6d38f135d1adda1a72681309da9e7a595c999b69916a2728c93811fe4393d3da",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/84.png",
+      "sha256": "258fe931588beae377f7654001dd1e826193395f379b74acbb4f3fe34b52951f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/85.png",
+      "sha256": "ba1462b5fd66e7c6fee1a7633e002c4a1e45433aa7800c53a7e4256d34917541",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/86.png",
+      "sha256": "79c2f8acb722c2287db76ec457f7545a96fb9ba074c1071f4e905e5fa283faf1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/87.png",
+      "sha256": "e1a06996fddb998330c523c28061de59269ccd0d0f4f84e998bd57f6aae01915",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/88.png",
+      "sha256": "3c6deaac021139213a17e65801a4948444d995025f9d6ef3a7ab52c52d493b39",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/89.png",
+      "sha256": "367ddfab7d6a416b74547a9dfe4338b4e407b9a1acf7ef3e1cc3e50e010ab234",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/90.png",
+      "sha256": "82f29aae3baf703ca0e298dff70df51c75c1832a6e0ac02491490b748a63e8e0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/91.png",
+      "sha256": "5ecab496c8e91056f64b393b9ac427ea92be02b9efd245332bd3902ccd5d597e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/92.png",
+      "sha256": "ab8d57fb0237fc73d63795ad9b1b25082519b6adcf0e44610bdbf10d92b91567",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/93.png",
+      "sha256": "1a6e95164a749fbb538711e26e18a561d5448193ae6654894edd0dafe0dfb010",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/94.png",
+      "sha256": "1cc084a4313764ce228bb40b8e252d7ffefda7f30395e2d02cf130fdd08c3775",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/95.png",
+      "sha256": "778e95e5130f9691d90f2bbfcd96000e00f391bc09cba9d42b0f110a6e53f864",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/96.png",
+      "sha256": "2e6416c7817e39f5b2c32abb7dff2e67ad98cfd7e5eaf88b620467e0b1a03b84",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/97.png",
+      "sha256": "0653d0857ff49eb1fb5fab021912ec7b568a83ac0e710907f2df839d287e6275",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/98.png",
+      "sha256": "3034288a1319f70030bce49b7d6202b69e2609eb62205c4034e90abf65ca03fb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/99.png",
+      "sha256": "111cb2ff057fd1c8988d07459b5292540c14b306274f177b9457f3bea314638e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/100.png",
+      "sha256": "7b8445c38d951ff2d5082931e636fc9551c356fb93245d8f4dac99668a71074e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/101.png",
+      "sha256": "3ebefff92e7ea22a8e259fc79e1e0ecf0b1ff5e3cf64aee8fe24c652435b1828",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/102.png",
+      "sha256": "182a0cfb9bb6a15d89f903cd70927fede683da442289dc1268a35e35ba2f2932",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/103.png",
+      "sha256": "607703672be6bc6b8d8bc23dc088f7e81ae9a5d7e907a2dd199fd81d2cecf715",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/104.png",
+      "sha256": "7c49baf342d8d60d5c6b3f019fc515c6317bc5cb6cdef0d848398da1db5fc53a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/105.png",
+      "sha256": "c3df5e528e347fabb8edcb0551359fab7aa01f915dd47b155e57786548aac6fc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/106.png",
+      "sha256": "d323947615140c978c5d0a54d3c87d7f4f70c8d27b696f4e4f78f6d03291598b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/107.png",
+      "sha256": "8d0ecbdafa3a25330b13d643a001bf642a438351e27dc0311e70f8ce192d0c34",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/108.png",
+      "sha256": "5e995cb943fdad392805d7ec10b4eae488efdfdeeb5cd93a06176e69f0eda542",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/109.png",
+      "sha256": "ea1fb1d7a1fabbcfd30f260292b91bb3a2c82b840283ca7b28c5b94f611c210b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/110.png",
+      "sha256": "068157697fe79de4516fde210df1a3bc6bec3e11178b8b8be45bbf8075ba8534",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/111.png",
+      "sha256": "1b510294a750da8e5cc20aa9435cc45bfc3fb975f1ae31da074c529bcdd0514f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/112.png",
+      "sha256": "28ea94b60955a7cb5cb8040b1cd670a574db9b6f4a36d9d696cd72976bdb5e5d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/113.png",
+      "sha256": "d1246c03047a1ed77ee3e4180b94899e4f7a3055d087edd0eaac9b9ce23f030c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/114.png",
+      "sha256": "d3dfc1d78576ef657f91f155e244c2a5c98c8b92df6bcbc51e0b43d108eec7b5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/115.png",
+      "sha256": "8911a30d772eea08a6d54c5aef217c4bf32c86d2362ed79fceff834195511eb0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/116.png",
+      "sha256": "357834e6b7fa563b7a192bfa8f0b15ac1859108fd53459b37592325e213e10d6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/117.png",
+      "sha256": "ffff08cd9295a21e2f8fa368c74a2fb324a8e28145b46da7439290c8df452e46",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/118.png",
+      "sha256": "2db0b449cf6203b59599860a4d9f6d3103b7ee103e4cf6f44cfd370639439c00",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/119.png",
+      "sha256": "1f20bde0665daf6b1821f86d8c9063c9bc5ff231bed893e445c44c877c8183b1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/120.png",
+      "sha256": "d9e2f9abf19245a1c01858c70ca6ecc2f4f68d70eb8281469cdbca28d236d55f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/compact/121.png",
+      "sha256": "1cdcdc274952bbe592730334c5cef0e83e7584da157b50441b35d8ef50503882",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "158797a0d55a77aa86dd3f24560806460c7200c8bda8baaad6b368b076e06e28",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "2acaea5caf20679d95cc1520e9f50092498b1d379bcd5d1fb30f5168dce4dd3b",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "f4d45e62cfad2f9b2fe443c30e70a356af1be2c20114a82892daa92a31c3c10d",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "5044cc081cd7673bb87f5d15e1923f2701ab7b66b2552ad1673ca4c5814e1cc6",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "9d6f249d8cf194212810a9594fd495e91457ec5feecc615d58c9100a2081d130",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "fc10be21db8493d0c72677ea75c247fe3022feb5a8bff55313106fc18e7083b7",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "a40346d3d2e16c400339ae4cc731ca9c391a6f86b33bf7da0e64c8a237a83437",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "97b9f4329ace0dbb355433725de7fb85e611a7b7936fc577042ba4886e483754",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "ab50bb042b0d88247bf8d3956afa205e948da7a2938a19130b83d12f4eade4fd",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "4f560568cf726322c7171a9b413886ed3053c4df7ee30cf248e771ab1f61e00d",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "5b95b34c34e7f3668eae874e403e507ff0efa11c36456e541d9ce610081323a3",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "84c1a52b4bdeb3955007675bf9a355777034f28cf01ab6c6e459c61eafb93a34",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "5dfb3325f427f4b1906f1cc69730579d26649e715368858a78512ecda74d1086",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "681df42d8af6a9228cd34a50153b81451d2114fd63257e10648cec0dd958278e",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "67c96d9bc9deaf347859123f02b4842df1df748d93c4d513cf1e2952d4c115c7",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "0252acfecffcdfa39301fe07f8d0a035ac4afe29eca35237b16c73675ad05ec3",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "71e1d50fba10c72989b7196039c40abf837b7694e343af48d3108d6bbf5ea6d3",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "def12d5de535e8ffe53c1e496afba036e22cc5eec839f54747397cf955bc0489",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "f7a64f9902e1aa0a6ab4f17ddd0ed652993d863f18b1e19ce2b79921971f3556",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "f0027b830ca28f42f15810be79ba85244888410129d91adbb2732aeebf1866e3",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "426c4ce8cdfd5bffa6169a710db336ba55a6d35d6829dcc03392fb969fd3541a",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "309799db03e4bebcedc3dd95663f442f578e7329ed1872a520b3e4d290e20a9f",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "79d1d7634447af467165543cb932e7ca84d28494eb29f05cff1d1c26753709d5",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "225ffeb44ceac21f74f3281146ec47fa97eb3d41cd87d932f23f122c44709e68",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "4a2e208aefd68e0c0de3c569b978d877671240bb387e247d896f8bd742ed6011",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "064aa9194fe8bb6ca1f2a5ddad576e1548522c44d6b0f0fcabe34ae686eca857",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "d361ab29adc2234626e844524fdc6cf002647fbe024f6e7e3528e2e46575a039",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "520b36a1d704ffe10b1e075a71f826bc13e3f2cbce0e6969b55fc6c224b0ed55",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "7bfc6e4c53002f781fafbd5dcbdd1afb649911d3c78cc513276a02fbefee840e",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "8502371edffb7346dd866cd734787b650e43526ce98c1ac1e13b2dfb1df88f7e",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "d4b3d49db4170ae75f614a052b660223bc644a9264de0164a053000ce07f0345",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "a24f5d0ac77cfd5744ba150926c7cceba1fa216b58bdbdfbd47c5d92c60c8e59",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "9ead54ad675cf7ec76229dc45e26254746b3d352d4d4832589920ebb4ee53ffe",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "75c2806f1de96a5987da55c61eb58b2c06487dfa4ee6b25ea19470834d4d72b2",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "e7f1bea7b2fb015fd69648a8c0784e0d52acc9feeda90a1bb58a318e65caf908",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "0aa65663229cbbfcc61673681865e41272767ee38ec9848a2e228a18eb3ab8dc",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "93efe80f1d6badeba5f85aad9ad5f71dce18e0c7d9014098cc4734e997bc3d48",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "e948cde0020c7f246b26ddcf0d77a0f85254f29b7d1a18f715c23c119f48cc28",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "6b86dbb9dbce0c06f48af67522279fd3f6cd8321d100bbdeab69558c2247e1cd",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "a642c3bc5ded56a2664a5f257761f3d162a91c0d659f1d080f6dd7d6598b6724",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "d315ba0a922efe95cfc5450969f27732ef8e8521462020b6c6104d70bb9fc856",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "f937e10643ad2e93fcf5f8ca5b13676735c1ccb1cbe1a430f19cda347e085cec",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "8d3311136b328428b74e0b9ddaef79892696d4f5e085fce048120da4915220f2",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "9380b1b4094723bfed5351eb9de5bb10158acfc51253ad8d9e132b785b8b10d4",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "266be3831814613909c0e126d50838a9fda1009d52307acc0f3eef357d9353ce",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "659331b68c882152a03fbb2edc7351cc8840e329abe699ce80095e8818f443cf",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "13dc0b2af25b9d9fe68215a667c8631e83feb068d34682e732eaf20cba044c59",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "3e2ddb6aaa828adf12df14bb3723a4c5836f61e7bae73d485875b9b4d3567efc",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "4339be0bc9d87c4c6de9f65106368e186040a1f991b423b66fb352aa6e98cf96",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "97f0bb11cb2622681e9e465cf18f4aeeb7d2454ec5daef4ee31a575add3e79d4",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "63f3fa0c72f3d8e3fdfbccec6dac42a3293a5a4f410dcc229e98cd43d405edc4",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "6113943df8a5e2407bfb87fe8f17e09b40f4400fbd81d9290f9a7139a3ab8bfe",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "52698ffd749526c931ad18866b9d655dd893d91e1ffd87d74fd2121180e49797",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "2864d9dfba459a34aa66feaa98cb98e613d94b5e58558bd4564017267e0b07a4",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "33d031ad9fe863882380b4d45ac4649d072266b279a4cf006a911cac86a700c2",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "7fa200e06e2d8026b2dacf092124ce8eb04d87c6b9955b1588c78a1a23b2189a",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "18dedb9c8dc230c95a97f54f8a059b1c89316dac8034da58cc9c61de24b53249",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "54eb4d193af5ac15360cc6a403854960487f87a5ab73d8fd08b2e037eb1422cb",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "0ac976f5630bd7a9cd27e46642deae324b432385b276d2289a655c9971284fe0",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "83bd94513fc1579806d4719c9abe2ad0910a7d18f32c4cad016a27eefea7943f",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "dd1b36b50281ac5098d9344ee7d018a7be980e0fdbd35ce9ab96a1be4d2a2c1a",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "f1897c57416832ccf0bf2705f85cd353efb2085b94490c791323a346eb16408a",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "c53bff94622c3c07ed8c232ff74aebb9c4b3a0f5e365b8891eea410ee89000d0",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "5b3224eaf066c8f4644acd125aa48c3a41fdf0382b276315924f8dacca7f831e",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "74e3c87ebcebe25289e2fc84a8ee051aac58c5636d00d48585587d416399716a",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "3100a9c1c3a94dd43fb0cfc17e7e2dd5e2fe39dadef5525fb835894af31388b0",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "03f0479985bde3964dbf375c774a1341e89e35b718c3028591ff3438d44009dd",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "9f6db8e7065009e78666de20973073d48a534e65a84c554374bb910a9abbb6d0",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "73feb0399851486584a134803598fc8acdc71bbd46373c23b68a455b55490d94",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "6da781b7e0f2522322733eb6d6976fffa4af52b6ceb32da9be57aacb61b087a1",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "31d64b2ca98824ee82c270c39c3fea4014c041c8e5a5213aa58b45caee023e35",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "4aec5d8b24d4c469799d8ea5a47c4d7cc1ead261de9d7e863ac62a75b45b0cdb",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "a9f5033c3da457b1372bbe5fef5a8e03b40eb751f1e3bdde320495291cd81863",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "3a9dd6ce1178a39c140fe77263b2b4e8f7329dee8276ddb627be617fec91e8c9",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "1072f5a0b089e8e5ae875ed227e7257bb5a644800fc9783b14470a71f6198b46",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "8ba43868f0938c5e694b43152c25ac7deb4078729f2ce3e69a487af58090f759",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "2a1072ba5b430c9ac3f6c145f30b9eece4b89236d1449b59dfc203151cd4642b",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "b9a70c4907c403391da72b20467ddb5f670216cb5b48c8f725ddccfb4d3c6d51",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "13edf43dc0f7e8e67bd9d4cbb4b7d8f9c36b4870035aefca8ccb83d5c4b84ac5",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "15c9c638629f1aa8a1b9897dc5d161f5c1409ac8f4790317500755be132b5756",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "e5246006b44c6e3589ca5617e35c7cacf366cf94b350af7e115d8005e905d345",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "176589b13f86a6c90c5cc1dab18b55d90bfc7da87c74e2c17daab22950ada46e",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "f03428067e9f17f53743d4cbbdcd9e2d22d008401e8bfed4a4be60f8fb2e10fc",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "0f798a719f1f3b1256958735484a690951af32a1aaf2186c7f646fbbe62fad55",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "26372483fa9aa0a9846d3cdcb54f83b9666d48ecb204d35c662b3b996c4471e7",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "c30f7e2c5480f367c387d7f012c5c3a31329271d9659405c30459a158f820db3",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "64e5082a87dd2e4248f8e08564e3972a6b6779d21b0f4778fa90e7b80ca1d01c",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "fa22dda2cb29ddd2fe7edcbef81ce4a4940704fe4596aafb731e3c449af26a5e",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "b43aee040a182dc953e2851629ddcf00fb1feefc8f62b4ace84df36b2eb41bf7",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "0ff79dd53e5ee4f9e80708fafaca63ebfd27bbde6a3f69f8d7bb2df9c45478e4",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "dbf721e558f2f42ea20185e9b1f0c36d68a4a3bba4b8c73a46705f682f63c063",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "55c9cab6ce55a5e6b58c1ddb1272fd70c7282f962641a4730752ff96953ecc62",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "1a9be3534a6e32094fd6e3f01696884ad21972c0fd3669f469e9eda2fbce3d5a",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "14ae52339e1b84116efbadfd34c8caa1b39902b13467562e1ec0f8dfdc65e6e1",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "27eac15777cb08121e4e8d6bab2629bf505dfbe09d566a67257f72abd175d49a",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "8d5f671a3ea5b2794b6a4e43be1317ca3cc42ec630bb744874c8f84806e09ca2",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "820a94ba7afb7d8eb5cbf8c17c5edc2549215c05d64769a8a467643e9c4845ce",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "6a8c736656f842c9679f86d0d72716e2530cbc30f171304b49a310a21fd905a7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "275c411f2c1994713589a896b1f4df44e1c8e8819ccdb2891b97eb54173c1039",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "cbc934c2c3e2691e07728364c56fd9223a7f17fc56435ac0f0fde1c71693fad1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "7cb8e945406ab2b1edc7dce4c1dcd5cfcf10b1f30116e018443ae63d1e0cb170",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "5fcd53bca96aad13b6ef02799955bdbc4ffeb72a5288941a47f044c854679832",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "ba77f25ac3037651abb9be4b5618b5f7b0d3e07813ef0f01ad6d5c7879bcfa67",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "2b7f554351d9e39716af632e514d693f4d7cf9d2215a7ce4ee5c08c175e27d28",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "d1393d8b9210e958d738e4bb69311a007085aa2dce51362f6a1767c4c4537a2a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "989ce63ebcfb86ca676ca438878e958b88a531a5f2c68a45abe8840449240e29",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "6b0e34429d8dce49e4eabda78491fbb1c7e0a102d799be9ff525fb1df1a9797d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "b90f2e5a71d2be595f5ee9788c0ca042566611cbdbbac55cdcc8915a823e42f5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "3379ccd287f1deab5b10bbcde7a8fff6c6c33d5e1d42166b49cd1fb5b7885f4f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "e1953c79ce563049e0ddc4286b6a2665f67d2de6b5f387ef5e984c11812afb6b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "c5640864c6ed1da8889c1c7c078d08c60e5ee9ed04bec98212050f95a17b0e38",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "28a5ee93433141a57ba0460aefdc04eee5ddb316f8f972b2b207ffd4f02b1b13",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "42e562bf9cf13caf367d59ce88868b69940933663e90935962a2547374209e67",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "9f8000c5a39acabffc0c81286d0cd798d55069f16e2fe853d82a143fe675f72a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "331e29ef8a6fc06ef4267704853ccf4aca321afd4d646a306a65d6810ef1e7b6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "fafaeb3a495409ac21247c2a7d69f3915ca0a81881f6f98b3e4aa42d175510e1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "9b132abfbeb17120a94e1be8b76f5eafb25580fecc03f7d3bcd97fb3ff785486",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "bd9b96f878fd4efb82095c2ba7af8503017a445637112cdf574ce05bb0aeccc5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "d4b4cbb24cfcb03040b4d071ff206555ff085e3b4e89231064b46663657c601e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "46403738951f5dd8572bffb552b1431b1dc9e72dd74ca1914530719b6ca49878",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "257d98f0b834f9ab7232bf727346df85fa05ac5017fbf6a60dc11abd1ac47011",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "ccabbbc92d67ca9f244a475b490e3c11552e0fa85dd68454153bbd668f2215f5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "00d9de686089a8e2c07e22e00e2a1130852ceb83950db36540ce4dcf84ad3567",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "4afe81278ba16501672569972cc8134a212e3fb946301d598327f3f217b09056",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "1ace8c5b0ebfd0f922069629b290c06dddcee7a04a98ea182ba94ab80d1663e4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "f4041e3941dbc12e8404729e41fb7a58ec1f253db651fae0dcecb2d77227e1d2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "33e3769c3fce854b3c69fe4056f0df71aa52320907d09f5a4eb237cd2d0c85e4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "a770e991a93b98ac982f457a4e8bfd8b7cb75d6bd2fa0735d9265122485bdef8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "384d7c0b36c8bea5c0ad8eb92fbb623dc0e311e946adfc50fc220a7c94b11903",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "5591e014a4ae56d4c882b4912dd780c49f3365e0ee8215f12baaa3ba12e2e8ec",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "897fd2397be035f917eb4ddcfd4f478f37b9c5372ab11199eb1168c7b9c3d606",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "3f074075a538e6629920d7e4c105bbbcefd11e24b09ea9e96e88a18ad0fc587d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "f91ae51c636987f9b1e00907eeeeccc586c4b93899db00d2f297b088f529cd33",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "19f92922c23d4a6584bc81b1958a69ed05005e20824bad692cecbcf5cf4052cb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "01ea6b9188abbcafc498b0abc6fb273eb3228f42bffdcbc0ef4239a15966d8c4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "c2b6fc6e4a86f7689874effaa980a4b1a0266659a11d96f2d7e5ad4cf929c8fa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "bca7439681ac69461adbb342d12b23d4c9394f45676599365d3de9fd570c2605",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "2474aa1cb77587785b0c8ac7f0856948f6c93b1ee023248e1956b012cfe359f9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "830c71e4d61eddc8c36ef5ec39a937982e36002226687a1e46677222f4687c51",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "4c439802abd928d8b9cf6e260562473f616889baffa82ec57b0de68b8724b460",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "480e44fdc1c8c548302b2389cb631fc678a940a297679ae3f90fdc750cdd1828",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "192ca1f1c53d5725e868c669ebc09f0a85d1c4661e03fb6055b43013c54c01d2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "7bac00c0018213c7a4774bb896418cd7fbcb5e7dc2ce31fd7337b03e4f56e9d4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "8f07f88a7d82667597f0e3403e2a7a912f70baa330562154661ec02924e8cfc7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "0d10fca6ab5d0d8b024427f36c1d35d77ef875c6fbd7e86389a75bb848c47b55",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "a81968cb1681483e7fe412736f07fbb4e1196b4140275bc95f35649b4f92655a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "5b7cef3347720d0ddfc8838f1aed99570887d52bcf0c2cef1cfe75c88db88fbe",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "e6b696c49501d790b9b2f0544838897c538f31ca4cad6be7a7011591aca2a75a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "2dfb2fbcd57fa77611c180672c62c0cb7f0ab05c856435f2b80a65d70ad29f07",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "dc368ed0da88251cbbb8d192036b85716454395c4e0b815a0e7aefd51520fbaf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "916229476cd16b700365f50f1631840e99d3f391880d4cd89f040477b68f6ebd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "bb999e5580196f612b8ff5970e25216ffc55e0fda296369d3d06826067b58507",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "7e0c5b860b775067c557bace5c027b797163ebf714d061e74f6cd8e4b596561f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "c4af423df2df485bb7d2f6ad0d2b83eb577fdfd68f35db54a219030d16c0058c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "ce7304c1063ab67e1fa0762dfe8c8386973f22a862dd428f534935f33113b783",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "6a55694cf50dfde14de52a84ebe1f08b3f8ada42bfb3b71021b1c6c58d7c394a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "8a00929cf5be1b8763e55c6b72c0e6b69017138e12c76858a857be3c5e03a862",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "e5ce765af228c3ec999d15d74d6dfa3806ac43ec24e143c7c635d8736cf10f21",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "33b1fa076e651179cd49c57f70a734fb353bbfd16719b279c9233f5b310e8591",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "34817063582760193de8ffc5c0471e419cf7e836edc9c8b969ed9c5a27c75e7b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "9c7ae66800e4609b662bd92d5954c134dbac41dac7edac36deebf22b57de1c36",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "d0afe61d7478648fcfe4769a77dab30c981abf1d54b1200b50ac0a5a13ef397a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "6e0f83a0da2381b06f875ba65aafb7131d4e33c35df1764d2e541d3b606b4a30",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "f3509836da3be93433df21d6fc67a92fb631d98e09293c9dee066deddf7bb855",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "f7f3e0924e6b0d89668567470456b3ca95206a3b04ac6a1e6e44d4e330c89473",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "8d3feee3a08a53075053753ffe1ae905259075dc8965d0e4d471187dbc39c433",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "79801428ead53b92f5625843d46f6b27017011ad41aab519c4be75a380f61504",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "622dcba32379962f4d5aa0de78a479d00159bcc3ea9873919075ad7466240fdf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "13e939d0dc1a6c4bf605589913486658d4303a94c94fbbb644f98e2927c3af46",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "11baa8ab916371ac655053048a2f27a9f358e6ea8ac397d6366d6237d2cd6375",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "1d4ceedb97e345d9cde258d60e1204f78fa39a443d8fe2552e6c8a1a8c56fe59",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "dc7ee09bb3409cb0a1d3451d1f5b9917a7be6118e0c5d93eec0b98a741697730",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "0b3bde02c53a3f9c79e8112502c87cabd55db268740df9093c690ad13be05409",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "64f476a9eb5c214cfcec6bd4f19a421890fb588d6b313533604685ecaaa2159b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "789d6547268c829735cd10bda0669ba1d818e01315321c3dae2381892fbbe3a6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "b628696ef832434c4917eeee909743ec933a613da2281bc59a9d1283b7dc7102",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "7a678f814193757f61d24dbabaa46a21bfe1c8ab4734569cab964c5122a3f482",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "a1a84a9f37da97c19c76d4158f0d85e066e6f8484172fd624a4fedf4af0f6c38",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "534cdcd1d445669cf8f40bdd7c873591d1280872fdf5b60db0ebbde5c6a0bc5a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "2d223767fb21f39e8a9b57188df8757c4e8247bf67787d4ac14f750ffda9c584",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "39574e11a0d46541de8e9bc15114d155bbd8b82e5a374e376a2bd4e1ae2d7751",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "bd3d7949100c6b637644f9bbe83a099ef0a48ffdf85c5379c108f3fb344b4bc4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "3366eb89dba4e4f2d070227f8cee1ac027eeec4651031c24e523fe26f0fab186",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "03abc98d26442e73818b81305371de6f0be232b70518f1bb9a34a57faaaddb85",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "d130f5e7e88caebd0307fa69fb4aa4a7389882e1405586d9355dac7202d638ff",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "573ffe1cd5a91f27e91edaaeed4f6017bb422686d7c523938bf87aea427bc98d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "07cddbe9c09f36b21f139b37738245fdf75ef854beb5022cd019503bdaf4e061",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "154960ae2dcf6aa866039e4e6d111537420fda6955edd0d119990d4b50f20dc7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "4fb920d5fdbd9433de8e8f4ce880160118e8170ac88b27e442618ab864715087",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "80f2af5161889b7fb85c7551d7c8506e9898676a20e9f2b0a316c532deae3393",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "a5d2ca6b1ec108a5c9fd413976205d5ce0250e49a9dca8f79610792c0dd34a63",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "47fcc9eeddf3ddd1e4742a39ee94aa852001e8d4cd946150da79a441bf7539a3",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/project.wardrobe.zip",
+      "sha256": "a7a7b252ba3dd004638fcc7ed046d01a401e2580fe97366e7c12953f28b471d6",
+      "bytes": 83805246
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-city-houndstooth-v1/export.character.zip",
+      "sha256": "b168314835dcba252c4dc60e647dc62bad98ed5845bdb7a39bb60c9ea61eb588",
+      "bytes": 66903576
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

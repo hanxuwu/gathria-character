@@ -1,0 +1,57 @@
+{
+  "format": "gathria-studio32-side-verification",
+  "version": 1,
+  "passed": true,
+  "baseCommit": "1cfb72b88d419a96ee684e3243ed3231f817f093",
+  "scope": "32 existing Studio designs gain independently source-bound default side-view clothing. No source, anchor, motion, codec or historical garment revision. Technical consistency and visual acceptance are separate.",
+  "looks": 32,
+  "newGarmentArchives": 35,
+  "oldAssetBytesPreserved": 201,
+  "activeArchives": 236,
+  "nativeOutfitPosePairs": 3344,
+  "allNativeFramesSaveReopenAndIndependentPackPixelExact": true,
+  "ui": {
+    "all32NativePngDownloadsExact": true,
+    "freshContextMixedProjects": 2,
+    "mixedIndependentPackFrames": 209,
+    "oldCollectionsReachable": true,
+    "mobile390NoHorizontalOverflow": true,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "matchedOriginalAndSideLinks": 2
+  },
+  "tests": {
+    "unitFiles": 85,
+    "unitTests": 1042,
+    "targetedBrowserTests": 10,
+    "assetChecks": 12,
+    "newPermissionTests": 3,
+    "preservationRegressionTests": 23,
+    "collectionBaselineTests": 4,
+    "coordinateRecomputedFrames": 321,
+    "typescriptAndBuildPassed": true,
+    "fullBrowserSuiteRerunLocally": false
+  },
+  "gifs": {
+    "count": 12,
+    "decodedCountsTimingAndSpriteMirrorsChecked": true
+  },
+  "visualReview": "review/visual-review.md",
+  "knownLimits": [
+    "Existing side cuts retain some hard sleeve edges, source motion blur and bright shoe boundaries.",
+    "Dress pattern compression follows the existing A-line mask; no new cloth physics.",
+    "Left uses mirroring. Default side has four actions; no celebrate or extra landing-candidate drawings.",
+    "Existing side appearance choices are available; arbitrary combinations are not certified."
+  ],
+  "evidence": {
+    "ui/report.json": "9dc748084309f5af9b2d9570f3653a37eba606f980d9887aed72702b82f79a86",
+    "preservation.json": "d3ec344e2a3b29cd4e279f5bbbc45d8e3e0241ce69766112b858baa9e9fa7271",
+    "bundling.json": "e6b797485053cba9248df66256aa14b398c4738a0ce3c06419dffbbbe0007b02",
+    "asset-checks.json": "265cec3f070773d589912e4a7da5b81cf608afbdff7da5220501c694c8ad66a6",
+    "acceptance/summary-male.json": "ea8bdefc350931222e636ba6df88ccdef4bcd0f1a0ad66ce922d6a35e5f71de0",
+    "acceptance/summary-female.json": "09ec8477a1d1087553918c7cedfb913bb14b16779f2cdd2fef65996984bc7c9a",
+    "coordinates/reproduction.json": "504f9e66d5cb68b99adf846175ea4c536ef82630c694089a81cffa8687d76475",
+    "review/sequence-samples.json": "3d3456834f0dd532b593ea81ebc6b5b4b746530e305ce8b970654c57df9b9fe5"
+  },
+  "producerSha256": "7ceb2a684f2836642767d6ad62cdf7d671a54fae7e9a04be43e9cdd152b78a5d"
+}

@@ -1,0 +1,38 @@
+{
+  "format": "gathria-studio-cuff-presentation",
+  "version": 1,
+  "producerSha256": "c2953fb00e3b10572471d07d0a32ef35282fa8644966e8778da72ba860800a30",
+  "source": "Actual production compositor PNGs, validated against full-frame save/reopen and independent CharacterPack decode reports. Baseline V2 PNG hashes are checked against the frozen V2 acceptance.",
+  "timing": "Unchanged 24fps controller sequence. Jump detail plays once; whole run-jump-run review repeats. GIF centisecond durations alternate 40/50ms.",
+  "scale": "Detail crops track the unchanged native neck only for inspection and use integer 2x. Full motion uses a fixed 0.5x whole-canvas scale. Left is a mirrored view.",
+  "outputs": [
+    {
+      "file": "docs/kling-studio-cuffs/review/cuffs-run-before-after-right.gif",
+      "sha256": "fef5863964a9e7d7f2fe9ccb09eb513fbaab921da84b3dde4bcab80f8c065e91",
+      "frames": 18,
+      "durationMs": 750,
+      "loop": true
+    },
+    {
+      "file": "docs/kling-studio-cuffs/review/cuffs-jump-before-after-right.gif",
+      "sha256": "0fc0c178f329aa12484ff551614b2197bec7aec53d6fabd72d777d6796389d85",
+      "frames": 28,
+      "durationMs": 1170,
+      "loop": false
+    },
+    {
+      "file": "docs/kling-studio-cuffs/review/outfits-run-jump-run-before-after-right.gif",
+      "sha256": "9dfeb8f3b2fb41fe08f22e336de189589fa6206e2c9a99bb7b3177246b66ce4e",
+      "frames": 77,
+      "durationMs": 3210,
+      "loop": true
+    },
+    {
+      "file": "docs/kling-studio-cuffs/review/outfits-run-jump-run-before-after-left.gif",
+      "sha256": "adb785eff1b7f8317cf199c878a5490b1f98dfbd35e28a064304c3b5362833a8",
+      "frames": 77,
+      "durationMs": 3210,
+      "loop": true
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import catalog from "../../docs/kling-wardrobe/catalog.json";
 import { decodeSourceRgbaPng } from "../core/baked-source";
 const sha = (bytes: Uint8Array) =>
   createHash("sha256").update(bytes).digest("hex");
-it("every picture is decodable, bound to the current catalog, and backed by a real native export", () => {
+it("has one picture for every complete catalog outfit", () => {
   expect(index.previews.length).toBe(
     catalog.characters.reduce(
       (n, c) =>
@@ -17,7 +17,12 @@ it("every picture is decodable, bound to the current catalog, and backed by a re
       0,
     ),
   );
-  for (const row of index.previews) {
+});
+// Check each native PNG independently as the catalog grows. Keep the ordinary
+// per-case timeout and every integrity assertion, with a useful outfit label.
+it.each(index.previews)(
+  "$character:$presetId has a decodable, source-bound thumbnail and native export",
+  (row) => {
     const entry = catalog.characters.find((c) => c.key === row.character)!;
     const preset = entry.presets.find((p) => p.id === row.presetId)!;
     const registration = readFileSync("." + entry.registrationUrl);
@@ -49,8 +54,8 @@ it("every picture is decodable, bound to the current catalog, and backed by a re
         entry.items,
       ),
     ).toBeTruthy();
-  }
-});
+  },
+);
 it("does not show stale art for changed assets, source, anchors or a colliding imported item", () => {
   const row = index.previews.find(
     (row) => row.character === "male" && row.items.length,

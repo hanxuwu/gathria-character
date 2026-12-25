@@ -1,0 +1,116 @@
+{
+  "format": "gathria-atelier24-final-verification",
+  "version": 1,
+  "passed": true,
+  "verifiedAt": "2026-12-02T13:02:41.791098+00:00",
+  "baseCommit": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "newLooks": 24,
+  "maleLooks": 12,
+  "femaleLooks": 12,
+  "nativeOutfitFramePairs": 2208,
+  "actualBrowserSelections": 24,
+  "actualBrowserFullExports": 2,
+  "actualBrowserExportFramePairs": 184,
+  "oldGarmentArchivesRetained": 145,
+  "currentGarmentArchives": 169,
+  "outfitPreviewCount": 103,
+  "sourceViews": [
+    "original"
+  ],
+  "checks": {
+    "unitTests": {
+      "command": "npm test -- --maxWorkers=1",
+      "files": 82,
+      "passed": 995,
+      "failed": 0,
+      "logSha256": "1ccbdda1f437b4f93dbe78a54b8665e2f1bea454ea7a07aaff6dc4f6418c3415"
+    },
+    "pythonUnitTests": {
+      "distinctPassed": 67,
+      "finalProtectionTestsRepeated": 26,
+      "failed": 0
+    },
+    "assetChecks": {
+      "commandsPassed": 12,
+      "failed": 0
+    },
+    "browserRegression": {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/capsule24/pw-browsers npx playwright test tests/e2e/wardrobe-recommendations.spec.ts --workers=1",
+      "passed": 1,
+      "failed": 0,
+      "logSha256": "d25c57927870d854ade27c34b62fc567c06960a556c5a7df028b7e8541e5e7ad"
+    },
+    "productionBuild": {
+      "command": "npm run build",
+      "includesTypecheck": true,
+      "passed": true,
+      "logSha256": "9de9b7d0397314fc5a38a12fa74047cb2d11b2f366160e892e1a2cfdc25b0fdb"
+    },
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "localMarkdownLinksChecked": 112,
+    "previousCollectionAndPngCodecCompositorUnchanged": true
+  },
+  "evidence": [
+    {
+      "file": "docs/kling-atelier-24/publication.json",
+      "sha256": "6c61b09e8c379252bddd5a9f456c8a244c40ebf215a6b337d1c25795d4aecafc"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/collection-summary.json",
+      "sha256": "d5fb457297658940c4a4d95d276c8fc48fabd9dd5ae0474fe72f7c35200304d7"
+    },
+    {
+      "file": "docs/kling-atelier-24/review/collection-presentation.json",
+      "sha256": "d1a7cb71491d017b6048d94fcc33ae38e04113266d7e3ee7b6b592447de586d3"
+    },
+    {
+      "file": "docs/kling-atelier-24/ui/report.json",
+      "sha256": "6880257acb6723036856cdb1b12da974a62a958900339562b24f2d750f4bfe9b"
+    },
+    {
+      "file": "docs/kling-atelier-24/thumbnails/report.json",
+      "sha256": "7a31a616f09977b5e79b78139157216a86ee3e5f1cfa8102b696ad9eccd94cf4"
+    },
+    {
+      "file": "docs/kling-atelier-24/validation/integration-summary.json",
+      "sha256": "843b06f36416bb44a072cb0dbf5795e0d68818a5db64ae416798dc53c14f7673"
+    },
+    {
+      "file": "docs/kling-atelier-24/validation/asset-checks.json",
+      "sha256": "b806d574a9e4125901de0083845dab60d2728e9ea91b8f9294b043ffd5efadd4"
+    },
+    {
+      "file": "docs/kling-atelier-24/validation/python-unit-tests.json",
+      "sha256": "4d355b8ab74e8257faa814b423c4e98b86795d55f0806b439c6ebfa4e61515b7"
+    },
+    {
+      "file": "docs/kling-atelier-24/validation/final-protection-unit-tests.json",
+      "sha256": "e3da3eb3638cbb5bc3e04a69400a9f61ba9cc173d6be81cb8f0c38519b2cff90"
+    },
+    {
+      "file": "docs/kling-atelier-24/audit/approved-production-match.json",
+      "sha256": "5d31ae179c8e77705997f07cb4201f1e757633a28c61cbd9ce198cad3911ff7f"
+    },
+    {
+      "file": "docs/kling-atelier-24/audit/male-day-independent-visual-review.json",
+      "sha256": "e92e424563cd714219a456979de0f0c53aef6ab5f12710d1b5ee5093eb12cb38"
+    },
+    {
+      "file": "docs/kling-atelier-24/audit/male-evening-production-visual-review.json",
+      "sha256": "20940f97a88bf67f1bd362b40fa6254970388554654a00f3d1b86ae2f4effff8"
+    },
+    {
+      "file": "docs/kling-atelier-24/audit/female-production-visual-review.json",
+      "sha256": "7a11ae4510ce6acde867243bb93ae3b3f50543677229b068bf1c8da8d4185ff6"
+    }
+  ],
+  "notes": [
+    "All24 full source-frame checks use the production compositor. Actual UI selection checks separately cover all24 outfits and two complete mixed projects/exports.",
+    "Male looks add new tops and pair existing trousers/shoes. Female looks add new dresses. The new collection retains approved short-sleeve/A-line cuts and is original-view only.",
+    "All previous145 archives, catalog rows and previous79 preview rows/images remain exact. This collection does not modify the source PNG encoder or compositor.",
+    "The eight showcase GIFs retain clip frame order/cadence with explicit action cuts, looping clips twice and jump once; they are not evidence of a new blended transition.",
+    "Visual reports retain existing sleeve/waist contour and skirt-compression limits, source motion blur and the independently proven inherited hair/neck gap.",
+    "This report captures tested working-tree hashes. No merge was performed."
+  ]
+}

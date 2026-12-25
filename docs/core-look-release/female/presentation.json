@@ -1,0 +1,97 @@
+{
+  "format": "gathria-female-core-v8-v9-presentation",
+  "method": "Existing V8 vs existing V9 through production compositor. Fixed global0.375 display scale, no per-frame recentering; per-clip shared GIF palette and native24FPS with cumulative centisecond rounding. Jump GIF does not loop. Native3x crops are only nearest-neighbor display.",
+  "outputs": [
+    {
+      "file": "female-core-run-v8-v9-right.gif",
+      "sha256": "06a437c1f463249c3c5dc7e6875ce60b046639ef518f24a68341dfbf5c576407",
+      "frames": 16,
+      "durationMs": 670,
+      "loops": true
+    },
+    {
+      "file": "female-core-run-v8-v9-left.gif",
+      "sha256": "2b9d6afc179e11ffda05f7365a64978124c62ea3edc5e22858cd3c8f77a73b40",
+      "frames": 16,
+      "durationMs": 670,
+      "loops": true
+    },
+    {
+      "file": "female-core-jump-v8-v9-right.gif",
+      "sha256": "52a9359fb52eb24116eacf33b013e201cf073df8c52e4151eea6990748ec39f5",
+      "frames": 39,
+      "durationMs": 1630,
+      "loops": false
+    },
+    {
+      "file": "female-core-jump-v8-v9-left.gif",
+      "sha256": "746da426c17881668bac694799769f979511751cbe7831ae8acc04ec3fb51541",
+      "frames": 39,
+      "durationMs": 1630,
+      "loops": false
+    }
+  ],
+  "crops": [
+    {
+      "file": "day-55-arm-join-native-3x.png",
+      "sha256": "aaa3dfd9f49c7777b0fcc62750b8abb3b06f107a16455e70d321ab0cf01e7e9c",
+      "frameId": 55,
+      "look": "day",
+      "crop": [
+        294,
+        633,
+        418,
+        720
+      ],
+      "changedPixels": 451,
+      "displayScale": 3,
+      "sourceScale": 1
+    },
+    {
+      "file": "day-63-arm-join-native-3x.png",
+      "sha256": "f3e2298c46328a86b0d1c34bb608f076f6aa1e68e0e835808fd5ec6c570421d7",
+      "frameId": 63,
+      "look": "day",
+      "crop": [
+        298,
+        627,
+        414,
+        711
+      ],
+      "changedPixels": 320,
+      "displayScale": 3,
+      "sourceScale": 1
+    },
+    {
+      "file": "wedding-55-arm-join-native-3x.png",
+      "sha256": "890d7c3cd73769f43ab3d7ccb0776286d847c7e4884c0da769f846a3c9991b2e",
+      "frameId": 55,
+      "look": "wedding",
+      "crop": [
+        294,
+        633,
+        418,
+        720
+      ],
+      "changedPixels": 451,
+      "displayScale": 3,
+      "sourceScale": 1
+    },
+    {
+      "file": "wedding-63-arm-join-native-3x.png",
+      "sha256": "21d9ca024aac90a48cedf75ecb56ee47f2d813c8f382583dfc04b3b953cd946d",
+      "frameId": 63,
+      "look": "wedding",
+      "crop": [
+        298,
+        627,
+        414,
+        711
+      ],
+      "changedPixels": 320,
+      "displayScale": 3,
+      "sourceScale": 1
+    }
+  ],
+  "artConclusion": "V9 removes small rectangular dark sash-color interruptions under the crossed arm at55/63. Motion blur and neckline mixed edge remain. New neckline proposal is separately unapproved and is not used by these GIFs."
+}

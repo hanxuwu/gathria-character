@@ -95,6 +95,26 @@ const ACTIONS: readonly PortableAnimationName[] = [
   "jump",
   "celebrate",
 ];
+
+/** A standalone source editor has no paired clock. A landing transition
+ * can show a jump drawing while the controller already reports Run. */
+export function nativeWardrobePose(
+  manifest: WardrobeProject["archive"]["manifest"],
+  { action, facing, position }: DualViewPreview,
+  frameId?: number,
+) {
+  if (
+    frameId === undefined ||
+    manifest.animations[action]?.frames[position] === frameId
+  )
+    return { action, facing, position };
+  for (const candidate of [action, ...ACTIONS.filter((id) => id !== action)]) {
+    const index = manifest.animations[candidate]?.frames.indexOf(frameId) ?? -1;
+    if (index >= 0) return { action: candidate, facing, position: index };
+  }
+  throw Error("The displayed frame is missing from the native source actions.");
+}
+
 const decoder = new TextDecoder("utf-8", { fatal: true });
 const projectFile = (view: DualView): ProjectReference["file"] =>
   `${view}.wardrobe.zip`;
@@ -378,9 +398,7 @@ export async function exportDualViewWardrobe(
   for (const view of DUAL_VIEWS) {
     assertSourcePreparationActive(options);
     const project = projects[view];
-    // Keep the existing portable project writer, including its full native
-    // validation. An abort is checked again before any envelope is published.
-    const bytes = await exportWardrobeProject(project);
+    const bytes = await exportWardrobeProject(project, options);
     assertSourcePreparationActive(options);
     total += bytes.length;
     if (total > DUAL_VIEW_MAX_BYTES)

@@ -1,0 +1,31 @@
+{
+  "format": "gathria-studio32-publisher-port-regression",
+  "version": 1,
+  "passed": true,
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "oldEngine": {
+    "file": "scripts/wardrobe_collection_publisher.py",
+    "sha256": "6d6db5a415bbd939844de56aa352093f428bd080e6ab6217a1755e9b136d351e"
+  },
+  "newEngine": {
+    "file": "scripts/wardrobe_collection_publisher_v2.py",
+    "sha256": "d003d3a2bd40bd533e786623fa0202a420456e858968392339966a1427ef3d97"
+  },
+  "sourceWrapper": {
+    "file": "scripts/publish-kling-atelier-24.py",
+    "sha256": "e9ac984e1790714ecf1d9dece85808bd7acc4c48cfee521cf0bc8bf7eaca681c"
+  },
+  "inputHashes": {
+    "docs/kling-wardrobe/catalog.json": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+    "artwork/kling-atelier-24/accepted-additions.json": "fdf90fb217e34968cfd4a6f86303116647d406fee9e202c45f253bedf44f5520",
+    "docs/kling-atelier-24/publication.json": "6c61b09e8c379252bddd5a9f456c8a244c40ebf215a6b337d1c25795d4aecafc",
+    "docs/wardrobe-coverage/inventory.json": "ace733537e25a140b263282fa597234a292bec53bed6cce731cfdf5ea3d588f5"
+  },
+  "priorPlanTupleExactlyEqual": true,
+  "checkedPriorGarments": 24,
+  "checkedPriorNativeFrames": 2208,
+  "inputActiveGarments": 169,
+  "inputFilesUnchanged": true,
+  "elapsedSeconds": 53.93,
+  "scope": "Both full plans were actually executed read-only using the final pre-Studio169-asset catalog and all24 real Atelier archives. Default six-per-group and64-catalog semantics of the new configurable publisher exactly match the untouched prior publisher. This does not publish or visually approve Studio garments."
+}

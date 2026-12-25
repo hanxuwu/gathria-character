@@ -1,0 +1,225 @@
+{
+  "format": "gathria-studio-right-sleeve-fit",
+  "version": 1,
+  "sourceSha256": "7322f38e39f321fb2eb54afe33bdad456bff1bd2d9739358c278971a51bc5d42",
+  "registrationSha256": "e4dc7c47dd3111a6a4941174a020fbec8d45ab7ead3fba1db0d91cdbb4e1aa31",
+  "frameScope": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "controls": {
+    "65": [
+      [
+        322,
+        490
+      ],
+      [
+        346,
+        497
+      ],
+      [
+        321,
+        520
+      ]
+    ],
+    "67": [
+      [
+        309,
+        468
+      ],
+      [
+        337,
+        480
+      ],
+      [
+        311,
+        508
+      ]
+    ],
+    "69": [
+      [
+        293,
+        389
+      ],
+      [
+        306,
+        416
+      ],
+      [
+        287,
+        425
+      ]
+    ],
+    "71": [
+      [
+        286,
+        326
+      ],
+      [
+        303,
+        357
+      ],
+      [
+        286,
+        366
+      ]
+    ],
+    "73": [
+      [
+        279,
+        296
+      ],
+      [
+        310,
+        323
+      ],
+      [
+        296,
+        348
+      ]
+    ],
+    "75": [
+      [
+        283,
+        292
+      ],
+      [
+        316,
+        307
+      ],
+      [
+        292,
+        335
+      ]
+    ],
+    "78": [
+      [
+        303,
+        419
+      ],
+      [
+        323,
+        414
+      ],
+      [
+        317,
+        438
+      ]
+    ],
+    "81": [
+      [
+        321,
+        541
+      ],
+      [
+        344,
+        552
+      ],
+      [
+        319,
+        570
+      ]
+    ],
+    "84": [
+      [
+        312,
+        514
+      ],
+      [
+        326,
+        527
+      ],
+      [
+        309,
+        546
+      ]
+    ],
+    "87": [
+      [
+        308,
+        500
+      ],
+      [
+        317,
+        514
+      ],
+      [
+        298,
+        527
+      ]
+    ],
+    "89": [
+      [
+        304,
+        489
+      ],
+      [
+        311,
+        501
+      ],
+      [
+        293,
+        516
+      ]
+    ],
+    "90": [
+      [
+        300,
+        462
+      ],
+      [
+        310,
+        470
+      ],
+      [
+        294,
+        488
+      ]
+    ]
+  },
+  "notes": [
+    "Screen-right source-visible cuff controls, not replacement skeleton joints.",
+    "Only existing sleeve ownership beyond original tank/head/hands is eligible.",
+    "Full source skin restored when shortening cloth; no new anatomy or artwork generated.",
+    "Far donor cloth reprojected at cuff only; all left sleeves and torso motifs retained.",
+    "Sleeve edits exclude the filled original tank; the reviewed collar remains unchanged.",
+    "Frame73 cuff endpoints keep the traced cuff band outside the source tank so its stripe is not clipped by torso preservation.",
+    "Conservative endpoint taper at65-67 and88-90 keeps64/91 exact and reduces new contour/stripe onset; no source action or cadence changes."
+  ],
+  "endpointTaper": {
+    "strengthByFrame": {
+      "65": 0.18,
+      "66": 0.5,
+      "67": 0.85,
+      "88": 0.85,
+      "89": 0.5,
+      "90": 0.18
+    },
+    "coverageQuantile": 0.98,
+    "method": "Move the cuff line toward original V4 coverage near the scope endpoints; attenuate only donor texture, never blend two silhouette/ownership masks."
+  }
+}

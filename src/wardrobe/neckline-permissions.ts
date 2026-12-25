@@ -1,6 +1,8 @@
+import studioSide from "../../artwork/kling-studio-side/female-neckline-cloth-v1.json" with { type: "json" };
 import authored from "../../artwork/kling-mask-workbench/female-neckline-cloth-v1.json" with { type: "json" };
 import coverage from "../../artwork/wardrobe-coverage/neckline-profiles-v1.json" with { type: "json" };
 import finish from "../../artwork/wardrobe-finish/female/neckline-profiles-v2.json" with { type: "json" };
+import collar from "../../artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json" with { type: "json" };
 import type { WardrobeGarmentManifest, WardrobeRegistration } from "./contract";
 
 /** This is a shipped, source-bound review of visible cloth accidentally enclosed
@@ -13,6 +15,7 @@ export const FEMALE_NECKLINE_PERMISSION_SHA256 =
   "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c";
 
 type Run = { y: number; x0: number; x1: number };
+type PermissionSpans = ReadonlyArray<readonly [number, number]>;
 type Profile = {
   format: string;
   version: number;
@@ -23,6 +26,8 @@ type Profile = {
   frameHeight: number;
   frames: Array<{ frameId: number; runs: Run[] }>;
 };
+export const STUDIO_SIDE_NECKLINE_PERMISSION_SHA256 =
+  "bac73909c7fc7b97122fe8557abe41c2b48f2be5e18e12f5744e1d4a9b2aea17";
 const profile: Profile = authored;
 const expectedPoses = [89, 90, 93, 101, 102, 103];
 if (
@@ -46,40 +51,29 @@ export const COVERAGE_NECKLINE_PERMISSION_SHA256 =
 export const FINISH_NECKLINE_PERMISSION_SHA256 =
   "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d";
 
+/** A separate authored clothing design covers a reviewed part of the lower
+ * neck. These pixels are not claimed to be extracted original shirt material. */
+export const FEMALE_COLLAR_OCCLUSION_PERMISSION_PROFILE =
+  "female-core-collar-occlusion-v1";
+export const FEMALE_COLLAR_OCCLUSION_PERMISSION_SHA256 =
+  "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50";
+
+type PermissionRows = Map<
+  number,
+  Map<number, Array<readonly [number, number]>>
+>;
 type PreparedProfile = Profile & {
-  rows: Map<number, Map<number, Array<readonly [number, number]>>>;
+  rows: PermissionRows;
+  authoredOcclusionRows?: PermissionRows;
 };
-// Private copies prevent imported JSON objects or consumers mutating permissions.
-const profiles = new Map<string, PreparedProfile>();
-const profileDigests = new Map<string, string>();
-if (
-  coverage.format !== "gathria-neckline-cloth-profile-set" ||
-  coverage.version !== 1 ||
-  coverage.profiles.length !== 3
-)
-  throw Error("The shipped neckline cloth review set is invalid.");
-if (
-  finish.format !== "gathria-neckline-cloth-profile-set" ||
-  finish.version !== 1 ||
-  finish.profiles.length !== 2
-)
-  throw Error("The shipped neckline finish review set is invalid.");
-for (const input of [profile, ...coverage.profiles, ...finish.profiles]) {
-  if (
-    input.format !== "gathria-neckline-cloth-permissions" ||
-    input.version !== 1 ||
-    !input.id ||
-    profiles.has(input.id) ||
-    !/^[a-f0-9]{64}$/.test(input.sourceSha256) ||
-    !/^[a-f0-9]{64}$/.test(input.registrationSha256) ||
-    ![input.frameWidth, input.frameHeight].every(
-      (n) => Number.isSafeInteger(n) && n > 0,
-    ) ||
-    !input.frames.length
-  )
-    throw Error("The shipped neckline cloth review is invalid.");
-  const rows: PreparedProfile["rows"] = new Map();
-  for (const frame of input.frames) {
+
+function prepareRows(
+  frames: Profile["frames"],
+  frameWidth: number,
+  frameHeight: number,
+): PermissionRows {
+  const rows: PermissionRows = new Map();
+  for (const frame of frames) {
     if (
       !Number.isSafeInteger(frame.frameId) ||
       frame.frameId < 0 ||
@@ -95,9 +89,9 @@ for (const input of [profile, ...coverage.profiles, ...finish.profiles]) {
       if (
         ![y, x0, x1].every(Number.isSafeInteger) ||
         y < 0 ||
-        y >= input.frameHeight ||
+        y >= frameHeight ||
         x0 < 0 ||
-        x1 >= input.frameWidth ||
+        x1 >= frameWidth ||
         x1 < x0 ||
         y < lastY ||
         (y === lastY && x0 <= lastX)
@@ -111,17 +105,128 @@ for (const input of [profile, ...coverage.profiles, ...finish.profiles]) {
       lastY = y;
       lastX = x1;
     }
+    for (const spans of raster.values()) Object.freeze(spans);
     rows.set(frame.frameId, raster);
   }
+  return rows;
+}
+
+/** Copy before extending: old imported garments must never acquire a new
+ * release through an alias to their original immutable review map. */
+function unionRows(
+  before: PermissionRows,
+  additional: PermissionRows,
+): PermissionRows {
+  const result: PermissionRows = new Map();
+  for (const input of [before, additional]) {
+    for (const [frameId, frame] of input) {
+      const target =
+        result.get(frameId) ??
+        new Map<number, Array<readonly [number, number]>>();
+      for (const [y, spans] of frame) {
+        const ordered = [...(target.get(y) ?? []), ...spans].sort(
+          (a, b) => a[0] - b[0],
+        );
+        const merged: Array<readonly [number, number]> = [];
+        for (const [left, right] of ordered) {
+          const previous = merged.at(-1);
+          if (previous && left <= previous[1] + 1)
+            merged[merged.length - 1] = Object.freeze([
+              previous[0],
+              Math.max(previous[1], right),
+            ] as const);
+          else merged.push(Object.freeze([left, right] as const));
+        }
+        target.set(y, merged);
+      }
+      result.set(frameId, target);
+    }
+  }
+  return result;
+}
+// Private copies prevent imported JSON objects or consumers mutating permissions.
+const profiles = new Map<string, PreparedProfile>();
+const profileDigests = new Map<string, string>();
+if (
+  coverage.format !== "gathria-neckline-cloth-profile-set" ||
+  coverage.version !== 1 ||
+  coverage.profiles.length !== 3
+)
+  throw Error("The shipped neckline cloth review set is invalid.");
+if (
+  finish.format !== "gathria-neckline-cloth-profile-set" ||
+  finish.version !== 1 ||
+  finish.profiles.length !== 2
+)
+  throw Error("The shipped neckline finish review set is invalid.");
+for (const input of [
+  profile,
+  ...coverage.profiles,
+  ...finish.profiles,
+  studioSide,
+]) {
+  if (
+    input.format !== "gathria-neckline-cloth-permissions" ||
+    input.version !== 1 ||
+    !input.id ||
+    profiles.has(input.id) ||
+    !/^[a-f0-9]{64}$/.test(input.sourceSha256) ||
+    !/^[a-f0-9]{64}$/.test(input.registrationSha256) ||
+    ![input.frameWidth, input.frameHeight].every(
+      (n) => Number.isSafeInteger(n) && n > 0,
+    ) ||
+    !input.frames.length
+  )
+    throw Error("The shipped neckline cloth review is invalid.");
+  const rows = prepareRows(input.frames, input.frameWidth, input.frameHeight);
   profiles.set(input.id, { ...input, frames: [], rows });
   profileDigests.set(
     input.id,
-    input.id === FEMALE_NECKLINE_PERMISSION_PROFILE
-      ? FEMALE_NECKLINE_PERMISSION_SHA256
-      : finish.profiles.some((candidate) => candidate.id === input.id)
-        ? FINISH_NECKLINE_PERMISSION_SHA256
-        : COVERAGE_NECKLINE_PERMISSION_SHA256,
+    input.id === studioSide.id
+      ? STUDIO_SIDE_NECKLINE_PERMISSION_SHA256
+      : input.id === FEMALE_NECKLINE_PERMISSION_PROFILE
+        ? FEMALE_NECKLINE_PERMISSION_SHA256
+        : finish.profiles.some((candidate) => candidate.id === input.id)
+          ? FINISH_NECKLINE_PERMISSION_SHA256
+          : COVERAGE_NECKLINE_PERMISSION_SHA256,
   );
+}
+
+const inherited = profiles.get(collar.inheritsClothProfile);
+if (
+  collar.format !== "gathria-neckline-collar-occlusion" ||
+  collar.version !== 1 ||
+  collar.id !== FEMALE_COLLAR_OCCLUSION_PERMISSION_PROFILE ||
+  collar.inheritsClothProfile !== "female-neckline-cloth-v2" ||
+  collar.reviewPurpose !== "authored-collar-coverage" ||
+  !inherited ||
+  inherited.authoredOcclusionRows ||
+  profiles.has(collar.id) ||
+  collar.sourceSha256 !== inherited.sourceSha256 ||
+  collar.registrationSha256 !== inherited.registrationSha256 ||
+  collar.frameWidth !== inherited.frameWidth ||
+  collar.frameHeight !== inherited.frameHeight ||
+  !collar.frames.length
+)
+  throw Error("The shipped collar coverage review is invalid.");
+const authoredOcclusionRows = prepareRows(
+  collar.frames.map(({ frameId, authoredOcclusionRuns }) => ({
+    frameId,
+    runs: authoredOcclusionRuns,
+  })),
+  collar.frameWidth,
+  collar.frameHeight,
+);
+profiles.set(collar.id, {
+  ...collar,
+  frames: [],
+  rows: unionRows(inherited.rows, authoredOcclusionRows),
+  authoredOcclusionRows,
+});
+profileDigests.set(collar.id, FEMALE_COLLAR_OCCLUSION_PERMISSION_SHA256);
+
+export function isCollarOcclusionProfile(profileId?: string): boolean {
+  return Boolean(profiles.get(profileId ?? "")?.authoredOcclusionRows);
 }
 
 export function availableNecklinePermissionProfile(
@@ -130,6 +235,7 @@ export function availableNecklinePermissionProfile(
 ): string | undefined {
   for (const candidate of profiles.values())
     if (
+      !candidate.authoredOcclusionRows &&
       registration.sourceSha256 === candidate.sourceSha256 &&
       registrationSha256 === candidate.registrationSha256 &&
       registration.frameWidth === candidate.frameWidth &&
@@ -167,14 +273,11 @@ export function necklinePermissionProfileSha256(profileId: string): string {
   return profileDigests.get(profileId)!;
 }
 
-/** Native right-facing coordinates. Only explicit garment V3 can release an
- * immutable reviewed cloth pixel; all other versions/pixels stay protected. */
-export function reviewedNecklineAt(
+function matchingProfile(
   item: WardrobeGarmentManifest,
-  frameId: number,
   x: number,
   y: number,
-): boolean {
+): PreparedProfile | undefined {
   const candidate = profiles.get(item.necklinePermissionProfile ?? "");
   if (
     !candidate ||
@@ -187,8 +290,48 @@ export function reviewedNecklineAt(
     !Number.isSafeInteger(x) ||
     !Number.isSafeInteger(y)
   )
-    return false;
+    return undefined;
+  return candidate;
+}
+
+/** Resolve binding/frame once, then read only frozen row spans. The compositor
+ * must not repeat full profile checks for every owned skirt/body pixel. */
+export function prepareAuthoredCollarOcclusion(
+  item: WardrobeGarmentManifest,
+  frameId: number,
+): ((y: number) => PermissionSpans | undefined) | undefined {
+  const rows = matchingProfile(item, 0, 0)?.authoredOcclusionRows?.get(frameId);
+  if (!rows) return undefined;
+  // Containers and tuples were frozen at preparation. Maps remain private so
+  // a caller cannot broaden the shipped permission profile.
+  return (y) => rows.get(y);
+}
+
+/** Native right-facing coordinates. Only explicit garment V3 can release a
+ * shipped cloth-remnant or authored collar pixel. Other pixels stay protected. */
+export function reviewedNecklineAt(
+  item: WardrobeGarmentManifest,
+  frameId: number,
+  x: number,
+  y: number,
+): boolean {
+  const candidate = matchingProfile(item, x, y);
+  if (!candidate) return false;
   return (candidate.rows.get(frameId)?.get(y) ?? []).some(
+    ([left, right]) => x >= left && x <= right,
+  );
+}
+
+/** Only new intentional lower-neck coverage, not inherited cloth repair. Used
+ * to retain native source alpha so a collar can never erase the body. */
+export function authoredCollarOcclusionAt(
+  item: WardrobeGarmentManifest,
+  frameId: number,
+  x: number,
+  y: number,
+): boolean {
+  const candidate = matchingProfile(item, x, y);
+  return (candidate?.authoredOcclusionRows?.get(frameId)?.get(y) ?? []).some(
     ([left, right]) => x >= left && x <= right,
   );
 }

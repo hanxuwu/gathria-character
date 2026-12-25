@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-studio-complete-look-acceptance",
+  "version": 2,
+  "passed": true,
+  "group": "female-day",
+  "id": "studio32-cherry-denim-v1",
+  "name": "Cherry Orchard Denim",
+  "cnName": "樱桃果园背带裙",
+  "character": "female",
+  "preset": {
+    "id": "studio32-cherry-denim",
+    "name": "风格系列 · 樱桃果园背带裙",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "studio32-cherry-denim-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-ribbon-pony.zip",
+    "sha256": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "bankId": "kling-female-ribbon-pony-expressions-refined-v2",
+    "selection": {
+      "hairId": "ribbon-pony",
+      "hairColor": "copper",
+      "faceId": "joyful-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "producer": "scripts/verify-kling-studio-32.mjs",
+  "inputSignature": "3d6744567b089e455c97eeb8cdb3dd6559e415e208a3ccff96100fef38cd52ea",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify-v2.mjs": "3ecc38ddfbc520fdc2e50a8c7f1969428e81c4162fdb46dbaa8ede13d4336f10",
+    "scripts/verify-kling-studio-32.mjs": "0c0eb6da0cf49127fead7160476a824f79a57e5ead4f3ddf78bd7da6375914bc",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-ribbon-pony.zip": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "artwork/kling-studio-32/female-day/source/board-a.png": "b6f97a4421b3d17d8c4ecbd151a85f804273617769f6644b33823db9e4336240",
+    "docs/kling-studio-32/assets/female-day/studio32-cherry-denim-v1.zip": "a62e3a9ca6159591e0195182b05191b4ebb85b67aa491eba41cb0de7c0c83bbd"
+  },
+  "catalogSha256AtCapture": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-studio-32/thumbnails/native/female-studio32-cherry-denim.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "studio32-cherry-denim",
+      "sha256": "a376b28e25aaff9c07b78600a6bf284229675493a719d73496ba8bc3a3914104",
+      "bytes": 436627,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-cherry-denim-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "e3640848e5ea5e57dc03892f3b788816f909ebea6ed0868c8b006d8686ab0097"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-cherry-denim-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "04b67843abd31ec74d92d6c317a27aead7b9c39d285f0eea391cb6fc9eb4a682"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-cherry-denim-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "f98d6cb1b3cc8bf8609ff261a46bac78a49522487047f52d8a80727c3df6ade0"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-cherry-denim-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "b01e324cdd2c38f0326d5a209710b7aa0e26dbd7e6ac335339927c630900f627"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-cherry-denim-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "05639f56e6d180ccfab797a59e1950bbe5ad613fbe2b064969846075ed4696a5"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-studio-32/thumbnails/native/female-studio32-cherry-denim.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "studio32-cherry-denim",
+    "sha256": "a376b28e25aaff9c07b78600a6bf284229675493a719d73496ba8bc3a3914104",
+    "bytes": 436627,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 502991,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/0.png",
+      "sha256": "67300643e134ea75afe3480158123a67d3039dc31a9621c99cc5c73a1d2aab18",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/6.png",
+      "sha256": "8ecf0d8534aec068f2c38f24bacdb5ce626f18ea812cf5c0561766b737e37252",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/12.png",
+      "sha256": "f173df676cb6c8d9491112a7f6620ef10056995ed13b3acfae49e6ef7725103a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/18.png",
+      "sha256": "4654b49cfbfe24999713467533a083c0afea445346912d41bc5a2aa44ed26ba1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/24.png",
+      "sha256": "f61fb2e5376ebeba73d9083dd9802d858b70f9fa3cbec92769c3774ddbaf041b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/25.png",
+      "sha256": "c77367a36fa7d2ce8791987ea18452690fa0872fbb89b042c2920d951205dd3c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/26.png",
+      "sha256": "3d8f26479e8b6e6a73fc22211bd61ddce4cb86c40035a61fb5621bd9636e3d6e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/27.png",
+      "sha256": "2ab1f5258d51318cd42e62a26f425c1c57796d0353c60993460dcbc35b7a10b1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/28.png",
+      "sha256": "cd42cbc8a4ed0523318e1c405f50092749e76772692b3520abfb7391195a66c0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/30.png",
+      "sha256": "408e4f428865d076bd2c2c018629a5ce9d04085a895ece19618d3e07e0bd97ef",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/31.png",
+      "sha256": "a3c0aa510812db1358be98732a131fda901e9e574b0cc720587cafa9adf5b1fc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/32.png",
+      "sha256": "6ad99a5162c0e22b9429df49510b3ebe87d440a33ffa4ac9f73571196ea3fba9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/33.png",
+      "sha256": "fff6f55bf44bff0f658938bd3e6b6abc2adf9a1eac065e50d1100e5704929bc5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/34.png",
+      "sha256": "51864cf34e3b2a9999fa8fbc199486c7b0120625ff2bfefbe7abb9ba67b55b58",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/35.png",
+      "sha256": "2ceb9205aa9de48156df824aa64f65c5d42f49369d07a8680b552d60db7f4bf9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/36.png",
+      "sha256": "237c9371f9f0fe37b00104cbdfa98c9757e6bcb62fc0012f76513ad4f6247e62",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/37.png",
+      "sha256": "32e807a179716a6bcff54db430575407100a8642c1b623f1c2950172382ba155",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/38.png",
+      "sha256": "72d6defcac31a6454c5325f0af8dc3b0e3cf433085eeecaa058e8ae4c7a9444b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/39.png",
+      "sha256": "24d58d599fdb888c4e593e42ffa010c48d88d30abf2f6e36461bbf1ee29ff7b9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/40.png",
+      "sha256": "4bc26e93aabc197a8a733a552503b64e3196b9d5e82a7e03971871c560bf3248",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/41.png",
+      "sha256": "b3eee8640105e5e97fcfbab28bbd594c88200d81fe2781609b41328b7a8af6ca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/43.png",
+      "sha256": "ace8615290651c9b8d7504077a60f06df375e29dc07c613a8c360364d6545a31",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/44.png",
+      "sha256": "6e4abed6f797373aed5e3cc392d644bf062c4df926d4fe4c948819ad30bc97da",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/45.png",
+      "sha256": "417033029532d3c413a037215676faa8ee1763a1484dd2b0e248a4868d4b7024",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/46.png",
+      "sha256": "ba50189a2bcb72fa6190dcf56058e4b19c902abc07b0d690568adb4a4fcd53d3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/47.png",
+      "sha256": "36d40a383d7cbe13ad2f36c68b769f6de35ca92d3c4174eaf9ff20ae626fd02a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/48.png",
+      "sha256": "511e6b3d3af3d179a8fd78727bcd78a5cc7e278c30418f6bbcf5847ed89e9703",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/49.png",
+      "sha256": "8ef5ef724cf1a6f3bf7de1d9b9cfd356c912d58a04e309327717e6c99056c10f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/50.png",
+      "sha256": "96d69973baf85d64c9c47f0e3b1c760bb7c0b84f4834dd51a220a33bb5e56200",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/51.png",
+      "sha256": "25ec048317d8027c3038b28cf7643f61c7c67aef3e2701c40efa59a200890b99",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/52.png",
+      "sha256": "54f6fe2c907abe89c814de06d3b168b48899e075ede1deaa1375930760ac033e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/53.png",
+      "sha256": "70fe0096909b4a68c7bae42a90c237adb779293b806b4f21610684cc067186b8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/54.png",
+      "sha256": "e414828efe729d87679329bc92e40a854bff11295388f4b84aac632c6a34f9e3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/55.png",
+      "sha256": "7300c8e9574e162519018305d4708433227a9abf742b93c72543a3e655c055c1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/56.png",
+      "sha256": "8dbd4fde6922dec911360b2f88a5a5e312288728f72092b19fd3eb059dca7db7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/57.png",
+      "sha256": "6573cea2a17736f8d34c375fd5cb6d5a00341586645ed67cab469a32317dd4f6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/58.png",
+      "sha256": "9093bd1a37274c0af0e24981f76f0ab64c91e35513ad2de6b431b6fe103ec990",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/59.png",
+      "sha256": "e40218ceda6dcb8360150db4c37496f040c885ce13fe95b7a97cf037603ae25b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/60.png",
+      "sha256": "7aca611aaa11dba5008139d0f0b55ed6c625e6c4b8c36f0c6260790f476fce8f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/61.png",
+      "sha256": "08375ba7f63577157f8cf3537ed5254487ee1ac4b743d951a071dc0da8ab2819",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/62.png",
+      "sha256": "533809e6c3961c215f4f649ac1be21b240388d61d2acd64e7fb4a39fd77655e3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/63.png",
+      "sha256": "23c655b5689e0663903776e2f8f73fcd44f370f4ffaeb801ff8907cb8c17e817",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/64.png",
+      "sha256": "79b315b1ca21927bc340596585e9ca42d3d93cb0e195747c452d42a942cdbb0d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/65.png",
+      "sha256": "9f5682a29882efe7d488dbbbe57ba871ccb3a76f03e72eef78bafb7ad1b65744",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/66.png",
+      "sha256": "385d833ef17ba902986bcf82464c541ba7b06d20167a166802e79dc84719520a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/67.png",
+      "sha256": "4bfc478db4c48e7b3d13b4d7549d1fc8ba58e2890cc32115118ec75e234b8dee",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/70.png",
+      "sha256": "c289853a8151e38d834cf4498b4244d928a115dec2950307b15547d949e04542",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/71.png",
+      "sha256": "a40df1721b5a3b6838dd4b1bbeb551b92fe0ea1effe2246664375ad90924389a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/72.png",
+      "sha256": "12926105bff8df5d44e39f7e5d14445bec9f79028174b58275cf23be1f3ac2ad",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/73.png",
+      "sha256": "d243f43692e7e69d6866f8b5c17e97d3e2048c51bd9d231af540e2a4af706af0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/74.png",
+      "sha256": "61e913a48c8d06f238ab5f510d3735f38671cd4a223a1f5f0a0c502493ad475e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/75.png",
+      "sha256": "ce07f88b7614a8c9aa552ad978a8004e33012c08b25a9955909b32ba1674cb36",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/78.png",
+      "sha256": "3f7607d52f268448270c66523e645534947131c7feb388542fb77e995ceadb6e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/79.png",
+      "sha256": "3bc367115b965ce0d105925fa14eb61a1496ab40554fdc757c3e9763481cc316",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/80.png",
+      "sha256": "e13b51249ca2da3a97c2805012e57f94e50cde0b6543ca76177b39513a35fa8e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/81.png",
+      "sha256": "0d85630c1d803aa7cef171dfc028628af51fea3ba4cc1e1bbfd22ed4c4fd06d6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/82.png",
+      "sha256": "ee07373209876c329f697c0953827175a10351a327851f8f5d8dd9f49bf3553e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/83.png",
+      "sha256": "f482ea4dc09f2641aa77215cfc8d9b551174f6c9d19caed7d34af174505291f0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/84.png",
+      "sha256": "6294170b6a63a70f029f906d53faba3de4db7aa6d52d16f9f53fb264dff7f5f0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/85.png",
+      "sha256": "40814289ede3e2c2b5b93ebdb6ba3cb9ab7498c937b5580b1154624453033881",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/86.png",
+      "sha256": "fc1959c31ff595f0d292287cb4d22b3e9cb87248fed0c1ae4ab4ff98ac5707b4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/87.png",
+      "sha256": "60288629b24ec603307e9a4755eff35e5642881ac772485c0b40b7c78d3a6096",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/88.png",
+      "sha256": "993fc80a56f3813f0670b8dff0ac2e3bb27b77905523c22c1e8acb2200dc82ac",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/89.png",
+      "sha256": "f60d923524acb934bce7eeef48f498a26c7e15072e2c2c3aaa0c3739c903e44a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/90.png",
+      "sha256": "61bc5a08da3b1da36caf6f265686c676a654dbff651ff58b833c8f24d1b848e8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/91.png",
+      "sha256": "d41060ffb9c50f23eadf02304cd3833567a1171ddc9d3d1513f961d01258e575",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/92.png",
+      "sha256": "1cd20ee0465cc81bfe904781515c252aac6dc0922ad23354cf359fe021015db5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/93.png",
+      "sha256": "ef0a6f37fcc0babc6c2b461e183bec4aa060894c5151ca61fba3f642659ba784",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/94.png",
+      "sha256": "f6b3261a4e07f966521743242ada77fdf3e82470751dbb4a2799daaf14d6f83c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/95.png",
+      "sha256": "9877c9678fe5bb8a43e57fb0d6cf799cfe425f3928183dada8c4eefc841441a8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/96.png",
+      "sha256": "594fcb5e944668084e31d98a3a9cc2c237b27af8f54c275cfc1b42693191c96e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/97.png",
+      "sha256": "7b27f419d380db5dc6860744875ab7bf4bfb798a8860e5f442d282c8179f1d10",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/98.png",
+      "sha256": "bac71caffa96b837bf192195abb8ca9a805cc98577872d35cd5f5b274091f6be",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/99.png",
+      "sha256": "d96928d5be2e80d08269a05be4e634e7dbbd67f5f9c72e2a17d1f5fe8856122c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/100.png",
+      "sha256": "a34840b6fab213e20679c99f602782985cd5a7776f5d5b9b217041569500a654",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/101.png",
+      "sha256": "208d8f3ad4c1479ab61e9783939ece9b02f447fa2cfbd9efb2667cefc8697760",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/102.png",
+      "sha256": "ffffe078a2be13f8ef78e8a57d8f29cb860f08e90cd207b5606f16a5e304aff5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/103.png",
+      "sha256": "46e532434c72828ad9f4fba72cc84c952e28ee7aa92c15204faaa32dc0339313",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/104.png",
+      "sha256": "0f2930b3a0530c3705f68f47a6034a30225f6c0e4f78c66a49e628237c014474",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/105.png",
+      "sha256": "73452fd95dec4a4c27a515fcc762a6dc2f0b3410c9581ce9a4af107ff33b1ba2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/106.png",
+      "sha256": "e7373f6f7df5e4ad388ccdc6527af261611f156259b5de440490c826d50e1fc6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/107.png",
+      "sha256": "0c39cf240ffdb50362c5dcb49fcf9a1a1294bec625f6507a538176548c107592",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/108.png",
+      "sha256": "0157929896c8c3be569ce39a368ed7f3411df84244709132d02277083d262ca0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/109.png",
+      "sha256": "7f068725cb4ffc85c6d9ad83c40934f76823e0f981e81cfaaef65e95eefad034",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/110.png",
+      "sha256": "4c79c0dad942fb7995b1a2a6adc8afcc00c06ad430372e5f0229f78c42f8f65f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/111.png",
+      "sha256": "8b82de268a7777dd744ceb3f20af4f1b8d5d569269af28bd3dcad065ed44ea3a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/112.png",
+      "sha256": "69b68ca4d2b7358c6b528744670ce1104b34fc5dab1076f5688a5958293caf50",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/113.png",
+      "sha256": "9af487d9a811a26bb786f312127645382645bf5340dd992979f67e85a0db5706",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/114.png",
+      "sha256": "7379f14d3c475317467cdcf796dd25b7006352cb39ea57d2d54e817373ffcdfd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/115.png",
+      "sha256": "4a6d7f24f69bfd4899ac177c9a337f28436d0b654772faaa99ad8dfa35e464ae",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/116.png",
+      "sha256": "6f75a271d3db16210bf74572b264234352e18c87d6452dff9fba2dfea9d307ed",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/117.png",
+      "sha256": "2526c73263f01a64ea2a30dc9f3413863edd88b9ea1e7f89c9fd701b16029033",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/118.png",
+      "sha256": "5e5898c3ef76138050ba3bd8f1b1db02b05ca44f528e4facd5bb9cc52e57a829",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/119.png",
+      "sha256": "f36fafc4685a060ba8a983cb43106acffb2617c034e79e6834d9c19a1330719a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/120.png",
+      "sha256": "0c29bbc2f6929dec66ab187a5020428b6cf069d9d0b3a74590122f5a382790c4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/compact/121.png",
+      "sha256": "36504745c5a768059d2cbede42cef9af5c561aead5acb927a2154f85807c1f07",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "2044154c78af82d342c6ce85d9470c0ce24781769879c9c72474945d3259a99d",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "d1c9567f6c7bb3da970ab357a1fa226509f0ac05d53e192a1c6f8c28b3ee9a7e",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "52f8735c8ea31d0f57fac6f0bd39b37ddc340664ccbbc14a50c93a98a0a90b1a",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "b60cc10b0a5021585b21b0d0ffd1239b840564c4800ba45b8a428a8686ab1dfb",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "89fcaadcb09ed025ef537d2d553e7f1dc4dbe38b6b21aebe4001addbcb1401c7",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "fe976aaf39ae7b51dc45cd4e9d8fb250c032738440eb1c07834a69a97cc26f48",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "fa5676d8f046a638ec132df74e427526c9a55eb2b2ad14ae60e09f424fd5a85f",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "6c7baf1203f5cbffd31ecd968cc3c55760998acf032ce24f7951983465f4251c",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "7f0ed492194a64cee07daa8aa1cff471a0d67eb080e0d36934923f2e4be205cd",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "937a631fa56ea384342d2b93d3393cfe1e6accd44d479f08f8e659e00c8ad45b",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "c3772aebce5dd8ac46a8f89e40f3c94c2ed4944d9a792ff85c3bd6dd001ea15c",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "404fa747a60330571d943fd5428a12247f7542b6549483e1fe37e9d442e7c1eb",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "1601971a84beb320d5e8dc24a298598817ca023bee1de4d0348cee461a7b1268",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "7188e7fa64a063fe2d776532b2a39c4d9260ac202f208fcbe83821b76ee59ef2",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "d244094ec1a8d54c55f3a6b073a6842187306f47b13ed1b50ed1cf435ace2253",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "1593bac2a92c2d25e7fbaddf355ce080e8cf875387fd3cad3dfc3d743263a094",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "e1243753982532b71e6e1448e759786568e5f205fa66d343c3c470834a08c13f",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "3f6d8408834fa7339b649b3c3b5e07236a2bed4df122f066ea5e354540e92d20",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "39e8e8d064e9d11fbc7b60e64ddf144077401b46c8ee83d2aa15bac85cd4f9bb",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "2d0cd7dd946a3200bc09214fda2456b3e147bb201a617ac625936bddeca43097",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "1fe651ccffae74f49c1ab193f63f13a466b1578325be03c11c05b84386a6c0c5",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "f0fa410625b0fb5c8294fa47f9f589f478b485e4d170484f382d26fe5f456870",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "7d1f4bf204d47c2cd57046bbe1fe6d893925d263dd9df89e15bf267b074269a8",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "b7ebef5f682e3bdc1db0fee35c1d5e8b713d8a2ba53c556917c361ab5e8702fe",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "fe21f0455d41915afba2e4f596b35f0ac9e741926cbd47a4e2a90c3edbccad32",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "a0c90a69660f519e2b76a1f31d80f0b7abc1bf2fa23be315fc2cab39257b6a31",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "b158ef85fa382f9a6a6f4d4e72743afbf4dcf4a46b005fd96430c751bbf0c1a4",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "0080ccdc9c03c147a7f3da8a7d74f2947d0b1a2861a9407fa9a034f1a6ffdb16",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "82b8534059cfa84674f92279d14c8b584decc95bf5320c899be2078b1267a99d",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "46b5d6df32b64d3f5a47757ca01141c3d95d427fb1b412db4812d98eed98bcbf",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "bf0de7c0b48d2262d9627474cfe04b56152fa4e7bfca153234372655c90aa71f",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "d7f8df623bba3010b993b07a641d49c3d9132bd4945511c1c19ccb43a15fc6e5",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "12e6d040d2e23bb7fcb68c27caac50d210d88216761f4b8b69293f5424f9d8a5",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "f115340afff1ed31686ffb08cd51af5e2c47403a8dc88dac612302b99977e7e1",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "c2693d9e1cc447aa77ddf72fb0f8922441a5617076e66e2942fdec8a79939789",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "b4f19cf5126ebcceb13978eb2ec109eb1894a219631f2667aeec798d43441219",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "c6fbbff22f146153e0456247950477c013fc1b9782b5a0b0f59fdafbd74f91d5",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "fc10d1ac73aa192cb36f82dd15a6681ecb02d5eaed975acabf29cfe79a2fb112",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "abd91669359fe66c16981e0a709e30004080d0b55e488207b55798f83fad974e",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "b910511ddb352f9ef13435055f7349f93c1a1c9a1ed1d0d2742d63f52b204ca6",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "4593e7d187324ab3243c4e6eea44900f0b2ad7647d73e031bcfa27d634f12088",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "22d73e45bf163407af305ea6ac94ce48e6af16ecdf1c1573e0250025d496200e",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "cbede31242912510354a3dc7811c3a7e6f7725043531ca31c76aaf0c9d3d39c0",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "d098c804d66020bf61db29d933355adc84861bf578a6686643a8b69927725867",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "1b61f9fb519989c88db51a0e038ef2bfe5dd8d4f8e7a846f2eada758df4ca373",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "dd96420ec03cb2681f1591eaeb0678415670f47381297a5acc476bd40f6a43e4",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "53a7cb8a19db67c6d526aed2b7e3ea3f97858f3bd930899dcc5561e18d3facd6",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "18e4b865b38951decb3faa459e47a42618e1aae6903491d10e3ef61f5236bcb3",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "ba7c633f6fa4cd0708ba7157871b91335d001c1294b10ac0dd25cbba129ae09f",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "05e3c811a4114fd4423898d0d4f83bdd6c4fc215a0e623e7883cab8c70f50a6f",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "cd1f6473fe9a141080de304986c554411383b7cbc94c2a617857914c1791ab31",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "7e8e7ffb728aabc43a6030c98115956e3c557d94c7ed2a6394d52a9e9c1a7497",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "20647b5775ab7a5a8972f942644d39fcbf8f9b87cecb667bf2e3af92a65b4744",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "69a3f8c1853fee671ebc6ad0893d961f92d3e404777879be7aa30d0c04ed4df3",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "768910f78ab2dbb8ae550b8e604d8e0773d992076dea66d8ae073134be2ecc30",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "34deab7df6e9bbc3a7afc5f99940ffe39473b284c4b0e62fb538515b5b06cac1",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "176d248cb5b763bf6bb2462f69070b4eb092cf97d278e9f283c5ac6a92925de6",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "48fb5d39a340596d8095d614121332f11c79e016f40e5cea94779c57f12dc0e6",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "c362938e466eb7ebf04b0c75720459d8790d963fb46caf7942486003cccb2628",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "ba6e6025a03a7c4f17a6f41baf4afcd6d403fdffa43ae27599ec0e19b1559cd6",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "0b4b1a75f8de83efdcea7850cc9ada2d980ec6bd26507287e9dc0a7af8134be0",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "02be20e984d0940daa32b0fbd4cae771fdef73ebec273740808797439a5d3409",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "aa53fd690ab463955920d46dea824c1ffc8d0ebe5795171e81f098d22871d70a",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "b742231a04822dce204cc90ea1725dda6723ec984e3b7bdd88eb6ced61142a7c",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "baace9593893f59a09387bddf27e87c3140ade695af39656151b89378680a416",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "df70a016cd0fd66fe32c35bf4fc6d78ad6798b332a6dc39806d4dc9965960c47",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "a01c94914b3071142d99cb755f1293b336423b8cfc6546f7bc53f2c1f49d1e9e",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "39d4f3fd07b898b887b7250725c6b05b9c8a5c261694e67737fa35511ee2ca76",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "a2570224447c7a4b92ddc88ae66423f5d334d58143e8cf8d29f7fd55d559554a",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "c6b4f1f4ff0450cacf5836f7007b81a3b7fb0acb28373a27f5cbfadf137abc91",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "706d9e1856e53176bbf6cff74d8b9f2c6ad9d3684f7cacd7a4e1896823c474db",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "62f372757e079757c647390694150ce73808c27d648a7d2568d34f2930afcf88",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "8b0ecc51a093ac8af3c611a408a25a629d55755d18f1b154cc80f0c88ff2a4f6",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "5b7f34292af1e86e3cf28d292e0c7edd58a7e5454859fb4e561a90d3158c9bd5",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "9b4a6ab2361ecf72f7f69b96fcdec2739a37d9de3ac70fa1978fd1ace1e02b4e",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "0e245863e2177c059b090ff8a87a078802eadfc81287ceb963a767a4559769be",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "b244e76671f72eae8ffee69f386635be606e48142686cb719e825acd258a19d1",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "90f55f9219d0483cde50c56ac28f39385c8db63a91c518dce589ef049d8126b3",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "82f569db3b06b77908a80d9256d36a0b2215ac1e026666ecea80045602b2e332",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "7e4836c000214ea8f9fc2ccb7b7fd478d0d0e47ebbd9934aab9ea2366cf3233f",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "e7655c2ae897e2e23231b33c2432cc2beef8553d43eb04185f165df1154bea25",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "56c67c583f6e898a6061783bf72ed7b5b7c473cc6f6630b05619777689450177",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "e93be8b11ee5cc203cafb6f64a451627a2ad08a87e233170b937056dbbb36309",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "8dc40f09c44dbe43ef5fa1f1781a0c24c75034255e3aa8028d7162e676955779",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "15fd8321045185608d8d721ab2c156c1c378b1546146f4c65636404d246296a1",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "e6439eeb5149dc13b14bdee20a825c0b0116c1bf7069cc4275794605f00c197d",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "67faf43256d22b582b2a4cc0dd7dad2170bc32eb08726e7b731c8e628ad8867b",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "cc4de1c3332009d55f569e64a857916c86a163fd9f82a9be1e382b86d7d7f62e",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "94d328b48bef962b236457cd62a90d2e241ac6ca5b76ef446a83ca87419f4cf5",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "d661c670b4addd00f7d98ce2c2866ad74270725ff0bbcff655816bf60606b8ed",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "3cb6c884ba8efb1b2b8c2ae4b935e7adfebf63060fa128544a6ace007a176e9c",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "acb54c49aaeeaaf9eee79c389d0657fcaa55204be6093b8da8c3c427b42893b2",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "a6314f9af2c1bc5f189275584109bbb04a5eff8b790394ac9a98ea602a5bab8f",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "ce90c88201c3816833b9fe8e64adf8f14124944599586509266e1193977fab21",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "80a8592cefaec2d4357c0d5a8522cec0088362ad047a02905a19634e8a530ff2",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "90e1f09104bd0dd01072d1f4a56f2d855f7908c53cb8a24e45e0721757408909",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "ed99bffd1db651f9ce75bbd1d2a5121d6f8f1304e9c93d21e2451d47e07fe83b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "cb68fc63a37bf434898cfade695a6b041fc682e2928b5fa3e6be954dfb3db806",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "dbc8c95b9dd085d28d0926113cf5fb1d17654457b610226e506018b85b039440",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "07713024847e3854a60edafbbcb1787b9eb4b46d8e1c70aea9c3bf78820fab58",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "55186ff71def8c7d71248f2a6f59eb193dce8a0d6f2577fdfdc51683ad56873a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "1d9964aeee6deef380966248219c1b5b7d3a3212a6d3a2629eebaca86a278e67",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "a8183a61f1bde2e7655ebdd76e8217c771f925b1e25969b772a9a21d8a3b0259",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "cc16121e511fae2d1fe0f70f7d47e116b839fd2eab9ea03a20f6cc1002a97bba",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "c7cd37f242d7a5eae4054bd395be1caa61193c15049e5203226cea5350baafb6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "9d700e5b20369953fc4b8475b989d389499eaa8424007bce8617ed67c3dd31e8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "812cd0408dc5f0d34a985e942a07b7e1fe404924981612522caae260e22fdc94",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "ba172efcec9e1caedd813ef01412025d4146d55fb900463cd126efbf3c216e21",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "3a8179d8b1b8f564378c1a72294c8c214ffacf7cef0923fffd6870984a5b69d8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "53c9456ec1a8410f00cb6f92276bd73c1ee5a8e9f9eed4090c0b23b975cae80c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "38b146aeaf32cfed58f6db693e15a120af6b099527de10193f7dbca283d4644b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "93e06ce9b54eaccb0238840e6e1a7bc7419fac31737c13c6e3c346e1de5a10ec",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "f6371d456fdc24433c72c62d6b9528f86405bbf0d8af24dfe323a01ca81c2255",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "8c48f1830f2fea408f8cfbfb63241f4dcb1984642a875c098775ab988522899a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "36e9e38332fce29571a9e7ecd3421b6fac505f7c8e51b0357269669684784dde",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "f91f40040539a9a9e8adc1ce145c5907ded85633d5bd150570cdf8b409073a4e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "18d21645332d59e9e4082d9b98c090733c06ff04c2314c38a0dca9db19c9008f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "2aad4fad405785e2dd8b4fabf60eca5b7c909bf5873e2e8a1136d052b3e5ff7d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "85f2d3ad9b5a14cf9087201170787ad9eac84387678ff93aa5b8bf431aee20fb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "056dff7d6ee59348587f0cd3e02b7ec09c5d162411b84684874ddddd691ee9ea",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "c22341d33782bf57fcf17e457b08a05569a41bc873561b03b461e358e9c37336",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "ac71376e7c3ced8bbdbc0784c9d368fddd860853438d5a3935f5c518236c83e5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "3eb64744d52cf8e95b3f58206b88440dbcd7883f3b864c4046f76af7f55ac101",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "ab085f596d66d7e9ae28ac31faaa6ac29f3a768c941838e8b1e6c161c956ada6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "fb4e928faf35f5756fd51033cb6493d33b7e6cfd53f2f79ddd0f0a39ac7f9e52",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "83343f539e1be6557377902c0ee214b62ff0281ceb84ac5f9d06d2ee3c97d5e1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "78cb01e2fc0791ac1ce8b07c69c635631d17706824f2951361588aa25df6c5a6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "4804e762a9a05241b653ad182e1c51549a9c497665f71de39860ce02447bdac0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "b74a13ba857f802b539fcf51866ec0036514a7af44bec0e1ce63bf089ce012dc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "5d11fb3256ff0da6190e9ca982eeeb1971a011501a37c0db6f77c910e8b43ec4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "1db764556081c9e4af9c6b1d0a426656489c5d3c0efd2794cdee7421c40e33f5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "b7a642a75f49346334669ab697311a4fa84076dbae86045ab29a2d1331cf914e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "92d82ef395d524b0bd9b009b793d267a7b58822ff98085ed15a6c4ea2a6f3644",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "7ff7289aebbbbe10316d71fdc6a8c74637df780dc5653aa41b841821b48bf11c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "5fe094aca14020c6b97d29a214ecc5c72455442e80bf0146afbb1a6659c28617",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "fb2034074f5d4b4115416e1fba4f276eb7e59912624a10b76e6898531bc49dc7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "a251733c6d18ee5061197d962417fd4c287b3fc52e9954a2d6c83705b073a228",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "f88c28591c5dacd1f468c998ce3541bbe2bcbf9507dd110697827954855b7aa1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "6331d7e7a6081764950d77b75c9c68abd5e019ba1761b1e3445d8646e8eef796",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "0711fabefe0431446f544cfa3333f0a0922ca05c5a585d4f119300e65559b203",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "4f46f7dfe8ae724bc04bf340ffab5fede0df22c1a16d6ff3c64d9c9bd28921eb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "add5692887d62dc5263db679e6409b644d1d20a3279cdd04f7bbbb0ab22d3351",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "0061255b9aece116ebd58c5a571a2e6755b9fdb692f6cfe06091cb0c06404886",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "d4ef0d93c9f0dc07444ca3de7fb6ecb44936ca804246956c5a0144f1dfdf8659",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "075a7cf0c9c2ad3d5821b53380f61bf5c215253845eb5da042e39a3c1e8ccc8a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "a4a9403339e058d5cc7eafc24b1b39d8e8d84d6ba11651203591302823b419b4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "17f3be6d4b67cd20c38452f156ca33d175f354fc4822d14f78747d1f06bbe245",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "0875ac900e4db4499e6476e708986a55b392ff2bfc267020ca9a1d44a8bba50b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "fb14d7f1d14f6c77e65213a6f8877af75ae5bb296a7a3525ec7172f85e7dd0fb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "816bb0c3b27eb89bd8c45cfc34a2ebac23266a1e74cb9eaa7f3483f387a7a96e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "a29547bbfc368981809982db6039e9a033d59919dd6a7d676a5b5135b7e7139a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "1d19b2fc64a3165994525fd3c1a522a34b3352b65ba8c2f3baf6f265ae515a32",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "6ab79f268b64ace9f6ec8ac83f07609dd650e06086007de1cfffa8d292daf42e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "77d25c79f550f62474626969466927cdc242d8cbbd2d165717f8ae779a12273d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "a4d731d0fd75016a019b2cd5883a5825b463e9f9e9440b45a37c99f8b34b8108",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "2a496a33cc240b35383a157435aabb1c44540f2d46c4cb3ebc57e6fd9a93439a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "9df2d675e0133d32a2fb0924735e4998f33dd857b1291e8fe0e20758f054c915",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "acf3a4b8046272ee4559428fce24525f42d99d91ddc0ea1d8cf86e9ce15ad230",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "34c87bc52283a27a98420239c762cfce2fa81b50b5681206ed88fe560df48255",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "99d041b391f9e1d94d6789591bd8018c5081e3dede6943073510c67bb3fbea1a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "9ebc18e3276335a2e8babd87d039fe7625886f4340494f9918d6f6dba48086af",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "736efee3564ac0a58a5f39a3203fba3c3a90f364ecaeb878ad8196c8871193d6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "827bf27aea7d7a240a8ec17b024ebb824acdba98d1a45cdc77def5ff07894538",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "26e343046778362cb701de9ee6448a322e708db66e9993f0c467ea9d09632d89",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "8855d0d4bfe0b49528b7293f82b67b3fc5c7dbb5b4f14e2d1eaab6545b61c497",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "0f3d59d166a4af9b8fe76b68de7a7c63526259358d6f7cf40b884a5f322a439e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "73a509d541edb75973bd07cc6c310214aa2b50de321e2eef769a73b4e5053737",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "7f72ba535c286db3d124107cf7206f0dbee00a79c5a7bc14a526fc28bd212815",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "856c871b1201fd89570785e92a2213df048a8f9b1d49726c175589ccf39fa6ca",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "64488646feea6f064c2b07a6d529ef10d63c2c24d8a81587703ce8b2a71de4c4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "cebda9507bda6c96608050a78374c2902eb9f53e0d1b3faababc62a62101adb8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "40a16d56a0210dd11b36625aa5209b3b37b226198a30f29e156e08e72b2e412b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "6f2e78e5d0166a00fc5629400fff074a58c74ea197c9539f1053f3f073a128bf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "a793b5c3a5f443f692569d580649310926af9cfe600a2c53600ffb466361897e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "1c9a3b19bacc473b4174025c00282fa26e9d5c2ca6cc71a2c24aa3977591e7cc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "06bbab6cfe94eaf17ac161b24a5876cdc5c95a482b6e363b814ceac8e156aa64",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "cb93bfaeee531ec11429355ccfed276103a7333cf61dca0a99755383593836fa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "dd7690d14905afc7baa4ef00e6aa2aec3aaaea5fab52cc0787761521e5e4836f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "6afc0e1505738ec675612335c5d188469824012666f682bd5e4fa0f25a33d0eb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "dc01ac24d378373ab20178a8c8ffff3102d24d7e72b9abf3e8f326473a7479ed",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "b148edd226fd925566ea6b71363193d642cd735cc2ea61b91b0685702ba15fc2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "f861d562814e22512d4506ff5d9610dc15434d7898fa6c3af71f358286c76513",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "d195c8947987002a8f0866ff42a91fd5b9c1c27d23c759e94491abd896d414ab",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "9f3ae605764cda96a4acc8ad6d7688a1084b94fbc00bfc2ab1aeed4cb248306f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "5fea03990b6ecf7dd1cd0f8ac028dae6f11f21244299c327bdc3d58fbc4ba60c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "c76f8d597a984f190d9d56a93cc6d91d60fc850962c1e6374ab16c1746ba9e58",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "f483d9542b6a47c6302d8dea46d3adabe79a7189492cf891748fac778c501487",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "af114438be284c8f86cf3cb3718021bef415b12f5d5a8abfdfe104c4d5274133",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "6a67d60271f7b36f1dbb2ca312d23f7a5c5c58eb54d0d9c79f407f3b91478a05",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "d27c287cbf7043f5db3044335afefbaf94fa20dc8a94d524ed006e1fc8f8deba",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "82b4ac0644a69a581c3e51d2124a96276de90e3cb16c953956f9b5d55a6cf62b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "787708b3ee231516d60d6e1f80d5930e3f7d10ffbf9995ddfbba99f7ae07ff0e",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/project.wardrobe.zip",
+      "sha256": "fe6e9a7542bb431b011b4499fa3a82bed7f79960dd1263f56e6f7212f5b65c91",
+      "bytes": 81886681
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-cherry-denim-v1/export.character.zip",
+      "sha256": "9ff3dfd8dcf731d866b641b2597b82e6eeecd6e793ff6006535df2c4a596f42c",
+      "bytes": 65437508
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

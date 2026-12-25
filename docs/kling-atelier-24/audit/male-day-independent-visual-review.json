@@ -1,0 +1,2275 @@
+{
+  "version": 2,
+  "group": "male-day",
+  "collection": "atelier24",
+  "reviewer": "outfit_female_evening independent of male-day author",
+  "status": "passed-with-documented-inherited-limitations",
+  "release": {
+    "file": "docs/kling-atelier-24/male-day/release.json",
+    "sha256": "3199c7f06770834fec9349385fe5db9455bb3a23dbcdb92db05eb4689d0266c6"
+  },
+  "scope": {
+    "contactPoseCount": 84,
+    "nativeExtremeCropsCount": 24,
+    "nativeExtremeFrameIds": [
+      51,
+      79,
+      86,
+      104
+    ],
+    "fullFramesBound": 528,
+    "prototypeToFullPNGAndFullRecordComparisons": 84,
+    "publishedNativePNGComparisons": 12,
+    "visualMethod": "Read all six 14-pose contacts and original-size garment crops for 51/79/86/104. For cobalt/espresso re-read revised 14-pose contacts plus before/after native crops at the same four IDs. No claim of human inspection of every one of the 528 full frames or every animation transition.",
+    "technicalMethod": "Independently hash actual release ZIPs, approved prototype audits/contacts/native PNGs, full audits/native PNGs and published 0/86 PNGs. Compare each approved complete frame record to full88 records, without trusting only author summary."
+  },
+  "resolvedFinding": {
+    "ids": [
+      "atelier24-cobalt-varsity-v1",
+      "atelier24-espresso-apron-v1"
+    ],
+    "cause": "New nearest-safe-padding extended plain donor cloth into large constant-RGB patches; this was a new fitting defect rather than inherited source art.",
+    "fix": "Only missing donor RGB padding receives reflected safe cloth tiles. Cobalt regains cloth shading; espresso preserves cream upper chest and apron hardware/pocket while extending safe lower brown cloth.",
+    "visualResult": "Large flat patches now have continuous material shading. No new visible skin, copied pocket, full-width bright seam or displaced hardware found in reviewed poses.",
+    "native86LargestOriginalColorConnectedPixels": {
+      "cobaltLeft": [
+        3518,
+        4
+      ],
+      "cobaltRight": [
+        2696,
+        3
+      ],
+      "espressoLeft": [
+        3500,
+        0
+      ]
+    },
+    "alphaAndOwnershipUnchangedInApprovedRecords": true
+  },
+  "limitations": [
+    "Existing V5 sleeve-root and waist silhouette corners remain because ownership and alpha are deliberately unchanged.",
+    "Extreme crouching compresses two-dimensional cloth motifs, zippers and buttons.",
+    "Source blur in fast or crouched motion is retained; this report does not certify a newly animated garment simulation.",
+    "Actual browser playback, saved-project reopen and standalone CharacterPack export are covered by separate runtime acceptance evidence."
+  ],
+  "items": [
+    {
+      "id": "atelier24-black-minimal-zip-v1",
+      "approvedPrototypeDirectory": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1",
+      "auditSha256": "d4643782e86fed25e45fa6738e113c0067e2adff501a518fa65e73563d0578d0",
+      "contactSha256": "a5b461ab2a0ea87dc75041bf5428c9a9d57178f632f66c64db1283a4cc89d691",
+      "visuallyReviewedContactFrameIds": [
+        0,
+        51,
+        55,
+        59,
+        60,
+        78,
+        79,
+        86,
+        95,
+        96,
+        104,
+        105,
+        107,
+        110
+      ],
+      "visuallyReviewedNativeCropsFrameIds": [
+        51,
+        79,
+        86,
+        104
+      ],
+      "nativePngSha256": {
+        "0": "d0d562fb462b7ab84ff1f400907e969230d6b8ae83c76e25780f7bb819ff7ac3",
+        "51": "aa01eae389462064a0406df6dffc6ff406cc3fecf8202fe3aa0b3c6d2492e090",
+        "55": "d4235a970bd43c8eacdafb8509f1189e86fa8ca28bc681ccb854b15e286d5c01",
+        "59": "3c7c5c21043f0557575d2837f05c3fcd369cd3028394bb131e74c95960abd157",
+        "60": "83bcb652d74847d3d7b31661663da3b4cadbdb576fee315117e773ef9733938c",
+        "78": "4e8836e96f22005a701f9ca52e4617a53cde79721f4b6842e01d937edc89ce69",
+        "79": "1c021164a18178473f80a3360716559bba001d6f571ae2f1ed0503a8bbbe4042",
+        "86": "26c467a2712ec6c35b76e73bb32bd0edc7acaab719fbaedaf956d99a6b7b9698",
+        "95": "204f518dece7e682c7cb1cd196743732ac002f42ab45d0b0ee6c56ed25430548",
+        "96": "8ab17598e96ed3c1cf5f1378fd6a63f9ae1b9dc9f9ef663973be231033257a6e",
+        "104": "a60503f07aa6c43d5a0cd117393c39c21e982717efbc3d627b93f4518ee7de4a",
+        "105": "4680e53101a4060ee64c010a6badcccc2ab697cc96c35ea744f50fc78ac70e61",
+        "107": "49628e171a6c435ea747ec7194f7969d427bc7b51873057da6a9cc5c92b4f16f",
+        "110": "be079e4d882166a880518ccac3f10cc5356e266d3f0c5b317a72ce6edc853750"
+      },
+      "findings": {
+        "noNewVisibleDonorSkin": true,
+        "noRepeatedPocketMotif": true,
+        "noNewFullWidthThinSeam": true,
+        "zipperOrButtonsContinuous": true
+      },
+      "refinement": false,
+      "asset": {
+        "file": "docs/kling-atelier-24/assets/male-day/atelier24-black-minimal-zip-v1.zip",
+        "sha256": "87ebd797cfab45a30c0939f69a23ff6bdc3bbdb70d080af6c57faf2fb48d1bd7"
+      },
+      "fullAudit": {
+        "file": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/audit.json",
+        "sha256": "ab928b88f6e4872dd550d71092bf9c392438cd6d33c38cf7066a75c12ef47476"
+      },
+      "fullNativeFrames": 88,
+      "prototypeToFullFrames": [
+        {
+          "frameId": 0,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-0.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-0.png",
+          "pngSha256": "d0d562fb462b7ab84ff1f400907e969230d6b8ae83c76e25780f7bb819ff7ac3",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "5e739d8ce775cf6618d146e7a7145f507071755d44d0b9d6e05528d7d9c11be0",
+          "ownershipSha256": "f9d8323320047377d2373918b64ec370a556ea76243cbb76e054181886193663"
+        },
+        {
+          "frameId": 51,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-51.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-51.png",
+          "pngSha256": "aa01eae389462064a0406df6dffc6ff406cc3fecf8202fe3aa0b3c6d2492e090",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "9451137d4bac2b3b5fcdfdf7375473942a2b3eceb75eb0f0671370dc2688f71c",
+          "ownershipSha256": "c0cad22c10c00c90d5d7f358541c92897d61e6eac272051525a75b96164c868a"
+        },
+        {
+          "frameId": 55,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-55.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-55.png",
+          "pngSha256": "d4235a970bd43c8eacdafb8509f1189e86fa8ca28bc681ccb854b15e286d5c01",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "cbaf27aa13a62fe371f377137fc4829a2288940a559306295d58091388227d28",
+          "ownershipSha256": "55c5983ab30d61fdef6ffbb370a76ddd03960d00e7c98d30158a4015017386bf"
+        },
+        {
+          "frameId": 59,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-59.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-59.png",
+          "pngSha256": "3c7c5c21043f0557575d2837f05c3fcd369cd3028394bb131e74c95960abd157",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "28f4e1f47f9e862f369afebb020f03722d27e76d8dfd335beec0aa3fd53ba0eb",
+          "ownershipSha256": "218f1c380a1d60cad9e79e8a956e0e8b7f4d4081fd9cf01194ab20ea527a6e5c"
+        },
+        {
+          "frameId": 60,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-60.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-60.png",
+          "pngSha256": "83bcb652d74847d3d7b31661663da3b4cadbdb576fee315117e773ef9733938c",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "8e7b09343f9f6f037a81d7dd121adc76ea1977a50243899320684b04ecde80b5",
+          "ownershipSha256": "9baceca4165f130d69955ec56cbfc498e59977e5d6a93af6f031d9590c4b84ed"
+        },
+        {
+          "frameId": 78,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-78.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-78.png",
+          "pngSha256": "4e8836e96f22005a701f9ca52e4617a53cde79721f4b6842e01d937edc89ce69",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "165932597075f4e9b9fd9dbfd0b25b7eb74f354b168f59a246ed344ac1ed7457",
+          "ownershipSha256": "95b33eff9d14a970eb0e17eb3e8277a55ad8ada617e6030a9d489fe845054da2"
+        },
+        {
+          "frameId": 79,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-79.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-79.png",
+          "pngSha256": "1c021164a18178473f80a3360716559bba001d6f571ae2f1ed0503a8bbbe4042",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "bcde3aa653716c48b75ae22840c7486db9817abf64f3c4c74e572a37ee06ce39",
+          "ownershipSha256": "5c9e2edb22f43ca93b1604691eefd1bbc46079179fda8180c054597829c906c4"
+        },
+        {
+          "frameId": 86,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-86.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-86.png",
+          "pngSha256": "26c467a2712ec6c35b76e73bb32bd0edc7acaab719fbaedaf956d99a6b7b9698",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "3a750438c3449edcadc9e5214d29161039eeb8edc44859c50d32ad6f8c1945a4",
+          "ownershipSha256": "0f94dcdee54fdc917e5f460364df201723d3551df463338975881813bed3d16b"
+        },
+        {
+          "frameId": 95,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-95.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-95.png",
+          "pngSha256": "204f518dece7e682c7cb1cd196743732ac002f42ab45d0b0ee6c56ed25430548",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "acc0724a23a5017679804e365d143d5424a52b54b5e106668c72e6760fde2bb9",
+          "ownershipSha256": "a5ca191c7d2448fdb4949af630cabdd05e74f8f443b77020200e0f4a7051aceb"
+        },
+        {
+          "frameId": 96,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-96.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-96.png",
+          "pngSha256": "8ab17598e96ed3c1cf5f1378fd6a63f9ae1b9dc9f9ef663973be231033257a6e",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "a4b3697835f83323972772e5d6a1b8d57306645d7539cab49db30ce5fdbd5884",
+          "ownershipSha256": "9797eb0f181647dd70e23e9adee66ff8158d8bcb1ab45b76ff86edb06cac2199"
+        },
+        {
+          "frameId": 104,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-104.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-104.png",
+          "pngSha256": "a60503f07aa6c43d5a0cd117393c39c21e982717efbc3d627b93f4518ee7de4a",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "e7c4b7bda61a1c2a49b8a4f865294f92b11f384d859876953d9c306b9b4765ff",
+          "ownershipSha256": "1485173c94c53db5981a1d81bb791121c4ae9a9fdc8aa53f4732c2c50d14d8d4"
+        },
+        {
+          "frameId": 105,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-105.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-105.png",
+          "pngSha256": "4680e53101a4060ee64c010a6badcccc2ab697cc96c35ea744f50fc78ac70e61",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "9e7b6cffc50569ea6fd97cbf1e9e51d79e7c51ffd38111d5c0435db78cb4fd78",
+          "ownershipSha256": "f7be395fdfd3f10e8d698df9225c5571f5322da0100c042f446c66f3186970e6"
+        },
+        {
+          "frameId": 107,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-107.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-107.png",
+          "pngSha256": "49628e171a6c435ea747ec7194f7969d427bc7b51873057da6a9cc5c92b4f16f",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "17de42ecd9ced176981bccd6d9f6682fb48563be83b91e2f2498e8ec9deae6b6",
+          "ownershipSha256": "870c9da0c7ead65b480796f7f913875461aee99ffbd6716973929f11aa6db865"
+        },
+        {
+          "frameId": 110,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-black-minimal-zip-v1/native-110.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-black-minimal-zip-v1/native-110.png",
+          "pngSha256": "be079e4d882166a880518ccac3f10cc5356e266d3f0c5b317a72ce6edc853750",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "21668a1f96ebd4046c507170fb2943558e97e8defcd3373eb0dc3b2984ddc919",
+          "ownershipSha256": "007848cbe1ab9a094ba22465c1c18212b85113b90aabf494e9ac5dc2d6a8c5ed"
+        }
+      ],
+      "publishedNativeImages": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-black-minimal-zip-v1-000.png",
+          "sha256": "d0d562fb462b7ab84ff1f400907e969230d6b8ae83c76e25780f7bb819ff7ac3"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-black-minimal-zip-v1-086.png",
+          "sha256": "26c467a2712ec6c35b76e73bb32bd0edc7acaab719fbaedaf956d99a6b7b9698"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-cobalt-varsity-v1",
+      "approvedPrototypeDirectory": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1",
+      "auditSha256": "307e4c9701b371ee5caa85d9cb214eca1c3820aab11e23450b4c1e03ef49dbe5",
+      "contactSha256": "b4b9fb361d0742c770741e5e90415aa6bf8e83506b5e757840010588700cc616",
+      "visuallyReviewedContactFrameIds": [
+        0,
+        51,
+        55,
+        59,
+        60,
+        78,
+        79,
+        86,
+        95,
+        96,
+        104,
+        105,
+        107,
+        110
+      ],
+      "visuallyReviewedNativeCropsFrameIds": [
+        51,
+        79,
+        86,
+        104
+      ],
+      "nativePngSha256": {
+        "0": "c528153c15f6e056486babdb8339a83a9fa2c4a8bc70ce99a007c8268d4fc504",
+        "51": "2f5aee5e939ce57139c0c46e936478f6eab70500170694c305eb4dde37be8e32",
+        "55": "9fb1e5aee1f2788393d9dfcaf7c1a6defab8659af9946d1adfd957bf00e3c4a0",
+        "59": "74cf279a458091458a61d514d5e59092d2c5fa9d08f7f2625213fbf30fe5a696",
+        "60": "d7b1d376c7d11c92d804607158477d34b249c2ccf2fade21af6dd5c7e26b44e6",
+        "78": "e5ad6b765e5dddae2241cedd5e9cc7fdd76c2fa04b4e82e67b3293820ad6b053",
+        "79": "862dee40807eca9bedb96e9993171e406db443050de99af4c34f56b40e0cee63",
+        "86": "dbf5903355ec71df4c053494c7f4f5fed2e44fda17ae3cf374480ca5cadd95ad",
+        "95": "8f19d46a0ebe69e29a04f80aebd1d48c1eb610e4c5e3d7b8dd1252e1167139db",
+        "96": "a4b944955996093e150f21ff08d6a41e812f5df1ba24c987e2b31b2067d59e5c",
+        "104": "42c1230eaa8ab1bc33eb4a46b36b3e2657b2e8f0cbe9b00d86062db032d0b51b",
+        "105": "04f696c8ee852ccb175327634fce46760b0b5cc383962806b5bc1eb3809f0987",
+        "107": "541cf81e40c0414ff834f3aeb2cb88d79844c07ccd105e5d7717e370b59c876d",
+        "110": "5e3c757cb520678d8d16ae68bf964b506a78dbcc50fe35938256acee3b77d3a0"
+      },
+      "findings": {
+        "noNewVisibleDonorSkin": true,
+        "noRepeatedPocketMotif": true,
+        "noNewFullWidthThinSeam": true,
+        "zipperOrButtonsContinuous": true
+      },
+      "refinement": true,
+      "asset": {
+        "file": "docs/kling-atelier-24/assets/male-day/atelier24-cobalt-varsity-v1.zip",
+        "sha256": "984b51858a85b3c25e83efe6f0ba66cd30d5e0cb10deb92cc1e4220c17b741aa"
+      },
+      "fullAudit": {
+        "file": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/audit.json",
+        "sha256": "f8d4197c535a106c6de0b98056409f17b96dfcc549a8a7d3415936379880b0f9"
+      },
+      "fullNativeFrames": 88,
+      "prototypeToFullFrames": [
+        {
+          "frameId": 0,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-0.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-0.png",
+          "pngSha256": "c528153c15f6e056486babdb8339a83a9fa2c4a8bc70ce99a007c8268d4fc504",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "9da9054c9efc652fd0da92b258e32c7332c1abe22fe6ba994355635aa1ea8b8c",
+          "ownershipSha256": "f9d8323320047377d2373918b64ec370a556ea76243cbb76e054181886193663"
+        },
+        {
+          "frameId": 51,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-51.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-51.png",
+          "pngSha256": "2f5aee5e939ce57139c0c46e936478f6eab70500170694c305eb4dde37be8e32",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "3907182435035ffd65d6ed6139980246930a466e5d2fc35fab89f057ca1bc3d8",
+          "ownershipSha256": "c0cad22c10c00c90d5d7f358541c92897d61e6eac272051525a75b96164c868a"
+        },
+        {
+          "frameId": 55,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-55.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-55.png",
+          "pngSha256": "9fb1e5aee1f2788393d9dfcaf7c1a6defab8659af9946d1adfd957bf00e3c4a0",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "ba99194541329a47f03ea729d3bfff818f6c4593e70953f6dee2f5d06367c3dd",
+          "ownershipSha256": "55c5983ab30d61fdef6ffbb370a76ddd03960d00e7c98d30158a4015017386bf"
+        },
+        {
+          "frameId": 59,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-59.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-59.png",
+          "pngSha256": "74cf279a458091458a61d514d5e59092d2c5fa9d08f7f2625213fbf30fe5a696",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "e973258889aba797069cf888da5df0fb6d7236a1d5b187e1076a5b14a187b687",
+          "ownershipSha256": "218f1c380a1d60cad9e79e8a956e0e8b7f4d4081fd9cf01194ab20ea527a6e5c"
+        },
+        {
+          "frameId": 60,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-60.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-60.png",
+          "pngSha256": "d7b1d376c7d11c92d804607158477d34b249c2ccf2fade21af6dd5c7e26b44e6",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "5dd17cf384ab04460a514b826290d581c1b276711b55ec75a12b991b58b4927c",
+          "ownershipSha256": "9baceca4165f130d69955ec56cbfc498e59977e5d6a93af6f031d9590c4b84ed"
+        },
+        {
+          "frameId": 78,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-78.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-78.png",
+          "pngSha256": "e5ad6b765e5dddae2241cedd5e9cc7fdd76c2fa04b4e82e67b3293820ad6b053",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "2a089cc9f744a1ee101eac07de311003f10d64a9d6c85c96ef89e36a82324489",
+          "ownershipSha256": "95b33eff9d14a970eb0e17eb3e8277a55ad8ada617e6030a9d489fe845054da2"
+        },
+        {
+          "frameId": 79,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-79.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-79.png",
+          "pngSha256": "862dee40807eca9bedb96e9993171e406db443050de99af4c34f56b40e0cee63",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "62e9391840bc86be36b605cb5326858fc990d534f77c51c291b7ff39adf7767d",
+          "ownershipSha256": "5c9e2edb22f43ca93b1604691eefd1bbc46079179fda8180c054597829c906c4"
+        },
+        {
+          "frameId": 86,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-86.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-86.png",
+          "pngSha256": "dbf5903355ec71df4c053494c7f4f5fed2e44fda17ae3cf374480ca5cadd95ad",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "305f723dfd2cded4ee4ba90104b772430cc0af01f1178d124691145d41546bb8",
+          "ownershipSha256": "0f94dcdee54fdc917e5f460364df201723d3551df463338975881813bed3d16b"
+        },
+        {
+          "frameId": 95,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-95.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-95.png",
+          "pngSha256": "8f19d46a0ebe69e29a04f80aebd1d48c1eb610e4c5e3d7b8dd1252e1167139db",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "b0ad9135317dc37c62bd5120aa04365aec1e1f540068ffaed2d807244a326a1c",
+          "ownershipSha256": "a5ca191c7d2448fdb4949af630cabdd05e74f8f443b77020200e0f4a7051aceb"
+        },
+        {
+          "frameId": 96,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-96.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-96.png",
+          "pngSha256": "a4b944955996093e150f21ff08d6a41e812f5df1ba24c987e2b31b2067d59e5c",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "4ebee2effed18bb786dc33ef12f71bd6f7a120d4e109f3d1fd1026ae9d5e7340",
+          "ownershipSha256": "9797eb0f181647dd70e23e9adee66ff8158d8bcb1ab45b76ff86edb06cac2199"
+        },
+        {
+          "frameId": 104,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-104.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-104.png",
+          "pngSha256": "42c1230eaa8ab1bc33eb4a46b36b3e2657b2e8f0cbe9b00d86062db032d0b51b",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "3ae3d9bc4707320a1912fc4cb30760197e5c05feaeb32d90ddce467aee31ab42",
+          "ownershipSha256": "1485173c94c53db5981a1d81bb791121c4ae9a9fdc8aa53f4732c2c50d14d8d4"
+        },
+        {
+          "frameId": 105,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-105.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-105.png",
+          "pngSha256": "04f696c8ee852ccb175327634fce46760b0b5cc383962806b5bc1eb3809f0987",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "887818b10dc2820b4cba71d7b6b95d886b28c835218ce2dd1f7a3cb4a565e46d",
+          "ownershipSha256": "f7be395fdfd3f10e8d698df9225c5571f5322da0100c042f446c66f3186970e6"
+        },
+        {
+          "frameId": 107,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-107.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-107.png",
+          "pngSha256": "541cf81e40c0414ff834f3aeb2cb88d79844c07ccd105e5d7717e370b59c876d",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "5a89d4a23a67523db8ace541cc2171dee4d2dcc7a3cf69a7aa4db72d815596fe",
+          "ownershipSha256": "870c9da0c7ead65b480796f7f913875461aee99ffbd6716973929f11aa6db865"
+        },
+        {
+          "frameId": 110,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-cobalt-varsity-v1/native-110.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-cobalt-varsity-v1/native-110.png",
+          "pngSha256": "5e3c757cb520678d8d16ae68bf964b506a78dbcc50fe35938256acee3b77d3a0",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "9003728f362bbf024e877f55620a9974fa85df57da86beef3a4114cde65eb5af",
+          "ownershipSha256": "007848cbe1ab9a094ba22465c1c18212b85113b90aabf494e9ac5dc2d6a8c5ed"
+        }
+      ],
+      "publishedNativeImages": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-cobalt-varsity-v1-000.png",
+          "sha256": "c528153c15f6e056486babdb8339a83a9fa2c4a8bc70ce99a007c8268d4fc504"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-cobalt-varsity-v1-086.png",
+          "sha256": "dbf5903355ec71df4c053494c7f4f5fed2e44fda17ae3cf374480ca5cadd95ad"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-cream-safari-v1",
+      "approvedPrototypeDirectory": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1",
+      "auditSha256": "c5f08a46693785ff205db0b3dba92473c487a4e2aff7680c84deecb754e753b5",
+      "contactSha256": "8c67a700e91f98e088d8f24ac1bf1421e325a5649da16e523f73f94d233cbff8",
+      "visuallyReviewedContactFrameIds": [
+        0,
+        51,
+        55,
+        59,
+        60,
+        78,
+        79,
+        86,
+        95,
+        96,
+        104,
+        105,
+        107,
+        110
+      ],
+      "visuallyReviewedNativeCropsFrameIds": [
+        51,
+        79,
+        86,
+        104
+      ],
+      "nativePngSha256": {
+        "0": "3521b822a507d142f912d5a2ea7d776853593c2414c1a4e539de753f7d37412a",
+        "51": "ffa9036a1fc4b24cbec37091c28dc55b7e43fe88786e0ffd239959ddde0c86e2",
+        "55": "5a034b80d7d8667de6355c3ca806f955aba9aa19b0e93657499b2bb3f64abd33",
+        "59": "f71d9a672c9622675a67ba74909358d50300ce40f4289ac2174a44491cf66120",
+        "60": "0ec741e41b84437b77a818d73b3ca2c6978529f7b84b51711e6dfa0a4b0a954e",
+        "78": "560ba32248e7178d2bd02f7349b643a8dc8de17ed5d99a3d8a4f13af2056929b",
+        "79": "a31335c53b77208ed1cb4af1d52e03b1e895b09413aec778770e87be9d120df2",
+        "86": "87e309d8e1738049a6d208f37ef7b00346d0553e77f17453d242ce0dffaaf4d5",
+        "95": "538ed6a24327705dcd5a7efb01d115268a7eb92001e38cad99dd5efd6937075e",
+        "96": "58be3bef91b3dbc9e63bb8dde10ebfa07c811aa220e9beca919a6f8fd3fc10d7",
+        "104": "abf284e933bc8d4f05ae3e0aba70457801d786bd82165c199fc75cb9886f6625",
+        "105": "5e5737ef24b5fdc35bdb0a645b10e3a6383a346e3e86dc905f0c6718e34321de",
+        "107": "25e72f28f9882449600386fcff13b76b98a491a6e1aaa6b92ae7552463afcbf6",
+        "110": "9d379f1b0b733db0bc8ddf41e6a513e2f102f68bb363a7d422932f375543dc26"
+      },
+      "findings": {
+        "noNewVisibleDonorSkin": true,
+        "noRepeatedPocketMotif": true,
+        "noNewFullWidthThinSeam": true,
+        "zipperOrButtonsContinuous": true
+      },
+      "refinement": false,
+      "asset": {
+        "file": "docs/kling-atelier-24/assets/male-day/atelier24-cream-safari-v1.zip",
+        "sha256": "e4a89bc054df3570663f58f7de8dbca41b51a6882c5f06e7282743fea72a7301"
+      },
+      "fullAudit": {
+        "file": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/audit.json",
+        "sha256": "03cf050799dfa6ca5389a90ce552562b9cd940de9298a440a6b77ad9abe85494"
+      },
+      "fullNativeFrames": 88,
+      "prototypeToFullFrames": [
+        {
+          "frameId": 0,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-0.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-0.png",
+          "pngSha256": "3521b822a507d142f912d5a2ea7d776853593c2414c1a4e539de753f7d37412a",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "059a3f03bdc9c52edf46317b43bab80d86677ef92d00381d0fe4c3ccb9e29bb1",
+          "ownershipSha256": "f9d8323320047377d2373918b64ec370a556ea76243cbb76e054181886193663"
+        },
+        {
+          "frameId": 51,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-51.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-51.png",
+          "pngSha256": "ffa9036a1fc4b24cbec37091c28dc55b7e43fe88786e0ffd239959ddde0c86e2",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "ef878489ebbd5ad01cb9938f9cacf04ed9ef65f04be8c7a42a123633fed129ce",
+          "ownershipSha256": "c0cad22c10c00c90d5d7f358541c92897d61e6eac272051525a75b96164c868a"
+        },
+        {
+          "frameId": 55,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-55.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-55.png",
+          "pngSha256": "5a034b80d7d8667de6355c3ca806f955aba9aa19b0e93657499b2bb3f64abd33",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "43012a73034357bd30aa842be753c96389d2a9a52537a23aef670e866ee7de5c",
+          "ownershipSha256": "55c5983ab30d61fdef6ffbb370a76ddd03960d00e7c98d30158a4015017386bf"
+        },
+        {
+          "frameId": 59,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-59.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-59.png",
+          "pngSha256": "f71d9a672c9622675a67ba74909358d50300ce40f4289ac2174a44491cf66120",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "42b676c54abcf9425de9095c99670b31023f39c166fe8866c2d8985950b7d40a",
+          "ownershipSha256": "218f1c380a1d60cad9e79e8a956e0e8b7f4d4081fd9cf01194ab20ea527a6e5c"
+        },
+        {
+          "frameId": 60,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-60.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-60.png",
+          "pngSha256": "0ec741e41b84437b77a818d73b3ca2c6978529f7b84b51711e6dfa0a4b0a954e",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "09886a77fb30285528a0feb6d7510e74a87ff3276e00a46b8be1e91addd2037d",
+          "ownershipSha256": "9baceca4165f130d69955ec56cbfc498e59977e5d6a93af6f031d9590c4b84ed"
+        },
+        {
+          "frameId": 78,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-78.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-78.png",
+          "pngSha256": "560ba32248e7178d2bd02f7349b643a8dc8de17ed5d99a3d8a4f13af2056929b",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "8a6b62c5f2f65bd0fb2e159524c6f550e6182be67c9f8f87ad04aae4a709ee03",
+          "ownershipSha256": "95b33eff9d14a970eb0e17eb3e8277a55ad8ada617e6030a9d489fe845054da2"
+        },
+        {
+          "frameId": 79,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-79.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-79.png",
+          "pngSha256": "a31335c53b77208ed1cb4af1d52e03b1e895b09413aec778770e87be9d120df2",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "c3f0584ed51064ad090ac6bf691c8687653784e1db8c8fd2fadb5d794cbf0d8e",
+          "ownershipSha256": "5c9e2edb22f43ca93b1604691eefd1bbc46079179fda8180c054597829c906c4"
+        },
+        {
+          "frameId": 86,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-86.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-86.png",
+          "pngSha256": "87e309d8e1738049a6d208f37ef7b00346d0553e77f17453d242ce0dffaaf4d5",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "60a6d8b47abb6571e06357007e501e41d001a632e2af06eccddfc519df349aee",
+          "ownershipSha256": "0f94dcdee54fdc917e5f460364df201723d3551df463338975881813bed3d16b"
+        },
+        {
+          "frameId": 95,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-95.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-95.png",
+          "pngSha256": "538ed6a24327705dcd5a7efb01d115268a7eb92001e38cad99dd5efd6937075e",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "7157fd976837d1a10f7dd2d587ab6015c14c04827f9282bb255b228ecb4f4668",
+          "ownershipSha256": "a5ca191c7d2448fdb4949af630cabdd05e74f8f443b77020200e0f4a7051aceb"
+        },
+        {
+          "frameId": 96,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-96.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-96.png",
+          "pngSha256": "58be3bef91b3dbc9e63bb8dde10ebfa07c811aa220e9beca919a6f8fd3fc10d7",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "d82ffae1a4982ccd03210da84aeaa8401b05f0d4816e41a91eba0d13d215de64",
+          "ownershipSha256": "9797eb0f181647dd70e23e9adee66ff8158d8bcb1ab45b76ff86edb06cac2199"
+        },
+        {
+          "frameId": 104,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-104.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-104.png",
+          "pngSha256": "abf284e933bc8d4f05ae3e0aba70457801d786bd82165c199fc75cb9886f6625",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "b8809099971e77b192a88e7b58df818900bca2236a952f57453e17255cd367c6",
+          "ownershipSha256": "1485173c94c53db5981a1d81bb791121c4ae9a9fdc8aa53f4732c2c50d14d8d4"
+        },
+        {
+          "frameId": 105,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-105.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-105.png",
+          "pngSha256": "5e5737ef24b5fdc35bdb0a645b10e3a6383a346e3e86dc905f0c6718e34321de",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "3fc75ddfe802e12e9259f2a2994dc3b5207f8a452c53c616b649f056f324b647",
+          "ownershipSha256": "f7be395fdfd3f10e8d698df9225c5571f5322da0100c042f446c66f3186970e6"
+        },
+        {
+          "frameId": 107,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-107.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-107.png",
+          "pngSha256": "25e72f28f9882449600386fcff13b76b98a491a6e1aaa6b92ae7552463afcbf6",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "16487257d25f5f8a7b66ec041692b471965893d2d986aac349fe8b6e17936a32",
+          "ownershipSha256": "870c9da0c7ead65b480796f7f913875461aee99ffbd6716973929f11aa6db865"
+        },
+        {
+          "frameId": 110,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-cream-safari-v1/native-110.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-cream-safari-v1/native-110.png",
+          "pngSha256": "9d379f1b0b733db0bc8ddf41e6a513e2f102f68bb363a7d422932f375543dc26",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "295f4d2ae2ee359dd8316e90b21694eb5f99f3b1b9e8932d3f71dc30634b31a3",
+          "ownershipSha256": "007848cbe1ab9a094ba22465c1c18212b85113b90aabf494e9ac5dc2d6a8c5ed"
+        }
+      ],
+      "publishedNativeImages": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-cream-safari-v1-000.png",
+          "sha256": "3521b822a507d142f912d5a2ea7d776853593c2414c1a4e539de753f7d37412a"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-cream-safari-v1-086.png",
+          "sha256": "87e309d8e1738049a6d208f37ef7b00346d0553e77f17453d242ce0dffaaf4d5"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-espresso-apron-v1",
+      "approvedPrototypeDirectory": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1",
+      "auditSha256": "677b120b13f99d0e20c6775ddb985d34c05d91769a89ea7c4557c3649f76cfb1",
+      "contactSha256": "ae37602723f878035e062d1a72b2dc5619c795518cf939f005eb743bb8799e18",
+      "visuallyReviewedContactFrameIds": [
+        0,
+        51,
+        55,
+        59,
+        60,
+        78,
+        79,
+        86,
+        95,
+        96,
+        104,
+        105,
+        107,
+        110
+      ],
+      "visuallyReviewedNativeCropsFrameIds": [
+        51,
+        79,
+        86,
+        104
+      ],
+      "nativePngSha256": {
+        "0": "38464b0d3a2cae595a429b51991d4d6b8ba160b5daa5885ee795fde239642350",
+        "51": "be5d43dc31726ccaff671210dfa39aabd7581d35c58a97cbcea8e9d8898bc725",
+        "55": "612524e8d3c27373fed4731378e10167112d8462a739166d478ea4d7d1b43cc9",
+        "59": "8c7fb8d8e1b5f117eb3aa9a3f8ddd8403a045a2199b908dc329ea260a059cb8b",
+        "60": "37a9f922defc9f448ab5930bbbcf8d6b45aaf53c05b6aa66f480d9201ad44d69",
+        "78": "080a42247ffe260afa5d5c8e05dba972c96513bc55cbb5caf0277080e7177ad8",
+        "79": "0b1871dd9f157f4adb831c042f308c03ce90916a9ccf4191356960a472a16c87",
+        "86": "2446516a500fb3ddf7b93a88b3297fc18f81037697cbd87268cdcfebcfe0538e",
+        "95": "eb81dfdbd304dae6c794a514663f776a180341e301f02da16ee28f074a315b49",
+        "96": "af69015596d2167bf98e3b16619f3dea14bd884f07c6653e9f3549425aa9d911",
+        "104": "a1ff81b10ab45b15aab6028686b9fc5d6fe3f79cbdb8f6b2e5559d96d57f27f2",
+        "105": "41e62a48ebc76252d9c261cb11766e092297cde2d562a14aaa61dffd3787bb80",
+        "107": "a8456121aa32904afa7d2c5c36abe613f70e6786e3cfc8011ad024357cd3295a",
+        "110": "07380211ebbd8520b0da660be9771bf6278d0a939f1cb8930c264ba1666acdf9"
+      },
+      "findings": {
+        "noNewVisibleDonorSkin": true,
+        "noRepeatedPocketMotif": true,
+        "noNewFullWidthThinSeam": true,
+        "zipperOrButtonsContinuous": true
+      },
+      "refinement": true,
+      "asset": {
+        "file": "docs/kling-atelier-24/assets/male-day/atelier24-espresso-apron-v1.zip",
+        "sha256": "9cf39b3c9531a96aa143364b568864c4bf6e3428df10a218caf24e96dea9cbc4"
+      },
+      "fullAudit": {
+        "file": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/audit.json",
+        "sha256": "595a1c5c11dc3e290850d4121ae20a558bdfd65d0135773cfa100b7af4d64156"
+      },
+      "fullNativeFrames": 88,
+      "prototypeToFullFrames": [
+        {
+          "frameId": 0,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-0.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-0.png",
+          "pngSha256": "38464b0d3a2cae595a429b51991d4d6b8ba160b5daa5885ee795fde239642350",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "74fdd8eeda52b90e0a1fce0ae7733596b4c462c1c0165ad77a3eda638311b52c",
+          "ownershipSha256": "f9d8323320047377d2373918b64ec370a556ea76243cbb76e054181886193663"
+        },
+        {
+          "frameId": 51,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-51.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-51.png",
+          "pngSha256": "be5d43dc31726ccaff671210dfa39aabd7581d35c58a97cbcea8e9d8898bc725",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "6b1bd944bb852e058c8c9c8c0c2ede15e8b535ec55359af482024bfc49a6f6d0",
+          "ownershipSha256": "c0cad22c10c00c90d5d7f358541c92897d61e6eac272051525a75b96164c868a"
+        },
+        {
+          "frameId": 55,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-55.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-55.png",
+          "pngSha256": "612524e8d3c27373fed4731378e10167112d8462a739166d478ea4d7d1b43cc9",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "b3bbfb3e8e9b47ec9ca7fc7ae7f4433464a5a17d4ad0737abb1e357f46f93c9c",
+          "ownershipSha256": "55c5983ab30d61fdef6ffbb370a76ddd03960d00e7c98d30158a4015017386bf"
+        },
+        {
+          "frameId": 59,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-59.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-59.png",
+          "pngSha256": "8c7fb8d8e1b5f117eb3aa9a3f8ddd8403a045a2199b908dc329ea260a059cb8b",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "0da3b15dbac7e43a75ac8e69c839e42a61c9e2ca9f02d0a5d3536d36d6a46b58",
+          "ownershipSha256": "218f1c380a1d60cad9e79e8a956e0e8b7f4d4081fd9cf01194ab20ea527a6e5c"
+        },
+        {
+          "frameId": 60,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-60.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-60.png",
+          "pngSha256": "37a9f922defc9f448ab5930bbbcf8d6b45aaf53c05b6aa66f480d9201ad44d69",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "0edb31652c0dcb95c03487c4c0fde9d876322d079569edceee71da90defdda89",
+          "ownershipSha256": "9baceca4165f130d69955ec56cbfc498e59977e5d6a93af6f031d9590c4b84ed"
+        },
+        {
+          "frameId": 78,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-78.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-78.png",
+          "pngSha256": "080a42247ffe260afa5d5c8e05dba972c96513bc55cbb5caf0277080e7177ad8",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "cfd1d3fedf47a98e739770466119412f1ea4d792f00b7f96a395085694c6d12e",
+          "ownershipSha256": "95b33eff9d14a970eb0e17eb3e8277a55ad8ada617e6030a9d489fe845054da2"
+        },
+        {
+          "frameId": 79,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-79.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-79.png",
+          "pngSha256": "0b1871dd9f157f4adb831c042f308c03ce90916a9ccf4191356960a472a16c87",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "522beab31a61779e37f7daebd378b10eac39639c6fac37f716d9feff9940ab74",
+          "ownershipSha256": "5c9e2edb22f43ca93b1604691eefd1bbc46079179fda8180c054597829c906c4"
+        },
+        {
+          "frameId": 86,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-86.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-86.png",
+          "pngSha256": "2446516a500fb3ddf7b93a88b3297fc18f81037697cbd87268cdcfebcfe0538e",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "4fc8eb14c4983d9d78b6ef72e02be9c72aba0be04b33f1d613548ca41949708a",
+          "ownershipSha256": "0f94dcdee54fdc917e5f460364df201723d3551df463338975881813bed3d16b"
+        },
+        {
+          "frameId": 95,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-95.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-95.png",
+          "pngSha256": "eb81dfdbd304dae6c794a514663f776a180341e301f02da16ee28f074a315b49",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "f9d2ffe622dc0b015d878594f8c06f07158f76d1070968cba131903e373ca6c5",
+          "ownershipSha256": "a5ca191c7d2448fdb4949af630cabdd05e74f8f443b77020200e0f4a7051aceb"
+        },
+        {
+          "frameId": 96,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-96.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-96.png",
+          "pngSha256": "af69015596d2167bf98e3b16619f3dea14bd884f07c6653e9f3549425aa9d911",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "fdb5bfd95cef87d60d398aabafe31ac71fd1f64c9c7f3fce9064b61e8948d046",
+          "ownershipSha256": "9797eb0f181647dd70e23e9adee66ff8158d8bcb1ab45b76ff86edb06cac2199"
+        },
+        {
+          "frameId": 104,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-104.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-104.png",
+          "pngSha256": "a1ff81b10ab45b15aab6028686b9fc5d6fe3f79cbdb8f6b2e5559d96d57f27f2",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "1539579f4c8b02e5bae4ad171a89ae48877eef9d91cdac21f6734f9121ba5412",
+          "ownershipSha256": "1485173c94c53db5981a1d81bb791121c4ae9a9fdc8aa53f4732c2c50d14d8d4"
+        },
+        {
+          "frameId": 105,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-105.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-105.png",
+          "pngSha256": "41e62a48ebc76252d9c261cb11766e092297cde2d562a14aaa61dffd3787bb80",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "8427b8a129267838967ed9568f9b11a89026090d95842aef840bfd9f9f5fe6ff",
+          "ownershipSha256": "f7be395fdfd3f10e8d698df9225c5571f5322da0100c042f446c66f3186970e6"
+        },
+        {
+          "frameId": 107,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-107.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-107.png",
+          "pngSha256": "a8456121aa32904afa7d2c5c36abe613f70e6786e3cfc8011ad024357cd3295a",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "d8686dc41a21ff5a2829bb07a8ac0cc9c2df58fa65325d49562dd88c052c7fc0",
+          "ownershipSha256": "870c9da0c7ead65b480796f7f913875461aee99ffbd6716973929f11aa6db865"
+        },
+        {
+          "frameId": 110,
+          "prototypePath": "/tmp/atelier24-male-day/refinement/prototype/atelier24-espresso-apron-v1/native-110.png",
+          "fullPath": "/tmp/atelier24-male-day/refinement/full/atelier24-espresso-apron-v1/native-110.png",
+          "pngSha256": "07380211ebbd8520b0da660be9771bf6278d0a939f1cb8930c264ba1666acdf9",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "19f4416777bfcf7d3f89a1797914f5e88e5f79d557efc893a655f587ade2ebaa",
+          "ownershipSha256": "007848cbe1ab9a094ba22465c1c18212b85113b90aabf494e9ac5dc2d6a8c5ed"
+        }
+      ],
+      "publishedNativeImages": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-espresso-apron-v1-000.png",
+          "sha256": "38464b0d3a2cae595a429b51991d4d6b8ba160b5daa5885ee795fde239642350"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-espresso-apron-v1-086.png",
+          "sha256": "2446516a500fb3ddf7b93a88b3297fc18f81037697cbd87268cdcfebcfe0538e"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-sage-striped-knit-v1",
+      "approvedPrototypeDirectory": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1",
+      "auditSha256": "4e5c2048aef642997617ef3751f797f75eda8c70d634e20ba3a1eb032c585364",
+      "contactSha256": "e3e47fe7be5869a6ddff785115196cdd6dc0cd29bae5c2ea3259dd0158b9eea0",
+      "visuallyReviewedContactFrameIds": [
+        0,
+        51,
+        55,
+        59,
+        60,
+        78,
+        79,
+        86,
+        95,
+        96,
+        104,
+        105,
+        107,
+        110
+      ],
+      "visuallyReviewedNativeCropsFrameIds": [
+        51,
+        79,
+        86,
+        104
+      ],
+      "nativePngSha256": {
+        "0": "4bf02a25c0ad2bf2a0d6cfee476630c4e7ef47bca3826726fecc63c1d8b01338",
+        "51": "f67be36efc628a844514f72b51ce320fef6a72db275804883f5ecc6e18e7d951",
+        "55": "e9c39fb65cf1423afdcc917123a5df092f4e79b6849158200232103fe74c9ab5",
+        "59": "c22bf589fab0c25512c2c7172f3f5edab97359e061badba1f9cc9464326f02f7",
+        "60": "91820599e56180d181602e5ccfc45ab2822978a4250a7fd128b790521d8a9672",
+        "78": "61dd9847ed23fd639b1360b87866ba9883ff1621f193a7142700e61592b939ce",
+        "79": "557a2f05c2b380dbfdd4265832f1b403ad29940a3e6b6e8563503e86184b8c2d",
+        "86": "115ed25027823e25642ecaf88bcf0b7c3982a1033e4b011d7f4659eea8ec5dd4",
+        "95": "6c9c33d578391aec4a92021d3a83409752ebc083341e0202b9ef453ad1fac711",
+        "96": "727ed53f7bc5e222a19a56fa859cdf3370980092f3ac1097e6ac8a1382d90a33",
+        "104": "22cf2875f727f595e0077dbb7f2745ec66f0b8fda0004649e18766dc5c75a2b7",
+        "105": "93de2a139424fc01411aa89bd2a9ab7fbbe2443e9b291edf60ed7da26af44092",
+        "107": "f9354fb5dd80b003653a859691fd5703826a5f94a5f29f78ee649b0fe7d3defd",
+        "110": "2a1de368fb78219f2e1b372dff3be838861ac7be4f002026081c6a06e1005337"
+      },
+      "findings": {
+        "noNewVisibleDonorSkin": true,
+        "noRepeatedPocketMotif": true,
+        "noNewFullWidthThinSeam": true,
+        "zipperOrButtonsContinuous": true
+      },
+      "refinement": false,
+      "asset": {
+        "file": "docs/kling-atelier-24/assets/male-day/atelier24-sage-striped-knit-v1.zip",
+        "sha256": "405cea3525ac1d18cb48c6d5a7dbd8172b11395b8cc892ff5f8489cf5b6a6290"
+      },
+      "fullAudit": {
+        "file": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/audit.json",
+        "sha256": "7d05cb199f2101ec8d85cf5dc268efd3ddcccbc7d3469d33248f072fc7a6b446"
+      },
+      "fullNativeFrames": 88,
+      "prototypeToFullFrames": [
+        {
+          "frameId": 0,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-0.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-0.png",
+          "pngSha256": "4bf02a25c0ad2bf2a0d6cfee476630c4e7ef47bca3826726fecc63c1d8b01338",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "d560ad11ac536f9555d00dbb72fc7d1157722fdc91761d2a00eec1117d4f0b75",
+          "ownershipSha256": "f9d8323320047377d2373918b64ec370a556ea76243cbb76e054181886193663"
+        },
+        {
+          "frameId": 51,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-51.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-51.png",
+          "pngSha256": "f67be36efc628a844514f72b51ce320fef6a72db275804883f5ecc6e18e7d951",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "d339b3fb7215a0f89fe7255842efffeda5aa5b7b5e40e678dcb320304a8c8a74",
+          "ownershipSha256": "c0cad22c10c00c90d5d7f358541c92897d61e6eac272051525a75b96164c868a"
+        },
+        {
+          "frameId": 55,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-55.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-55.png",
+          "pngSha256": "e9c39fb65cf1423afdcc917123a5df092f4e79b6849158200232103fe74c9ab5",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "66d01a38072705f9d1568d8002d246b784548d49667a0c4fe536a4f89e4d64ed",
+          "ownershipSha256": "55c5983ab30d61fdef6ffbb370a76ddd03960d00e7c98d30158a4015017386bf"
+        },
+        {
+          "frameId": 59,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-59.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-59.png",
+          "pngSha256": "c22bf589fab0c25512c2c7172f3f5edab97359e061badba1f9cc9464326f02f7",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "8a5d2d5c85b5655bcac06b2dfef571c19b8cf59c0f2b33b19eab21fc1ef5e86a",
+          "ownershipSha256": "218f1c380a1d60cad9e79e8a956e0e8b7f4d4081fd9cf01194ab20ea527a6e5c"
+        },
+        {
+          "frameId": 60,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-60.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-60.png",
+          "pngSha256": "91820599e56180d181602e5ccfc45ab2822978a4250a7fd128b790521d8a9672",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "83a8debb1405aa1d1578127a8953eea2d8ad1aed523a7747b298e75be17416a1",
+          "ownershipSha256": "9baceca4165f130d69955ec56cbfc498e59977e5d6a93af6f031d9590c4b84ed"
+        },
+        {
+          "frameId": 78,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-78.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-78.png",
+          "pngSha256": "61dd9847ed23fd639b1360b87866ba9883ff1621f193a7142700e61592b939ce",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "4cb955b18bc36ff61d509e7d703b1a32ec2c6a651fda82b0f1688717ece51677",
+          "ownershipSha256": "95b33eff9d14a970eb0e17eb3e8277a55ad8ada617e6030a9d489fe845054da2"
+        },
+        {
+          "frameId": 79,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-79.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-79.png",
+          "pngSha256": "557a2f05c2b380dbfdd4265832f1b403ad29940a3e6b6e8563503e86184b8c2d",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "4a0ef9f51a152bde42c2c95ed42057f2f3337bbe4625a5d67f8041db9c984b3c",
+          "ownershipSha256": "5c9e2edb22f43ca93b1604691eefd1bbc46079179fda8180c054597829c906c4"
+        },
+        {
+          "frameId": 86,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-86.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-86.png",
+          "pngSha256": "115ed25027823e25642ecaf88bcf0b7c3982a1033e4b011d7f4659eea8ec5dd4",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "ad8ad82251a42a82da69d9ddf2b734e59765c962581be7c39882a8cc78d7feb2",
+          "ownershipSha256": "0f94dcdee54fdc917e5f460364df201723d3551df463338975881813bed3d16b"
+        },
+        {
+          "frameId": 95,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-95.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-95.png",
+          "pngSha256": "6c9c33d578391aec4a92021d3a83409752ebc083341e0202b9ef453ad1fac711",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "bfd52a71bcd05a5bc8882c389580d55da07bbb69a6cd83f5406a427589cf708d",
+          "ownershipSha256": "a5ca191c7d2448fdb4949af630cabdd05e74f8f443b77020200e0f4a7051aceb"
+        },
+        {
+          "frameId": 96,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-96.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-96.png",
+          "pngSha256": "727ed53f7bc5e222a19a56fa859cdf3370980092f3ac1097e6ac8a1382d90a33",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "be45e8e0f7535ca25c858c7cf0ff26ff95ec6197fdaaf5a8746d8cccd9ae773a",
+          "ownershipSha256": "9797eb0f181647dd70e23e9adee66ff8158d8bcb1ab45b76ff86edb06cac2199"
+        },
+        {
+          "frameId": 104,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-104.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-104.png",
+          "pngSha256": "22cf2875f727f595e0077dbb7f2745ec66f0b8fda0004649e18766dc5c75a2b7",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "08e1bd8907e9636064e1fdbe369e459fdcd8e6b6abdb7d7d5f6bd693a211bba2",
+          "ownershipSha256": "1485173c94c53db5981a1d81bb791121c4ae9a9fdc8aa53f4732c2c50d14d8d4"
+        },
+        {
+          "frameId": 105,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-105.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-105.png",
+          "pngSha256": "93de2a139424fc01411aa89bd2a9ab7fbbe2443e9b291edf60ed7da26af44092",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "a9566add08708990a42a6cde7bec1945bbc39fbb5330b65601da7ef774ea417b",
+          "ownershipSha256": "f7be395fdfd3f10e8d698df9225c5571f5322da0100c042f446c66f3186970e6"
+        },
+        {
+          "frameId": 107,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-107.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-107.png",
+          "pngSha256": "f9354fb5dd80b003653a859691fd5703826a5f94a5f29f78ee649b0fe7d3defd",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "91226e5d0ae3c50d0e92dca51452c46dbbe555e5721ce43a7df26e13fa207b58",
+          "ownershipSha256": "870c9da0c7ead65b480796f7f913875461aee99ffbd6716973929f11aa6db865"
+        },
+        {
+          "frameId": 110,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sage-striped-knit-v1/native-110.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sage-striped-knit-v1/native-110.png",
+          "pngSha256": "2a1de368fb78219f2e1b372dff3be838861ac7be4f002026081c6a06e1005337",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "8f54550a403e401da530731d1e67c1eb3ba3290bdf5ccb696aa30cbd30bbd797",
+          "ownershipSha256": "007848cbe1ab9a094ba22465c1c18212b85113b90aabf494e9ac5dc2d6a8c5ed"
+        }
+      ],
+      "publishedNativeImages": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-sage-striped-knit-v1-000.png",
+          "sha256": "4bf02a25c0ad2bf2a0d6cfee476630c4e7ef47bca3826726fecc63c1d8b01338"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-sage-striped-knit-v1-086.png",
+          "sha256": "115ed25027823e25642ecaf88bcf0b7c3982a1033e4b011d7f4659eea8ec5dd4"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-sunset-patchwork-v1",
+      "approvedPrototypeDirectory": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1",
+      "auditSha256": "52ece192978c9924f7ad5e96ddfdf87584460d22bd647befc15a11cb1428c094",
+      "contactSha256": "1c47108a5a0f4261fb36e66ef96d878345c026085f4ee404ce67109840044382",
+      "visuallyReviewedContactFrameIds": [
+        0,
+        51,
+        55,
+        59,
+        60,
+        78,
+        79,
+        86,
+        95,
+        96,
+        104,
+        105,
+        107,
+        110
+      ],
+      "visuallyReviewedNativeCropsFrameIds": [
+        51,
+        79,
+        86,
+        104
+      ],
+      "nativePngSha256": {
+        "0": "8364df54cc212bd9e157ee1cb46092e10ff0071e45fd008a0980dc8805fa4d70",
+        "51": "f0a2728cce925b393c718ddb96c85f496936b5e21638bbef71539165c4c3b51a",
+        "55": "8da87d58ece8b367dfa6d6c6649d8971e41eeee1cf3c0337996865f999b7f1a7",
+        "59": "1b70157d3facdd2574415e033b1f627c81260813dbe0c901b26459eab648397c",
+        "60": "2ed44d2579719d9b392f1f9aedc5fed6b04b47647bd6b2492e847208fe4b5d0f",
+        "78": "e8ddeab6e26b457d17e760a03769811258d94316b83b8b57d34f098d7131311c",
+        "79": "596c8cf3bc297eaa68984e6e8127bc9c670dce9b290ee136f8007389cc6bf415",
+        "86": "27f324f65344575d446612008c9e5d3a38bc55c2503cee88781e3b439fbdd58c",
+        "95": "5f0f0c7c841e516a063cb02151f3400344bd4225108855241dcd34702e748706",
+        "96": "e676162708c6b3ecd65ff59ba7bf74d8bd4a58aad5333fa4ea07a0801558be87",
+        "104": "b50a5a5c9cffd9d289d841ce6c80a53bb4d2f2e036cf4864e5ebe8576079e6b0",
+        "105": "6e5536bc04afd7891cfaa2bb01bdb6a00b336c3c51d0e8d94159b3e8b059db23",
+        "107": "f21e31f27fe79bbdf24a6466872df50a8e07a6401387603ff4b420797f54968e",
+        "110": "3d0b33087cb2290ca5f799c2a3654d508a5fbfc138f4260cf8bf982c88eb76a4"
+      },
+      "findings": {
+        "noNewVisibleDonorSkin": true,
+        "noRepeatedPocketMotif": true,
+        "noNewFullWidthThinSeam": true,
+        "zipperOrButtonsContinuous": true
+      },
+      "refinement": false,
+      "asset": {
+        "file": "docs/kling-atelier-24/assets/male-day/atelier24-sunset-patchwork-v1.zip",
+        "sha256": "bbf66982a1c30dd2d654fe5b94dc9eb58e1f00b3944bbb7482725a0f0b90b6bb"
+      },
+      "fullAudit": {
+        "file": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/audit.json",
+        "sha256": "9dcd100186f115b7d35f8cb13374d1e7d8a42509dae4482eb30914954098b530"
+      },
+      "fullNativeFrames": 88,
+      "prototypeToFullFrames": [
+        {
+          "frameId": 0,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-0.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-0.png",
+          "pngSha256": "8364df54cc212bd9e157ee1cb46092e10ff0071e45fd008a0980dc8805fa4d70",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "78540b21a0682a905a286f6e129fa53dc4abb815159586a7fc7a1c01ac70fc80",
+          "ownershipSha256": "f9d8323320047377d2373918b64ec370a556ea76243cbb76e054181886193663"
+        },
+        {
+          "frameId": 51,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-51.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-51.png",
+          "pngSha256": "f0a2728cce925b393c718ddb96c85f496936b5e21638bbef71539165c4c3b51a",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "f9eec1756fdc186a4d8e2bdad8b2c391e9a7a30b7774b9f2d20b100ff5b57821",
+          "ownershipSha256": "c0cad22c10c00c90d5d7f358541c92897d61e6eac272051525a75b96164c868a"
+        },
+        {
+          "frameId": 55,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-55.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-55.png",
+          "pngSha256": "8da87d58ece8b367dfa6d6c6649d8971e41eeee1cf3c0337996865f999b7f1a7",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "9fe29dcfec675938aacc3262800d512f7fc0f1e7d567d117c12de618ac4522b0",
+          "ownershipSha256": "55c5983ab30d61fdef6ffbb370a76ddd03960d00e7c98d30158a4015017386bf"
+        },
+        {
+          "frameId": 59,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-59.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-59.png",
+          "pngSha256": "1b70157d3facdd2574415e033b1f627c81260813dbe0c901b26459eab648397c",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "db219d2534152e0449aa565ac94ea014bd8900e79ed5840a9c66568543e4b504",
+          "ownershipSha256": "218f1c380a1d60cad9e79e8a956e0e8b7f4d4081fd9cf01194ab20ea527a6e5c"
+        },
+        {
+          "frameId": 60,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-60.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-60.png",
+          "pngSha256": "2ed44d2579719d9b392f1f9aedc5fed6b04b47647bd6b2492e847208fe4b5d0f",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "d1e98ee6b2b8f207a94f6ce269a9a2a5fe23cdc4ee5fe024b6791c4e5b265c0a",
+          "ownershipSha256": "9baceca4165f130d69955ec56cbfc498e59977e5d6a93af6f031d9590c4b84ed"
+        },
+        {
+          "frameId": 78,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-78.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-78.png",
+          "pngSha256": "e8ddeab6e26b457d17e760a03769811258d94316b83b8b57d34f098d7131311c",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "59920e597ff204e58ee66ebc98acab3885dcfe0e3cababbfa2a8c7284aa05e39",
+          "ownershipSha256": "95b33eff9d14a970eb0e17eb3e8277a55ad8ada617e6030a9d489fe845054da2"
+        },
+        {
+          "frameId": 79,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-79.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-79.png",
+          "pngSha256": "596c8cf3bc297eaa68984e6e8127bc9c670dce9b290ee136f8007389cc6bf415",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "642e4ed574a4c27a15b405dea0bf2424d31fe7d234a6a3fe497d4f61829018ad",
+          "ownershipSha256": "5c9e2edb22f43ca93b1604691eefd1bbc46079179fda8180c054597829c906c4"
+        },
+        {
+          "frameId": 86,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-86.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-86.png",
+          "pngSha256": "27f324f65344575d446612008c9e5d3a38bc55c2503cee88781e3b439fbdd58c",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "2101cf05f131aad1315ef7501858165d4879cc641510a3047e7326edd3dcb37a",
+          "ownershipSha256": "0f94dcdee54fdc917e5f460364df201723d3551df463338975881813bed3d16b"
+        },
+        {
+          "frameId": 95,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-95.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-95.png",
+          "pngSha256": "5f0f0c7c841e516a063cb02151f3400344bd4225108855241dcd34702e748706",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "cc23a0bedcb7a25f1e43d099382647ba03da6320135bd238823f423ad564a9d5",
+          "ownershipSha256": "a5ca191c7d2448fdb4949af630cabdd05e74f8f443b77020200e0f4a7051aceb"
+        },
+        {
+          "frameId": 96,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-96.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-96.png",
+          "pngSha256": "e676162708c6b3ecd65ff59ba7bf74d8bd4a58aad5333fa4ea07a0801558be87",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "1ba1ddbc411415ae4685232675c506a74ba18cf57d52fcfa9cd2f57ebf43f400",
+          "ownershipSha256": "9797eb0f181647dd70e23e9adee66ff8158d8bcb1ab45b76ff86edb06cac2199"
+        },
+        {
+          "frameId": 104,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-104.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-104.png",
+          "pngSha256": "b50a5a5c9cffd9d289d841ce6c80a53bb4d2f2e036cf4864e5ebe8576079e6b0",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "90413751016c4290c76fa7cfba4f7572f1852e7faa1be31d0b60f832bf9861ac",
+          "ownershipSha256": "1485173c94c53db5981a1d81bb791121c4ae9a9fdc8aa53f4732c2c50d14d8d4"
+        },
+        {
+          "frameId": 105,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-105.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-105.png",
+          "pngSha256": "6e5536bc04afd7891cfaa2bb01bdb6a00b336c3c51d0e8d94159b3e8b059db23",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "61a48cfa798f6fd0b225c21f0776deeb51cb54b213e23d2141191fb0db683c6f",
+          "ownershipSha256": "f7be395fdfd3f10e8d698df9225c5571f5322da0100c042f446c66f3186970e6"
+        },
+        {
+          "frameId": 107,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-107.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-107.png",
+          "pngSha256": "f21e31f27fe79bbdf24a6466872df50a8e07a6401387603ff4b420797f54968e",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "3faff4bbf510e8cf4f7083600fb1befd0d6908cc593276fe99e3d868ab03cd16",
+          "ownershipSha256": "870c9da0c7ead65b480796f7f913875461aee99ffbd6716973929f11aa6db865"
+        },
+        {
+          "frameId": 110,
+          "prototypePath": "/tmp/atelier24-male-day/prepared/prototype/atelier24-sunset-patchwork-v1/native-110.png",
+          "fullPath": "/tmp/atelier24-male-day/prepared/full/atelier24-sunset-patchwork-v1/native-110.png",
+          "pngSha256": "3d0b33087cb2290ca5f799c2a3654d508a5fbfc138f4260cf8bf982c88eb76a4",
+          "fullFrameRecordExact": true,
+          "rgbaSha256": "d3b43d68e9a3d926915febf2b67b1f97f2aa4abd1f554c5bdc86eea75a898d6f",
+          "ownershipSha256": "007848cbe1ab9a094ba22465c1c18212b85113b90aabf494e9ac5dc2d6a8c5ed"
+        }
+      ],
+      "publishedNativeImages": [
+        {
+          "frameId": 0,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-sunset-patchwork-v1-000.png",
+          "sha256": "8364df54cc212bd9e157ee1cb46092e10ff0071e45fd008a0980dc8805fa4d70"
+        },
+        {
+          "frameId": 86,
+          "file": "docs/kling-atelier-24/male-day/native/atelier24-sunset-patchwork-v1-086.png",
+          "sha256": "27f324f65344575d446612008c9e5d3a38bc55c2503cee88781e3b439fbdd58c"
+        }
+      ]
+    }
+  ],
+  "initialStaticReviewSha256": "ae9eca7a577de932ff95e39f8d3922a455dd5b968f7b11a690a9f6db6e01c5e2",
+  "productionGifReview": {
+    "reviewedAtUtc": "2026-12-02T12:51:19.481883+00:00",
+    "status": "passed-with-inherited-limitations",
+    "readOnly": true,
+    "assetsChanged": false,
+    "method": "Sequentially decoded both actual final production GIFs using Pillow. Checked all205 frame durations against presentation.sequence and absence of an infinite-loop extension. Visually examined every frame of run cycle0 (source51–66) and the single jump (source83–121), in chronological contact sheets using decoded GIF pixels at their actual592x664 resolution. This is decoded frame-sequence review, not a claim of real-time human playback.",
+    "scope": {
+      "looks": 6,
+      "directions": [
+        "right",
+        "left"
+      ],
+      "actualGifFiles": 2,
+      "decodedFrames": 410,
+      "visuallyReviewedGifFrames": 110,
+      "visuallyReviewedCharacterFrames": 660,
+      "runFramesPerDirection": 16,
+      "jumpFramesPerDirection": 39,
+      "runLoopEndAndStartIncluded": true,
+      "jumpPreparationTakeoffApexLandingRecoveryIncluded": true
+    },
+    "acceptanceSummary": {
+      "file": "docs/kling-atelier-24/acceptance/male-day/summary.json",
+      "sha256": "f543a0a2ab12de5e9b6e4ce7dd4afdc6b0f773204ed611430ee1719e03b680e4",
+      "allTechnicalChecksPassed": true,
+      "completeGroup": true
+    },
+    "presentation": {
+      "file": "docs/kling-atelier-24/review/male-day-presentation.json",
+      "sha256": "a07e2273e29e661ebacb8a7735fe9db5b4a7c5003a326fbd5e22b0808e21c81a"
+    },
+    "appearanceCombinations": [
+      {
+        "id": "atelier24-espresso-apron-v1",
+        "appearance": {
+          "url": "/docs/kling-expression-refined/banks/male-base.zip",
+          "sha256": "f9cc499d7e07e545bfc20fe93e3f985c4d232281942fde6f7d210fd24f061bd7",
+          "bankId": "kling-male-base-expressions-refined-v2",
+          "selection": {
+            "hairId": "side-part",
+            "hairColor": "espresso",
+            "faceId": "gentle-v2"
+          }
+        },
+        "acceptanceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-espresso-apron-v1/report.json",
+        "acceptanceReportSha256": "fd6661242bbc2b51a7b54b1a16afb96c1923f367b168b4eed6a0db420dd611cf"
+      },
+      {
+        "id": "atelier24-cream-safari-v1",
+        "appearance": {
+          "url": "/docs/kling-expression-refined/banks/male-soft-curls.zip",
+          "sha256": "580f8fef8fdd6f435279692c4ae7a448da7398d1c3e1587bcb68db13f6814895",
+          "bankId": "kling-male-soft-curls-expressions-refined-v2",
+          "selection": {
+            "hairId": "soft-curls",
+            "hairColor": "chestnut",
+            "faceId": "gentle-v2"
+          }
+        },
+        "acceptanceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-cream-safari-v1/report.json",
+        "acceptanceReportSha256": "b2e089d4223a948ba1dc23c2e5956bc4855510f80c7c7de2db8a5a8fc9e9ceff"
+      },
+      {
+        "id": "atelier24-cobalt-varsity-v1",
+        "appearance": {
+          "url": "/docs/kling-expression-refined/banks/male-airy-tousle.zip",
+          "sha256": "7e8d42eb1fb8cb25c3d8114b4b396af269cec990c51225b09fc40c46b5fe6d21",
+          "bankId": "kling-male-airy-tousle-expressions-refined-v2",
+          "selection": {
+            "hairId": "airy-tousle",
+            "hairColor": "chestnut",
+            "faceId": "joyful-v2"
+          }
+        },
+        "acceptanceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-cobalt-varsity-v1/report.json",
+        "acceptanceReportSha256": "f3370af72e0768a666b8166483afc2d6845572102cbf093ab3f1a2dfa15926ab"
+      },
+      {
+        "id": "atelier24-sage-striped-knit-v1",
+        "appearance": {
+          "url": "/docs/kling-expression-refined/banks/male-base.zip",
+          "sha256": "f9cc499d7e07e545bfc20fe93e3f985c4d232281942fde6f7d210fd24f061bd7",
+          "bankId": "kling-male-base-expressions-refined-v2",
+          "selection": {
+            "hairId": "side-part",
+            "hairColor": "espresso",
+            "faceId": "gentle-v2"
+          }
+        },
+        "acceptanceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-sage-striped-knit-v1/report.json",
+        "acceptanceReportSha256": "89b3113f26c50ffb8916339ad0fc85d3321cd4db5ca268f3da67aaa98b2666a2"
+      },
+      {
+        "id": "atelier24-sunset-patchwork-v1",
+        "appearance": {
+          "url": "/docs/kling-expression-refined/banks/male-soft-curls.zip",
+          "sha256": "580f8fef8fdd6f435279692c4ae7a448da7398d1c3e1587bcb68db13f6814895",
+          "bankId": "kling-male-soft-curls-expressions-refined-v2",
+          "selection": {
+            "hairId": "soft-curls",
+            "hairColor": "chestnut",
+            "faceId": "gentle-v2"
+          }
+        },
+        "acceptanceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-sunset-patchwork-v1/report.json",
+        "acceptanceReportSha256": "0c0c3ac357af05775308088c2178bbda8767fa8df15413ec4bf432922d595d02"
+      },
+      {
+        "id": "atelier24-black-minimal-zip-v1",
+        "appearance": {
+          "url": "/docs/kling-expression-refined/banks/male-airy-tousle.zip",
+          "sha256": "7e8d42eb1fb8cb25c3d8114b4b396af269cec990c51225b09fc40c46b5fe6d21",
+          "bankId": "kling-male-airy-tousle-expressions-refined-v2",
+          "selection": {
+            "hairId": "airy-tousle",
+            "hairColor": "chestnut",
+            "faceId": "joyful-v2"
+          }
+        },
+        "acceptanceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-black-minimal-zip-v1/report.json",
+        "acceptanceReportSha256": "bff94b7b0739f96d4c39c051eb93d7e2659304fcf62edc8ade30757b43e830ef"
+      }
+    ],
+    "newBlockingFindings": [],
+    "observations": [
+      "The six outfits retain their designs through the inspected run cycle and jump sequence in both directions.",
+      "No new donor-skin strips, doubled pocket/hardware motifs, detached garment details or reappearing large constant-color padding blocks were seen in the inspected GIF garment regions.",
+      "The espresso chest, apron pocket and straps remain together; cobalt vertical panels and zipper remain recognizable during compression.",
+      "V5 sleeve-root/waist contour corners, source blur and two-dimensional pattern/hardware compression remain visible at extreme crouch."
+    ],
+    "limitations": [
+      "GIF palettes and the existing1/4 display scale can conceal very small seams; original-size prototype review is recorded separately above.",
+      "These clips have hard cuts between actions, so they do not demonstrate newly smoothed gameplay transitions.",
+      "Only the six recorded existing appearance combinations are covered. This is not a claim that every hair/expression/outfit combination is flawless."
+    ],
+    "items": [
+      {
+        "facing": "right",
+        "file": "docs/kling-atelier-24/review/male-day-all-actions-right.gif",
+        "sha256": "52a8e7a6d66ea00208ac678746e992ea892c847896097efa97eccb3325c64a58",
+        "decodedFrames": 205,
+        "durationExact": true,
+        "loopExtensionAbsent": true,
+        "viewSheets": [
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-run-00.png",
+            "sha256": "dcf9fe269407f064f6003f786e6c2d559a77d7a4a969eb585780a7e163483a25"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-run-06.png",
+            "sha256": "5ddb4b25df08a322b30b69d6f5ba8b12b2e6fff65e7c017a356adca1a2697ad0"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-run-12.png",
+            "sha256": "9a964bc9358d6d2a8eb8d56a10a3fc0ece84836985b555b7bb5c5064dd9479a5"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-00.png",
+            "sha256": "41af8c9577b14cc172abfac5109e02c8b319de1abb71c75e11f85b5818477f3d"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-06.png",
+            "sha256": "22f97c91ca55e931af85de32016c63914b339c1449b00cfb20f73d012b9be34f"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-12.png",
+            "sha256": "5a5ca6ddb015723622aa07406a94ba93e2d8aaaf06029771f410d73dd214adc7"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-18.png",
+            "sha256": "0a46462625fda8fb5157ccefb65c37c9d6a00a335b233f75fa176b4efb7adcf3"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-24.png",
+            "sha256": "55c8072a2a8d8313176153ef3deeb3f620119bf7320355485dcf7de6f86ad1be"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-30.png",
+            "sha256": "5f99461e684825267cd3251dc0977f0f7b2b885b3d0ae2c8f38ed1e51825704d"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/right-jump-36.png",
+            "sha256": "9b788f30ac80fa2012e2e49ae98cc2d8a57ccf01e2ceb13da8b8923726ee7d2b"
+          }
+        ],
+        "reviewedFrames": [
+          {
+            "gifIndex": 102,
+            "sourceFrameId": 51,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "3cfd726bb606e26a3dfab20cbc2876ca3d46b2cffba965e2eed28c35050ce250"
+          },
+          {
+            "gifIndex": 103,
+            "sourceFrameId": 52,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "e2b50d4124cb5b0b85c5256ae02114931aee9e3ed28bfc34de513f28d3b948ce"
+          },
+          {
+            "gifIndex": 104,
+            "sourceFrameId": 53,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "64f52f4770fbf7842a53ec4db3d555e4492274036ac3b3b00a4ca0edc5631d2d"
+          },
+          {
+            "gifIndex": 105,
+            "sourceFrameId": 54,
+            "action": "run",
+            "durationMs": 50,
+            "decodedRgbSha256": "d6254fdca0262dfea28e2c41724d62c467d3a3366522624786ccc7a117a5a28d"
+          },
+          {
+            "gifIndex": 106,
+            "sourceFrameId": 55,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "c05af6e3b21827f95dd18807d25a6b8817c7065225913bb0182cb84ace8f7746"
+          },
+          {
+            "gifIndex": 107,
+            "sourceFrameId": 56,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "41a618f499cb1a6f20a695b2ff924f3d4648737227af489d83d7832d1b0e75d3"
+          },
+          {
+            "gifIndex": 108,
+            "sourceFrameId": 57,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "490fbbe4f4c05c98de5cf8ac31179e4c11dec02d4a86b55265fb4fbe0e451206"
+          },
+          {
+            "gifIndex": 109,
+            "sourceFrameId": 58,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "abf262d669f5eef7501ffb76f3ce51d3eea3b584c504c76a6cc14158ade4d7e4"
+          },
+          {
+            "gifIndex": 110,
+            "sourceFrameId": 59,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "994857a2a9f968fba3d906798be4504f9728f50ed305acb35f74eb288f8402a7"
+          },
+          {
+            "gifIndex": 111,
+            "sourceFrameId": 60,
+            "action": "run",
+            "durationMs": 50,
+            "decodedRgbSha256": "f6b22507a4a896995c851119195a86add154794bb849228b95ed480623d54b88"
+          },
+          {
+            "gifIndex": 112,
+            "sourceFrameId": 61,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "365bed0a2c7746a837d4da19122f26c0e5605e6278d08b39132f1fa2f18323f8"
+          },
+          {
+            "gifIndex": 113,
+            "sourceFrameId": 62,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "2db2bbb1c82fc43132e8261684f3f9ec57f484835ace65c9b26839090c9fb84e"
+          },
+          {
+            "gifIndex": 114,
+            "sourceFrameId": 63,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "63b20281a2a7d40c8b19ea9badf0462554ca041aff331062dbb4f9ccc5f01271"
+          },
+          {
+            "gifIndex": 115,
+            "sourceFrameId": 64,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "7d1cd6d0db9ea5fd40c2124f56da4f875401df3d40bfb8946488e95d483f9636"
+          },
+          {
+            "gifIndex": 116,
+            "sourceFrameId": 65,
+            "action": "run",
+            "durationMs": 50,
+            "decodedRgbSha256": "f1442b5ab0af3da8b1513be13026c7d9e65c353bb83299f4216a2a2caeed140b"
+          },
+          {
+            "gifIndex": 117,
+            "sourceFrameId": 66,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "65f107e43d73a7f30f6e6671bbfa4f87fd85aebf2383bfe61854db5be00a71b6"
+          },
+          {
+            "gifIndex": 134,
+            "sourceFrameId": 83,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "be15bc2cb90f36c9f8ef5275ebf737db40d1411723eec26f399e96ba7a27c707"
+          },
+          {
+            "gifIndex": 135,
+            "sourceFrameId": 84,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "7d53d9792e5f85886bcb377abea54181f869da2f05a38ea0a86c30830859ff0c"
+          },
+          {
+            "gifIndex": 136,
+            "sourceFrameId": 85,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "d2462d676e678108a177d8b8659b135176586689e8ccdab88bc8a2ef680484fd"
+          },
+          {
+            "gifIndex": 137,
+            "sourceFrameId": 86,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "55666c42aec115ca73fa7396cf380c0c723758a4ae34b2583835bcd4898bd001"
+          },
+          {
+            "gifIndex": 138,
+            "sourceFrameId": 87,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "d720944597e19d0502574b7c4d50c21064c80d679641dfbb491a19af63ca701a"
+          },
+          {
+            "gifIndex": 139,
+            "sourceFrameId": 88,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "00dcd37e1111a7c3dec1acd34bc66e3018f3862dd6a012f8605dbf6d26e2c015"
+          },
+          {
+            "gifIndex": 140,
+            "sourceFrameId": 89,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "82aeea4cfc2f9dd52c50d8db29da7175a7e12cd78825b98cc16445279bfa77b5"
+          },
+          {
+            "gifIndex": 141,
+            "sourceFrameId": 90,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "7dece13742522ad336c0894bf7a7cb9ea6d05698fcdca3cd11a2c5576b4c7a21"
+          },
+          {
+            "gifIndex": 142,
+            "sourceFrameId": 91,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "68fc51a02a79c208051f154ca6fafd6760e950b747c2142cca794f30fd753043"
+          },
+          {
+            "gifIndex": 143,
+            "sourceFrameId": 92,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "12b55195669048ef00873eb34fadd138d8a307b8a27bbe441e09d0d18c3fc202"
+          },
+          {
+            "gifIndex": 144,
+            "sourceFrameId": 93,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "cec63d22efb67da786b767648497041e45946c1bd5f8ab2e0fc51da1bd9aefd9"
+          },
+          {
+            "gifIndex": 145,
+            "sourceFrameId": 94,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "46dc57160136b6ac1c20237ff7c8db008f26d7fa9ea61652324ad9e61f9f324b"
+          },
+          {
+            "gifIndex": 146,
+            "sourceFrameId": 95,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "bc2c268809a2acd5a71d6b4e75cd498f2ffd5de7897f4c98eae9f416cde58d3d"
+          },
+          {
+            "gifIndex": 147,
+            "sourceFrameId": 96,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "d25b91f5fb771a8d7edc22bedf0a5e4548f9c9a3a2e42d2fcd0ce2673e635df8"
+          },
+          {
+            "gifIndex": 148,
+            "sourceFrameId": 97,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "9c259165cbb467b8fed33a32e8524642b15d984200292d4ac721ca5726ac7d60"
+          },
+          {
+            "gifIndex": 149,
+            "sourceFrameId": 98,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "cf7a4bd45e46b310dd123f3aff24995c2890c0805c0b326c77a5bf81f00e8911"
+          },
+          {
+            "gifIndex": 150,
+            "sourceFrameId": 99,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "dc024ea008cfe2b9fd2e68ca112da8a2871780e905ac2fe0ef95137d52f71b7d"
+          },
+          {
+            "gifIndex": 151,
+            "sourceFrameId": 100,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "db97a70f933dac99825a847d76bca44626cbe9dbc5f4bd53f6c7a3039eeec750"
+          },
+          {
+            "gifIndex": 152,
+            "sourceFrameId": 101,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "b73b3e4854bb84c7fa7549c79f4df98c273743f8d14d42738bc9f33aa033e7c3"
+          },
+          {
+            "gifIndex": 153,
+            "sourceFrameId": 102,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "9876ecd9d86f10deb0097e5175467bd2829b9593ccea563f1ba9dce58a6d05a0"
+          },
+          {
+            "gifIndex": 154,
+            "sourceFrameId": 103,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "3fb9a0a048d9444c5bf7b10f4edfc678aa078bfdab024ae3b92301c4fbb2bb31"
+          },
+          {
+            "gifIndex": 155,
+            "sourceFrameId": 104,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "68a523635729be1ac8fe21845f2a97a99248c6f106326fc4e53d0692ac73c178"
+          },
+          {
+            "gifIndex": 156,
+            "sourceFrameId": 105,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "7ce40879852ee6859e090a7e14170f3f9a919000bae554c70fc0758d5ea21bcb"
+          },
+          {
+            "gifIndex": 157,
+            "sourceFrameId": 106,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "a3f40fed71b6d7ec54f8e867c0226ef3c47c18421b0fa7a43f61b0a0da7c544a"
+          },
+          {
+            "gifIndex": 158,
+            "sourceFrameId": 107,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "744f855110ca6fcffde6ca5fd71e8bf9749fed02d9aa6466eec8a90ef9063876"
+          },
+          {
+            "gifIndex": 159,
+            "sourceFrameId": 108,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "8f9127cb33933cefc9b118c092fdc10beb88808652b44d0b507e4fb7984ba01a"
+          },
+          {
+            "gifIndex": 160,
+            "sourceFrameId": 109,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "f27c6391efc150a7266d3f1d012a108178ce76ddf42af079a37ee704cae818e1"
+          },
+          {
+            "gifIndex": 161,
+            "sourceFrameId": 110,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "792f60f517743a2ac0d90b12e0cbac442057e27431147cc50dc937cd3b14a89c"
+          },
+          {
+            "gifIndex": 162,
+            "sourceFrameId": 111,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "b77fee77e0b10d1485dd2901f08c3a0048d650e451d6260b161f935fa9fecda6"
+          },
+          {
+            "gifIndex": 163,
+            "sourceFrameId": 112,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "448136d1f48391f47afc68ba0002aeb43c3109061409f9d0ee987718104fe4bc"
+          },
+          {
+            "gifIndex": 164,
+            "sourceFrameId": 113,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "36c781a7783fa5e555e3c5cefec76dd03aa35a8092eed50fa6b125845832b0ce"
+          },
+          {
+            "gifIndex": 165,
+            "sourceFrameId": 114,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "32f1157f947f0bfcde4760ed1daa90d3323d030b09f5ebecb5113d6c69301969"
+          },
+          {
+            "gifIndex": 166,
+            "sourceFrameId": 115,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "b8aaeda3cb6ec91cce458d52afddc9ba9e9840cfc3c8008d203b10bf52722947"
+          },
+          {
+            "gifIndex": 167,
+            "sourceFrameId": 116,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "76d360013b0d5106f16993888fbda5ad8173080f788b09ff978c4f0f35f5450e"
+          },
+          {
+            "gifIndex": 168,
+            "sourceFrameId": 117,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "0f50a0964e3730ce56cc32c4f2c3af8af0dc40a6611d35230eb127e4687ecd2a"
+          },
+          {
+            "gifIndex": 169,
+            "sourceFrameId": 118,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "22b3333997d6410b4e1c0ccf01200a0141b73a8fc48b8b5f88e47d4455a0db30"
+          },
+          {
+            "gifIndex": 170,
+            "sourceFrameId": 119,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "66463957ea58a8a6b8cbe1c14968074109e92fae02a5171f7749700941582801"
+          },
+          {
+            "gifIndex": 171,
+            "sourceFrameId": 120,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "5a8157e7ffc8800a34f31f99428f062342958c2ef02fd0d605816b116090d1bb"
+          },
+          {
+            "gifIndex": 172,
+            "sourceFrameId": 121,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "bf5f04df36b87ca0d7f453f4a2be0e8563ce30126202aa1e2d31d073704cf2d4"
+          }
+        ],
+        "allListedFramesVisuallyReviewed": true,
+        "viewSheetsRetention": "Temporary review sheets only; reproduce from the bound GIF and listed GIF indices. No new source/garment assets."
+      },
+      {
+        "facing": "left",
+        "file": "docs/kling-atelier-24/review/male-day-all-actions-left.gif",
+        "sha256": "55ce8d1814b3de73337411102878e52a0dcd293aacb867f5587145635869aa4d",
+        "decodedFrames": 205,
+        "durationExact": true,
+        "loopExtensionAbsent": true,
+        "viewSheets": [
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-run-00.png",
+            "sha256": "322a160a0fbf1e18d122e2ea40ea9bce4a2a127d7e66f51343c833983a791f00"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-run-06.png",
+            "sha256": "7c1baccfc16d70a4c7e9777e023b7c1d831580ae5ce18d48621f35821c710fb3"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-run-12.png",
+            "sha256": "183304ed2d53efb3f1eb161fb47dd9d96b261aadbc444a05c731ad61522a42f3"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-00.png",
+            "sha256": "2bc9234ba3945bf9749aba84b236ab0f23725854f63d9458b91fa35adb18b3e9"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-06.png",
+            "sha256": "94c86cb0db56b87671bdb38305737ccbb45d9b9aab0811071d589341f701f4c6"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-12.png",
+            "sha256": "5370d50d95bff35088c6ae14d3e4439bdf5bb31d3223a950cb34965da19172a4"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-18.png",
+            "sha256": "e84a3b2c3bb820ce44aa3bc25f6d839e6782dc418366109cf3a1a49a6a253306"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-24.png",
+            "sha256": "f43929a9387b3d2c9913878e80fad7df92bc2cc532da5d90defad57509997436"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-30.png",
+            "sha256": "fe2a2df573828c6e8295e98e6d65a8c843bd28cf782bb8b4d978faa320d5eec4"
+          },
+          {
+            "file": "/tmp/atelier24-male-day-independent/gif-review/left-jump-36.png",
+            "sha256": "40676a82761b1e12dff40dfeefd91d31e3b7c2a2db50c8cbbf47573c6fb1e1ff"
+          }
+        ],
+        "reviewedFrames": [
+          {
+            "gifIndex": 102,
+            "sourceFrameId": 51,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "4c84404a7df312c48ccee2fd10e8261211beb43dc71686e4ef3ea4e55fd7e6f6"
+          },
+          {
+            "gifIndex": 103,
+            "sourceFrameId": 52,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "d61e4cc3091abee4aedb606a659ae6b43b32335695d8696afd005d460fd2b628"
+          },
+          {
+            "gifIndex": 104,
+            "sourceFrameId": 53,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "fc0676d9cf4a8c163d7ad2bae3a5a51326b7d838c882705a1417999114440ee9"
+          },
+          {
+            "gifIndex": 105,
+            "sourceFrameId": 54,
+            "action": "run",
+            "durationMs": 50,
+            "decodedRgbSha256": "d291897b164a4d561a6a0b1b59062902158558e1dbed97642107df54a3ffdbf7"
+          },
+          {
+            "gifIndex": 106,
+            "sourceFrameId": 55,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "043a936fc69d26cd0469aa3850019c33b8622a7d13bc4933ab358ebe750af64d"
+          },
+          {
+            "gifIndex": 107,
+            "sourceFrameId": 56,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "a0772e9833d61a49e9b07ce7c9f30d8f82f5432042b0db42ac8a0b9eed50aebc"
+          },
+          {
+            "gifIndex": 108,
+            "sourceFrameId": 57,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "05305769fa243cb5af2417de97a8a92a06138d6c4dbce4033b148df6fdbd325f"
+          },
+          {
+            "gifIndex": 109,
+            "sourceFrameId": 58,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "55a30c47c399de6b84c29e9a820bcdc9ada4f7d614a403ea4e6915d7ed8247ad"
+          },
+          {
+            "gifIndex": 110,
+            "sourceFrameId": 59,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "77ce178bc9d70233467f7fdb71dc6b60db115595581292d03704d74912a051a1"
+          },
+          {
+            "gifIndex": 111,
+            "sourceFrameId": 60,
+            "action": "run",
+            "durationMs": 50,
+            "decodedRgbSha256": "02ed811aa38cbe6f737b2f3d31eb01577f125e68af45c780db375404f0fa0c38"
+          },
+          {
+            "gifIndex": 112,
+            "sourceFrameId": 61,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "aa0a0139248173a10baf0e9c713bcdf04c46e2a1002d2c918cf53e722202e1d4"
+          },
+          {
+            "gifIndex": 113,
+            "sourceFrameId": 62,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "3b07ed939187577fcee49c116f06d22e11b10986ce3ceb456e46afc56c59e245"
+          },
+          {
+            "gifIndex": 114,
+            "sourceFrameId": 63,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "7cfb3d89c231ff316e132d68526dfd90e9eb7037b89ba3754cc68c631d4178b2"
+          },
+          {
+            "gifIndex": 115,
+            "sourceFrameId": 64,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "a05790b8e7a4ff848324301c9c8ae0983d8d9fdadc22befb285413a0e76fabe6"
+          },
+          {
+            "gifIndex": 116,
+            "sourceFrameId": 65,
+            "action": "run",
+            "durationMs": 50,
+            "decodedRgbSha256": "72e189e064d802f9cf92d8c18539ce455462d66481309effbb827416d098a5d0"
+          },
+          {
+            "gifIndex": 117,
+            "sourceFrameId": 66,
+            "action": "run",
+            "durationMs": 40,
+            "decodedRgbSha256": "67ebd1a3bac25910e2cca84c1849688d572a77b8b5536c080e6e957322b29017"
+          },
+          {
+            "gifIndex": 134,
+            "sourceFrameId": 83,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "da5c7d7aa0ad1dccc6835589fbb665c9a262c56c083278c741742a613d3be66d"
+          },
+          {
+            "gifIndex": 135,
+            "sourceFrameId": 84,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "85617673b8d755a980d54816e735bfcdc538bcd1a4a23227757c3395e63ab8e0"
+          },
+          {
+            "gifIndex": 136,
+            "sourceFrameId": 85,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "d27ee5d36e875819de802fa301646ba33d7d7f4b885be15d077d7679343c2081"
+          },
+          {
+            "gifIndex": 137,
+            "sourceFrameId": 86,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "ad199dcaf04a0b5f7687d7062f48b85c81977038e2fb88b23e8117cad35c629d"
+          },
+          {
+            "gifIndex": 138,
+            "sourceFrameId": 87,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "e1a9ee3668fb6cfbfcb998e692abe77944e5f66b158b7485ea6e805665a39170"
+          },
+          {
+            "gifIndex": 139,
+            "sourceFrameId": 88,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "841a7249507a217ccdec53b35a9746bce52c9a402d423c4049d3ace3b6322198"
+          },
+          {
+            "gifIndex": 140,
+            "sourceFrameId": 89,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "dc855933e088d883878529b441695cdec4a80c27bf4eee243be9e9c0552d982b"
+          },
+          {
+            "gifIndex": 141,
+            "sourceFrameId": 90,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "a600c7f731a22b1671f08b1f70aaa84e0204a85e8d5cf41fd3e1171e9de6e29b"
+          },
+          {
+            "gifIndex": 142,
+            "sourceFrameId": 91,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "1c4af2da6a6029657bac63dc934786b91cc32981a66c8e51ef027b188e6251bb"
+          },
+          {
+            "gifIndex": 143,
+            "sourceFrameId": 92,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "62cc7a880332c283b77b4ccf18b2a7e973afee39d20f45dcdfdb588b873b76a2"
+          },
+          {
+            "gifIndex": 144,
+            "sourceFrameId": 93,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "6310b1954c155c62836ea4597c1c5294c9321c28db526a95acb314e06e2f81a6"
+          },
+          {
+            "gifIndex": 145,
+            "sourceFrameId": 94,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "7a68789b1616386edbf4fa0fa118b53b91af5374f9081bab8f7307ab837fb0c7"
+          },
+          {
+            "gifIndex": 146,
+            "sourceFrameId": 95,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "d2f673db57a9566d42225b7f5f7b5ab29a6a9ea7bf3bffeddc782efeccc77cd2"
+          },
+          {
+            "gifIndex": 147,
+            "sourceFrameId": 96,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "d8f3e7702ac0d9087e5cc8cbb79e46202c205a8c6bd36f8e324e63f607ec13c4"
+          },
+          {
+            "gifIndex": 148,
+            "sourceFrameId": 97,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "2c4f3d44c81702612d1b6ac4fa5570b021f6236361a3b02f3514f37422e58887"
+          },
+          {
+            "gifIndex": 149,
+            "sourceFrameId": 98,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "24fc863c5723f5134d260bf24e74af1398e5d91aae65d47fc28d2446909ee381"
+          },
+          {
+            "gifIndex": 150,
+            "sourceFrameId": 99,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "7d4d1fde81cb7a6e4f8e02e659bc2ccde6f6ad8f85a9fc03095eab6859134ef2"
+          },
+          {
+            "gifIndex": 151,
+            "sourceFrameId": 100,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "ddabea4ea444d4529fad8c8e227d90e4b404d8cb0e9198d8d3320c1547c93997"
+          },
+          {
+            "gifIndex": 152,
+            "sourceFrameId": 101,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "d9b437935153bedef71ddf03886d37d3e156de0641347819ae85dd6ad05bd67c"
+          },
+          {
+            "gifIndex": 153,
+            "sourceFrameId": 102,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "5d641c0549cf84b61bd4055cc98e83f7fdbe51d961692d8853f63a00a3b009bb"
+          },
+          {
+            "gifIndex": 154,
+            "sourceFrameId": 103,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "37bac36e75343988dbc0cb058700470523196fc45b69db1891eb62809840393a"
+          },
+          {
+            "gifIndex": 155,
+            "sourceFrameId": 104,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "a3a6a4beee375d93b0a7d802eb263dedf621f33ad97b952d5dc0f231997d81ed"
+          },
+          {
+            "gifIndex": 156,
+            "sourceFrameId": 105,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "dc2c556226acc9e6ac4adb475808195422b03b1eeda8a97e46482fa919ae4ba0"
+          },
+          {
+            "gifIndex": 157,
+            "sourceFrameId": 106,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "a28103b0d626050210b2256fb0a9dd0cea2e1d691912ba2df7a8130f2b2565fb"
+          },
+          {
+            "gifIndex": 158,
+            "sourceFrameId": 107,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "b4d30b6822e391d7bb877f8390da19b812e275da3f0f12cea38fe3eea901ff0e"
+          },
+          {
+            "gifIndex": 159,
+            "sourceFrameId": 108,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "7261b2dd547e3d481457630a4a2206c07d12c6a7f40ea1fb0d0aaa0d16c3ac15"
+          },
+          {
+            "gifIndex": 160,
+            "sourceFrameId": 109,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "637215cefdfadf0937a0681bdbd752a7a6445d026f483a96b0305624efee834b"
+          },
+          {
+            "gifIndex": 161,
+            "sourceFrameId": 110,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "14ca28fa95d8effb15f986436d238ebc0c25406b14f1f9f93ee5a41fede51952"
+          },
+          {
+            "gifIndex": 162,
+            "sourceFrameId": 111,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "cd0fd8ab01e6b6beac0939844f09e05dd306c205bc55b5b743cfd1c879cf5d5c"
+          },
+          {
+            "gifIndex": 163,
+            "sourceFrameId": 112,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "33957a368841db343c5702a2e155a0460670d5478cf17d9deca15bbeefa9d2f1"
+          },
+          {
+            "gifIndex": 164,
+            "sourceFrameId": 113,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "784f0f9de3ff132960de20c38a12922acb596bbe4546ea43597d794f7969da86"
+          },
+          {
+            "gifIndex": 165,
+            "sourceFrameId": 114,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "c92a4d238d61be2142fb17e43a5a5e1d57e1e4ecb204a3a2594c263f28e86bc6"
+          },
+          {
+            "gifIndex": 166,
+            "sourceFrameId": 115,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "fb408adba2995446c7423234a102da8df5f28428d7b14b4f8077b0bcc68f52b8"
+          },
+          {
+            "gifIndex": 167,
+            "sourceFrameId": 116,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "206d0106d185913104a8244cf6624eb86dda001562da6084d204c82aa9d72aac"
+          },
+          {
+            "gifIndex": 168,
+            "sourceFrameId": 117,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "0a00d1b1e2bfbdb249ab4eb1da272e3192e266109fff6591eb3b7af5e7a9366f"
+          },
+          {
+            "gifIndex": 169,
+            "sourceFrameId": 118,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "45b499f73883b8750b466c12ce77fd272a9f1918d52f290fa6ff9d3ccad30fb2"
+          },
+          {
+            "gifIndex": 170,
+            "sourceFrameId": 119,
+            "action": "jump",
+            "durationMs": 50,
+            "decodedRgbSha256": "b69fe6c30517c6b87d96f0ecc7da4f94b310323208c191439623269fe62da1a8"
+          },
+          {
+            "gifIndex": 171,
+            "sourceFrameId": 120,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "c9e95a362c8d2ae4b6b2b8f54fef436f4383aca906727cef147d6df144721155"
+          },
+          {
+            "gifIndex": 172,
+            "sourceFrameId": 121,
+            "action": "jump",
+            "durationMs": 40,
+            "decodedRgbSha256": "b3264efa4c78c97f515ffa6098a3db6c297b7f72ed0bb3bbee31da10e3f5ee6c"
+          }
+        ],
+        "allListedFramesVisuallyReviewed": true,
+        "viewSheetsRetention": "Temporary review sheets only; reproduce from the bound GIF and listed GIF indices. No new source/garment assets."
+      }
+    ]
+  }
+}

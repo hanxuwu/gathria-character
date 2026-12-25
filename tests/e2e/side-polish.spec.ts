@@ -174,7 +174,11 @@ for (const character of ["male", "female"] as const) {
       expect(resaved[name], `Previous embedded file ${name}`).toBeDefined();
       expect(sha(resaved[name])).toBe(sha(bytes));
     }
-    expect(resavedDocument.preview).toEqual({ action: "jump", facing: "left" });
+    expect(resavedDocument.preview).toEqual({
+      action: "jump",
+      facing: "left",
+      position: manifest.animations.jump.frames.indexOf(poses.at(-1)!.frame),
+    });
     expect(pageErrors).toEqual([]);
   });
 }

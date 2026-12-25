@@ -5,7 +5,6 @@ import {
   type AppearanceSelection,
 } from "../appearance/contract";
 import { strToU8, zipSync } from "fflate";
-import { readBoundedArchive } from "../core/bounded-archive";
 import type { PortableCharacterPackArchive } from "../core/pack";
 import { BAKED_MAX_ARCHIVE_BYTES } from "../core/pack-v2";
 import { sha256 } from "../core/sha256";
@@ -500,8 +499,10 @@ export const verifyWardrobeProject = validateWardrobeProject;
 
 export async function exportWardrobeProject(
   project: WardrobeProject,
+  options: SourcePreparationOptions = {},
 ): Promise<Uint8Array> {
-  const verified = await validateWardrobeProject(project);
+  const verified = await validateWardrobeProject(project, options);
+  assertSourcePreparationActive(options);
   const doc = strToU8(JSON.stringify(verified.document, null, 2));
   if (doc.length > DOCUMENT_MAX_BYTES)
     throw Error("Wardrobe project document exceeds its metadata limit.");
@@ -518,6 +519,7 @@ export async function exportWardrobeProject(
   const bytes = zipSync(files, { level: 6, mtime: zipTime() });
   if (bytes.length > WARDROBE_MAX_PROJECT_BYTES)
     throw Error("Wardrobe project ZIP exceeds 128 MiB.");
+  assertSourcePreparationActive(options);
   return bytes;
 }
 
@@ -534,15 +536,19 @@ export async function importWardrobeProject(
   };
   for (let i = 0; i < WARDROBE_MAX_ITEMS; i++)
     allowed[`item-${i}.zip`] = WARDROBE_MAX_ITEM_BYTES;
-  const files = readBoundedArchive(bytes, {
-    label: "Wardrobe project",
-    maxArchiveBytes: WARDROBE_MAX_PROJECT_BYTES,
-    maxExpandedBytes: WARDROBE_MAX_PROJECT_BYTES,
-    minFiles: 3,
-    maxFiles: 4 + WARDROBE_MAX_ITEMS,
-    files: allowed,
-    required: ["document.json", "source.character.zip", "registration.json"],
-  });
+  const files = await prepareBoundedArchive(
+    bytes,
+    {
+      label: "Wardrobe project",
+      maxArchiveBytes: WARDROBE_MAX_PROJECT_BYTES,
+      maxExpandedBytes: WARDROBE_MAX_PROJECT_BYTES,
+      minFiles: 3,
+      maxFiles: 4 + WARDROBE_MAX_ITEMS,
+      files: allowed,
+      required: ["document.json", "source.character.zip", "registration.json"],
+    },
+    options,
+  );
   const raw = wardrobeObject(
     parse(files["document.json"], "Wardrobe document", DOCUMENT_MAX_BYTES),
     "Wardrobe project document",

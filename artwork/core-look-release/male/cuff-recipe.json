@@ -1,0 +1,1223 @@
+{
+  "format": "gathria-core-male-cuff-repair",
+  "version": 1,
+  "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+  "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+  "baselineSha256": "2e45232a19f5f9eec0e8f4b4681a1c3dd8941a9cdb204b0f3e24dcb15dfc38a9",
+  "donorSha256": "cb0f59a50912537ad3b7586ed45be8af3e245e2d8466221ebbc9dc333260c333",
+  "cuffFinish": {
+    "ivoryRimNativePixels": 5,
+    "ivoryFeatherNativePixels": 2,
+    "outsideIvoryRim": "nearest painted navy donor fabric; no generated skin imported",
+    "proximalSkinFringe": {
+      "frameId": 89,
+      "rect": [
+        321,
+        625,
+        325,
+        652
+      ],
+      "warmSkinOnly": true,
+      "note": "42 source pixels outside old polygon/garment; proximal upper arm, not fist"
+    }
+  },
+  "poses": [
+    {
+      "frameId": 89,
+      "nearHand": {
+        "ys": [
+          652,
+          660,
+          676,
+          696,
+          716,
+          730,
+          738
+        ],
+        "xs": [
+          302,
+          286,
+          274,
+          269,
+          272,
+          284,
+          302
+        ],
+        "sampleDx": 0,
+        "sampleDy": 0,
+        "domain": [
+          175,
+          620,
+          340,
+          742
+        ],
+        "donorTrace": [
+          [
+            160,
+            620
+          ],
+          [
+            298,
+            620
+          ],
+          [
+            298,
+            648
+          ],
+          [
+            280,
+            663
+          ],
+          [
+            267,
+            683
+          ],
+          [
+            265,
+            710
+          ],
+          [
+            277,
+            735
+          ],
+          [
+            228,
+            745
+          ],
+          [
+            165,
+            717
+          ]
+        ],
+        "blendBand": 26
+      },
+      "farHand": {
+        "ys": [
+          655,
+          667,
+          686,
+          706,
+          720,
+          729
+        ],
+        "xs": [
+          582,
+          570,
+          563,
+          564,
+          575,
+          586
+        ],
+        "sampleDx": -17,
+        "sampleDy": 0,
+        "domain": [
+          493,
+          630,
+          584,
+          738
+        ],
+        "donorTrace": [
+          [
+            476,
+            650
+          ],
+          [
+            539,
+            645
+          ],
+          [
+            551,
+            657
+          ],
+          [
+            541,
+            675
+          ],
+          [
+            537,
+            698
+          ],
+          [
+            541,
+            718
+          ],
+          [
+            550,
+            734
+          ],
+          [
+            514,
+            740
+          ],
+          [
+            484,
+            721
+          ]
+        ],
+        "blendBand": 22
+      }
+    }
+  ],
+  "records": [
+    {
+      "frameId": 89,
+      "changedPixels": 16262,
+      "newClothPixels": 2960,
+      "sourceAndRegistrationExact": true,
+      "silhouetteAlphaExact": true,
+      "outsideLocalSleevesExact": true,
+      "retainedFistsExact": true,
+      "handReview": [
+        {
+          "label": "nearHand",
+          "originalProtectedPixels": 6879,
+          "retainedProtectedPixels": 4515,
+          "releasedProximalForearmPixels": 2364,
+          "retainedPixelsExact": true,
+          "reviewIsSubsetOfOriginal": true
+        },
+        {
+          "label": "farHand",
+          "originalProtectedPixels": 1706,
+          "retainedProtectedPixels": 1143,
+          "releasedProximalForearmPixels": 563,
+          "retainedPixelsExact": true,
+          "reviewIsSubsetOfOriginal": true
+        }
+      ],
+      "beforeRgbaSha256": "75d35b91f4a518549bd19fb5ac808f3a7497c7d233efccd21b17238915901227",
+      "afterRgbaSha256": "e6fca514e9acc32f7e1a39f7db4e1e8b4f656617f24f5e90f2fcadb35198db2b"
+    }
+  ],
+  "handProtectionReviews": [
+    {
+      "frameId": 56,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 461,
+          "y": 667
+        },
+        {
+          "x": 453,
+          "y": 649
+        },
+        {
+          "x": 419,
+          "y": 649
+        },
+        {
+          "x": 407.545455,
+          "y": 652.272727
+        },
+        {
+          "x": 406.999999,
+          "y": 653.000001
+        },
+        {
+          "x": 402.000001,
+          "y": 661.999998
+        },
+        {
+          "x": 398.0,
+          "y": 676.000001
+        },
+        {
+          "x": 398.0,
+          "y": 694.0
+        },
+        {
+          "x": 402.0,
+          "y": 708.0
+        },
+        {
+          "x": 410.122605,
+          "y": 719.168582
+        },
+        {
+          "x": 437,
+          "y": 718
+        },
+        {
+          "x": 450,
+          "y": 712
+        },
+        {
+          "x": 454,
+          "y": 701
+        },
+        {
+          "x": 464,
+          "y": 691
+        },
+        {
+          "x": 466,
+          "y": 693
+        }
+      ],
+      "reason": "Curved native cuff review. Preserve the original distal fist and a small curved wrist rim; sample only newly painted cloth. The full original hand-region boundary remains the containment limit."
+    },
+    {
+      "frameId": 106,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 292.0,
+          "y": 689.0
+        },
+        {
+          "x": 286.178571,
+          "y": 770.5
+        },
+        {
+          "x": 287.5,
+          "y": 770.5
+        },
+        {
+          "x": 287.5,
+          "y": 771.5
+        },
+        {
+          "x": 291.5,
+          "y": 771.5
+        },
+        {
+          "x": 291.5,
+          "y": 772.5
+        },
+        {
+          "x": 292.5,
+          "y": 772.5
+        },
+        {
+          "x": 292.5,
+          "y": 773.65
+        },
+        {
+          "x": 316.0,
+          "y": 776.0
+        },
+        {
+          "x": 338.0,
+          "y": 768.0
+        },
+        {
+          "x": 348.0,
+          "y": 754.0
+        },
+        {
+          "x": 357.0,
+          "y": 735.0
+        },
+        {
+          "x": 358.0,
+          "y": 715.0
+        },
+        {
+          "x": 353.0,
+          "y": 698.0
+        },
+        {
+          "x": 348.5,
+          "y": 692.5
+        },
+        {
+          "x": 345.5,
+          "y": 692.5
+        },
+        {
+          "x": 345.5,
+          "y": 690.5
+        },
+        {
+          "x": 341.5,
+          "y": 690.5
+        },
+        {
+          "x": 341.5,
+          "y": 688.5
+        },
+        {
+          "x": 337.5,
+          "y": 688.5
+        },
+        {
+          "x": 337.5,
+          "y": 687.5
+        },
+        {
+          "x": 335.5,
+          "y": 687.5
+        },
+        {
+          "x": 335.5,
+          "y": 686.5
+        },
+        {
+          "x": 333.5,
+          "y": 686.5
+        },
+        {
+          "x": 333.5,
+          "y": 684.5
+        },
+        {
+          "x": 334.0,
+          "y": 684.5
+        },
+        {
+          "x": 330.5,
+          "y": 683.625
+        },
+        {
+          "x": 330.5,
+          "y": 684.5
+        },
+        {
+          "x": 324.5,
+          "y": 684.5
+        },
+        {
+          "x": 324.5,
+          "y": 682.805556
+        },
+        {
+          "x": 310.0,
+          "y": 682.0
+        }
+      ],
+      "reason": "Source-bound native audit: release only the outer near-fist gray undershirt fringe from clothing protection. All original fist, skin, outline, head and motion pixels remain byte-exact outside the separately recorded cloth runs."
+    },
+    {
+      "frameId": 107,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 354.0,
+          "y": 691.0
+        },
+        {
+          "x": 339.0,
+          "y": 681.0
+        },
+        {
+          "x": 320.0,
+          "y": 677.0
+        },
+        {
+          "x": 298.0,
+          "y": 683.0
+        },
+        {
+          "x": 292.178571,
+          "y": 764.5
+        },
+        {
+          "x": 296.5,
+          "y": 764.5
+        },
+        {
+          "x": 296.5,
+          "y": 765.5
+        },
+        {
+          "x": 298.5,
+          "y": 765.5
+        },
+        {
+          "x": 298.5,
+          "y": 766.5
+        },
+        {
+          "x": 300.5,
+          "y": 766.5
+        },
+        {
+          "x": 300.5,
+          "y": 768.0625
+        },
+        {
+          "x": 303.5,
+          "y": 768.4375
+        },
+        {
+          "x": 303.5,
+          "y": 767.5
+        },
+        {
+          "x": 310.5,
+          "y": 767.5
+        },
+        {
+          "x": 310.5,
+          "y": 769.3125
+        },
+        {
+          "x": 311.5,
+          "y": 769.4375
+        },
+        {
+          "x": 311.5,
+          "y": 768.5
+        },
+        {
+          "x": 318.5,
+          "y": 768.5
+        },
+        {
+          "x": 318.5,
+          "y": 769.479167
+        },
+        {
+          "x": 326.5,
+          "y": 767.8125
+        },
+        {
+          "x": 326.5,
+          "y": 766.5
+        },
+        {
+          "x": 327.5,
+          "y": 766.5
+        },
+        {
+          "x": 327.5,
+          "y": 765.5
+        },
+        {
+          "x": 329.5,
+          "y": 765.5
+        },
+        {
+          "x": 329.5,
+          "y": 763.5
+        },
+        {
+          "x": 341.5,
+          "y": 763.5
+        },
+        {
+          "x": 341.5,
+          "y": 763.65
+        },
+        {
+          "x": 350.0,
+          "y": 756.0
+        },
+        {
+          "x": 355.0,
+          "y": 741.0
+        },
+        {
+          "x": 361.9,
+          "y": 729.5
+        },
+        {
+          "x": 361.5,
+          "y": 729.5
+        },
+        {
+          "x": 361.5,
+          "y": 725.5
+        },
+        {
+          "x": 363.947368,
+          "y": 725.5
+        },
+        {
+          "x": 362.0,
+          "y": 707.0
+        }
+      ],
+      "reason": "Source-bound native audit: release only the outer near-fist gray undershirt fringe from clothing protection. All original fist, skin, outline, head and motion pixels remain byte-exact outside the separately recorded cloth runs."
+    },
+    {
+      "frameId": 108,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 294.0,
+          "y": 676.0
+        },
+        {
+          "x": 286.337349,
+          "y": 755.5
+        },
+        {
+          "x": 289.5,
+          "y": 755.5
+        },
+        {
+          "x": 289.5,
+          "y": 756.5
+        },
+        {
+          "x": 291.5,
+          "y": 756.5
+        },
+        {
+          "x": 291.5,
+          "y": 757.5
+        },
+        {
+          "x": 293.5,
+          "y": 757.5
+        },
+        {
+          "x": 293.5,
+          "y": 758.5
+        },
+        {
+          "x": 295.5,
+          "y": 758.5
+        },
+        {
+          "x": 295.5,
+          "y": 760.055556
+        },
+        {
+          "x": 296.5,
+          "y": 760.166667
+        },
+        {
+          "x": 298.5,
+          "y": 760.388889
+        },
+        {
+          "x": 298.5,
+          "y": 759.5
+        },
+        {
+          "x": 300.5,
+          "y": 759.5
+        },
+        {
+          "x": 300.5,
+          "y": 760.611111
+        },
+        {
+          "x": 304.0,
+          "y": 761.0
+        },
+        {
+          "x": 307.5,
+          "y": 761.388889
+        },
+        {
+          "x": 307.5,
+          "y": 760.5
+        },
+        {
+          "x": 315.5,
+          "y": 760.5
+        },
+        {
+          "x": 315.5,
+          "y": 761.25
+        },
+        {
+          "x": 333.0,
+          "y": 756.0
+        },
+        {
+          "x": 345.0,
+          "y": 747.0
+        },
+        {
+          "x": 350.0,
+          "y": 730.0
+        },
+        {
+          "x": 359.0,
+          "y": 713.0
+        },
+        {
+          "x": 355.0,
+          "y": 699.0
+        },
+        {
+          "x": 350.0,
+          "y": 684.0
+        },
+        {
+          "x": 337.0,
+          "y": 675.0
+        },
+        {
+          "x": 331.5,
+          "y": 673.625
+        },
+        {
+          "x": 331.5,
+          "y": 674.5
+        },
+        {
+          "x": 325.5,
+          "y": 674.5
+        },
+        {
+          "x": 325.5,
+          "y": 672.125
+        },
+        {
+          "x": 323.5,
+          "y": 671.625
+        },
+        {
+          "x": 323.5,
+          "y": 672.5
+        },
+        {
+          "x": 321.5,
+          "y": 672.5
+        },
+        {
+          "x": 321.5,
+          "y": 671.125
+        },
+        {
+          "x": 317.0,
+          "y": 670.0
+        }
+      ],
+      "reason": "Source-bound native audit: release only the outer near-fist gray undershirt fringe from clothing protection. All original fist, skin, outline, head and motion pixels remain byte-exact outside the separately recorded cloth runs."
+    },
+    {
+      "frameId": 109,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 343.0,
+          "y": 681.0
+        },
+        {
+          "x": 328.0,
+          "y": 673.0
+        },
+        {
+          "x": 305.0,
+          "y": 670.0
+        },
+        {
+          "x": 284.0,
+          "y": 677.0
+        },
+        {
+          "x": 270.0,
+          "y": 750.0
+        },
+        {
+          "x": 290.0,
+          "y": 760.0
+        },
+        {
+          "x": 309.0,
+          "y": 762.0
+        },
+        {
+          "x": 311.5,
+          "y": 761.117647
+        },
+        {
+          "x": 311.5,
+          "y": 757.5
+        },
+        {
+          "x": 313.5,
+          "y": 757.5
+        },
+        {
+          "x": 313.5,
+          "y": 755.5
+        },
+        {
+          "x": 316.5,
+          "y": 755.5
+        },
+        {
+          "x": 316.5,
+          "y": 756.5
+        },
+        {
+          "x": 322.5,
+          "y": 756.5
+        },
+        {
+          "x": 322.5,
+          "y": 755.5
+        },
+        {
+          "x": 325.5,
+          "y": 755.5
+        },
+        {
+          "x": 325.5,
+          "y": 753.5
+        },
+        {
+          "x": 327.5,
+          "y": 753.5
+        },
+        {
+          "x": 327.5,
+          "y": 752.5
+        },
+        {
+          "x": 328.5,
+          "y": 752.5
+        },
+        {
+          "x": 328.5,
+          "y": 751.5
+        },
+        {
+          "x": 329.5,
+          "y": 751.5
+        },
+        {
+          "x": 329.5,
+          "y": 750.5
+        },
+        {
+          "x": 330.5,
+          "y": 750.5
+        },
+        {
+          "x": 330.5,
+          "y": 749.5
+        },
+        {
+          "x": 331.5,
+          "y": 749.5
+        },
+        {
+          "x": 331.5,
+          "y": 748.5
+        },
+        {
+          "x": 333.5,
+          "y": 747.5
+        },
+        {
+          "x": 333.5,
+          "y": 745.5
+        },
+        {
+          "x": 335.5,
+          "y": 744.5
+        },
+        {
+          "x": 335.5,
+          "y": 742.5
+        },
+        {
+          "x": 336.5,
+          "y": 742.5
+        },
+        {
+          "x": 336.5,
+          "y": 740.5
+        },
+        {
+          "x": 337.5,
+          "y": 740.5
+        },
+        {
+          "x": 337.5,
+          "y": 738.5
+        },
+        {
+          "x": 338.5,
+          "y": 738.5
+        },
+        {
+          "x": 338.5,
+          "y": 736.5
+        },
+        {
+          "x": 339.5,
+          "y": 736.5
+        },
+        {
+          "x": 339.5,
+          "y": 734.5
+        },
+        {
+          "x": 340.5,
+          "y": 734.5
+        },
+        {
+          "x": 341.5,
+          "y": 730.5
+        },
+        {
+          "x": 343.5,
+          "y": 729.5
+        },
+        {
+          "x": 343.5,
+          "y": 724.5
+        },
+        {
+          "x": 345.5,
+          "y": 723.5
+        },
+        {
+          "x": 345.5,
+          "y": 719.5
+        },
+        {
+          "x": 346.5,
+          "y": 719.5
+        },
+        {
+          "x": 346.5,
+          "y": 717.5
+        },
+        {
+          "x": 347.5,
+          "y": 717.5
+        },
+        {
+          "x": 347.5,
+          "y": 716.5
+        },
+        {
+          "x": 348.5,
+          "y": 716.5
+        },
+        {
+          "x": 348.5,
+          "y": 714.5
+        },
+        {
+          "x": 349.5,
+          "y": 714.5
+        },
+        {
+          "x": 349.5,
+          "y": 711.5
+        },
+        {
+          "x": 350.5,
+          "y": 711.5
+        },
+        {
+          "x": 350.5,
+          "y": 705.5
+        },
+        {
+          "x": 351.470588,
+          "y": 705.5
+        },
+        {
+          "x": 351.0,
+          "y": 701.5
+        },
+        {
+          "x": 349.5,
+          "y": 701.5
+        },
+        {
+          "x": 349.5,
+          "y": 696.5
+        },
+        {
+          "x": 350.411765,
+          "y": 696.5
+        },
+        {
+          "x": 350.0,
+          "y": 693.0
+        }
+      ],
+      "reason": "Source-bound native audit: release only the outer near-fist gray undershirt fringe from clothing protection. All original fist, skin, outline, head and motion pixels remain byte-exact outside the separately recorded cloth runs."
+    },
+    {
+      "frameId": 110,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 326.0,
+          "y": 682.0
+        },
+        {
+          "x": 309.0,
+          "y": 674.0
+        },
+        {
+          "x": 287.0,
+          "y": 672.0
+        },
+        {
+          "x": 267.0,
+          "y": 678.0
+        },
+        {
+          "x": 254.0,
+          "y": 738.0
+        },
+        {
+          "x": 267.0,
+          "y": 752.0
+        },
+        {
+          "x": 282.0,
+          "y": 760.0
+        },
+        {
+          "x": 299.0,
+          "y": 756.0
+        },
+        {
+          "x": 314.0,
+          "y": 746.0
+        },
+        {
+          "x": 324.5,
+          "y": 735.5
+        },
+        {
+          "x": 324.5,
+          "y": 733.5
+        },
+        {
+          "x": 325.5,
+          "y": 733.5
+        },
+        {
+          "x": 325.5,
+          "y": 732.5
+        },
+        {
+          "x": 326.5,
+          "y": 732.5
+        },
+        {
+          "x": 326.5,
+          "y": 731.5
+        },
+        {
+          "x": 327.5,
+          "y": 731.5
+        },
+        {
+          "x": 327.5,
+          "y": 728.5
+        },
+        {
+          "x": 328.5,
+          "y": 728.5
+        },
+        {
+          "x": 328.5,
+          "y": 727.5
+        },
+        {
+          "x": 329.5,
+          "y": 727.5
+        },
+        {
+          "x": 329.5,
+          "y": 721.5
+        },
+        {
+          "x": 331.5,
+          "y": 721.5
+        },
+        {
+          "x": 331.5,
+          "y": 715.5
+        },
+        {
+          "x": 333.5,
+          "y": 715.5
+        },
+        {
+          "x": 333.5,
+          "y": 708.5
+        },
+        {
+          "x": 334.5,
+          "y": 708.5
+        },
+        {
+          "x": 334.5,
+          "y": 707.5
+        },
+        {
+          "x": 335.5,
+          "y": 707.5
+        },
+        {
+          "x": 335.5,
+          "y": 698.5
+        },
+        {
+          "x": 336.388889,
+          "y": 698.5
+        },
+        {
+          "x": 336.0,
+          "y": 695.0
+        }
+      ],
+      "reason": "Source-bound native audit: release only the outer near-fist gray undershirt fringe from clothing protection. All original fist, skin, outline, head and motion pixels remain byte-exact outside the separately recorded cloth runs."
+    },
+    {
+      "frameId": 89,
+      "label": "nearHand",
+      "polygon": [
+        {
+          "x": 322.1290322580645,
+          "y": 652.0
+        },
+        {
+          "x": 301.99999999999994,
+          "y": 652.0
+        },
+        {
+          "x": 286.0,
+          "y": 660.0
+        },
+        {
+          "x": 274.0,
+          "y": 676.0
+        },
+        {
+          "x": 269.0,
+          "y": 696.0
+        },
+        {
+          "x": 272.0,
+          "y": 716.0
+        },
+        {
+          "x": 284.00000000000006,
+          "y": 730.0
+        },
+        {
+          "x": 298.99999999999994,
+          "y": 736.6666666666666
+        },
+        {
+          "x": 309,
+          "y": 736
+        },
+        {
+          "x": 324,
+          "y": 727
+        },
+        {
+          "x": 333,
+          "y": 714
+        },
+        {
+          "x": 336,
+          "y": 705
+        },
+        {
+          "x": 337,
+          "y": 673
+        },
+        {
+          "x": 335,
+          "y": 667
+        },
+        {
+          "x": 322,
+          "y": 656
+        }
+      ],
+      "reason": "Item-specific native crouch cuff contour. The old triangular region included proximal forearm. Retain the observed distal original fist; only local navy/ivory cloth uses the recorded generated donor. See artwork/core-look-release/male/cuff-recipe.json."
+    },
+    {
+      "frameId": 89,
+      "label": "farHand",
+      "polygon": [
+        {
+          "x": 585.1,
+          "y": 655.0
+        },
+        {
+          "x": 582.0,
+          "y": 655.0
+        },
+        {
+          "x": 575.9499999999999,
+          "y": 661.0500000000001
+        },
+        {
+          "x": 564.1338028169014,
+          "y": 682.9225352112677
+        },
+        {
+          "x": 563.0,
+          "y": 686.0
+        },
+        {
+          "x": 564.0,
+          "y": 705.9999999999999
+        },
+        {
+          "x": 569.7024539877301,
+          "y": 713.2576687116565
+        },
+        {
+          "x": 583,
+          "y": 707
+        },
+        {
+          "x": 581,
+          "y": 706
+        },
+        {
+          "x": 587,
+          "y": 703
+        },
+        {
+          "x": 587,
+          "y": 700
+        },
+        {
+          "x": 591,
+          "y": 697
+        },
+        {
+          "x": 591,
+          "y": 676
+        },
+        {
+          "x": 589,
+          "y": 675
+        },
+        {
+          "x": 589,
+          "y": 664
+        },
+        {
+          "x": 587,
+          "y": 663
+        },
+        {
+          "x": 587,
+          "y": 656
+        },
+        {
+          "x": 586,
+          "y": 658
+        }
+      ],
+      "reason": "Item-specific native crouch cuff contour. The old triangular region included proximal forearm. Retain the observed distal original fist; only local navy/ivory cloth uses the recorded generated donor. See artwork/core-look-release/male/cuff-recipe.json."
+    }
+  ],
+  "artStatus": "candidate-inspection",
+  "item": {
+    "id": "navy-core-cuff-v1",
+    "name": "Navy crouch cuff candidate",
+    "slot": "top",
+    "url": "/docs/core-look-release/male/assets/navy-core-cuff-v1.zip",
+    "sha256": "eb2a569e1d5d0c4af047415813d9fc2d117c7c31272809c512adf3b05db675d5",
+    "bytes": 6676859
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-02T15:01:43.660573+00:00",
+  "scope": "Investigation of previous head CI mismatch and targeted verification of the root-approved pausedRun readiness fix. No runtime, workflow, frozen garment assets or catalog changes by this task.",
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "previousCi": {
+    "workflow": "Verify Kling workspace",
+    "push": {
+      "runId": 46887583528,
+      "url": "https://github.com/hanxuwu/gathria-character/actions/runs/46887583528",
+      "event": "push",
+      "apiHeadSha": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+      "actualCheckout": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+      "jobId": 143482704253,
+      "conclusion": "success",
+      "e2ePassed": 189,
+      "e2eFailed": 0,
+      "e2eDuration": "47.5m",
+      "targetMaleCaseSeconds": 13.6
+    },
+    "pullRequest": {
+      "runId": 46887610572,
+      "url": "https://github.com/hanxuwu/gathria-character/actions/runs/46887610572",
+      "event": "pull_request",
+      "pullRequest": 63,
+      "apiHeadSha": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+      "actualCheckout": "547cb4ec64a4439019c496fde7c389569844324f",
+      "jobId": 143482796353,
+      "conclusion": "failure",
+      "onlyFailedStep": {
+        "number": 34,
+        "name": "Run npm run test:e2e"
+      },
+      "e2ePassed": 188,
+      "e2eFailed": 1,
+      "e2eDuration": "33.1m",
+      "failedCase": "tests/e2e/core-look-side-entry.spec.ts:23:1 > male: core daily opens its exact bank and retains edits independently of earlier tailored clothing",
+      "failure": {
+        "assertion": "data-frame-position == 4",
+        "actual": "0",
+        "expectationTimeoutMs": 5000,
+        "observedCanvas": {
+          "data-action": "run",
+          "data-paused": "true",
+          "data-frame-position": "0",
+          "data-frame-count": "18",
+          "data-elapsed-ms": "0.000"
+        },
+        "stack": [
+          "pausedRun at tests/e2e/core-look-side-entry.spec.ts:20:29",
+          "test body at tests/e2e/core-look-side-entry.spec.ts:44:3"
+        ]
+      }
+    },
+    "actualCheckoutTreesIdentical": true,
+    "sharedTreeSha": "a375666170a59ab56f90bf37000c4d7d58f1ac0a",
+    "treeComparisonEvidence": "GitHub git/commits API tree SHAs for actual checkout commits; checkout commits from each full job log."
+  },
+  "diagnosis": {
+    "classification": "Code-supported intermittent UI/readout synchronization race in test setup; not an overall job timeout.",
+    "evidence": [
+      "The same checked-out code tree passed all 189 cases on push; the PR failed only one 5000 ms frame-position expectation.",
+      "The failure occurs inside pausedRun before outfit changes and retained-selection checks.",
+      "ready() waits aria-busy=false and visible canvas, not a first animation draw or committed React readout.",
+      "INITIAL_READOUT.count is 0. requestAction updates motion refs; a later rAF writes canvas data attributes and schedules React setReadout. The seek range max derives from React readout.count.",
+      "The previous helper could skip pause while data-paused was still absent, then fill 4 before action/readout controls settled. A range still at its initial max 0 would clamp the fill to 0."
+    ],
+    "confidenceLimit": "The failed CI log captures final canvas state, not range.max at fill time. The initial-max clamp is a code-supported explanation, not a directly observed trace measurement. The large trace artifact was not downloaded. Native idle has 21 frames and run 18; the possible max=0 refers to uninitialized readout, not ordinary idle."
+  },
+  "approvedFix": {
+    "file": "tests/e2e/core-look-side-entry.spec.ts",
+    "helper": "pausedRun",
+    "addedLines": 18,
+    "preconditions": [
+      "Wait for a real true/false canvas data-paused value.",
+      "Pause if necessary and await data-paused=true.",
+      "Request run and await canvas data-action=run and run-button aria-pressed=true.",
+      "Await range max>=4 and max == canvas data-frame-count-1, so controls represent the ready run clip."
+    ],
+    "unchanged": [
+      "Fill frame 4.",
+      "Assert actual data-frame-position is 4.",
+      "Default 5000 ms expectation timeout.",
+      "No retries, sleeps, runtime changes, dataset manipulation, or workflow changes."
+    ],
+    "runtimeExactAgainstOriginalHead": true
+  },
+  "localValidation": {
+    "environment": {
+      "node": "v24.19.0",
+      "playwright": "1.64.1",
+      "playwrightBrowsersPath": "/tmp/capsule24/pw-browsers",
+      "baseUrl": "http://127.0.0.1:5175",
+      "portOwnedExclusivelyByRunner": true,
+      "catalogFrozenBeforeTests": true,
+      "thumbnailIndexWritesDeferredUntilAfterTests": true
+    },
+    "runs": [
+      {
+        "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/capsule24/pw-browsers npm run test:e2e -- tests/e2e/core-look-side-entry.spec.ts --workers=1 --retries=0 --output=/tmp/studio32-side-entry-ci/file-results",
+        "exitCode": 0,
+        "passed": 3,
+        "failed": 0,
+        "workers": 1,
+        "retries": 0,
+        "duration": "1.3m",
+        "caseSeconds": [
+          25.5,
+          40.0,
+          9.5
+        ],
+        "rawLog": "/tmp/studio32-side-entry-ci/file.log"
+      },
+      {
+        "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/capsule24/pw-browsers npm run test:e2e -- tests/e2e/core-look-side-entry.spec.ts --grep 'male: core daily opens its exact bank' --repeat-each=10 --workers=2 --retries=0 --output=/tmp/studio32-side-entry-ci/repeat-results",
+        "exitCode": 0,
+        "passed": 10,
+        "failed": 0,
+        "workers": 2,
+        "repeatEach": 10,
+        "retries": 0,
+        "duration": "2.8m",
+        "caseSeconds": [
+          34.1,
+          34.4,
+          33.6,
+          36.7,
+          30.0,
+          32.0,
+          27.2,
+          25.8,
+          24.8,
+          24.2
+        ],
+        "rawLog": "/tmp/studio32-side-entry-ci/repeat.log"
+      }
+    ],
+    "formatCheck": {
+      "command": "npx prettier --check tests/e2e/core-look-side-entry.spec.ts",
+      "exitCode": 0
+    },
+    "whitespaceCheck": {
+      "command": "git diff --check -- tests/e2e/core-look-side-entry.spec.ts",
+      "exitCode": 0
+    },
+    "testedInputs": {
+      "capturedAtUtc": "2026-12-02T14:54:22.168838+00:00",
+      "inputs": {
+        "tests/e2e/core-look-side-entry.spec.ts": "b2468d460aecde1891d65eecc7776ac0dfe5f6ef8ddcfe95f49fc876cffaa3d4",
+        "src/side-view/SideViewPlayground.tsx": "d2fcf694e7e34b05df8683193550bbd979177a9b7597a5d0d36a87b5ae75fad3",
+        "playwright.config.ts": "4d73ce2743b94b38a1a9086413e82b9e643578ef5733c3e9d2f48fc6580a9c59",
+        "docs/kling-wardrobe/catalog.json": "fd5b7c591c74203dafa8405f64c468a25829fdaf76eb8df243dc0ae8802ad4a7"
+      },
+      "runtimeExactAgainstOriginalHead": true,
+      "playwrightBrowsersPath": "/tmp/capsule24/pw-browsers",
+      "port": 5175
+    },
+    "inputHashesRecheckedAfterBothRuns": true,
+    "scopeLimit": "13 targeted successful executions. No claim that a new complete 189-case GitHub suite was run, nor proof that intermittent failure is mathematically impossible."
+  },
+  "evidence": {
+    "conciseLog": {
+      "file": "docs/kling-studio-32/audit/side-entry-ci-validation.log",
+      "sha256": "4f709b0c09db2943f002219513041fe4fcb2b705a2974a97f9ca710101df5436",
+      "normalization": "Trailing whitespace removed from the concise excerpt; temporary raw logs retain their original hashes."
+    },
+    "temporaryRawLogs": [
+      {
+        "file": "/tmp/studio32-push-ci-46887583528.log",
+        "sha256": "c1d4ee1fc0a3dbe4897043e32efd011103cf99738615b52cbb01ac8efb04bf7d",
+        "retention": "Temporary execution workspace only; failure/pass excerpts retained in conciseLog."
+      },
+      {
+        "file": "/tmp/studio32-pr-ci-46887610572.log",
+        "sha256": "0467b0dfcd9233a03371b096dc378b93f3d1dd228f81ff4b86cf2a5428dc1b15",
+        "retention": "Temporary execution workspace only; failure/pass excerpts retained in conciseLog."
+      },
+      {
+        "file": "/tmp/studio32-pr-ci-46887610572-failed.log",
+        "sha256": "5fd1ebafc0a3d2aeb1ea518f41508bffa4e0dfc72528c20f16a937054240e3f1",
+        "retention": "Temporary execution workspace only; failure/pass excerpts retained in conciseLog."
+      },
+      {
+        "file": "/tmp/studio32-side-entry-ci/file.log",
+        "sha256": "48e5000134ba4db6c27f58ac5dbf623d6e0ae6d8b5f1ecd7722cc1e1e0c016e0",
+        "retention": "Temporary execution workspace only; failure/pass excerpts retained in conciseLog."
+      },
+      {
+        "file": "/tmp/studio32-side-entry-ci/repeat.log",
+        "sha256": "22a8819f417c6b8d697c2f4c91d7fe23a9f13cf0af13783ea7e77197407e0f7c",
+        "retention": "Temporary execution workspace only; failure/pass excerpts retained in conciseLog."
+      }
+    ]
+  }
+}

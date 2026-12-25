@@ -1,0 +1,77 @@
+{
+  "collarDecision": "rejected-no-collar-release",
+  "nativeExactNoopFrames": 107,
+  "sourceSkinExclusion": {
+    "frameId": 67,
+    "samples": [
+      {
+        "x": 296,
+        "y": 486,
+        "sourceRgba": [
+          234,
+          191,
+          165,
+          255
+        ]
+      },
+      {
+        "x": 299,
+        "y": 486,
+        "sourceRgba": [
+          228,
+          185,
+          152,
+          255
+        ]
+      }
+    ],
+    "reason": "The apparent front throat notch is real unowned source skin, confirmed by the frozen source skin guide. It is not missing gray tank fabric and is deliberately not filled or recolored."
+  },
+  "rejectedCandidates": [
+    {
+      "id": "negative-torso-uv",
+      "reason": "Continuing v below zero crosses traced donor boundaries or authored collar motifs. Trace validity alone does not preserve the seam design.",
+      "examples": [
+        {
+          "style": "studio32-celestial-chart-v1",
+          "frameId": 88,
+          "changedPixels": 314,
+          "outsideTracedDonorPixels": 285,
+          "observation": "New horizontal gold/brown streaks above the left collar."
+        },
+        {
+          "style": "studio32-chalk-sailor-v1",
+          "frameId": 74,
+          "changedPixels": 329,
+          "outsideTracedDonorPixels": 0,
+          "observation": "New dark rectangular notch despite valid donor coordinates."
+        },
+        {
+          "style": "studio32-coral-bowling-v1",
+          "frameId": 72,
+          "changedPixels": 445,
+          "outsideTracedDonorPixels": 0,
+          "observation": "New broken cream collar stripe despite valid donor coordinates."
+        }
+      ]
+    },
+    {
+      "id": "horizontal-only-torso-uv",
+      "reason": "Preserving the original donor row while extrapolating its horizontal transform does not resolve the repeated plateau and breaks a thin authored seam.",
+      "examples": [
+        {
+          "style": "studio32-celestial-chart-v1",
+          "frameId": 88,
+          "changedPixels": 262,
+          "observation": "Thin gold seam becomes a disconnected hook."
+        },
+        {
+          "style": "studio32-chalk-sailor-v1",
+          "frameId": 74,
+          "changedPixels": 247,
+          "observation": "No clear correction of the visible repeated collar plateau."
+        }
+      ]
+    }
+  ]
+}

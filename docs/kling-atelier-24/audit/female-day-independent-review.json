@@ -1,0 +1,194 @@
+{
+  "format": "gathria-atelier24-independent-static-review",
+  "version": 1,
+  "group": "female-day",
+  "reviewer": "outfit_capsule_integration",
+  "candidate": "prototype-v2",
+  "status": "no-new-blocking-donor-skin-artifact-observed-in-reviewed-frames",
+  "scope": {
+    "visualFramesPerLook": [
+      55,
+      90,
+      109
+    ],
+    "looks": 6,
+    "reviewedLookFrameCount": 18,
+    "additionalComparison": "Azure source / frozen IvoryV2 / rejected v1 / candidate v2 at native 0, 90, 102, 109.",
+    "fullBankVisualReviewClaimed": false,
+    "runtimeVerification": "Separate 96-frame-per-look production acceptance reports; this static review does not substitute for those results."
+  },
+  "reviewedBoards": [
+    {
+      "processFile": "/tmp/atelier24-female-day/prototype-v2/cloth-native-055.png",
+      "sha256": "c545a5ed226282a7a85736356b58542e19f22af2ec87c283cb73d4dbb041d0fe",
+      "repositoryRetention": "Temporary process board. Its constituent approved frame records are pinned below; final native files remain under the group directory."
+    },
+    {
+      "processFile": "/tmp/atelier24-female-day/prototype-v2/cloth-native-090.png",
+      "sha256": "a9de56754ad84ce8b2c0efc4cb7a49f015d87435e82a5330dc1ff1eeed9ae93f",
+      "repositoryRetention": "Temporary process board. Its constituent approved frame records are pinned below; final native files remain under the group directory."
+    },
+    {
+      "processFile": "/tmp/atelier24-female-day/prototype-v2/cloth-native-109.png",
+      "sha256": "c9ce396e4375419a1bac9e9d48d38acadd30911dccb42051771911b73ed7af0a",
+      "repositoryRetention": "Temporary process board. Its constituent approved frame records are pinned below; final native files remain under the group directory."
+    }
+  ],
+  "comparison": {
+    "file": "docs/kling-atelier-24/female-day/review/azure-source-baseline-rejected-final-native.png",
+    "sha256": "8ff6157ff367fc3946eb65af08e3bbd266c8a54f4dfb0b9e15c850cc3069f8a9"
+  },
+  "findings": [
+    {
+      "location": "Azure far-side torso at native 90 and 102",
+      "result": "The orange strip visible in rejected v1 is absent in v2 after the donor cloth trace was brought inside the actual sleeve/side boundary. The side-by-side original source and frozen template distinguish this new sampling defect from source pixels."
+    },
+    {
+      "location": "Near underarm curves at native 90 (denim, peach, strawberry)",
+      "result": "The reviewed v2 curves read as the corresponding pale fabric and seams, rather than exposed donor skin. No additional blocking skin contamination was observed in this reviewed subset."
+    },
+    {
+      "location": "Waist and upper skirt at native 90 and 109",
+      "result": "Stepped waist edges and sharp far-side corners remain where the approved IvoryV2 ownership silhouette is reused. This batch does not claim to redesign or repair that pre-existing silhouette."
+    }
+  ],
+  "limitations": [
+    "Static visual assessment is separate from byte/alpha/ownership guards. Exact ownership does not itself prove sampled RGB is safe.",
+    "The approved female source includes softer limb/face contours than the new donor cloth; original face, body proportions, motion and pixels outside garment ownership are retained.",
+    "The independent review covers the listed 18 look/frame observations and Azure comparison. Root separately approved all six 16-frame prototypes; production runtime, saving, reopening and export are verified by the collection acceptance process."
+  ],
+  "items": [
+    {
+      "id": "atelier24-azure-seaside-v1",
+      "approvedAudit": "docs/kling-atelier-24/female-day/approved/prototype-atelier24-azure-seaside-v1-audit.json",
+      "approvedAuditSha256": "49277f5ab683ac57944eeece7f2fadae8b522603801d7afe4ebf61c85f6fcbe5",
+      "reviewedFrames": [
+        {
+          "frameId": 55,
+          "composedSha256": "2d3d2b1fef3bfccdd907cf9705f577f19905851528d1b2c3c5c3044215236f3e",
+          "clothRgbaSha256": "6193bba94398e39708dbb6fb1ca140cdbf21c95742b670853aa8d573312b8610"
+        },
+        {
+          "frameId": 90,
+          "composedSha256": "19e59e6d1929c048ae62435078c15c261ca44c40dba77e304454be0f3e8dcda8",
+          "clothRgbaSha256": "57abfc13e8e70243e7d74e53f926b4a0dfb4a6139f99e61159685eaca991c9b5"
+        },
+        {
+          "frameId": 109,
+          "composedSha256": "a2d694a03ef482f81034e617fc366d7d86f4215cb05ee5c8161f2da1abccd9b0",
+          "clothRgbaSha256": "62954ab51ad4c1948b6e313b9ac7d3de1e45b3e1a432a8dffb28239f90e836b3"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-cocoa-bookshop-v1",
+      "approvedAudit": "docs/kling-atelier-24/female-day/approved/prototype-atelier24-cocoa-bookshop-v1-audit.json",
+      "approvedAuditSha256": "6095639b955d9a80ea522a31113f92f7b3dfa3233d2033073bc6f8b9c325588e",
+      "reviewedFrames": [
+        {
+          "frameId": 55,
+          "composedSha256": "f20f9a778edb7b99270fb4ea54be78c51bd3492dd16080545434df8dcf56b5b8",
+          "clothRgbaSha256": "7be3fc8e873bb8afdda3695683d485c5875b4c804ac98f1e2c5c7523ac10de68"
+        },
+        {
+          "frameId": 90,
+          "composedSha256": "5dc6b24132477485c39ad451d532bf642e35023b404cef692172d474375b14d7",
+          "clothRgbaSha256": "fa12e2c33516b7bd2479423a5a20ef1672e0bfdee402dbd9b65074b580c8fa15"
+        },
+        {
+          "frameId": 109,
+          "composedSha256": "7da3b5db4f7b1f4dca104faeb97264aa93d3b2a04ffd165a8bf14a4ab1ba8da2",
+          "clothRgbaSha256": "08ed5636742ba1d1c6efa7b90643059d69aef2931de957ae8844a80f60652c8e"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-denim-daisy-v1",
+      "approvedAudit": "docs/kling-atelier-24/female-day/approved/prototype-atelier24-denim-daisy-v1-audit.json",
+      "approvedAuditSha256": "d2a24f21b37c68407169f1a52134aeee19dd36b21e2a038baa128f581ac2fa1f",
+      "reviewedFrames": [
+        {
+          "frameId": 55,
+          "composedSha256": "81373c08bbbcf374116a33b3c34ed1d4d4b30d3451e5b4e3b01c22884307457c",
+          "clothRgbaSha256": "94e25b9387116d310feaf483c2f7a34caaa2501a47dca25f2c654de7a2c0d9e6"
+        },
+        {
+          "frameId": 90,
+          "composedSha256": "eb700e4360494155c233cf53b548c963336057907e3e6d6c9ad4c14affe3b924",
+          "clothRgbaSha256": "54bd72fea25b03b654f49a9c419fa7d75025943c1b3ce6e6761cecc49c8f5ba1"
+        },
+        {
+          "frameId": 109,
+          "composedSha256": "589163cc2f809fcc4a5b60136ae24ec55a588f1ee74dde1407718b4e02c6f218",
+          "clothRgbaSha256": "43d6b443775c7b1110fef968555fec34d6d456415fed57598c750ecfeb09cade"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-peach-scandi-v1",
+      "approvedAudit": "docs/kling-atelier-24/female-day/approved/prototype-atelier24-peach-scandi-v1-audit.json",
+      "approvedAuditSha256": "83fa83d7f5171245e4486c73397dceb1d09a95d249e909da750b7b7d68502446",
+      "reviewedFrames": [
+        {
+          "frameId": 55,
+          "composedSha256": "5963bb358a008bf0ac1b88177405b371e1d2416b5f3b114efa076b010568e7eb",
+          "clothRgbaSha256": "719a96a5bfb84fb860ffee43af8837ac7280e63de21e70138207a80e239ae614"
+        },
+        {
+          "frameId": 90,
+          "composedSha256": "f4d92270acd8a42196b507a0cef3e22d44518bbfcf46174aae092ee91d5afeb7",
+          "clothRgbaSha256": "30276627b1b55f95803b5d5cd2dadcedb1403d3972b929212850fa96828577fe"
+        },
+        {
+          "frameId": 109,
+          "composedSha256": "82ac8166b69bc5b1a9ed9b627a91bfe5555f53616040e32d4b7b68deb8c47414",
+          "clothRgbaSha256": "6e52e3c3d84f2e1fdce8adc6ca29f3e82b9d8e1b32e2a8a55c6e1fae4173271d"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-sage-utility-v1",
+      "approvedAudit": "docs/kling-atelier-24/female-day/approved/prototype-atelier24-sage-utility-v1-audit.json",
+      "approvedAuditSha256": "5cedaa8a2e7964e90d80d0aceeb56f6a524ee2c6b8c8f3170cefcbf336b3334c",
+      "reviewedFrames": [
+        {
+          "frameId": 55,
+          "composedSha256": "3b5c96f8cc40946f039e8f35cb4f525294bcaab7c9462de66c0484d9959e5ec2",
+          "clothRgbaSha256": "d7e15c79e132c08365ee40f8bb96861c5773e8e479e7f2b5e8ab7aeb243d817e"
+        },
+        {
+          "frameId": 90,
+          "composedSha256": "502aab31de183ea99b5f2c7550703b4d8d1eb03bb8459a7e425ca20c5ca757bc",
+          "clothRgbaSha256": "dc86f46175816bd0692789833ae8e95ec956210cc6602eb4776a971d4731a254"
+        },
+        {
+          "frameId": 109,
+          "composedSha256": "b8d0024467a6bb17b7675d57389bd365858ec29eb2bcd4bc7853bb41a87ffc33",
+          "clothRgbaSha256": "e3529f6b713977d26f2b7b136bddf833e2455511ab425e5694d2a33a44fc619d"
+        }
+      ]
+    },
+    {
+      "id": "atelier24-strawberry-milk-v1",
+      "approvedAudit": "docs/kling-atelier-24/female-day/approved/prototype-atelier24-strawberry-milk-v1-audit.json",
+      "approvedAuditSha256": "2d9c42fda2d619b3a57653d02c53accbd35ee75e705c06e1d1b8c05804613f8b",
+      "reviewedFrames": [
+        {
+          "frameId": 55,
+          "composedSha256": "6f73f014e98367b693b47d8d8d349f27f5cb81e28980608f6fedb14c2066ff50",
+          "clothRgbaSha256": "c30a16c94f7bdfd2a6900d2174a7f88bd9505912cde65a55bdbef4a78a46e656"
+        },
+        {
+          "frameId": 90,
+          "composedSha256": "04058e429d1e4657fcec1ebc2f53a6bfc1d206ec8e36df000aea0eec4694955f",
+          "clothRgbaSha256": "f02e8f3adf22b9da42a24df50496cbaefac3de537e63869c276f3eb303500415"
+        },
+        {
+          "frameId": 109,
+          "composedSha256": "f2820b307039c660457b7b1af6591d16bcd1146d753260a1e08c01675cf8f84f",
+          "clothRgbaSha256": "f52f4945d68a79730c65180c9780720471fa2d2f2a3762781a3f77d66801b94f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": "gathria-capsule24-imagegen-cloth-provenance",
+  "version": 1,
+  "generator": "image_gen.imagegen",
+  "date": "2026-12-02",
+  "reference": {
+    "file": "artwork/kling-appearance/source/male-reference.png",
+    "sha256": "e48eb40f170d18c7505781f1a8ffed578460bf675b3ab8033fd40c988e6e23f4"
+  },
+  "images": [
+    {
+      "board": "a",
+      "file": "artwork/kling-capsule-24/male-evening/source/board-a.png",
+      "sha256": "66732a518cfef711053bde0f8ecc7caf40e459812599bdbfff1181cdaf7fb893",
+      "generatedOriginal": "/workspace/generated_images/exec-450faf2e-c453-4b74-b259-b5295d08fb1a.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "requestedTransparentBackground": true,
+      "actualAlphaRange": [
+        0,
+        254
+      ],
+      "nonopaquePixels": 1572864,
+      "designBrief": "artwork/kling-capsule-24/male-evening/source/board-a-prompt.txt",
+      "role": "New clothing RGB donor only. Generated anatomy, face, trousers, shoes and backdrop are discarded by manually reviewed cloth traces."
+    },
+    {
+      "board": "b",
+      "file": "artwork/kling-capsule-24/male-evening/source/board-b.png",
+      "sha256": "04773bfa3a6ef3df62a11d8b851e2c9062f7b91d83ca1d01ed2261914787b12d",
+      "generatedOriginal": "/workspace/generated_images/exec-764e3cdd-5f8f-4c08-bcf7-ce74123b605c.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "requestedTransparentBackground": true,
+      "actualAlphaRange": [
+        0,
+        254
+      ],
+      "nonopaquePixels": 1572864,
+      "designBrief": "artwork/kling-capsule-24/male-evening/source/board-b-prompt.txt",
+      "role": "New clothing RGB donor only. Generated anatomy, face, trousers, shoes and backdrop are discarded by manually reviewed cloth traces."
+    }
+  ],
+  "limitation": "Reference edits produced visible shaded backdrops despite the transparent-background request; they are not accepted character masters or runtime sprites. Only manually traced clothing pixels are used."
+}

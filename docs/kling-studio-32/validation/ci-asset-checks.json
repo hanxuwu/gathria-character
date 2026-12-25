@@ -1,0 +1,184 @@
+{
+  "format": "gathria-studio32-ci-asset-checks",
+  "version": 1,
+  "passed": true,
+  "assetCheckCount": 12,
+  "protectionTestFiles": 3,
+  "inputSha256": {
+    "docs/kling-wardrobe/catalog.json": "fd5b7c591c74203dafa8405f64c468a25829fdaf76eb8df243dc0ae8802ad4a7",
+    "docs/wardrobe-coverage/inventory.json": "ee5a658142c856b8a440f60e12db7a920d730564bcdfd3d0881e07f48cb2a51f",
+    "artwork/kling-studio-32/accepted-additions.json": "26d7f558c1e8c4fa6010d6ed172813189a31e569a35fc3e3fe23541749eaf425",
+    "docs/kling-studio-32/publication.json": "781ee7eec4438fb306caa2c7bf2d92860b31ed25842d64808ddac091554c6aed",
+    "scripts/verify-wardrobe-finish-preservation.py": "9f376c0ffa6c6e660025b9a8955ace77968b843859b49f93c558475d141a3ca6",
+    "scripts/wardrobe_collection_publisher_v2.py": "d003d3a2bd40bd533e786623fa0202a420456e858968392339966a1427ef3d97",
+    "scripts/publish-kling-studio-32.py": "25aa180e7c08e60dc0deaf1c6b5997769a6e5611c3b094d88cc8f3ced01ce6a3",
+    "src/wardrobe/catalog.ts": "9bc6e60dc706caf14fa7be206efb095827e74f0b439deaa5fe83ba3550667fb7",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f"
+  },
+  "checks": [
+    {
+      "command": [
+        "python",
+        "scripts/verify-side-finish.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 48.24,
+      "log": "docs/kling-studio-32/validation/ci-01-verify-side-finish.txt",
+      "logSha256": "40b25cb48577f0dcaa8a3b4dc99e8085418faf822c79a06ba10e9793ecc027a8"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/finish-landing-wedding-cuffs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 25.81,
+      "log": "docs/kling-studio-32/validation/ci-02-finish-landing-wedding-cuffs.txt",
+      "logSha256": "ded4055bc5ce3c9b13bc8c81109a6469ea722cd34028140f1ba158dec8930007"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-landing-production-assets.py",
+        "--input",
+        "artwork/kling-landing-production/body/inputs.json",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.99,
+      "log": "docs/kling-studio-32/validation/ci-03-build-landing-production-assets.txt",
+      "logSha256": "27688755247b5c4ed1b3cf7d417845c0bc6b597cf1da8bacacf29849a5f43c62"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-contour-assets.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 105.49,
+      "log": "docs/kling-studio-32/validation/ci-04-verify-kling-contour-assets.txt",
+      "logSha256": "e6aa89d4c4c2314f55b6ed980a80e55eb9469bf060cb8d205d615d9f9be849e1"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-male-repair.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 21.26,
+      "log": "docs/kling-studio-32/validation/ci-05-verify-kling-male-repair.txt",
+      "logSha256": "3dfc48a6ec66db46ee4fd34c8f83279c6d5c4fd3eadda9db601b61882e8aef54"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-kling-female-repair.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 58.02,
+      "log": "docs/kling-studio-32/validation/ci-06-verify-kling-female-repair.txt",
+      "logSha256": "40db57f0b68def2c3d57eb757f514736e072a708343296f6955e3b1c8b85a26b"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-wardrobe-neckline-profiles.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 8.86,
+      "log": "docs/kling-studio-32/validation/ci-07-build-wardrobe-neckline-profiles.txt",
+      "logSha256": "25a5bf78257f9f5ea28ac7cbe064c9c1898568b4a21505cfc0de0c391516e83c"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/refresh-wardrobe-coverage-catalogs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.7,
+      "log": "docs/kling-studio-32/validation/ci-08-refresh-wardrobe-coverage-catalogs.txt",
+      "logSha256": "7a35552456fc7393b2018035ed133aec3695026e4b7e22bf633e366ce25038fe"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/inventory-wardrobe-coverage.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.62,
+      "log": "docs/kling-studio-32/validation/ci-09-inventory-wardrobe-coverage.txt",
+      "logSha256": "06b6d943a7124aef0b9fbe2b6478f32a9206d202ffd88ef4e133ad3eb3bad9be"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify-wardrobe-finish-preservation.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 5.57,
+      "log": "docs/kling-studio-32/validation/ci-10-verify-wardrobe-finish-preservation.txt",
+      "logSha256": "a510f2b0bfa086c46053efcec8ba69b6862fd6e8fff4a5209a377fb27c4fff53"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build-paired-garment-revisions.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.26,
+      "log": "docs/kling-studio-32/validation/ci-11-build-paired-garment-revisions.txt",
+      "logSha256": "12c5d1dd29e6ff19a47f285e1ce36e34221a952f1e0f215b6e16a50e711f665c"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/assemble-paired-polish-catalog.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 179.12,
+      "log": "docs/kling-studio-32/validation/ci-12-assemble-paired-polish-catalog.txt",
+      "logSha256": "d39be377a34e9ee164bfa8f3eb685f7429ea33024fcda4f5ed89a9d01802fbe9"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/test_wardrobe_finish_preservation.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.29,
+      "log": "docs/kling-studio-32/validation/ci-13-test_wardrobe_finish_preservation.txt",
+      "logSha256": "5172d2a116bfdab27cdbf268b0fa7fb3fc3fe07a9d36bb66c2dd893272bd96bb"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/test_wardrobe_collection_baseline.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.15,
+      "log": "docs/kling-studio-32/validation/ci-14-test_wardrobe_collection_baseline.txt",
+      "logSha256": "af55efa5c3ceb122f8184c380aa405d3f3b4e7e0c1e892773d0eff31d0645c8a"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/test_wardrobe_collection_publisher_v2.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.27,
+      "log": "docs/kling-studio-32/validation/ci-15-test_wardrobe_collection_publisher_v2.txt",
+      "logSha256": "80144f3bf12d071a1497821467ab02765712cb11da3f547a5e2b5cf79f938e9a"
+    }
+  ],
+  "scope": "Actual local executions of all 12 material asset checks in CI plus the three collection protection test files. Typecheck, JavaScript unit tests, build and browser checks are recorded independently.",
+  "inputFilesUnchanged": true
+}

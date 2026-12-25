@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-studio-complete-look-acceptance",
+  "version": 2,
+  "passed": true,
+  "group": "female-day",
+  "id": "studio32-coral-sailor-v1",
+  "name": "Coral Harbor Sailor",
+  "cnName": "珊瑚港湾水手裙",
+  "character": "female",
+  "preset": {
+    "id": "studio32-coral-sailor",
+    "name": "风格系列 · 珊瑚港湾水手裙",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "studio32-coral-sailor-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-base.zip",
+    "sha256": "d8b137b124372186ea6e1953e7c81b1c5115571bffce373e57edc71a8c3702c8",
+    "bankId": "kling-female-base-expressions-refined-v2",
+    "selection": {
+      "hairId": "soft-bob",
+      "hairColor": "chestnut",
+      "faceId": "gentle-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "producer": "scripts/verify-kling-studio-32.mjs",
+  "inputSignature": "7dfa6a273f9c95eb6d0c9a3ad4e727b6522285c7a9cccd32a8a908ef7d25eebb",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify-v2.mjs": "3ecc38ddfbc520fdc2e50a8c7f1969428e81c4162fdb46dbaa8ede13d4336f10",
+    "scripts/verify-kling-studio-32.mjs": "0c0eb6da0cf49127fead7160476a824f79a57e5ead4f3ddf78bd7da6375914bc",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-base.zip": "d8b137b124372186ea6e1953e7c81b1c5115571bffce373e57edc71a8c3702c8",
+    "artwork/kling-studio-32/female-day/source/board-a.png": "b6f97a4421b3d17d8c4ecbd151a85f804273617769f6644b33823db9e4336240",
+    "docs/kling-studio-32/assets/female-day/studio32-coral-sailor-v1.zip": "f36637cd5b8827ea26ab776590a9dffca42d5ef689919b301a00322801e5884c"
+  },
+  "catalogSha256AtCapture": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-studio-32/thumbnails/native/female-studio32-coral-sailor.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "studio32-coral-sailor",
+      "sha256": "31140af151bf244955e7d3665aa30e92f375742fcd641eeb0ad3216d914320fc",
+      "bytes": 408699,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-coral-sailor-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "bc3e9ab9db15a4413043dba128c30b6290dc3e6792f067f7f7b8e91f619ed8de"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-coral-sailor-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "cf9b13bf97175ba61fac4fafa60e2f46ce28a70d96c97b76737d4b0af19b01f0"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-coral-sailor-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "8fe09577155bb4922cdd2a6017df62eef58a40492c32662777288ea25cf39db9"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-coral-sailor-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "ceb404c9fca91f9762cb8274db3ff771da8724074b709801745d3ba377a5654c"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-day/studio32-coral-sailor-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "fd9791f62f08ef81b1bb6bee226ed183f22a88b32bd6ca75c00db22056cb1027"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-studio-32/thumbnails/native/female-studio32-coral-sailor.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "studio32-coral-sailor",
+    "sha256": "31140af151bf244955e7d3665aa30e92f375742fcd641eeb0ad3216d914320fc",
+    "bytes": 408699,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 220414,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/0.png",
+      "sha256": "cd7b874fe22344d81ddc45057db7a62642446f58fe0390800a3720167406b16d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/6.png",
+      "sha256": "661bd64f0dcf64f64038f91246ebbf36d2604b0ee73099ee3149794c29f7c02a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/12.png",
+      "sha256": "a82e77e9217784303d20038d60cfb4d9042c4f65384cc87f7084e1dc76f87348",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/18.png",
+      "sha256": "ce261959d988738897b9f10428da283b72bc9f84833c6d9d2cd557c55026ff83",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/24.png",
+      "sha256": "4c4175e4dbe40dd85c914ada26d0323ec8859c9d88adccca9910b4a2586e6911",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/25.png",
+      "sha256": "9bf6bfb7790bb95d7ba57bdc598c1f4bb46e927c31974c02b7f4081eed679853",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/26.png",
+      "sha256": "a2b2f109ae169dd865904e86b5d6e304bf6b94838fe63c71ec93248a82334857",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/27.png",
+      "sha256": "d1f3bf5fa2727f79938263d5c18e2259238d3723ddd3fc89362bcbbedb1c9a8b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/28.png",
+      "sha256": "c62267312ef952bf8e12e8d50fb705d059d4d0e1ce389aa4ee93fe12e0c730f1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/30.png",
+      "sha256": "44c149b90f3700861262f167847c4353c77f6d75a02f3d85d9797296d1d994cb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/31.png",
+      "sha256": "5a3c9af2c9ef7b035b0caad0cb2d44ecb92793c446a8c6b1544cb9100015a6c9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/32.png",
+      "sha256": "6ab0871bd9dbae8f2f036b3fde792265b05a557a0b07e0a0fc4814b4d9e4e196",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/33.png",
+      "sha256": "8d6a2f5faefc417e1551fc0f2359b46f0043b12cc8ee3758cc0d94d16e45d490",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/34.png",
+      "sha256": "cf17f46dc180bfea158c062b00810fbbc645b2157c878b63bc047e7506d7a47d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/35.png",
+      "sha256": "46ee12474cf011678967d4af68ecf28951e9c6d3d139c3cfb668702b13f50888",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/36.png",
+      "sha256": "1827b2172a007102ee0ee82f1afb29628ccd7d687ea4facb47f6ff5039403f3e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/37.png",
+      "sha256": "3e3e4cf503e34d104641e2b2aae73a4c2625eb2023a05fbc4066007819ddf072",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/38.png",
+      "sha256": "f92d8ac8d624c8c372606d083f3cf9d0fbd25547db05d1afd3c6f5942a304cc9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/39.png",
+      "sha256": "6654ab4181beabaad471b43d6a1e50fdbe1a49cf1500879765142a17e46f26fd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/40.png",
+      "sha256": "e1b7adfbb583d85b2fa0fdc734ef3ac187277554a7282cfe34d4705f8c086ac4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/41.png",
+      "sha256": "0b07781b2272076e166bf635aac486e7e05ec6a6129d9343630e9a364ef37ec7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/43.png",
+      "sha256": "6114c548173cf3d5f1bd40323fcd910e7bec01a5e7c6c66fc3e7a4ea553f0ef3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/44.png",
+      "sha256": "9b41044b7db94d3540a50baa1dbb649f53c66864172270fe2767ed073464a045",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/45.png",
+      "sha256": "3ba84af3faab49898e708de2df8d4c7aee3a8f0f8b4c7b372f645479249063a0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/46.png",
+      "sha256": "3bef9b8bb1fae13c63cd7ff2c8a52184e3ca14e31e8631e2cccb12038a344984",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/47.png",
+      "sha256": "e10df39794efb4d8caf05a8b509e9a1362c6be94a33648526b49e3db6fd67dbe",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/48.png",
+      "sha256": "bbd71890936b2ba508a1c8db0c749b86093170a2b680b3fd16ac7e24d3e01c19",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/49.png",
+      "sha256": "8bc5d76163fa880160a4e6d8dc0b422668afe8c33d97d3cefe8b6967faf75da3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/50.png",
+      "sha256": "b548369c3e99201ed127aad9d10bf513aab31861c0670a8fbe7d0fa896c1363d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/51.png",
+      "sha256": "b41e7e5522b99d3789a1a91040e45a6f3c8317b7974b1a242daa7a8256886846",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/52.png",
+      "sha256": "c9bcfa3051ad0b549dce58d26b2e9eb72986244d8b46f44282addff9341a91b2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/53.png",
+      "sha256": "14a3e04ccc441c6d9179d97bf5ba16c7271644b03d34c5d3a7451ca079afef55",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/54.png",
+      "sha256": "941164e4732771988c1c113bc0246eb6e07007016d10ee88d580987c83f77d97",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/55.png",
+      "sha256": "778af85b3f0287f4f0a6cd66cdc2bb834b224ee4340cbe615989b29efa2bd120",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/56.png",
+      "sha256": "2b9b7636925c0298f16097bef027f58388cb2b9df1d430c3af10460264aedfdf",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/57.png",
+      "sha256": "09bdc7580211706df52e3e999b36ef782ce88dccd9061f5f3995c8d24d6a2bc9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/58.png",
+      "sha256": "4863e0a7869e7e229886a25ec4dbe4c03ba150206b1f4a1d1662b3286b997049",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/59.png",
+      "sha256": "f735138910713b83b4f68edae7ea568443cd237deac66a90e0ba4153fb728128",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/60.png",
+      "sha256": "89df18c81e7dd49e2cb6e225816291259940e5d6fe56023debe64d91fd2d208b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/61.png",
+      "sha256": "1aa3d69dfa20147065069d16830e20b851bf842830c67b907b8fcb61f281409f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/62.png",
+      "sha256": "fd6d5fe3ff03ab4c0ca9d5633d22bdeda1c0dd296c6fc81a7b4bb0138d4d66e1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/63.png",
+      "sha256": "d2ed1dae0d412b2c80b1748fbd9a4307b1288e719c7e64a301c1dbcff2d60396",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/64.png",
+      "sha256": "1fcab7e047ba03127c97b401a33db1056297c28640928f184c5bb9c2134dc9fd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/65.png",
+      "sha256": "7b8371a21931518a2840042687c964e887849fe3263919b84a5abf90bcf9ba95",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/66.png",
+      "sha256": "be094be9be59add5cd90dd8cb84e510e822fe5b387ab0a85ae6c022212fc122b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/67.png",
+      "sha256": "887b0ca86976f4761497d8223019ed9105861c4a56e42a0c912ab8cdb228b5e7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/70.png",
+      "sha256": "933e9940ceb512debf5960e8c497a3ab2d2bcd8f66614bf00b99458219112e7a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/71.png",
+      "sha256": "2a89fc6e9b42360f1a8bceb9657f3c2d50113a9f18bd0c49fdbbc17e28bcd2b2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/72.png",
+      "sha256": "f48184e3d849a8e89f4adef265e81f3bc4fadf2a323b6102773419e78f4b2a4f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/73.png",
+      "sha256": "1bdeebde857525cd277e5cb90f276701521c93d0fb500c0b60edefeba991ea0e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/74.png",
+      "sha256": "63f3ff10fdec46f3e1012677cb1e11734c455296c4de0ddbdf3e0e4a421f7a53",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/75.png",
+      "sha256": "d0623faa91c43fc9498e3943c37819e59e94c8b0f26d82ce98822680e1a1772c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/78.png",
+      "sha256": "db5efff5f86b9d67a38be575c11e048ccb4fa0b1b36ab7595dff892706b0245a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/79.png",
+      "sha256": "7043d97dac447a789e360090b0b2808f8850ac8f61aa40790d8ede85615c8e70",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/80.png",
+      "sha256": "f1a73095c3412b138171c2c3cb493e8512814e1427507336754549c1dd8d97eb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/81.png",
+      "sha256": "0e9be592c565f39e45573d596786a9e54c634bcef112d9d83dced8a012646bfe",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/82.png",
+      "sha256": "8125cf1ea8c067c1eb4a3a1f5a18273940467e7989e99a997ad98f4d9acfa234",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/83.png",
+      "sha256": "a7a6859e34e1d48b75f7adf7b23bc200016650be219331e7e49a8aebd944fb0d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/84.png",
+      "sha256": "15952974d4fe64bdd414440bd8dd74ca17cc544cc638c5ce9d6649dbfc679094",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/85.png",
+      "sha256": "c41f66d0daa5cd9a95872496a0c18c7daa7a20b34a5c31688dba36cdb2dd9a20",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/86.png",
+      "sha256": "009c17e171ec81dc2d52b522b6de8cf7a91d73db31fd0a1488131a075b0d0978",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/87.png",
+      "sha256": "3e4e0585b22ae5eedb00709c9ef169247eda0424c615d7bf02744fc4c0c90b49",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/88.png",
+      "sha256": "4e72a3ad27a850948a55f1c5f630be7430a3a53b987cb3a5985d75a354332803",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/89.png",
+      "sha256": "1cee43830b799395e82cde166e02c14a383787bfadcf776be70cbcfb95f1960a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/90.png",
+      "sha256": "18d46c7989d738a455b6c814e74516211527cdfac6467d232dc12d27415ece9c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/91.png",
+      "sha256": "087b33c338ef4aea68cf8ed894f5ee574c8655fd9bc04db7ca202ef0a592cdc8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/92.png",
+      "sha256": "50a2be727474a8731685c505e4447f753d0d270a3f60460ecb12c5b8cc9e06ee",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/93.png",
+      "sha256": "63346533a1ef88890b4382ca9473eb20d7b6c493126054d4a8e64e381bd145d1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/94.png",
+      "sha256": "06117e354455a4e56a8cbe9338fd7f1e95d28a59ddf775016ccd57ab58e2c2fa",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/95.png",
+      "sha256": "6f5d6d31bc3a2fe3a067ca7069c4b75abfd258d91cbb1b4bbbfb3597314489af",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/96.png",
+      "sha256": "62ff5587ad6cf7d8ad12acb53e4469099f796a2892fb9e61f0a7a1db404ec2bb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/97.png",
+      "sha256": "6e5fbe4ddfdb25871e0a4d02787df8f70c786b98d8f37ebbc364e331229b38de",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/98.png",
+      "sha256": "8ce3d6e4e113c69e85d5ab24adb962f87e542a08023d627066a00c142d90c440",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/99.png",
+      "sha256": "622f3c12ffb402921c8adcb54b166cdb8ef195697a931184c91ce15bc6ba241b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/100.png",
+      "sha256": "d3753dbcd94da25906df0fca097960cddfcfa9693186d1bae2c62c10d1ec2083",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/101.png",
+      "sha256": "e8bcd9c4400311a6248f72ef65e383b9707bfd84138aba75e6a500fc766cb218",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/102.png",
+      "sha256": "ce2c6f229b7b98a35e5869f185fefc7b592f88c9a45940a96ae63cd24641fb41",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/103.png",
+      "sha256": "d79ee757121273f10118e047544d3fd2e325ccb6c03323db7fafc3a60d199625",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/104.png",
+      "sha256": "9c1483157f76490fa559f0b40010369302bcbe20a85d7a26748606ee184470f6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/105.png",
+      "sha256": "7f7a25edf2644eb53b698ecfb6d7dac6da9f4ec40f69f84835d9ef76ee81c5f0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/106.png",
+      "sha256": "69f33a437fff6edfe4505bc1c79ef2705ba6d33fa7b1e70a414a6ee3de950ad2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/107.png",
+      "sha256": "896a9d111d5231384e7fec1398145be7175122c82fb46a4cd56ffff18e63f83e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/108.png",
+      "sha256": "0b361dead2627a6ca661b888634201e17251523b6d4f92714048653ed4846c83",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/109.png",
+      "sha256": "ee269832300524ec0e8ff5ce89db238815a40aa890424083f4abd0d133bdc185",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/110.png",
+      "sha256": "94ea442f85e5665c578e141b73224bcaa757b9e096f98a9323867cdb937b40ba",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/111.png",
+      "sha256": "0f2ec85d9ea13171fba5a73618845b766e8ff17acbf0d3421da490fbf2c866c0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/112.png",
+      "sha256": "c9c2fc6295dc9d7c5dac05d5b03d85b4be08a9c6fc5a56dd9c8041dfe50c95c1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/113.png",
+      "sha256": "2cc6c719379b6e5cb4b4e33b10f05851dd40fa5fd9a217a03f50b698625d19cc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/114.png",
+      "sha256": "b50cdc8d8bd1e53435129b54bc2326134877907c81d4335da47a353eb0ff734c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/115.png",
+      "sha256": "e33dbb66c95fb673dbca1549761babfdc4ad740a80f4122e4186e73f7d9e272f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/116.png",
+      "sha256": "7e50e97da46fc4c779587fed7da32a74922a1a6f21a48f428f2aea3856549baa",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/117.png",
+      "sha256": "4081a16019cf02bcd37d15b953dd71dc5bcd3f3a07301539b8bc8e4d4f7e14eb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/118.png",
+      "sha256": "84caa14dedd2b71005394337d8003ec9dfc7323bb311d54d9a0db2b3411d787e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/119.png",
+      "sha256": "f8cbe08be72c5b843053a398b577b2d999ead3033da8f44d77fada562e4287a3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/120.png",
+      "sha256": "a1307bba86b8acea358b7670877fc2f9fd42ba0f39af9da587e8d6c8d678f969",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/compact/121.png",
+      "sha256": "4be27131f1c2763c733b1e86985d15f6eabe95493090b58fc2c723b610303754",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "87884a85cf665817b2801d31f8a13b6536cc47f065667f89582631f506777039",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "9f63dc1a59a1dcd19cc95f71cd046dd8b7e74929e417297cf7a47537538ebc0d",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "bfd1ae6bf86d450f6ed3a2af39fbd06205de5cd92ec5f6d940252cc1378bc92d",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "12f5115ecca844ce02786f1c519c23b3a0c2c97e6388174778e50080afe787a2",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "e46a058414de10f4ad49358148d2d383eac3fa69c1a87a66ec830bf53799d6ef",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "b94aeb73797ecccba8e96801d654a3a8810733d84c058a8c97a5202c125216dd",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "21d5c3c0d4f0350db0acf65770c32b61367705173b2a4eb8b3a8a8c4538e2acb",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "5189653ca6c587d4181b3a06afdbd98cf4ff88a68e33051939ccaaee49b103ea",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "404818813e8b1690891025166b195e7e5c498d5e02f234316f443cb9420d07c5",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "f78e49af6359e37930f5ff948d0defc40d05cc18c4142c533cfa6eabe551cfe9",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "0536dbf55579484d7c28f05ed46aae606c1a2e6786380948b4cc6344d7ff61c2",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "7d140b04966cde1a510c1af949ef3221ea9f74c8932549977481637add259c80",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "902f1adbfdb3ea96e9c66cac355797616beb6459461a9c2f854f0709d80d96f4",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "b7788a2510d12b219f5b50ede7511ffa22e0aeba9699f891d8205347d0e383dd",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "93bb51317f2651d74a578b17705ee8ef446a1fdf07ae2a4b700a706edac5b4d4",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "9222f69b836a526ee1701beee3a6400b0818b7517c8728c3d1d1d9b1058f75f5",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "e473b4c57bcb0441e44149654dd6b3697381d9012f1ccec38725db7b03403479",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "586bcceece248c4e205aab6918c51327997aab9f75a7689a067bc3cab282c0ea",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "d12c0f17f539dd45facf9226506b02f1eb54b74ef8e845e6d77d32e004df671c",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "f84f98e60592e460577d42559bcf186392a086c53a22d68e0f027b3430b93df7",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "43d5cd513328718a02be256376f2485c995e8583fb1bf3aeaba7e7f5c66a783e",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "3870d06611e319eb002db61327c4eeaaa50c8442d1585df2fa3c41c8d94bdf8a",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "a58ba700a2efdd0e6e2080f698387699e6280c463ce2a8f3264262059b4b7610",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "3ecc36b9c87d51cfa6738ab2261b97ec22d2d26c0e897cae13e2d20773796582",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "6cc331905395e1322c79eb9569bc23b8b89c439a6acb8597ba19891030767e00",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "2c52a99688e1111f867a3f961eab4366d7698ad49cba1e0fc579ceb70abbc4f2",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "2ac01536682ab70a2a2499f74170cc19953f218c5a7de4f9d984968a05c34dbc",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "c5c9abdca53b0d69ac3956073c9432118a924e03ba42c020f24a70bcd6c3ffa1",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "414b7111ee7958bbe5ba77e9085569c4dc43e74470392fc301dec61f85957342",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "8456bba59d3ec58135211847e819e7af1dbd40ccf12eeb8489d49af336564a2e",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "cb210573949b982160501850079af28f638cca28e2fa9b8506969bff8f5df4e5",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "4510d97abc664ddb3f26e8f1d2b4b93e2315753b48bd4e4560c0c89da1297ded",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "63a5e57b2b9abcb7b5d3122afef732d41dc5e2f443c528441cf75d86a4ead3fb",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "fa961ba3b25f00b34c649fda359dea3b75b761259f2c5a23be03bc2350c9f786",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "7439474646a58cffdc6be4a97de4cdd1c05453c07d9242efba6dc78544e82d16",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "009dbb8fb3aafc80709162d183f18d111ebca3b0ab7f548e6ea126b0215812d6",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "ab19293427d80b8e6c9b33810983d2b2b45c5693a53f8cbcc972f8b0a024edfe",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "12e9ce00d084ea3489c08cebe41af81b10326363af6c8926c4c40056987bb53a",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "43636384c8dcefb420aacb77782b198fa52b39baf64eb39b24087d4b07898dbd",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "702924f2be638f071ff3df13e186065e217a8ad3a5bf51db8b809134dc806d3f",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "358a2881190bc8d48a4b8eaedd249f1b250160c03e2bf5eee7d05045a78bfa3e",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "6c9859107746d9ec62651e49c75e13a5e3c2c6d2ad949ce7dda126fb4489edaa",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "292143d6dc9648acf111d248db515900119bcf1d022098bf1baf6bffee1c2e7e",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "a5e0677e378512d9661de81e3b88b430e6d6de01bf981feac35172587b2f26cf",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "bece76b0986153e3cbca6e3c464828b54437d9e1359e10611daaf6f2fdc5a332",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "6fdf7800b3ad0d3d385acf9b5e64025807b458b67fbb1ef0ded79b5f0ccbcb78",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "6d84526eac7c0f35aa0fa6ad1f0fe85ee5f8765bf18b60818b8364e60985b6f5",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "492bc3cfe1234604eba5aa9f14e5f70d8f1b280ea2180f29fb28a8eba65ed46b",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "ea6e59b730980ce635659f9b51ef1c844a48dba4c1aaefd131e28e8110681e56",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "384844bd06dda11cda8d0dc6b845f8d48cbc8ba6d3cb77f1c87602ca7017afd6",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "7cb0d5fea9474c90addc21a5336d7e061f29fff39f0177b75914b34c2cb47c67",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "cc75b936c4b4948f7ebfb15bacc1fc177b16c267b91dad0dbf1b1376e767c117",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "9cd2005b22df897fac6e3855b64480176e1ecdda50344066c15f4f4a43bad767",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "c5a378595155458c623d196a2e0f1b5bbaa3bcfedcd78f2e59997e5fd28d8b48",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "2a9fc1a8bc7ebe46cd7dadfee27c09ae34f0fd9f98942725babdd5d3f483e909",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "5d378ad2a78a2fbc1c6c2ead2b20816bb7c162f8ac7f65550ef686f66aeb30c1",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "132d1aa0b4f4fce64cf359df105295ce3d2de9d91ec3ce3fe426417d88c8fe7d",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "74dc77790f35b6bf770450049c15363f6f3a16f85b0f354a6984a625717f817b",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "32c9343ddb2c53366af4e539b5dc4f9c4a6faf81faa1b4e71dd23e0f6b376a66",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "8bbf68acf90c23ca0e4daed0b1dce583a2548340b5cdaa6b455e969a32ad6f32",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "3416f4d288efb626b018ad7fbbdcc8ddb47b2b0892764c803b306ca481acccf1",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "d791a37a85d08104eaa4a04cb4aa0024bd7a683e8b01427d2a75e62363ea9f92",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "f4b3610e4d7d04bc0ad9a39dc2bd841aadfd82e55110f4fe6fc481fc142921e7",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "8d97f5ba6203847fd37db3d953ce550b8582792f17747f284bfa79db5ffabc24",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "5bfc80a7ec1e81217b6fff8d3ebd47bc951f7d04153de2aeacd3a56b3212f934",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "dac19a028cd25a05b6284ce65ad234a36c84d67d61711175dae22dbcc776c036",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "6bc0a5ff2a73ef0b663c81c4625890026cc2b96a3e2dc1e1a49c72bfb44e81c8",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "21d3b78bfb6f033082f46993ed12e4eeb0841fdf0b8f6cee1cc544c939b21409",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "ae7e756ccafbd077cacb9d644825d8c3e3eb5f8626991feaf5f6df2c342e705a",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "a225318d9c2a9aebffd4f2de956823d6e4b4815d57d79bcd1745ea4868191e38",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "0fcc45b2f1d83763253a175df26651b5284ae6f3dd3508f7d9815f7127cdf37b",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "5736913381f04873a4667574db5d482470f4b87c85a7022321ca0823bc157b58",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "d0ffa32902fea874dbde9a2a998409faf8b4ef796ef33afce9cfe7e28e32a714",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "8f46d80b74fb4c30eef7ea2dacc53bfc98f915aeb726ad53a671ad9ba77110bc",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "18073872ee76e1103c993ac6830d83643fe54ad03c4d5bc9ce05c372c316932b",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "ffb4f44fe94e4eafe6e60cd916067797e06f03b49092df8ae1c1a7015c1ba03d",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "5f2e54630f1f8dbd7e27cf857e0aeb783223cde60f020f9222a0c1d7bb039b17",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "3896a41ebf305150f672d796355a6155bece201a121f9e9d09591b042143fd24",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "129071e02bb56eca398e57a39296c7f955b59f1cbb81b3836f68f2e73ad27568",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "5b07e1475c3d01ba4a06b50ff68fcac6698ef1032abb4d98e5694926c442646f",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "678befdfa1f153d4e3c5ac58ad6a2944e0b56f709d1148e310021c3c7f1ca84c",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "59a66b42823167ef29937744eef6e0bf1ac9eff17cd1a56c44584159d76b5159",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "506eafeb29070c9257a6e75d75710920117f65b2912da3b2d4379aeb18793ade",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "86a1b980859310c6f5f5774158158635da264d3ff51667224cdbdecaf979c9c3",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "6fe66a16c21484cc8e5db025ec0a5501659a69543d018ae90a0db2e4053bc34f",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "668ebd62865a6f0249b8447d894d7d9825af458f6d585474f6c6772e4966833c",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "ef4f808dea0817a093abd5239a5f5250df281b04e47f55c092a1f0088a9d9fad",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "aa1769cf2c83766be3389217dacc3783190fc0b277604f8d5d63f03da7df21a8",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "eb6de0b685cb71fe28ab0a55f3a53788beb3d68e5a41f2fa818765a7fc4e789d",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "88e1bc4d2b54250e3cff3aba4cde2d78e63df6b115b9edc042e412bb2476da3f",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "33c628eebb8ed56563bf88903e72b3ad5a9cff9c9fdc5706449b7772165b191c",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "2ddb771e7a0ba3361effd4be59dfb02dc0bbb85a81d4177d27aa0f711d06114e",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "1401344c6d66f259f868e2d5445d737bd5ba89f969d3f6994a39beb51e158337",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "c8895914f09c7395fef945cb1044fcc42fec8bc4af6811e31010a9c56709222d",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "95e8df6ac9f956e54f21c0cf6cb56ea6798666766447b4ec30aaab466cbe23df",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "ed617ac0657513413919d8c2ec1dd1111a93390c0465bf6a47723b19e5091d2a",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "abb2fa4c8d07235feeffb05c008bc11ba50544d2b35cf19935bbfc87545d9edc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "657391711312f7b39b6c73605d1566822264afdbc301e4b5e07f3e2d050696f3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "0a213ced4a65ab7360bda5ec02fd842381bdd6e68d00e33d2ebe6bd36f567851",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "43f1b13f2494e6afbdf37cb5272a755a3fe345a17ec45541a5e649368b7808a3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "c49d97344d4c6cfb9444a4cdef053235f793e897ea6a46675ccbfbf6169316e7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "6cc1d972be5a72262c943f3d8a292470f315c2bc47b363bc965f36d50bded28a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "75643ff15ded594fbf19722caebbb5ce9c506f21fb88ff71228dfc8856fd3387",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "6426de39f456d4b45ecbbc2d81d018f118c5aadd5d61a5d94f1215b467b9d877",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "b7a19fc5361a0074f930a85d7ac4a1ca425261f3d0f3c97a2a44853afa27d771",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "71ed03b9705b911b97183d160130a68fa44c1068ea02216bea2bac04d244487f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "bc0c314fac3cc2750752a3b31a3c54e90ba25662120d409761ed550677d39bf4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "144d8e01581757fd3e28a4154482a73584eb9658a56b211b679960ac04df0461",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "7fa339bd0b63f82c5011afc2d25440fd5cbd0c5436e0000b21cee50b2d4898aa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "5d2b67051e68d9e865f1bda7f8080e14c0e68d5788a02f23121f7ce7f4de9469",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "51b158c22b562a67d9fb8dc1f47a495516bd2e37dc1c5b2212b259b4dec3e3c6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "c24ac4fd5b1cb8b49be992e027a39ced2674e20cbd0538d439beb73bc9401616",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "2f5fb835b071577992ff1bcc10357288dbf2c546d1ced6bf952bd2a7288fee6c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "f69bf148219a5d225050e065222fccac598aeab97d558995a311d6110c6da64f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "6c034346801c6d6f4f6a1fa00b08b698375be5b825c2b6bce7d1483126f9df1b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "499c602309895b9e275a9bc1265bb60605b805fcaca844d9bb6486dd9e7c2a18",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "b5dadf48533e95f1d53efffc59b1aac67fdc37b2d94b276f63729176b38a64d1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "d7e6e6f88ca921e4dff03d9108ff72259b09db826c1c600df1b67b2fa8ddc413",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "10941c3891b65f3f3439e5ae322f1ce302eff7b2c086e38edae814063bea90a2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "460144a155e8650b5bd14508b9cfe10f86291c00382d13206126ad0d2213c4a8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "5adaccf06d3404e1e918c801532ef655fdf97bc4b39205ed7ed33afff27d071f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "43ed618d382ab272f9c11ec79f92185e4b90fa49c909c53ed8a54954690690bf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "3567c2569483539438ca30a49776ab09249a46846dddf99862d3bddc45e4d762",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "431645c82eea3a6f11b0793c5006982de73ded372c9ba420f7cb38dbb29d9753",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "8a7f4901a5e1d18f44840d5f4383fc8c09a671d375ab384fbd512687696c3d27",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "2fcc258d710a3828c55be5f823d874458ec75ca0f5f2d9ea28356b71672a6917",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "069db511b753bc732ae981dbc2a9a7415fa1d8a0d4f16fd6adc2a015e8544c7c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "a3fd18f92fb8413687cdd0ee2e18c6143b3156869594667a84aabbf6ebad51e8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "f9edbe6b1139f6c8208edcf78f52c6a0a8761375305f56902d1ca6a6172771cb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "081b7d2f9679f12ff065d64253993dceb573d395f576dbab044f2a8ed302406d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "b3692663c001f5c99369f814c12f643d11af2108e8cc906c21ea7f6f418939e5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "0f55f077118a0f5687d242a2417de7034f4ec567eed4af79efdad3a63e495bf8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "4e59ca574503b1c2137dd10a7c6c52984182d10383182d7674ff913da3fea606",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "d0faa825aeac839c9ba6959db07011e7943bf17e3aadfa1b1803656bc5fe2ccb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "ddd25b6da9b84ed0ea9b661b8995c023ec694afc766e829be65a9558bf980c1b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "c3c02c2d8fba08330bbe414305b240dc650a49ebf272d5b28a0210456c4f17ee",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "a935e66567f744c2e9d2cd94e8cb4c7ed4686b5e25ba28dcfbf32c69f6350dfc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "1484ce1cf442190911a372b8d1637dc067a466db390db9e1f52bbf4c6a5ad252",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "2fd78b0eab0d24f30a196268ad5088e17a3f4f70f29201553c0a7ef6712f2a28",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "adb1077acc78ea8c0c51f89278e49eafc35918fccd71dbe1ad5af95557e565c9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "fd223191a3c768cb4ea17cfd41e35626a94260fb5b24b5018ce6fe8727ed0be1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "2032b0c11feb2a34da66b9864b3cfd6d7cbe9fc8079341ff401671a02608cf87",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "2d52182c3d359b84b2c81567016deb11e91f1494505e37fbb4356165d6b277b7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "e724f566d71f90c2393c78aa6cb75b9fc67fd84f941ef67e5bd33fc674bc08a5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "1c3ca922a090d240ea4425b477689a6b3dc607f49c64b386fca612b96dbc8270",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "45df9164ad02e7f953feab1e97a35f3516ef505ec4afa4ecacd48bccfd49bda2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "ec775bccc4ec782a8690b18c665326aa62123a6f2f2004d58641af929226a548",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "73f2577fc964f8d61b3bcaf0fef55ea48f0f2826d4dbe847b87c6ff83fbfd582",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "2248d0c3dcc30a372585a36abe03cbe0a3ef4960522b324f1126bd23ce7d093f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "4d0acefd436d7dc2f95e73577f9c6f79aef49cd4416967e5f1e2d82d6c23d3bd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "c0a7130c9d619dbe34ba7cafdb9f5f5a652e81dad3f7479b7991aa134871ea53",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "9667d82e244f8a8e1272d76fc8ece0d8b0d293f48306860687222622fbff2ee5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "e6b28fc0890988152b038c21224460546e25e485c056f0482ed86d4030c52125",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "0f1a08bd14b987d070e97900cfd428cb9157c959ec0b19e65f21ca13baf7ce88",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "d4914c15559aa782dcb76874a54b24bf0119919a840825e588eda1b30c156d06",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "e7b6d03e54b2633ff46a0cf2e25e0f500c475a10adeae17a79fa58b9dde2a541",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "eab9abf175b7cb3b891927a2640713714d9c2c8b76817c547a39a398fd94f323",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "c0da82dec77c214c965e880a60fd1cec9a7ce2c4dda6b9c5a5d6bbf267ead14f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "86b898ffca6d26c29f2f038c247d437f9e1a2f7d8adea28351ebf85969231784",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "b7cbb9758c98a97fae3426bd405c361ad903b293366b393dbb680adc8e4df113",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "0a120728506037c934ffe71f60df45e96ed7eed7b18e2db32fa5a5e0b40d21df",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "fbc2e2baad6154d7503fc6221d3ab6e2af44e70b8ef932ea01d28a5c8cfc0d5a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "fcc320dafedfb6f3e84ee50fbef2d1d93c0fc498f8a5c2b123b3f9268977a300",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "51eafbeaba07e159b5f47656fb226684e0a9bc438e5b4c6f69d1478c2bc57bbc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "25668b4782d9505ef009c45b6f8b3b2027d43e1a916841c7de18a6ab47a515cf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "64d0628ca89ac9374e155278294584082d09a45e53da6a7de40f4f132394e419",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "19a036866f72893900effbe9b668237a52b3e679a915fb2a7a96eb92a2a4fd0b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "0fcaf10bfd3c0048a4a909b280100fa3f3856b8f16300d75b262285e1c06a27b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "640b847f2b6af851448be3678208ca4c354838d8379d61e82e72f4f01a48a660",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "284cd5ab5439e948b5878247c8c792588e92c70a2aef4d17c0af52fe966d2598",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "c9aa6d29e6567a039da24edce2bffc25db1905768e1b21506fdd8c5169084e09",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "2c0446d8fb22501768a218f297e50cbb0cf35a483958388315accba717026112",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "1d8c99d93351d01bf325924b8ddd161b73b286259caf20c511fbfa7f3e8bfe01",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "ac12437fc9d771c74857b0302bc04914ef5233724b6ef8cc342e3d2abb7edd63",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "fed1c40e32160b50c5daab5a32a622ea35a92252b10c39c8924409cc6daad675",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "cdc061b45c1b19470542f442f8df5acc92f600eb14b80931ef21f4cb0bb4ca76",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "0ab78112dd1e184e020ec2a1df836cd826843a54ff4af01e0862414ee9cac830",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "8c44a455d8cdf85a88edd2f4b2ed1cb55ac033609b0397bdd945b6677d5bd99a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "fb70c807d6cb30b7d5e711baf6403ffbbcbe9fe452af10a27aec38f2c894b4a3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "2654f56eadf1ce2f5977f9302893f91e1d21f290d23eef89d03198aeb531a4ec",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "42294ed200f14c5345baa1751317fbe8dd923d1869f10f9d74156d688bb9ab02",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "76a337bbb46b2a3aae7771137b387cfa1f38376a4d88d2022a89125fded2e752",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "363b316bf5ffdd96efaa10692e7e2bff4b3be7c1a759c6e8ea37fcb337cd9d46",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "2e233a995aa8884210e448f575b3c8f4eff5192e6f8f952e723b6914e3af1aa4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "a294265212ed37ca3ade8d638e058858a3f966065fcf96eecf9017724a7985b9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "f7d72cac40fa35f12f56c5ec8e8009bd0f03fcccba1c8640dac22a6fcaee2104",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "7163151d5a441954e98988e1477bf703b535c57b6383405d2569b21e906c6516",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "9108c36547a062ed708676d6ad36a1f44a1065d1ae8e78496911d05a460dc835",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "1663eaed066845a1faba2c249d495c529bcd978af0a6896e0c2aa45ddbbc7fc9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "69ba23986d01497a62e18bb9cbf4fd32fcc3530fa03382648e7ede2c21385e5c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "cd0e3fb7e339460863962686efea14a0a1e29a77ccb2e34bd43378eb45a28a94",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "2b0e9976a001fa0303f722bc459cf271c4896aaa9c9ff8dd7b99fd761e57b2c9",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/project.wardrobe.zip",
+      "sha256": "e8d8980155c2d6abfae3ee7af23e3fb0a093e63f1458862dc63ac11cf53af1f1",
+      "bytes": 89881008
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-studio-32/female-day/studio32-coral-sailor-v1/export.character.zip",
+      "sha256": "a3b5f044d025b3837646f49e555fc3795cff00514627a32ca4a3481ad058bdc2",
+      "bytes": 48112816
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

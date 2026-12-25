@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { strToU8, strFromU8, unzipSync, zipSync } from "fflate";
 import { importWardrobeProject } from "../../src/wardrobe/project";
 import { readPortableCharacterPackArchive } from "../../src/core/pack";
+import { readGameplayMotion } from "../../src/core/gameplay-motion";
 import { decodeSourceRgbaPng } from "../../src/core/baked-source";
 import { installWardrobeFixture } from "./wardrobe-fixture";
 
@@ -97,7 +98,11 @@ test("wardrobe saves, reopens, exports every action, and restores the independen
   const saved = await importWardrobeProject(
     new Uint8Array(await readFile(projectPath)),
   );
-  expect(saved.document.preview).toEqual({ action: "run", facing: "left" });
+  expect(saved.document.preview).toEqual({
+    action: "run",
+    facing: "left",
+    position: 1,
+  });
   expect(saved.document.selection.fullBody).toBe("female-fullBody");
   await wardrobe.getByRole("button", { name: "Original", exact: true }).click();
   await expect(wardrobe.getByRole("status")).toContainText(
@@ -113,6 +118,9 @@ test("wardrobe saves, reopens, exports every action, and restores the independen
     wardrobe.getByLabel("Wardrobe action", { exact: true }),
   ).toHaveValue("run");
   await expect(wardrobe.getByLabel("Wardrobe facing")).toHaveValue("left");
+  await expect(
+    wardrobe.getByLabel("Wardrobe frame", { exact: true }),
+  ).toHaveValue("1");
   await expect(
     wardrobe.getByLabel("Dress / one-piece", { exact: true }),
   ).toHaveValue("female-fullBody");
@@ -169,6 +177,9 @@ test("wardrobe saves, reopens, exports every action, and restores the independen
     saved.archive.manifest.animations.run,
   );
   expect(pack.manifest.anchor).toEqual(saved.archive.manifest.anchor);
+  // Imported sources without a reviewed binding keep their original clips;
+  // the editor must not assign a profile just because this is the female tab.
+  expect(readGameplayMotion(pack.manifest, pack.config)).toBeNull();
   await page.close();
   const player = await context.newPage();
   await player.goto("/player.html");
@@ -384,6 +395,9 @@ test("an outfit preflight keeps the queued landing, current pose and facing inta
   await wardrobe
     .getByRole("button", { name: "Pause wardrobe animation" })
     .click();
+  const savedPosition = Number(
+    await wardrobe.getByLabel("Wardrobe frame", { exact: true }).inputValue(),
+  );
   const downloading = page.waitForEvent("download");
   await wardrobe.getByRole("button", { name: /Save wardrobe/ }).click();
   const path = testInfo.outputPath("landed.wardrobe.zip");
@@ -391,7 +405,11 @@ test("an outfit preflight keeps the queued landing, current pose and facing inta
   const saved = await importWardrobeProject(
     new Uint8Array(await readFile(path)),
   );
-  expect(saved.document.preview).toEqual({ action: "walk", facing: "left" });
+  expect(saved.document.preview).toEqual({
+    action: "walk",
+    facing: "left",
+    ...(savedPosition > 0 ? { position: savedPosition } : {}),
+  });
   expect(saved.document.selection.fullBody).toBe("female-fullBody");
   expect(saved.archive.manifest.anchor).toEqual({
     x: 4,

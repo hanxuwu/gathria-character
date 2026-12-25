@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-studio-complete-look-acceptance",
+  "version": 2,
+  "passed": true,
+  "group": "female-evening",
+  "id": "studio32-rose-camellia-v1",
+  "name": "Rose gold camellia dress",
+  "cnName": "玫瑰金山茶礼裙",
+  "character": "female",
+  "preset": {
+    "id": "studio32-rose-camellia",
+    "name": "风格系列 · 玫瑰金山茶礼裙",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "studio32-rose-camellia-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-ribbon-pony.zip",
+    "sha256": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "bankId": "kling-female-ribbon-pony-expressions-refined-v2",
+    "selection": {
+      "hairId": "ribbon-pony",
+      "hairColor": "copper",
+      "faceId": "joyful-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "producer": "scripts/verify-kling-studio-32.mjs",
+  "inputSignature": "a96c7662f6be198b85cc133d7cb650897673184e4f31179b9fc9f66376bd53d0",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify-v2.mjs": "3ecc38ddfbc520fdc2e50a8c7f1969428e81c4162fdb46dbaa8ede13d4336f10",
+    "scripts/verify-kling-studio-32.mjs": "0c0eb6da0cf49127fead7160476a824f79a57e5ead4f3ddf78bd7da6375914bc",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-ribbon-pony.zip": "917cb711fe5e41690ae842a1af99818e7c902f6d78eda1e9dc3f73931536af10",
+    "artwork/kling-studio-32/female-evening/board-2.png": "fd9240b9a257ab4bf85aa94d7f794207c03eacff03284ebe38c6eb001ca2e107",
+    "docs/kling-studio-32/assets/female-evening/studio32-rose-camellia-v1.zip": "f3b703a294959fc81f863d8013f4c3b610dafa5e6e835f76769ef11497cc10f7"
+  },
+  "catalogSha256AtCapture": "16f564d17b6eb4c89b37a6f5c2f1468c53da174903dccf46075990b8d8f1a597",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-studio-32/thumbnails/native/female-studio32-rose-camellia.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "studio32-rose-camellia",
+      "sha256": "b042a1c50c1a8d75be8aa3d80505048f90e68172da508698772bc540ba701bab",
+      "bytes": 433691,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-rose-camellia-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "4662a9ce57d26ae2724565ce052d32a16c33f62020d1aa772abe723c09d0b4b0"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-rose-camellia-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "f5907f70fc2ad4130173524835909de723c708a23963e251dcfd085794c368d4"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-rose-camellia-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "3cca896cc353023a14653a386a719405f8e45695aaffac218eb741b834d6d316"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-rose-camellia-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "a8eb6d899db4dd1c5c294240858fb425c623841edf697366483e320c1a01eadf"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/female-evening/studio32-rose-camellia-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "5a820e8e466698150ee101801fd467d31aaea0185cfb88727f3b2417afd3b811"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-studio-32/thumbnails/native/female-studio32-rose-camellia.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "studio32-rose-camellia",
+    "sha256": "b042a1c50c1a8d75be8aa3d80505048f90e68172da508698772bc540ba701bab",
+    "bytes": 433691,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 592307,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/0.png",
+      "sha256": "48a3854e2f7e206573a2653f00cf2fd6abdb13f1cc5931d4420d148c810b7a29",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/6.png",
+      "sha256": "9612f35d0abe0a20014e82754f975188f7038aaa31360c4dc753c724d9d3d7f2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/12.png",
+      "sha256": "0b2735847ef8c740dff4de8757eb99104d6d9c1fbdd6c57ec8bfdcf2a43df596",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/18.png",
+      "sha256": "99b27d5a7b0d03b1c120ad045d3b05caf2ae1d8e67a231d81e3e6967619f210b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/24.png",
+      "sha256": "b6f974ce292dbe51d069b12b59c913b21aa042aa9f19b7cb559f9916fdbf019f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/25.png",
+      "sha256": "0bd3a2c383ae968dd9929d400fdb7a96191224d6e89e9ce2c4d3b9947a7c0313",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/26.png",
+      "sha256": "ba522f888a5a96ef50180b58b97865eb24916238e4ef65c93bc4e01af5036c9a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/27.png",
+      "sha256": "13ab987e4f7f09d04d2e26b5cd77fd97c421eff88dc17a7cfb83810263b0002d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/28.png",
+      "sha256": "69e1cb7d4939759a589c6d26850e4549f45c1388d04c0de983a8c3d91eb1da4e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/30.png",
+      "sha256": "5fdb433605214d0f8902c81638f91492e1feab08a298ca37b5523b919f8de9bf",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/31.png",
+      "sha256": "a3a0c22ae78b9f259b07d869dc244f68f10cebf6ce9a27851d0366b28ee7f0b4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/32.png",
+      "sha256": "48d6478a72d3d359d27d4177dd0c6d16314af0afa832897b667bc399f3b3dd14",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/33.png",
+      "sha256": "ce29ab2ebab56e2f42930ede7fd3d7c7d691f99a16da53d249c29186db65664e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/34.png",
+      "sha256": "25e6ed46bc6ce7119762ba5d847b7be3468f2cbc49a326522b8193d68835b4f9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/35.png",
+      "sha256": "41fba89202dad8d0c221c8c31a94160efc2c534bb1303449b07081c6910fcf72",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/36.png",
+      "sha256": "6da7ab4aa757c80c11a7c17cf8d8d7b44a1a074085de3961181239373348d7c2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/37.png",
+      "sha256": "d4dedaf79597dd4d07d2d2a806a743bf7533699845a0b336861768967abb1de1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/38.png",
+      "sha256": "da6a9100ba7c049c209bc9e02edc0a667d4cbbd75b7aeb206525d8b13ce4b367",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/39.png",
+      "sha256": "d0249bccc08e1123c72ab60914b229df1b046e90b99373ae050bfdb09a0d13e3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/40.png",
+      "sha256": "f9607aa35bbaaa34eca16579eabb79ee733b1e7c0a0a1049bad52edd551804a4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/41.png",
+      "sha256": "aac672571ca3e8330099348ca23c0141310a982b273ca4c4ba3431b524be8980",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/43.png",
+      "sha256": "fa51b661dbd2b1ed2cd244641a6a732de4319403fb24c2b2b611bf6937fccda6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/44.png",
+      "sha256": "40b1de226af7518ae9f7ec662079d662d60ec2337c85228c6152c397e817e48c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/45.png",
+      "sha256": "40eca06caee021c65bc7533addb66681bbc749f5b5087482f09b888aa3c53482",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/46.png",
+      "sha256": "e17de0677859017c3040808ab30c3346ab56e99a80ab1f5e4be11dd08837a371",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/47.png",
+      "sha256": "0eb6299b072514834d7c4337fa23a89752031259a7e9af5a7b2d74e4ae23c313",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/48.png",
+      "sha256": "94f3911748d8a1bfa15755475f8654fb105edaae95cff5949973aa7606882284",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/49.png",
+      "sha256": "d6657bf445b9135fe1392b51ca32cc5fdcb1dca153dcdee8496ef33d9906b6a0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/50.png",
+      "sha256": "13eb0db212ad538168dee715b53e52f461b88c23f2addb30002c37e61d4f96d2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/51.png",
+      "sha256": "743736d47371738e2cf7b93362e8658e61397f0e3e2f98f686eb901d630fd6fa",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/52.png",
+      "sha256": "28b29b308bf7cfa8c99645eacc35de99a4cd4009d97aedd096ae48bab2694d92",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/53.png",
+      "sha256": "5465410c684f07d315612515d55b24f23fc38bf3848d5e1830f07604cca105a5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/54.png",
+      "sha256": "8455513f305875109e73fa8011676a614e404dede7fd20f765b3b1e4cab02476",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/55.png",
+      "sha256": "b15d4dfc223acd4696c877abeddfe9c74a11b0433ee24fea0f05e8f2b36dcf07",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/56.png",
+      "sha256": "bfa76212dd544cc1eddac084eb162cdb27a4a574baf6b96f025f8d08f3e59d18",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/57.png",
+      "sha256": "920b6c08fdc55246f5e3bae97e8e648460019ae4323705f2b7bbdaccae53ea9d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/58.png",
+      "sha256": "adf8b6985d8aeed914549d74347009b7fe8835bc46f3a9137b2453b2fc29fdd1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/59.png",
+      "sha256": "88676134484ad538bc5bf3ba15f29818f961dcc714df0988774605fe15579760",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/60.png",
+      "sha256": "6853b2479aa72474729edd86bc7896e5921efbc2998b3fc831a813c8c984ef5b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/61.png",
+      "sha256": "ee0e59b5b31145e870f80ef485eabcaa254906587d63912e20ee10a2ebcab844",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/62.png",
+      "sha256": "5b8462312abf7cbb877a9181c0a729b20a9fc666c1b460511c35e079b1a27c20",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/63.png",
+      "sha256": "0a171ff95392210363784ce75f788a887d4e054848378b72954fb37bf50fc856",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/64.png",
+      "sha256": "60712b403ead72b7dcb3592d8a1dc8f85ddf3d4e53623c11905b5d14eedbc4dc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/65.png",
+      "sha256": "9fb99432a64453acd11401bd0b37679785d965fd779df7ea0e31f4933408b19e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/66.png",
+      "sha256": "fe6ad386584c01ee4f6beea5838499be2e44945b5e740abc64d35344a434a0a7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/67.png",
+      "sha256": "9d001d78a078c42b50e26219e6b4a78c79e8c63a9f9abf4487da056ed76c63d1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/70.png",
+      "sha256": "4057704bf15214e0145e1e1f31e9474710bd2e2f5ac0665948941d2ed201366b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/71.png",
+      "sha256": "68713d96d598e05fc326c8d154b83d04967c4b29768d17770c1937bed3c1a0af",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/72.png",
+      "sha256": "9a0f621ba837aedae3f34dc87b7e15a5edfdb282d7219700e18f1903e1ce301c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/73.png",
+      "sha256": "8402ae2cb31d706ccbda16ffc18df92e0b485e575e45c69ea8b276fbdc6fd32c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/74.png",
+      "sha256": "4c570a5066b0e07ffdebe41b629a4d86a98858e948e4f19d29e3bd44f0c24fba",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/75.png",
+      "sha256": "61f45882f4c7153974db52c2f9cbf2da34ffe362cbb225f3c7cec1b6cb56ce3c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/78.png",
+      "sha256": "627da0301cf2adfc18f6cb2b7f7760836a8049ddaca4f1223e9a5b300fbd61cd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/79.png",
+      "sha256": "1a8839924217917808d404df3a6779dca4704c139be5c2eda4d2a35aacb0a940",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/80.png",
+      "sha256": "5d7f63ac59f0b15811dadc10e01beea84180d73170daf3ce9f5cc00285d1a349",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/81.png",
+      "sha256": "cdeeb4f484ec69b1ee5524530c944f093b3aae808f3200a7b2f75eb4f4ed9763",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/82.png",
+      "sha256": "cef18ccbafcce038632269b2123a8bc4d8284afe85407b9e0193dd2c3ad12c51",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/83.png",
+      "sha256": "b4f1c72b715f0ef47ce5301ebcd275b73603dd4803bf9da43d8e721a53417364",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/84.png",
+      "sha256": "561489cdc0fdcefb2afb0436667c99b441dc06157f31e38ab707aebcd5232a75",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/85.png",
+      "sha256": "db4565f0a9524ba53da7306c9061e612e355755f0cfc30eb48856db07906e39f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/86.png",
+      "sha256": "798b12503b4909573dd0d7a06f7ba7cbf9f9a8c16489516eb901c6e6ef9cfc01",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/87.png",
+      "sha256": "444d1c99566133372cadf8ab0a9de5d8ae1061de8760f859de99505847bf95b9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/88.png",
+      "sha256": "a8a109de419d9e753bb76aa7150287024f387b2e7e40d4d8c60b736f6f560b96",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/89.png",
+      "sha256": "e203db88c93bfc2403ea074cf2494371edb2251edba0f1ede6c622f8dde3387a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/90.png",
+      "sha256": "c5b37300123c0065435d37fe8971b88b91ffa98d9cb8a20795aca3d0aec9cf7a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/91.png",
+      "sha256": "e3b192343ecf49f3548f8baa4e16c3ad6f344f4be2530531e26a1a778823c098",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/92.png",
+      "sha256": "ff0df80ddcc05e9e19cc63bd2aecaffcdc762233efe14c71af95bf4a4668a642",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/93.png",
+      "sha256": "649939d1aed460ace3854a60744fb94c9b90569618f73640c666df1f1d1f4bd7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/94.png",
+      "sha256": "38a59d8035a56f377a96b50083581557d4da3aca40e49b4cc3dbfa302f15fd0d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/95.png",
+      "sha256": "afab8b5be0cde0f31d05722f07d4ef054446622d977e2e7084d3ec43bfd958c4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/96.png",
+      "sha256": "5350b30de7de0bd6c73f00d596960029a84fe27de531a7f7857341f60287b431",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/97.png",
+      "sha256": "9d62353b31abf2210f80a50f292e5cafe82c6f9106a3393c0e5b9333b83fddf1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/98.png",
+      "sha256": "811e79603e19d9e273838bd8544d1b446415c1573e04efa2fc1a193f01c4340c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/99.png",
+      "sha256": "37334a5359773dbeb2ad6bcfc02a28019e00bda6ff685fdabc2a3e2bb8e6a13d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/100.png",
+      "sha256": "b0b64358465d3e9dacf88da4c892a0b2d2ef47e2fe6aa7c2b8be559d2abecf06",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/101.png",
+      "sha256": "14b7b168006a95c43005028bf2538f39a8b5b5c56ab7ab72ecee71c20e304ce8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/102.png",
+      "sha256": "d7d86b005361cbfe72683ca6aa8ef7fc2be9c464542ed0be092fc306a37e2ce8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/103.png",
+      "sha256": "38476c35679be8e30b4e7439c4e9e85bae95133608d9233d25ed3df99aa17cd6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/104.png",
+      "sha256": "6a9d24ac7265896a066ce86e223949bee5dbc70536f56786ca2bcd03070f99a8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/105.png",
+      "sha256": "51a7671abcef7112d6326345fad5d23e8f4a126d75924e8044e9f0f423b61884",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/106.png",
+      "sha256": "fc8962498412fbe775f96f5dedd73ee2e1389bf6375e3a0aa4a9283192490cef",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/107.png",
+      "sha256": "57c9b1094baa54028f205f081679ce9110105eb5f418799960e4b8b2ea995495",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/108.png",
+      "sha256": "2254af3067f18d6e3f82fc51ede09bbf89ec50b2c94c517cd871145cb60f02a2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/109.png",
+      "sha256": "63164d20222390775caf4322423420376f03d5311332183229eed90e9b752fae",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/110.png",
+      "sha256": "dbf35e6018f4730ddf5d609db0fe61d1fab83a08251d9a20f31b9234e808e6ae",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/111.png",
+      "sha256": "12754e858e7f36e449985b46211c358ecf9f8e9db07e8ccefd9895aa07186afa",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/112.png",
+      "sha256": "91830f090e10d6d5f6c71c5f8aa038218a16c4b651ddb72c19cdd96e5b0c497f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/113.png",
+      "sha256": "4ab276eebc3583e246c7c07c69cdd8f44f83e6fe45591ff357db30b1a3f42166",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/114.png",
+      "sha256": "89748e7a0d3f91421ef13a245a1fbcba0e4c61edc8b40fd4bb32c207b48d6363",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/115.png",
+      "sha256": "ffd5490e39ae7f4ff3ed8dd6c5320a0e3121200fba09d2b16ebc88020cc31309",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/116.png",
+      "sha256": "6804a982cb70d6d503abc6a3208dcaa7428926693e83629bbda77504de8d86d8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/117.png",
+      "sha256": "e9bfefad7d0d9ac46c54c9b1824ecad1ea0669a90cbc9da54307b8e489edd82a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/118.png",
+      "sha256": "c8b7dd9b6a0a2c2b642aa31b2f4d5b8bdcbf068c45665722c1a3bdf633f2da4f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/119.png",
+      "sha256": "b8e0601bcbc3c6131e533eec5e2687db1498429fd22328eaeebfe1a5d46e1739",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/120.png",
+      "sha256": "5d0112c1beeaa4e187e5ac0b92cd659df4c0b3eba47e00baecc016b3b02dec49",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/compact/121.png",
+      "sha256": "5405642c25885b6223b3ee76379f56ab404eaaa7d378c3e3794afcd6937b7aca",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "262d0d6619453c19d53d785414d12b47af844d4cb075f4b157eb39516cc143f9",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "a9a444ccf6a0be5b8382f34c6ae7aaa02ed4596851ac926244f3432d16a5c97d",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "f323adac9f89d32c0df87bfd7fe3a810153d7325043a95093910cccf52fdcfc5",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "43f66b08f89f3c3bd24662284013d80bc6d84b83d29bb1bcb33a825368c95b10",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "42529be87a78e250db271b9345d6d66257e573b2db6ea97b5fd29ac7947fa44f",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "e05380319792e4992c8d4f86c5e9e554d511d5d87bf1e936f5cdf037c49df81e",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "4e020f6ac08407e024fee366879d5709c81a64a890033c4ffb0ac15951cb8ebf",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "58f1c89d72748fdf2527188d651a92d10cc83f8517dd1590dcf9fad0ab6d8b7a",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "252b5542250b30f70d854d7c2a1e17df705e06f0b34d9999e2f919b50b39cc49",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "c2d953064feff652dd5a34e279fadbff2ae96f85ef2328a8513ecac6303e96ec",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "e0d1ce8a1a86ed06a2419c30ae56c9a5207dd78b9ce7fb5f8845021c95753e9e",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "002263fc561cc79df8ae61c399f1e584b8569e830fbcba7e676f91acc7a637f6",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "d7c5f74ed8d5c07e869b84e05cb412bd5367f9c9368f3848d1d9fdb3388f6896",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "0641cb39f694ece9bfb1f30fceed4fc7d4a74a2bfbb8a89e5c9971534563ed40",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "a2aa3d56decab07996a21d7743254a13594d2457b1c2fb4174b51f7018247e04",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "7b8e9cf760266b5637c6a7a54eac953b46b2a70b66b845c40bd58aeaf0acfe5c",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "d582a9f99af63cbbadca62110a904849cb9db3a28ba2b9217d9f4918dfbcf573",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "e9b0fe6c6b32feea640b04ae4668fccd98f23d3d032c30b7c41d845de2cab96b",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "6e4ff64dcb2abf8dd9cc2ca287f0590ad1255b0bf2dff3aa5fbca53adb94220b",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "3cc089e5f9275ff376dc56837fc7cf0f9871166d59adeab48414dee0cab0d031",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "09502731271275dfdbc66e27e26b629f647cc9f80fce6ec4f768dd1e0601dffb",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "a409c32e7cce5267b5da10d3aeae4289535cb6e9e0f8e095371e580a110ec89a",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "aa1067be0c68c687991af4b8e41339c8bbe553aa819bd0eca780680ee3a85e76",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "2a4fab30cf053c910e38a58702ac3e447aa15485c736f9a95df1f5b46b12c9b2",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "ea1fff2161c69e122a4dbae010c099272e69a8a5d406271db96dc6d7ca97467b",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "0ea776d75948e9024e93dc866490a2f1d5bb597312d8e3a4f7f4ee168a108b30",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "5d18c388f65d99fdace1facd84f88de1c514a89114685cf62beaab9799e01a4c",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "4471ca3796d4e64411e61a5b9bb320ea5589b52647908e182de94afc27bed5e5",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "103669cb0661b125853a74d058ab4cacc403d1ae5325f660f2bc0d21997bcb78",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "24b4dd8472cad529207b40cb01512d3f0283b2a3ccf6f52044fa6ea73c040c54",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "fd3277a01b297eeeec60641b3e283c746ff9ce3f86a1104dd9181814b7af24f8",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "573ed81210e6b2261f1663b593acd3cc1468130e6e2aa8691cadbd3d0bd8873a",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "6454e7921177781532b3e7b6d9fb5f7fe8e6101031e92e987b39022b04b026f1",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "00f45a5a1dbec8432eae890e2ddd2171f51e2e953bba4b5e1ad3a2ae0407db73",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "a2a36a7e50ddf7831e530dd75ac8b59e3625879b222ebcbcd1a4dba93b10f719",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "d88b5dc00dc2b1e4f0355e325c60f37364a6e177e1fccae3736969b092468b6d",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "c920480cd2f5fc11d4a2fa10dc7813b761be45bcbfb56bb7df9143b87718f264",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "17f2297797ef0103f63ae59ae949dfbc930b04824d0e881e27a7188bccc1f761",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "25d2a87452c0b4668f8ec5bb11d96b8586b492cc1d8936fb484904116d62f01a",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "395c5e2c756eab9e7347768c8a73da500374c764dfebf9eef23a2d1095466b28",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "d4cf821c2c97dd1f0244c80f3cbf11bfb3fc720a9cf053973c043f77b698bd4f",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "c31d6af80a87948ce13e0473bff9f1d3fc55271f7194bae0d107da83f9f63a71",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "8d895d403cd9668fff93fd4288430d9eb477f85382b99c79355f0c6b314b5328",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "53e8a252169a3e1ff9f3252e5913facbeee6c80b4fc16f4a12baf38962a34891",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "075eff410eaf748bfcb8292c39ed512215397a9fdbe0c7c1e7f1c5068478e229",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "50716897595ad86354140368e8c995ac4f40b078f24c0e65cf2ab2e3c0c5455a",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "3dc3f9da4501e36cdd626818d03c71e550a7c4d07635d76a1ff143e9c48ddb89",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "b2b558b59ced08aea1d5abeb8d3f281575bac4d2a8b45fb6af4057deb48a8be2",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "cf83d847d603774bd631be0c244eb3479eeee077084c6cd33a9892cb76b96c12",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "87f159951619d8d96a2898c6ab5f673cf0606414b8a699fdde4fce34c6f1330b",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "445d6e0a708cd0d46c307364ee45bec0d7da01257cf5750ffbda518f51d3e966",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "7f71a11a63ebfbfb68fa4260693ee3288ae9a35b9e3f273167d6aed3a4e9d824",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "ba3dadc9e2d96b306674391b78c6eee064dc84e06048075e9e76836793b2f971",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "f9858268a3ead5cdfe211dc185e43713db5d6bf88173fa4e104852e118a59616",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "b8bdb47bebdcf24e1a444980e834ad07b5c16b65e08cc6c6631e68a282948719",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "10216cea5a16d70bcd433fdf331ea1276e0f86f9c260818f5d9ce653a30b49c5",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "e7f61866338482dc91ad467ebccb7ae1d2f905881a7fe474d16d5bf5ce98131a",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "47044b53ec91922b623e178826948db131579a71fc557682b41dd199df669de9",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "ffd3b2b938e8deb368cc0ceda98a298e058446a94855cfca2e947717b51982cf",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "1613d5a6d1a0df24acca4b5d32f889040c5ef8caeb10cf345fadd2ed0b4bab8a",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "317a73f201c6fb1ef22ac2a94c71746ffe620ee8e45f5cb7832a55cb62fc6eff",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "30f4c272293a12488359c89042efcc72b2ab5b496fbc4f2799e924d004a77fcd",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "41665fbbc728de2f51d7a6de766640a40a65fcd47465cb5d8520eb065b902c97",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "80f0736ad80697564a8b7a8e011e0254fe25769c463ad73232bbe094a449d57d",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "4b62aeb045a2bf1e76ff774775675943b5d318e722bb309ddffaf549c6184d81",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "47dfb2eaf6f3dad463cc167d116e783f961e21564da6f79268a1321e44a66e84",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "02888bc3ad81eae8e770039997bfb353f85c8c646211c272d52dcefc36264389",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "bc87b0fa5fd9e5a9ac86cb615a21d25565b620dcb442d450c0e50a7e927895c4",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "a8f08c5c5fcc927d1efe6150fa835f6395da8ffb2b63c54231d7a59a6f912dd7",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "704b40fa9a2df0086c96a651331f571de2ba2c68627d2be7eba061d687434fe1",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "e954ece1b48ce8aef982500d6d1da7c34c2bdf776c93ca92d5af486783c7ae54",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "3ccbdfc551858936890e16ae175169106433eaf3c348a68cc36ae2ef3c0e5ecd",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "355e8e591a3a118a9b1417599ce80b743e67108df939b1a2ff945449b6ef00b9",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "4f5b36059a019a01216eb9bf6d5772ce5cc06f2f016701a15a880725e78e295f",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "b11e945bfd15faede957fe65dbf3297cc446d51ac4356effda582571190f4ee6",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "73318ea94e0c587bd3906d6d056a6df54974c5c5706af6c6eb6714928fbaab71",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "882f4ece97432c26e16f4199d0d97af2363448a9ca88442c0d12344c26d76e74",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "ef26eebbfd14c614d1b0715a7fb7cc5f7b9778f7576903ac7fffbcd7ec288a75",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "100ed12eccdebe2d78dea2437d900a07b0e25c584e5684413f47c807ae98d2b7",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "67dc282831d3c3467340c635dc9e03098d1ca54e2c20788310442e1551a56f4b",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "8bfe4dd00191e652f858e9acf0f83e814b5cb781c54d771d7ca96ec215164ee6",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "4cf618b649d4869d5c1a8985e164dead27e2dee5666dc26327e432d0c00d2133",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "e263cb9b2cbcdcc3cbd18abfb2b651d9a1982fabcaa40fdf074c170f439ea0d7",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "d5be5d270572fdf6a0bff5fbf05d53ebbad3d793e4c180472bdca14d272460d7",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "3bb768843e545dfbe846a676707e7fa0c61134a0c3c7d6c907f7bee0de927a9b",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "941c1ec952f55824fed3af83c8a35dfb5c15fea8836e6eb82d643b260860d2ec",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "e7a23f4b7e678591bb7845978052d54d1cce0cc68f9d11914a9edc476655717b",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "8a6b8cf94452c50f075dc811ebf1c88cc46c899711508988580a30f720883361",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "62859e40763dfc5177319f61cc71567dba27c296cfc5458d5f76bcbff3b303cb",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "31a2b1b14672ca1211b13b03e961eee20653306053f186cf4a28fc7660383097",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "17cd5306e9b38fac57a7365c1202c25ae07f7955e8eca93a997054aaa9a2f902",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "10b4c8c755e61d10f0617420c865ede42fe99609184300e7b03b98951ecab46f",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "e44926f25143fb3b7883f60e082aa85ca73b8213ff2933028d1e52452e53d0d8",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "0bbca8311cbf7a89274947e5fd9030f38929e7d2e5b2043f9c001dfc518e58b4",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "f4a8fb1e920cf3cecf7b3d5d1ec388aad1cf01d3755694898b73f24f47f11813",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "3db392f2d2f02d51712aab4038ce43c059f9dd3cb0c8d8d4818f2071dc16188e",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "0cb1346d9a6ab5e492d25f7264a24c1a12f6cda8b3e41e7bae1083b50be61a27",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "8498f66796d0a97c445559a117a3a3b812c83dbcc98a000a6af8d0b5a26e89af",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "ef11ab81529859cde9c29d8a3ebb6b848017ccff1bb9d73cc21911d505b8d5d4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "e9b760f48919283b922faf34b7b2f7fdc991e30b1126184254c18541bf5d0afa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "c2d84df476af374182e245161d6fb96b94355fa005ceebb5aedfe7f14a8bc04f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "6d78b75b4d4ca4d9c145c19498ebf3c4ec99e686174935b34de3be314028c82b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "2031250e936cf3cafd1aff6ee50bccbb76e8c6e4dd32457e90efeb70190f98a9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "fae476139ca80ae74c93ee957d3ab20a30167c167a8a181e982a99469dc82ac5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "16fe311040d1e08a37dc39321a766a6f27cd34d210f2e2a8bb0aa0b18f52c694",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "afac0156401f53a3116b38c4637968f15a04b5d45b4ac73921f89679aa6a11f0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "b140ea766903bb1253a38d3862570cc1eb95878d2dc11ae1fb5e491f536df8e4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "00138eb4776fa013a178011195d0d039d4b05c4aecd2b8f6c9646f95853c710f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "01d4b87a9c4e2d18dae4170c54429d8e1ba6457382fda3ecead01f8dd6135dfe",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "990e9ec5497321a7c8b48bf3312e44a7b8fb2d39bfeeac5d7a837232cf61854d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "c1b42d068365d00149484b6a7c8728f88c5630ce71a0f3cf56ab23644f556b56",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "01181d047917a5fd93465b44923e1d5675501b9f98fe215dccad59505fe205ae",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "77982b48233f794fbe1e864c320b158f67d5e322df17abd9746155e47837d094",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "72ad469d59945b0ca4a792e6f8fa0c75e7bc89b8c16531357fb3ac31938fe47c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "89c9b7c7cf082012c82894c31758af759a4e8d502bbe10784e8eb5798d4cf0b9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "224c855b9b6d176007a337cae779fe39767b53f69011e4d28d2dd2ac1d81a36d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "6eb346fafb5809d5218c7688e7d98c321a4fbe74408c8070423514ebf0ad1cba",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "4fdd984d2bdb4fdf14feac2fc9a740cbaf17f761a2edcd478aef5ed005f8fc2e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "f9d7fc468f21141639f79fc49f9054c6861ac8581c54b050358f60c2bc069b6c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "34f2792dd618fc691e0fd7eba69157f7c6d252f976e2a65a7930a8d925b6f0e6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "2746a9769f7e5b632de8d6b270fcbd8e578b06c8735db83bf9db6bf99950ea6d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "9aa6b02f83a7c8575d649dc390dabfd0e4669e6a91ad66250b65b8b263976956",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "d04e7d6d8171dfb8e829feaf7f6934536970f315aef4657d256a3ed15f2beee0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "e1548bc99254de634cf19c3a39e9adfd26139d766b4d9f563b7aa009da6e4ada",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "a38db805f69ee63e48575f2d922198fd3017d6041a3e4c3374a3bcb005b595d0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "e829a308ca8105bfeecf8c304717d51358218840aa1d733ba67d0034b05f1296",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "7453bce126ff3cbbac6f1ccdb970ad84326330499a5a30bfca7908075e042b9a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "a4552173a09a4b300581a55a5440f2c983da5fc518876b860d601ffaa6302702",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "8f4aafbbb4c23615c918e4a0c79c6cbd911c4d209cef07023ae7267ef6f89029",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "9d3fbf6d01d0acd4ef93573aa7a492dd1ad1effa4c901e469904df912fa4deff",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "00da2b9edcb219cdb42ecfaf077f5b19e7d76b2fbdee36aaa2566324cce9a76e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "30ad5d8e2c73f34f5b444c82a506a0dce6df97d131d21e6d5a425c9d072f0855",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "f17b88b73b8bd942874842ae46b738791af154457b4226e10b6549cd2c90929b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "8283ba60a3047eb859035107fca0ded86766be1891e3e0c117826531b606956b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "3b283b4acc9632b01910bca2b4315ff2bb383bfe32fbfebd2115d7b3bac523c2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "79fbdd3c179ce40a50db37c9d89d9b7a0af1b007b5897cfbe2c9eaa45b80567a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "6cf6c11efaa577fc073a47bf63cc64e8b41e77f59477bbc950eea15131c91c7a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "c982c62a23aa2bb427671b4f57a7a0f8166eea0d12464321d4ed040c0de740df",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "7615a52148329451e2a7ff3a25c4c3cee00a8123af73abd2cf5f7c2794d2a0dd",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "89782f2bb40376e034a5626f6adf4d6e3f75df9b7cba69e8a806bc67f7398cab",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "0ef685860d42d619286c2110b19e528092603013c055b03a6bf5266fabeb7ed6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "7faa070fb204b283f2bc5653b7e7fd5afd5517480baa44db35fcf70e1e51b84d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "29e7cd0f044aa6fc30eed00d99b3205d747d20406492c532d4b56d387bf3a06a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "11ed42e1e2a2a12347b78ab00d283395a5a1168ca51a18cb02f6e681bf43d90d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "b0d9612410b729baa07d9dac2195196a501f44e9779161c23622020844b54712",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "3dbe79de96c97042ce78c61eb256a2eb19963005483f6edd3d253fff6cd1cb53",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "3d0b7f162a4233127ea630262d697299d03c38350f6e517ea143d9018f337172",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "058c7878f940d0d3bc74f37ed654e0948ea3980cbcfc31448b736b534613f4f1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "a822428db8b39bddf9461a1382c758ee1992d348e74dc8aa03107ed09466f316",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "6a1e9aaeab330ab20c9da8dfab4e03969592dd39df5c2956828fdf3d68d15e0a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "5bf4c1447bd2c4c50af902e89cdfe213b8f31a4efd4c1bf7b224fc5e17d82e2a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "4c93efe8e7318c1a112941df08531f584b0ed63aedc0f90a332dda70f6061986",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "b6d3a99dcd23c84e4336a17d2d416f5237e49eed26aa46a5f31955b831a7af45",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "fa722f898adfe54cd039e39119fb7141e4b356f14bba2382decf29db244b93f5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "aa8c1c2c6c22327f420be1e0992dfa46f3806b51d553dc0f6de5fc603e983d14",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "9abff03f2c49a9caf82478e5fdca9a6574edd67ba72dd688628dad19c98056ef",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "8a1d74d001a3e35e9fb141cdc9baf2ce279c46b8641ee38fcd9dbd80d28240b9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "139a43f3249ddb0b47550f27773c602ce8bcdde437523670c3759dcfd2005087",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "04425492cecb73f8e4059b7ed373da4874545eb5bc014b5d56ebb6c6b8fa2ea0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "f704f43fe640a2755544f5099312aeee9dc171ea65dbb1583c845378a70b2a69",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "67f732b8277d8b549b5699a6d5b496222e7e080df0fc2ffab82a9fa0a09b6ba6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "ba01cdfefe8fa65e31bf073a5bac8218ac0c32f5898ce5d1ae80dc275fc52958",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "c49f2f58890c1eb66395832d443ef8206ad01f54871b8c72ba397de06a0abbd9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "48f65b47ce89eeb97a0fdd915138751dfa4f70a131f3f3307fc21d82ba0a80e7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "16344a6cb63f0dc21694d26a74d9db1249dbaab4b7dfbd8224a6c1b32839ba5e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "0047cb6ef462956cb54ab66bdba1cf62d16c8262113595148fd5f7a17e63e695",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "2841b3c62a0eafb0fa75ecc1f7bc4ead817b232bab3345351e8e9eebee9f3de1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "ebadfcbd2da09f25cccff02174596c080f882eba2544c4b7c99530d75644fd42",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "4e75978f98d84be9ce43442eab72f471ed5636eaaff6d5c0ff0be73706d0258a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "6575f6333e3f32c60d3e871a6610f85ffab4dc30f2a61bcc2352af52d827cc7d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "287af308106b420317f536567e74c06d91ff846a7ac0abc080cb1e67d8f125c6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "42b19f660fdcf272dd366dd7c17257d55d26ced367c41cb2b8930d175d23ec8f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "6351bea25c84195d3b4a8fb2f8782f76198b80ec1cc7e2951a910d87d1b7266e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "6500bfd55efdcf4e492e9dc7565a516970b9dedfebf303451c20d84d8a305a5d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "9f74c5de112b6e2f6fc1e809aa964c2fd097fd587875311869a0d09173ea7ab6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "bcbfc3f5505eb9a65330ccbdd4c696338ea58cde4e2a400db11797a122ddc4b2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "9bf575e62a8b3b00678d6adfcfc7eb1513f4cc719d56f72d88a4e5adfa826ddb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "c04a4c20c82c65a2958404907bfb1de9a9ce6b5042525e086f2c3d15ac6e4a0d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "4eeae95b867eb82d5d51547afe1bc8120c3d17e867b9cac375b87cfdb6238aa0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "cd76b97ac23793a5b842cea6ec87d211aed63c2744c5ee2ea5b98e472c82a326",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "2dd0e7c16e54cefe1f4a2db3bb04c844e99998cf1d363a1618923dd1ed17e099",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "3ce5f4b040e0d2a310636c1866c2646b07d3bd86fc1a42df0d285ac2d7225d68",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "381956bad4985c58f26712110a0381dd893166c4647181d9615247e3c106d0d5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "3d0e1befb471f877554cde535457421fc16aa8f5530bffe8491734cace75bb8a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "5e11fcbcf3b27cb8f3407a9adca2d10624a1cb680070e62578a3ca345a835133",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "8a77de06685cb75d0c55b3809031f87f5b8483eee06a302dd711128ab637dba9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "509d6640fc68267507ae16ee5cc733a4c7bde39d2182e44a4237159bf335e9fb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "a2a6c86382fa554799476adaea3fbbf31eb4ffc2ae8519107aca951184d23eda",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "2ef4f78af03529707a196f640a1a0b3994ff4c6bfe6e1201c99c1168e845e5b2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "6b7fa040f3bca84322bdece4f55cbfaba10abf28721cf6a81c9ba7874815c384",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "c1f4236b44539dd879412a1e620725b618a87be5c14b2b6c30fcce50d19f05fa",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "03a7506032046212e5ea2881fa8d4e64e1503c62da6cfb6cd81deed19b2cbdf5",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/project.wardrobe.zip",
+      "sha256": "a5ebac85506d69c6efa69da48bf035042451550e37710dc9031d158633096f72",
+      "bytes": 81680634
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-studio-32/female-evening/studio32-rose-camellia-v1/export.character.zip",
+      "sha256": "205abb11ba9acaba4a9d16718ae8f01c09a0eed08afef00852089e6a105375ad",
+      "bytes": 65288554
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

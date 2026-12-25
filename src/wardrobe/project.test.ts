@@ -1,9 +1,10 @@
 import { appearanceFixture } from "../appearance/fixture.test-support";
 import { createHash } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { strToU8, unzipSync, zipSync } from "fflate";
 import { encodeSourceRgbaPng } from "../core/baked-source";
-import { crc32 } from "../core/bounded-archive";
+import { crc32, readBoundedArchive } from "../core/bounded-archive";
+import type { SourcePreparationRequest } from "../core/source-preparation";
 import { createBakedCharacterPack } from "../core/pack";
 import { createWardrobeCompositor } from "./compositor";
 import { exportClothingRecipeKit } from "./recipe-kit";
@@ -564,6 +565,93 @@ describe("source-bound wardrobe registration and assets", () => {
 });
 
 describe("self-contained wardrobe projects", () => {
+  it("cancels saving before and during validation without altering the accepted project", async () => {
+    const f = await fixture();
+    const project = await createWardrobeProject(f.source, f.registrationBytes);
+    const baseline = await exportWardrobeProject(project);
+    const controller = new AbortController();
+    const pending = exportWardrobeProject(project, {
+      signal: controller.signal,
+    });
+    controller.abort();
+    await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+    await expect(
+      exportWardrobeProject(project, { signal: controller.signal }),
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(await exportWardrobeProject(project)).toEqual(baseline);
+  });
+
+  it("opens the saved envelope in a cancellable worker with the same strict archive policy", async () => {
+    const f = await fixture();
+    const project = await createWardrobeProject(f.source, f.registrationBytes);
+    const baseline = await exportWardrobeProject(project);
+    let pendingWorker = false;
+    const requests: SourcePreparationRequest[] = [];
+    const terminate = vi.fn();
+    class EnvelopeWorker {
+      onmessage: ((event: { data: unknown }) => void) | null = null;
+      onerror = null;
+      onmessageerror = null;
+      terminate = terminate;
+      postMessage(request: SourcePreparationRequest, transfer: Transferable[]) {
+        const copied = structuredClone(request, { transfer });
+        requests.push(copied);
+        if (pendingWorker) return;
+        queueMicrotask(() => {
+          if (copied.kind !== "bounded-archive")
+            throw Error("Unexpected worker operation");
+          try {
+            this.onmessage?.({
+              data: {
+                kind: copied.kind,
+                ok: true,
+                value: readBoundedArchive(copied.bytes, copied.policy),
+              },
+            });
+          } catch (error) {
+            this.onmessage?.({
+              data: { kind: copied.kind, ok: false, message: String(error) },
+            });
+          }
+        });
+      }
+    }
+    vi.stubGlobal("Worker", EnvelopeWorker);
+    try {
+      const imported = await importWardrobeProject(baseline);
+      expect(imported.document).toEqual(project.document);
+      expect(imported.source).toEqual(project.source);
+      expect(requests[0]).toMatchObject({
+        kind: "bounded-archive",
+        policy: {
+          label: "Wardrobe project",
+          required: [
+            "document.json",
+            "source.character.zip",
+            "registration.json",
+          ],
+        },
+      });
+      const invalid = zipSync({
+        ...unzipSync(baseline),
+        "unexpected.txt": strToU8("extra"),
+      });
+      await expect(importWardrobeProject(invalid)).rejects.toThrow(
+        /Unexpected ZIP path/,
+      );
+      pendingWorker = true;
+      const controller = new AbortController();
+      const pending = importWardrobeProject(baseline, {
+        signal: controller.signal,
+      });
+      controller.abort();
+      await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+      expect(terminate).toHaveBeenCalledTimes(3);
+      expect(await exportWardrobeProject(project)).toEqual(baseline);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("saves deterministically, embeds the exact source, and restores selection and one-shot preview offline", async () => {
     const f = await fixture(),
       shirt = garment(f.registration, f.registrationBytes),
@@ -600,6 +688,81 @@ describe("self-contained wardrobe projects", () => {
       19, 7, 19,
     ]);
     expect(await exportWardrobeProject(restored)).toEqual(a);
+  });
+  it("retains the exact source-action position with repeated drawing IDs and clears it on action changes", async () => {
+    const f = await fixture();
+    const top = garment(f.registration, f.registrationBytes);
+    const bottom = garment(f.registration, f.registrationBytes, "bottom");
+    let project = await createWardrobeProject(f.source, f.registrationBytes, [
+      top.bytes,
+      bottom.bytes,
+    ]);
+    project = selectWardrobeGarment(project, "top", top.manifest.id);
+    project = selectWardrobeGarment(project, "bottom", bottom.manifest.id);
+    project = updateWardrobePreview(project, {
+      action: "walk",
+      facing: "left",
+      position: 2,
+    });
+    expect(project.archive.manifest.animations.walk.frames).toEqual([
+      19, 7, 19,
+    ]);
+    const bytes = await exportWardrobeProject(project);
+    const reopened = await importWardrobeProject(bytes);
+    expect(reopened.document.preview).toEqual({
+      action: "walk",
+      facing: "left",
+      position: 2,
+    });
+    expect(reopened.document.selection).toEqual(project.document.selection);
+    expect(reopened.source).toEqual(f.source);
+    expect(await exportWardrobeProject(reopened)).toEqual(bytes);
+    const changed = updateWardrobePreview(reopened, {
+      action: "idle",
+      facing: "left",
+    });
+    expect(changed.document.preview).toEqual({
+      action: "idle",
+      facing: "left",
+    });
+    const legacyBytes = await exportWardrobeProject(changed);
+    const legacy = await importWardrobeProject(legacyBytes);
+    expect(legacy.document.preview).not.toHaveProperty("position");
+    expect(await exportWardrobeProject(legacy)).toEqual(legacyBytes);
+  });
+  it("rejects invalid source-action positions and ambiguous controller checkpoints on import", async () => {
+    const f = await fixture();
+    const project = await createWardrobeProject(
+      f.source,
+      f.registrationBytes,
+      [],
+    );
+    const files = unzipSync(await exportWardrobeProject(project));
+    for (const position of [-1, 0.5, 3, "2", null]) {
+      const preview = { action: "walk", facing: "left", position };
+      await expect(
+        importWardrobeProject(
+          zipSync({
+            ...files,
+            "document.json": json({ ...project.document, preview }),
+          }),
+        ),
+      ).rejects.toThrow(/Preview position/);
+    }
+    expect(() =>
+      validateWardrobeDocument(
+        {
+          ...project.document,
+          preview: {
+            action: "walk",
+            facing: "left",
+            position: 1,
+            playback: {},
+          },
+        },
+        project,
+      ),
+    ).toThrow(/without a playback checkpoint/);
   });
   it("resolves dress versus separates explicitly and rejects incompatible slots", async () => {
     const f = await fixture(),

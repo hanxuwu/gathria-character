@@ -1,0 +1,1354 @@
+{
+  "id": "studio32-celestial-chart",
+  "name": "午夜星图礼服",
+  "character": "male",
+  "collection": "studio-evening",
+  "baseCommit": "b52595f215ee0cbf9301a592d23cca6146297562",
+  "inputSignature": "a50b77a34a157d0f5349e898842682391e608b8dba8d8e1edcf25b29aa07e2fd",
+  "inputsSha256": {
+    "docs/kling-side-workspace/assets/male.source.zip": "7322f38e39f321fb2eb54afe33bdad456bff1bd2d9739358c278971a51bc5d42",
+    "artwork/kling-side-expansion/templates/male.registration.json": "e4dc7c47dd3111a6a4941174a020fbec8d45ab7ead3fba1db0d91cdbb4e1aa31",
+    "/docs/kling-studio-side/assets/male/studio32-side-celestial-chart-v3.zip": "3c9534186a90af078f2e0949b499066435fa5ca1b06f842dfad90f8cd92ef442",
+    "/docs/kling-studio-side/assets/male/studio32-side-navy-trousers-v1.zip": "96a84f9683abab2a4a9a3035fc2e942ae6effbbef471475db0602cb8a443f1fb"
+  },
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/kling-studio-side/female-neckline-cloth-v1.json": "bac73909c7fc7b97122fe8557abe41c2b48f2be5e18e12f5744e1d4a9b2aea17",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "docs/kling-studio-cuffs/catalog.json": "9cfe0d636959a513c9a46463749245dc629db1833f99c17240465cc4b650f229",
+    "node_modules/@noble/hashes/_md.js": "a112f0fe1b15db00f2638618c436a17be1c5e13baf19d02fcc29016ae1db2233",
+    "node_modules/@noble/hashes/_u64.js": "e48c0cfc10810439a4807b46db136ce603a3fa09b62584f513ef2f3ca496af54",
+    "node_modules/@noble/hashes/sha2.js": "3ddc587c588283cbceed4dd9929cefcce06a0c231b54d4c6f0f99c478c686c00",
+    "node_modules/@noble/hashes/utils.js": "11319ec0a8132a0c2ced8c98af33ae9274c001d6baf4f4709c4a6115e031a3c5",
+    "node_modules/fflate/esm/index.mjs": "8d75534a30a0580608e1271c13d70943ed4cd3589fddff7b1197748036a5116e",
+    "node_modules/gifenc/dist/gifenc.js": "ab1ff6a05a05ddb85f642ae4c3f96d9e69e56fcfc472982172b088344e0fdb59",
+    "node_modules/pako/dist/browser/pako.esm.min.mjs": "6e4f36b9dbe5d08523006906d927eb91d18c97262d39b34baf60b18092fa4b86",
+    "scripts/verify-studio-side-cuffs.mjs": "990a20ab96839ff77ab9a0f49006f00e1e2e938c62f82a0fde62a6c2cf23378a",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-flow-gif.ts": "c0bc808f19969a10e40f047674b0351e128d14dbc956a2b8ee7e9afdaf4ada13",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "79d740622c2e21616fbef496921b44c191e236620248bc90190b292e13a8ed52",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "selection": {
+    "top": "studio32-side-celestial-chart-v3",
+    "bottom": "studio32-side-navy-trousers-v1",
+    "fullBody": null,
+    "shoes": null
+  },
+  "profileId": "kling-male-side-single-jump-v7",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "anchor": {
+    "x": 256,
+    "y": 710,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "runJumpSequence": {
+    "format": "gathria-gameplay-review-sequence",
+    "version": 1,
+    "profileId": "kling-male-side-single-jump-v7",
+    "sourceSha256": "7322f38e39f321fb2eb54afe33bdad456bff1bd2d9739358c278971a51bc5d42",
+    "fps": 24,
+    "jumpRequestTick": 18,
+    "returnRunTicks": 18,
+    "loopClosureTicks": 9,
+    "durationMs": 3208.3333333333335,
+    "frames": [
+      {
+        "action": "run",
+        "frameId": 39,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 40,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 41,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 42,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 43,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 44,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 45,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 46,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 47,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 48,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 49,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 50,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 51,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 52,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 53,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 54,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 56,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 39,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 40,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 41,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 42,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 60,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 61,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 62,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 63,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 64,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 65,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 66,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 67,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 68,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 69,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 70,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 71,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 72,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 73,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 74,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 75,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 76,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 77,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 78,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 79,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 80,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 81,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 82,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 83,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 84,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "jump",
+        "frameId": 85,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 88,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 89,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 48,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 49,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 50,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 51,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 52,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 53,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 54,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 56,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 39,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 40,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 41,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 42,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 43,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 44,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 45,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 46,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 47,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 48,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 49,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 50,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 51,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 52,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 53,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 54,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 55,
+        "durationMs": 41.666666666666664
+      },
+      {
+        "action": "run",
+        "frameId": 56,
+        "durationMs": 41.666666666666664
+      }
+    ]
+  },
+  "nativeFrames": 107,
+  "nativeFrameAggregateSha256": "e35d04987dcf2fac2bc3364faa2cdb02083a0158c6baa725b80cf1cd16f771fb",
+  "frameHashes": [
+    {
+      "frameId": 0,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "13ed565227b0b49bbc8e253f28b9476cb97a740130027aa8ea3fd3edd0e2a4bf",
+      "pngSha256": "2a9d67984e79d7e63530fc0719269f04ce9e85b084de8f993491cd03a40d78c3"
+    },
+    {
+      "frameId": 1,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "3e51c2936230c9e5706e9b377beab2c435a67942efc7fc2a6405fc7d53476c50",
+      "pngSha256": "8e982e86c7931e49a14f9712c8cb270c6d0d6a91beea0f085eb7839821c9de03"
+    },
+    {
+      "frameId": 2,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "89ae7658ab7df296b7248f4b5a2c5ac6fbd482720dd1ae73b3b845ab93464bb8",
+      "pngSha256": "27bb35034054a451acb43efa79e9d3f11a7de56176b55eddb2c2c390db4c7c4d"
+    },
+    {
+      "frameId": 3,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "9ce9174911f41eb57ad674dcfee46d1b7a3aab4e9a535fb1e1a6af77b02e1d47",
+      "pngSha256": "f1420de751bdc775de1fe8a6bcb0fcec38a0154228aa7b560f0d87921ab85927"
+    },
+    {
+      "frameId": 4,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "f7e0effdc6debe85911d7d9cc62550c25cc230a0036142b3bdfe25089ccfc6d4",
+      "pngSha256": "5e0afcaea2845100a74e8a96c109936b1180369e710cea3ea59683058050a306"
+    },
+    {
+      "frameId": 5,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "b927293b58213493dd8e5160dd55c00c349a61907857d01b412375709c22ce35",
+      "pngSha256": "38d26115bf4e52fcb5018d9389484d835744b13b035b7bdd2f2f21f33aa8cebe"
+    },
+    {
+      "frameId": 6,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "8b07c84b6ce374823ec1cf34175d6013f1659db296d7bca135f2c8072358a63c",
+      "pngSha256": "430960d391b95b669b7f2f41d01541d4783f62b8b52a5a9a81ba4e05060e1717"
+    },
+    {
+      "frameId": 7,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "b2a0ae3e9e06587b0dcf5192ad4f61e0221745721e1584252881926be186bb9a",
+      "pngSha256": "4c3f9b898cd577456ad1aef92343c7e9ee17da2e6b47bcc9d6c17256613e9317"
+    },
+    {
+      "frameId": 8,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "cdd32d561101a2216521cf4c24237363019e3b85e5d42e52c3c3c45731ee6f36",
+      "pngSha256": "2e5150efc195a1c00e11e1b69ce8e4c845311bcd7f8df84504cb53a4b4900a6d"
+    },
+    {
+      "frameId": 9,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "853c774d079e81a060a7d6a0e8e92f6caad66462fa3a9f8199d920327a72717b",
+      "pngSha256": "a4a1306d223caec52d84264554d7f4fb9d5cb1a68cb84772cfffbf0c3866dc8c"
+    },
+    {
+      "frameId": 10,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "46bdb6d6d131f19be076f42d420430243ead53b974dfdd4b3ba5bd4526540378",
+      "pngSha256": "38a8ba47612d4178d1b6c4aee33ee0a6766528c4c818d0e0de53b39e94834251"
+    },
+    {
+      "frameId": 11,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "9fdd372b7e066ebe15fa5890e07101fd211fd18f4b245c9db637100ff5f15fd7",
+      "pngSha256": "ef329231fd00d8f2f5bc32bd74d4e6dfd1138ce248f76a3aea0fafb889a6aab2"
+    },
+    {
+      "frameId": 12,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "a4da6a45214d7418335f76cad5933b5cd43f45de49a52b296e1440cfa98a8c94",
+      "pngSha256": "4ba5df4877e1c3cda9f2b432df468e4d7dbdc8e43fdde0b2620481775de437d4"
+    },
+    {
+      "frameId": 13,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "0c516517103d9d9c77e920160781f26c66b65889c576ba701587ba5f742b19d9",
+      "pngSha256": "401c98b4abe9eb0b57fddfd62d5de9a8476180ee9c64b77fbd908882be57b837"
+    },
+    {
+      "frameId": 14,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "00aa1e24d149b79b6d154e34a2c614b1e4f06f56591c9dca840476f5e293ac7c",
+      "pngSha256": "a004219174e62111573950b672f20414e0b611ea32c05eb75f5bab75834cb582"
+    },
+    {
+      "frameId": 15,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "55a19d17322fbb6ddc00dcbf92735e292036040fcbca3155d5df00c6273d9b5e",
+      "pngSha256": "03dbffc28b7afbeb9c0df7580e056c91b9e935f33e67a73354a7b6cef8f006ee"
+    },
+    {
+      "frameId": 16,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "6b09909b073d3c98f42071051e844af47c3b25ddd51bcb827b15a2c59abdb526",
+      "pngSha256": "174b5d14bba340d80a4381522584edda21a17e074613d83cfa32f5563dfe9895"
+    },
+    {
+      "frameId": 17,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "0d1799ca650538be6eecc292867a70eb3ab6b79b80d3558feaf9d3f1b454bb04",
+      "pngSha256": "9dc060628e14b674f161f941f6ce0aeda8a48b21d6440ad5671a106294387f37"
+    },
+    {
+      "frameId": 18,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "1b931e6920bfd1ef41ede76a3bf17d95450ec8d94136927f90c7fbbc2ff6cb09",
+      "pngSha256": "78bc6367f0c8bcdc642698c6747d7dc17b6118cc9346cb8e9c47ca6a73a43cee"
+    },
+    {
+      "frameId": 19,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "388d66af85d1331711e5574bee3a67be4f9e1f0701c63eba9c4f953f4ff0118e",
+      "pngSha256": "fe3c61c66dc74df53a6c8485d52204ea01c0632e5a036fc2d99a3b1e2da9c24c"
+    },
+    {
+      "frameId": 20,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "9b7a3e9d7e7c241d45cd331e527c270730a9bb71132d55a21673fce43aa0d2b9",
+      "pngSha256": "237ed0a8ddb15f581734ae324fc1f4e426e4144114b9f760779aab452c63f11c"
+    },
+    {
+      "frameId": 21,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "5ddf27f16d900c79d3c7a82e009f713be22c5281bdf263a1db8eebb474977e07",
+      "pngSha256": "13c6557653fb24bdb83f2a42485e1f924aa6a6dd06688026e5ed377c11ec8df8"
+    },
+    {
+      "frameId": 22,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "eee9606c4d1362aba4977e6a9d6bae93c361ab6bb9389cdf79d8e5cd6706a873",
+      "pngSha256": "9fe3e5f3f301a531b5bba7035c7cdad0bede61d20b6536f4956bd7e6fe2a264d"
+    },
+    {
+      "frameId": 23,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "17f90290cceb5a09c3fb6f47f3df63a5360b8814c722361014938dc97047bdce",
+      "pngSha256": "1376e760776b5dd7cc2bcd34f7db8859236e6178489db17ae3c9e58d9fca5e90"
+    },
+    {
+      "frameId": 24,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "298ace67cb33f90433d59cbc6e1db75305308840089db453be444501d3ed8f0a",
+      "pngSha256": "469b55361c67b03347868d35c5ddbbf57e617b4381195cac5262faf8acf4aadd"
+    },
+    {
+      "frameId": 25,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "2b3ac70629e6a7520d613482603e21a3717183fb1f854c56b71edbb8d2c86443",
+      "pngSha256": "27f773c53cb3c4a31e21ee06cc2854ffbbc95ad87637e9de200970a5beede343"
+    },
+    {
+      "frameId": 26,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "aac5116680a1bb0d3ef45e1e3bb67f5c653b4c4454e3c86bb58f9c63529ad6d4",
+      "pngSha256": "7e122926bf0f80611f452e3e653ad3a457239b46845fa33e2f96b30f29d891d8"
+    },
+    {
+      "frameId": 27,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "77e87afa554c9c4f19e16ba79e7fa90f542f76521f75716c30e14958e66422d5",
+      "pngSha256": "d4ecb01e040ca179d80d97836c597a885560274c2ca317de7f513e31882dee45"
+    },
+    {
+      "frameId": 28,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "80a13cf3041664608d09ea661f59f54bfb01b5ed432d5f6e81c6846f22ee9f0f",
+      "pngSha256": "15a0759e32ddad73ba82b598e093bf8412320ce2d1a5dd17844b4192e12b3153"
+    },
+    {
+      "frameId": 29,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "7dd7268d48a3ee4486cff00cef2d2eeae7426a006b14296528b1af44b1dfcc81",
+      "pngSha256": "3b83da157cea3246fe9b2533c0f97f7612964717e2749e759db575a031067120"
+    },
+    {
+      "frameId": 30,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "55c0dbf136d59ed95eb8890b49dfac91c11bad3bda2eea2ac8d19efaacd0ecc0",
+      "pngSha256": "cc05d1e09563f5d674fd4840367605b214592851ddf1c067f40cb5cb5ba52aad"
+    },
+    {
+      "frameId": 31,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "567607c6b7efa6bfc42fb88ea6d9eb13ee16b4b0ce00bbdfd02583c623c61f31",
+      "pngSha256": "022acc6819b0e56f61482e9825847c832524bd0375404e03d355ccc45fdd36eb"
+    },
+    {
+      "frameId": 32,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "5ef2d32b436ffd57f6786710f2537132af3168a210c1a995b5b6cae6c36c8764",
+      "pngSha256": "a91d582f6f8c4334a62624b820ca7d6bd4a82800ee2b36552add74ab62c61c80"
+    },
+    {
+      "frameId": 33,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "cb816c37db9d607fe92070dbb190fff93bdd1177727325e1f87945821386cde8",
+      "pngSha256": "31391685fa530428eec444179dffb90f6d636c70159f449cecbd5994971cb1e2"
+    },
+    {
+      "frameId": 34,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "028b633341ec7d9a71955f16984c148155699b8589ee6bf02ceb52b86f34fc48",
+      "pngSha256": "8467acabd1126bf29319becd3067cf5072fe960452a170a0dc30a8a929302a94"
+    },
+    {
+      "frameId": 35,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "330fdf4cebd6eafbbb7a837fd6bad21c4e57f7d7b1a76cc26d1586bc87353d07",
+      "pngSha256": "b013e5615df0e46a50040cd0d6dcb04bca0c11c0857fe248503c7ac20646c762"
+    },
+    {
+      "frameId": 36,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "ff4fbbbe65064f46e235e411f0f8739175e3172e66789057a49c11cf097cee94",
+      "pngSha256": "7ba12e4532cc42f9ba79e4a952be5b6b6fbe1ef5c6bf1ae9c002c0bb5a39cce7"
+    },
+    {
+      "frameId": 37,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "cec5a59bc114c7af523e35d41e4afb9030b88d427f84b64ca5dda1d75f3fc163",
+      "pngSha256": "d0855b75ffec1d07d87f4a778afcdcfc12b6346454784fc484077c900e0230c8"
+    },
+    {
+      "frameId": 38,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "32800856116794e6955a0c82abdc469be601df40d2611d7df44e46a32d304b4f",
+      "pngSha256": "7e9991fedb47fc63e5e9112dab09465ffb4404a76e074067758af5418bf8a73b"
+    },
+    {
+      "frameId": 39,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "4b4b686f0a2c185e5b96f9677c55ce9ca86497220eaed2fcaab0d1ae8397188f",
+      "pngSha256": "5397dabde70715df2e69cfb0850a563c426dc48ba0d496d27caf75fb079a2be0"
+    },
+    {
+      "frameId": 40,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "a34616b53a88f032e68be8b3d2eb0d050546649b957d855024e644eb0484f51f",
+      "pngSha256": "6a5fe9e820ba4a8aeb8815c677440cc5658076dacb5309216dc0f1ce3a225278"
+    },
+    {
+      "frameId": 41,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "f519f9a88b46bfc244e0bada1ab45485b8acaa7531440aaccfbaa59a4b29a909",
+      "pngSha256": "8ee999d66e0d01e96e5b1ddadbf3d94805080d0cb2b609b7d45ad67bc8f3586c"
+    },
+    {
+      "frameId": 42,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "bf12b859150ea499d6fe5f1ee853a89d9ca36fd4435406664f540a3a7d8d1b41",
+      "pngSha256": "2d7d13f6418ef79dae799dd26eadbadf4f28f51bc6223ca1af11c497348d3aac"
+    },
+    {
+      "frameId": 43,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "dcb5f79db6ade0db4e946f124f468397268631f5019235e50f89f96255fff722",
+      "pngSha256": "fea5234b7af9c70f67d5a20891c5594c4c3b074c82844813e88ca1d111e98c94"
+    },
+    {
+      "frameId": 44,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "3dbf4fe2f7a1d038fd6fc6dd4c7a3ed409a3754aa88d5e750b97aa664d4cf9ca",
+      "pngSha256": "98adf316f57196c6cebae8968bcfdf2dd99a201f9692bc0e4716d0a62eb0ccbd"
+    },
+    {
+      "frameId": 45,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "672b1b1ab05c0c1c09e1a721a84383f15ef0ec438234c14bcfbaf3441e3c1cf0",
+      "pngSha256": "66612b2281b499c768a27bd3c0d47efb5cbbd10a75865342b53ec6832f86aaee"
+    },
+    {
+      "frameId": 46,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "a9d88633f3803e73d8967e822fe8abb23b37109181cbb090627e1d0e59254b6a",
+      "pngSha256": "179a818d11fe0c8beaf5c617e34d0a1c2164ee4b09e50ce1f5e71b6f61db073d"
+    },
+    {
+      "frameId": 47,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "17d676003a2a68a4e11d38b0166ececa1cdf3c74408ec565ece5ea161b15bb55",
+      "pngSha256": "5d498fa4de7f9b54f3039640049417c1188530d40e031b1e0bc83e402702b0d1"
+    },
+    {
+      "frameId": 48,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "205051a4a49c5b0fd89243d503680caa1ed5018dbd503a50b16e0400810085e9",
+      "pngSha256": "2bb91dc934a91c3572774aad36544fde6a9e43756e86e4222e6ee7b07ac19873"
+    },
+    {
+      "frameId": 49,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "a96e26b73cd20a87cc0c547eda611e933f19c3802fc6e5c91e4f91d51e6b6365",
+      "pngSha256": "a07a6bd0a11bfd275d4fe2b08056a15aae9ba2b943ec7c99fd3029b3dfda36da"
+    },
+    {
+      "frameId": 50,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "67aedaa556919c718ae2279212a1c0468304a16fe55bb8779f7be12cc7cdf2ee",
+      "pngSha256": "f1b0afc508eb348f67c88447447e695c8d62fe95fb9beffb582417aa987a892d"
+    },
+    {
+      "frameId": 51,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "0d7ff1a0079eb221d9803e9dd4ec67edb9e58d66cd79eb68784f43fde8692fa2",
+      "pngSha256": "92ded8860541b4288f503ca5b6767240b8a401b4168da0f1736385bd9a043a4d"
+    },
+    {
+      "frameId": 52,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "5ca9f82e6eaa54f34e54f521dafbd378f39453fdeb141d7b0650c5b22e9078dc",
+      "pngSha256": "07c02eff767fdec1b82dd04b89acacaa8f2712898d33dc799a2d4091fe4b170e"
+    },
+    {
+      "frameId": 53,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "caa98c1e1b02289dd1e7d662a7fee0450749943ba54eed1a0e3cdd227640ac0e",
+      "pngSha256": "5e46ab6374904c564a2918de7f7c9d1a5097ed0a2fa8259e99a7f51d24ca4c5a"
+    },
+    {
+      "frameId": 54,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "69db3c4084caf88a4d037258844f742102f4ca16ae250d287f035bb62fcda91a",
+      "pngSha256": "518bb2b59e000eea2188b979dc7200cfe93e2d86b4afdff2d5c37afb9ca2039d"
+    },
+    {
+      "frameId": 55,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "685b4b0dc167257899ce921b98aa2e0ff4f992806124022aaf414c973b4aa4e3",
+      "pngSha256": "53c93b08aa687d6a397399fd36e593e91df664b54e974093e722fe6d0f0ee7cf"
+    },
+    {
+      "frameId": 56,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "8a41f0282ecfc82ed253c25bb83d0787cd3667922e4b7e89280d97441f6c744f",
+      "pngSha256": "b45ceaf3c300b86cfac0a3aade36860b9690d6640ba35bc4e526493e40e2aa6a"
+    },
+    {
+      "frameId": 57,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "93e9e9fc374a36802ba4931302f0d3802f4c67958ff57fc0616a375399e3982a",
+      "pngSha256": "c863cf76c8a476f7a14f45a1fd6a6159fca232699b2db1b41db2fd21a40d61a7"
+    },
+    {
+      "frameId": 58,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "5db14b9a6edd433d9af0595d93e023f6790959669a0e123822f4f9c587f568d3",
+      "pngSha256": "d58819bb15f6c58276d019f35cacbcba648e2161b91a55ef97bbbac94e711906"
+    },
+    {
+      "frameId": 59,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "304082cbee0635ec4726f73a80784b76b7e2d030fc0699d770e08f496875b3d9",
+      "pngSha256": "35edecc4dbb99ce27408bbad57301615a747fb311961d1ceaf5ae02fdf169077"
+    },
+    {
+      "frameId": 60,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "91ce590b795d8b171614a5e24f48f7c94db0cf909086cd828392021cccd4e580",
+      "pngSha256": "e690f8ccff70e428a76622c17bb6101f104e3dbbcbddcc12e56982ae52c4e471"
+    },
+    {
+      "frameId": 61,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "91026ecc58ba3d63947d9aa653c612f88cbf49d4f6f01fce7ef37fabc49fc80c",
+      "pngSha256": "6a802de478ce18832bf811027e9c49877d13b66eebf2d20b7445c811192b6e71"
+    },
+    {
+      "frameId": 62,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "bf0325f4ab7083ec495742af2242738883b6608e9ed9ad39ca48d21b8687574d",
+      "pngSha256": "c147b3516c5449e5a969a58d5df8575a2faa67b4a33e005ec864d7295eae5185"
+    },
+    {
+      "frameId": 63,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "baefe71e252502dd81a804dd99525bc2613db956522aa0ab3e5d21dc5156e862",
+      "pngSha256": "af744834953153c2b81153744a9c810e0561a908e4260493fa88c3c42debcda5"
+    },
+    {
+      "frameId": 64,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "340b5eb812edee9dc8d55ab092fde2122a6c4c15361d9af3f49fe7855ce130a4",
+      "pngSha256": "3c5347365e34f7ecdab5eb5846b432ea4d287858d9acf856457e21d10657be9b"
+    },
+    {
+      "frameId": 65,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "578191b864e3f4ae19d7ae5d3be5a9c937742ffe2bb75a4a5602e480b9a49506",
+      "pngSha256": "7ac6f318ea8d020a73dde273e7b3353e5ad6f7b3bffa611d361ac9aac69a5b49"
+    },
+    {
+      "frameId": 66,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "91ff1ad061f968754e7be02701669c8ff482182d51a325b1cf0579a5a885a001",
+      "pngSha256": "c043aef7391ce4610a64a203fa981a8873685c17b55c5549b9b49d59890290ef"
+    },
+    {
+      "frameId": 67,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "294fe77ac96db5789c4a04a602a84a8599902c54f8c641c5db7d12ff5df5fe4e",
+      "pngSha256": "fa5755e0bb298b1bf742c2b488ee57800e2209f96bd8c89fa14c04d5de8ef0b8"
+    },
+    {
+      "frameId": 68,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "d169742968b6294adea8bd3007e8eeb91b74cd2e58bc07fdfa58ff4812fab328",
+      "pngSha256": "b23a4ed5d4ed255f0ba91dc8d7dcf2a1bad51955866a533e6e2b98cc926be940"
+    },
+    {
+      "frameId": 69,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "416f0cbee0659f5b92f00973cda3a6fc29f86f985aa468970ff4363999fa7a0f",
+      "pngSha256": "165a0adb77e7558b39b85c1989a691b79683c7a4edbdc694cdea34ce013e4c9d"
+    },
+    {
+      "frameId": 70,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "474cac5b8a963f9985358e7af16d146ada984ac6f6180b2a9cbcf17db7eca6b5",
+      "pngSha256": "6f9a4db6437b2584c9b7bcd118898dccf0adfeba5d838e28820d4b0d84d6e920"
+    },
+    {
+      "frameId": 71,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "e74cd403d34176a25c8c47ea6739c55ce51da739d223cf5010bd38a995781c67",
+      "pngSha256": "9e7fb3eaf702658d419f58c8a7bc748c64141ca0e317efe034434df6d05dabaa"
+    },
+    {
+      "frameId": 72,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "ea11bdce7218a899d179e837e23709e6bef27db70b076f738ce6dba503ac2cb0",
+      "pngSha256": "5d9fdcd87576366f49c4a4ab90a25f8bf3b8c72a9b9e6697e3f09233ed31069f"
+    },
+    {
+      "frameId": 73,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "3ba2d6a21c57bc170e40ebe06b8ae5388e8324e24dfa1e22a877796c2dd1d7a4",
+      "pngSha256": "f0172f1ab2a525ff765e8b9a144281676f582bbcc1cb3c1659bd4156ad10043e"
+    },
+    {
+      "frameId": 74,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "b4a723180f2cd1e8261ec30b9850e11fbec9e9e90ef419b5cc69a4364db4f658",
+      "pngSha256": "cbe1cf849c6b79d8058efffa316c915ff555a8336b8a03bceef6cccf268f7939"
+    },
+    {
+      "frameId": 75,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "39061f43404d33a1dd20ba34cbcc96cc8eb74c8a5fc184886d8e4cd4fc9d7ef5",
+      "pngSha256": "eb86767e745b21fae18b748f50d51614be331587746daa11ed44103343cbe95c"
+    },
+    {
+      "frameId": 76,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "8daf1009a9458870162d23c2fcc178ba071fdd8387d2caec62f922c993723a1d",
+      "pngSha256": "91634d1007d1d17327c696585c4595ea06604847bc52faf3bf49e97c2e6aa397"
+    },
+    {
+      "frameId": 77,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "f5e72c3c8d9be554023b63d6f168dccfb4aaaa968ddcd6b745f70d756dd53632",
+      "pngSha256": "ee689c8c3d8a202834e4ce71452ec7cf4c08b97ff0525a0463da6cfdcea9ce2c"
+    },
+    {
+      "frameId": 78,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "f6d408bcebec286115635cfb942af1a0081c07c6b77d91c9d9666e3b003567b4",
+      "pngSha256": "ed9106e8d9c92042693d971ec5851e0c7634fbebdf10db4cee317ba2cd81e1c3"
+    },
+    {
+      "frameId": 79,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "713f561a8d4aad57230b37f05c3566fa23ac1d6b62fab51be2440be5f4fdee9b",
+      "pngSha256": "610e871dcd15be050a39894972f8d6909064dfe0366015fc1d6fcdf2c7d90b4b"
+    },
+    {
+      "frameId": 80,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "b53b7036ad70975d6aa00652d1b46220ad62c2391be376c3a95381103181d357",
+      "pngSha256": "bb3d82f3b1a909c8409f63ce249a2547c2a417bcae6f2ac13c543dbe214fb795"
+    },
+    {
+      "frameId": 81,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "19a233f1b7e90c0c2992eb1c659d59344d14d2aae07f0b0b029bde965a8a9519",
+      "pngSha256": "7514b776e4b2c66c891cfb425a16fbeecf3bafe36c87eeed9351b7d320a1d3b8"
+    },
+    {
+      "frameId": 82,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "688130488602b5fab964b6183e673be98d00d8e633f76274c70905a019d1f083",
+      "pngSha256": "545d251acb752bd35da597c0c3f477cd3150039d868d6d119a53c563e93991ef"
+    },
+    {
+      "frameId": 83,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "063ed8a34697f2a636b6e96641d6cc81d8698bc1d48733779b7503c913fa9253",
+      "pngSha256": "029e7ec1ed51139181a65f65a4dceb45b8648372e46e2cc5ed0a7198576c5e76"
+    },
+    {
+      "frameId": 84,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "748881c2d35471756df86596edbf24c10bb19b73a81e93527ff32e3644bf9b2f",
+      "pngSha256": "d7a5a1642109d1f27ee870ba5477cf1e3fd41720cdf877b2ae6657c7af404629"
+    },
+    {
+      "frameId": 85,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "89031b7121d8feb5046521d28b21a8f1ffc80c2e116eecd247e63cbabe23c1b1",
+      "pngSha256": "f3166e103c820eada84e3a66c9751a11b9c9bef24352a72e3ecbd62e3408f002"
+    },
+    {
+      "frameId": 86,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "10b129b4b7c9ea7dc309e6bb61bf776c8a13f6eff16e02dd1dceb7317ec1bf88",
+      "pngSha256": "d798aedf626a16b087b50ca34a828a78de07967067e785e417769382a7164d8d"
+    },
+    {
+      "frameId": 87,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "1c474f562928c2ff5192215cd8ee788ae1a6a15bee82845b08f545570bd60d6f",
+      "pngSha256": "ddb8f0ce7ebb7b3033e56f3a9b8a7f46463201ac6f1c99311e9e968874edf7fb"
+    },
+    {
+      "frameId": 88,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "234dfd84b02292883c1b6d155d1782683091e2007685a45e145dfdcb314974e5",
+      "pngSha256": "2728386f263891d9586834c4742993988b9a34abb834b6606ea983c037f91d46"
+    },
+    {
+      "frameId": 89,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "8cd669285a90f57d92dc47ed1984c5812e63aae132a22b28d704ca1de5f85bc2",
+      "pngSha256": "2b38500ef7cbddfddba40a249d5c1087b1e17d36ca15d52965f1ba6d3c806672"
+    },
+    {
+      "frameId": 90,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "d06ca701e85b432bca6a769bc1dda5098b596368435a5f0107bb34056ec739a6",
+      "pngSha256": "ab899c096decdee51ecec5e40ed0f48d8f39684789357c7f13b71ecbcd217e17"
+    },
+    {
+      "frameId": 91,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "9d2eaf4abb56c54dcbc3e57f5272fd25892824639580056ea13576df0d15796a",
+      "pngSha256": "eebbdbb298f4ab46e813a8efd8db43e4151d83a71c76e5ce684c77ac9413e974"
+    },
+    {
+      "frameId": 92,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "9ed0bbad9c188bcc237e894fb6829bf1a18dd28f67330136202ea2d341d8785b",
+      "pngSha256": "24c910d66e7bda7becfbcff826513fb3dc418e0ed0107dc12f2219d2f3fcf965"
+    },
+    {
+      "frameId": 93,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "48d3f37e7a2ecbb94f9666f8614cfd4109a808b4552756f3542dd5d7b451ff00",
+      "pngSha256": "4d62fe55c53b882d5a05ca0ac22c7134ea4016a11ed64ec7f300f04f748c96b1"
+    },
+    {
+      "frameId": 94,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "e707fa352d7555365f70a44638c6acd5b2791a028172fb5bb5409ce6d4636f3d",
+      "pngSha256": "5b301ad42a5784742b06c3589a95969761248f373d2bc65760cc2eaf751a7a1a"
+    },
+    {
+      "frameId": 95,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "5b2f9beae65b0027fdf93676e0d6e75503d5b04a828c75d4977a8c9359df35eb",
+      "pngSha256": "49af3a1d5cf4a99076a5636c9be5def60fb33fc6459285b8bba3b795606f3711"
+    },
+    {
+      "frameId": 96,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "62cc95933685566675b93250ccecca664151388fc845d00a2ffd8853596f7ec9",
+      "pngSha256": "5241d83354e43611807587c1317cbd44bfd5a2025fe8cb3d0c2b5e23361adeb2"
+    },
+    {
+      "frameId": 97,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "55814fddd2a5784844c9008e704d8eab67eedf1fbdb31c0a19a9112adc1154ee",
+      "pngSha256": "65431c5e0f0ceb0887a449d2ac83135e1af46cdaf8e00366638b846f0873258c"
+    },
+    {
+      "frameId": 98,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "d6ec5d4e3643ec4e7bb0d76e3eca73f0613e3c12687f0b04e283a75ee17df482",
+      "pngSha256": "b0fbf35f36e5e34158320d5113336f79bb8467fd9183412b228222a9568a4f1c"
+    },
+    {
+      "frameId": 99,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "a1aa90dee433369c2b8ec79b340b435cc300e107503866cbc0591fe36e5b4dd2",
+      "pngSha256": "b901f0a18e4882bb3357849514be74863e066cb55d0ab2dd2dec0c48aa58fed2"
+    },
+    {
+      "frameId": 100,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "da229e57eb975dcb125a14c61b95db454d698695bd7962f45a717d34957b78bf",
+      "pngSha256": "0187f2536b9cbe219ab75459ee63af4bad09535d6b67d7c522fbce9567abfbd2"
+    },
+    {
+      "frameId": 101,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "1aeaaece85bf665f50a5a7548b146265947f3abb84a4f9f1867375146efdac6f",
+      "pngSha256": "5cf36634d0761f46294c0cc7b9d29e4c16172eeb2bae4c50f795150d32c8a5f2"
+    },
+    {
+      "frameId": 102,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "1bab1d78578906315670ad0acb11822dc469c0b252d14d73efff3355c2c9fd28",
+      "pngSha256": "6b5940d61eeed7ea8fe714adc9054de845199c6c079f597d0b9a9eab34af2bd4"
+    },
+    {
+      "frameId": 103,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "3fb408928cdc8333d17f58a4311e101c5051a6c402669ec016710e157245b4e4",
+      "pngSha256": "824d3a0a6feaf7a679594b9d351c4af0b4fc7e1dd7e9e9c86b947bed14280ff5"
+    },
+    {
+      "frameId": 104,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "5faa8751fd61c43dad1a54108594e54af6ebc921a1a411c3e6436e1e95ce1a86",
+      "pngSha256": "0f26c27b01921877e69c85fc2b19d8fce664957836bc5450c985ff4155ca6c27"
+    },
+    {
+      "frameId": 105,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "21ef75b883c97cf964ff945f9d197096e0b591209c5de2c6af8f41648a40b774",
+      "pngSha256": "1e88b65859eec1f74ecf9a0321e16e512ca002ec26fc608ca9f31a87a13af13c"
+    },
+    {
+      "frameId": 106,
+      "width": 512,
+      "height": 768,
+      "rgbaSha256": "bc07a7f4313a11da21c3e7f3299bf589d421dfe0cfb254d01681d4ff41bcf097",
+      "pngSha256": "367124ffdef3a7a0f772b41b92c92829d10d64099ebd8e0303ce629a9ce01f95"
+    }
+  ],
+  "temporary": ".review-tmp/kling-studio-cuffs/studio32-celestial-chart",
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-studio-cuffs/studio32-celestial-chart/project.wardrobe.zip",
+      "bytes": 16526151,
+      "sha256": "0973c374aea0dc022a0b1948d3a71dcd68c492f96e9edf40eb42f8fbc9a0f0e1"
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-studio-cuffs/studio32-celestial-chart/export.character.zip",
+      "bytes": 12910198,
+      "sha256": "0b664e77470ed9155b298cb422d2c01df78f4777d3c6f34ef9ce308ac994e1c3"
+    }
+  },
+  "visualAcceptance": "separate-manual-review"
+}

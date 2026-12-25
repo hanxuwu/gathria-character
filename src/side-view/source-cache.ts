@@ -9,11 +9,52 @@ export async function fetchSideAsset(
 ): Promise<Uint8Array> {
   signal?.throwIfAborted();
   const response = await fetch(url, { signal, cache: "no-cache" });
-  if (!response.ok)
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => {});
     throw Error(`侧视素材加载失败（${response.status}），请重试。`);
+  }
   const size = Number(response.headers.get("content-length"));
-  if (size > MAX_ASSET_BYTES) throw Error("侧视素材超出可加载大小。");
-  const data = new Uint8Array(await response.arrayBuffer());
+  if (size > MAX_ASSET_BYTES) {
+    await response.body?.cancel().catch(() => {});
+    throw Error("侧视素材超出可加载大小。");
+  }
+  let data: Uint8Array;
+  if (response.body) {
+    const reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let loaded = 0;
+    // Also release a stalled read if a transport does not propagate fetch's
+    // signal to its response body. Cancel closes pending reads immediately.
+    const cancel = () => {
+      void reader.cancel(signal?.reason).catch(() => {});
+    };
+    signal?.addEventListener("abort", cancel, { once: true });
+    try {
+      for (;;) {
+        signal?.throwIfAborted();
+        const { done, value } = await reader.read();
+        signal?.throwIfAborted();
+        if (done) break;
+        loaded += value.byteLength;
+        // Content-Length can be absent, compressed or inaccurate. Bound actual
+        // delivered bytes before retaining a chunk or allocating the result.
+        if (loaded > MAX_ASSET_BYTES) throw Error("侧视素材超出可加载大小。");
+        chunks.push(value);
+      }
+    } catch (failure) {
+      await reader.cancel().catch(() => {});
+      throw failure;
+    } finally {
+      signal?.removeEventListener("abort", cancel);
+      reader.releaseLock();
+    }
+    data = new Uint8Array(loaded);
+    let offset = 0;
+    for (const chunk of chunks) {
+      data.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+  } else data = new Uint8Array(await response.arrayBuffer());
   if (!data.length || data.length > MAX_ASSET_BYTES)
     throw Error("侧视素材为空或超出可加载大小。");
   signal?.throwIfAborted();

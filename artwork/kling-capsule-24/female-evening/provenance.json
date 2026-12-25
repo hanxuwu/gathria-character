@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "group": "female-evening",
+  "generatedAt": "2026-12-02",
+  "generator": "OpenAI image generation",
+  "reference": {
+    "file": "artwork/kling-appearance/source/female-reference.png",
+    "sha256": "b20b8f7c7b7e32974ab9ac986ebde7b9360b9cfe5177fe070af2117644da6408"
+  },
+  "boards": [
+    {
+      "image": "board-1.png",
+      "sha256": "9b0815a9f5c7bab23b736c14afc86fe55bac5b163e20269ff385adbcf94a203a",
+      "prompt": "board-1-prompt.txt",
+      "promptSha256": "f7a4728d51ba89169567df77b4d25d643b2c9954af59be8a607fe8863b98778b",
+      "originalGeneratedFile": "/workspace/generated_images/exec-de14dab9-3d5f-4b6e-a1f7-2f9928b393ff.png"
+    },
+    {
+      "image": "board-2.png",
+      "sha256": "7ada83164c0ff32f769412bb83a9cdd64ac6d1848ce6aa8a798588aed11e7782",
+      "prompt": "board-2-prompt.txt",
+      "promptSha256": "295621352a75cbe128424e4a73626344977bfcd65870fd4b93acee5eb1fe256c",
+      "originalGeneratedFile": "/workspace/generated_images/exec-5ef6c8d9-170b-43c3-8f10-f8d0dd26f370.png"
+    }
+  ],
+  "policy": "Generated figures are donor sheets, not project screenshots. Only explicitly traced cloth RGB is fitted. Generated heads, anatomy, hands, shoes and backdrop are discarded; every original Kling pose/alpha/bank ownership/registration/permission remains bound to the selected reviewed baseline.",
+  "fitting": {
+    "definitions": "artwork/kling-capsule-24/female-evening/donors.json",
+    "definitionsSha256": "dab155b8a71dd46e9b59edc1f2cf00607ff141b2b4004a7edb60de7d7464ae08",
+    "generator": "scripts/capsule24-female-common.py",
+    "generatorSha256": "64a7386291f93b2a35851b19a72700b15c6ac5022afa17725b298020b1becb95",
+    "approvedPrototype": "docs/kling-capsule-24/female-evening/prototype-v6",
+    "release": "docs/kling-capsule-24/female-evening/release.json",
+    "itemOverrides": {
+      "capsule24-wine-bow-v1": {
+        "definitions": "artwork/kling-capsule-24/female-evening/wine-bow-refinement.json",
+        "definitionsSha256": "8f3d7a18e55c3bc10457cdcf1affa0ab0bb929b531d2dd59dde019771b99fb7d",
+        "approvedPrototype": "docs/kling-capsule-24/female-evening/wine-refinement-prototype",
+        "assetSha256": "5483f817ea94a62bc1c113b749aacde068e06eceee95a9f2594e34554ee005a9"
+      }
+    }
+  }
+}

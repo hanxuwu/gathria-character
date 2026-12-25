@@ -1,0 +1,2481 @@
+{
+  "format": "gathria-atelier-complete-look-acceptance",
+  "version": 1,
+  "passed": true,
+  "group": "female-day",
+  "id": "atelier24-peach-scandi-v1",
+  "name": "Peach Scandi dress",
+  "cnName": "蜜桃花语",
+  "character": "female",
+  "preset": {
+    "id": "atelier24-peach-scandi",
+    "name": "新衣橱 · 蜜桃花语",
+    "selection": {
+      "top": null,
+      "bottom": null,
+      "fullBody": "atelier24-peach-scandi-v1",
+      "shoes": null
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/female-romantic-waves.zip",
+    "sha256": "c6fa83491a6fc5e5a51ae22db8f5adb676a03a4a53c6b1ea40792532787e4c91",
+    "bankId": "kling-female-romantic-waves-expressions-refined-v2",
+    "selection": {
+      "hairId": "romantic-waves",
+      "hairColor": "espresso",
+      "faceId": "gentle-v2"
+    }
+  },
+  "sourceTemplate": "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip",
+  "baselineSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+  "garmentGeometry": {
+    "baselineId": "core-ivory-finished-collar-v2",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 18710528,
+    "permissionsExact": true
+  },
+  "baseCommit": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "producer": "scripts/verify-kling-atelier-24.mjs",
+  "inputSignature": "b9652b63a09e487a20275282c5466830cc2664ba106bc4a2de46b3ab6be86dc6",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify.mjs": "6d83821659e4900fc9be68cd49e9e6e4876d12d67ea2dfb770ade13618dd0e74",
+    "scripts/verify-kling-atelier-24.mjs": "66da5e25dfb5ee1b9fb8a1ee6662dece7b1721cf2ba9ca70b297c3ffc78b7d6b",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/female.character.zip": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "/docs/kling-wardrobe/registration/female.json": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+    "docs/core-look-continuity/neckline/assets/core-ivory-finished-collar-v2.zip": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+    "/docs/kling-expression-refined/banks/female-romantic-waves.zip": "c6fa83491a6fc5e5a51ae22db8f5adb676a03a4a53c6b1ea40792532787e4c91",
+    "artwork/kling-atelier-24/female-day/source/designs-a.png": "0d7b60e67fc6ac3e14001fae9eb0c4cf77d16407e6862ce083db1088ab3e8b66",
+    "docs/kling-atelier-24/assets/female-day/atelier24-peach-scandi-v1.zip": "f258f19b45ddce709ba8f990f1e02bfdd2f8fa08567478a7882cf67913c89977"
+  },
+  "catalogSha256AtCapture": "b243f866282fb6ad7c9c7ddfd5f05f5b8792fafb7d4671e743ebe00f4af87cfb",
+  "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+  "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+  "profileId": "kling-female-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-female-original-single-jump-v2",
+    "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+    "characterId": "female",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          75,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 11,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 23,
+        "entry": 12
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 11
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 23
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 25,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 96,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-atelier-24/thumbnails/native/female-atelier24-peach-scandi.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "atelier24-peach-scandi",
+      "sha256": "db55e6bd858aef25410ac75e65d95f864129f486733a18421a26cf4dbfaa40e4",
+      "bytes": 375502,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-peach-scandi-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "d073457a0c2392a47b2e235549cbba299f17660b7418579d21f554b670ed39f7"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-peach-scandi-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "4b3365d7f2037f2983f531fd2df78368d8112d180d3a348741cb7c0a8b181a7f"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-peach-scandi-v1/frame-89-styled.png",
+      "frameId": 89,
+      "stage": "styled",
+      "sha256": "9c7b79fd0e09113464876c4aa780822af85f4679d19388b9fb7f6bb562abd292"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-peach-scandi-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "56580966aa2b863d9b2c6d1d454f6540407047eb043fdc63bd01f49bcdb0824f"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/female-day/atelier24-peach-scandi-v1/frame-109-styled.png",
+      "frameId": 109,
+      "stage": "styled",
+      "sha256": "5441dd420a9f0dc6c66b0858d0dfdba10d8a36b5357be1fc0bf9a4b311247db0"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-atelier-24/thumbnails/native/female-atelier24-peach-scandi.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "atelier24-peach-scandi",
+    "sha256": "db55e6bd858aef25410ac75e65d95f864129f486733a18421a26cf4dbfaa40e4",
+    "bytes": 375502,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 200200,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/0.png",
+      "sha256": "dea7e6be727d2b45e26163d74bb68d962f0dbe38757e0cd261ac881f323a9be8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/6.png",
+      "sha256": "fab412093388466bcdf4c97a7d000a82e3ff8a0d4c136bcb437f59f4577f21c8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/12.png",
+      "sha256": "1d1d814f8e53dcaf59d49e9965ad763937494532698bccfd4e454d12712d6d25",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/18.png",
+      "sha256": "a939f9d6a68ae6d1b462a4a43a0b0f28cf640e16730ab091c89d79bda2134d0b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/24.png",
+      "sha256": "c8dce345806401831fd561b06a988dc1701c3d13ed8cc95c816a8766fbad6809",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 25,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/25.png",
+      "sha256": "90f12d08da6a9771a6fc5391a66871ab00a478088fbb0b028f657cfb55aac504",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/26.png",
+      "sha256": "aed9308d5c011ad789d70b09b6c52f1685897b9636120d290ffdf48d6178a83a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 27,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/27.png",
+      "sha256": "eb36ab8da920c85ff9deb9f502fdc04c4ce2fd287c5f92897d0817e8cac38422",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/28.png",
+      "sha256": "62fe3fe8213166ad5a9b4840bae1f3f83d21443fcdcdb35a2561ad6adad322b4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/30.png",
+      "sha256": "428aca528a4ed47a90b37dbc32e3f44259561bec053583c1cfbf4e2ae93fc958",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 31,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/31.png",
+      "sha256": "ad3ad89c8ba71e9183f5532ad1823d400ab2f46658f1902519272fc1a4cc58ca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/32.png",
+      "sha256": "1690b23c2a3bdc10bdc4ea974b8bfdbf6b5c77bbb12e09527f139a0c2bd3e995",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 33,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/33.png",
+      "sha256": "b82a17c8e13adf855fdfa4b9026981c646372385f85ed05491604add0751fc44",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/34.png",
+      "sha256": "afead2e1d355c89faed490fbcf6a61e78a2ae1b397b77330dd9bbe086999f0fd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 35,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/35.png",
+      "sha256": "5c9abba3d87a7145ae1082caaf0ebb1ea1ed876ee976bfdd09e25bca624668a0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/36.png",
+      "sha256": "7556fff06c45e598e316ff1005a101c0c6004b7779b0d979519182d7022dc44e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/37.png",
+      "sha256": "f44d6c45ce7b792cd762cfdc797780a764e60a9b3bdec55a3b1ca02300861d58",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 38,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/38.png",
+      "sha256": "1cc0c99ab910c9f5010f3a96413d54b1116dc24ab49da0760a7119dd0882c37c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/39.png",
+      "sha256": "e68a9951c8d31bf215fa7e647ce761bef403da933720ed5c631914a5259372b3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/40.png",
+      "sha256": "6515be124f88abba54f47d97e48ffbbc5ec6b91c8dbe7f185ba384b68329269e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 41,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/41.png",
+      "sha256": "0c0efc4efb1bd4c40bf2801dcbf32419c0efea0b1d2159faf3f5a18aa992d194",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/43.png",
+      "sha256": "68cd37328e5586effd4d8ef029e9e1380377e52d391c929b435ebe0ff4f6528c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 44,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/44.png",
+      "sha256": "5f0234bd18116cbc5bdab2c8ad335407f52e509a187fbc4238f4ff22b17b2714",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/45.png",
+      "sha256": "125a123faf2616dba169acf35136882dc3e84ee77c85c4a2516ccfe53c0287e6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/46.png",
+      "sha256": "050ff2d2fc608006c3fe0212e71cda686ef830245336c04c044a514ba702c77d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 47,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/47.png",
+      "sha256": "c0b13d9475ad1932bf8814d48bbf7b28e3dbe80d1dde2915e1dba77471351491",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/48.png",
+      "sha256": "f37d38b0ecb3591de098fa1f0a5f09d7f16488c314bf3120a2f6475c98367485",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 49,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/49.png",
+      "sha256": "941f03b2d41c8c0477282e2d2fd4c8369509d5c4078864fcabe0e6c35674eb7e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/50.png",
+      "sha256": "c285d1aecf833182e8e6a06db6edd66a2778fd4f329cd89a93746a200c865bc8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/51.png",
+      "sha256": "8512f9dfac174e84fdd6d6ddc35c7b3e8cc31a7f962ff7922682f91fd33d8fd1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/52.png",
+      "sha256": "e3cc5866c00b1445afd7b05c07d0109634d9e6c17b43c9741f67316897c49647",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/53.png",
+      "sha256": "0cf8757c94ec8980dccc4506d727595cd45cf028d8dc7d798cad35e68b4ddb0f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/54.png",
+      "sha256": "14e9d0c7f893490c8caca08faab6209317cd8eee913b13d367fa889038dd0027",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/55.png",
+      "sha256": "407443225606471574acba309b7680f153f5bcaae037d3b6c3d4bfad08afd84d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/56.png",
+      "sha256": "e3089f5152420fd741a2b252bbb42ba8de516bf41d8c79c8779035cfcb7f179d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/57.png",
+      "sha256": "1f47aa037e141bc42a1e45edaf4cc5c55b2466bb663409944ddc97c48c015002",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/58.png",
+      "sha256": "e556182e09aaad7cc00aaf69f604169533f731fa54430942680261b6c36ceff1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/59.png",
+      "sha256": "fc5a8a10ba1167c0ab293e1ffe1e9e8d71cd5532673d4533338c85bfe82d45a1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/60.png",
+      "sha256": "37c0d8d6f38bdab7b9a5de99fed81d41e9bd0080a7f4d3f03ddfc4733349693d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/61.png",
+      "sha256": "844d6671b831fe03f220d40ca0c7b202664e1086b159ed5b7d068a11ba4d93c0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/62.png",
+      "sha256": "688d73442b14ee131e9243eb7c481b95514ffc29a2a9d5f25eb2a0e5c7a4eab4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/63.png",
+      "sha256": "f2d2bbbe5db8e6a65bec1ace7db71748935605707e3cc781c90262473858a897",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/64.png",
+      "sha256": "7e3faaee51cfc67ff6e887bf10a449f9ea3e04ddfc154a4be126de6a1a190b88",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/65.png",
+      "sha256": "ca038bd395efbb9c66c9bbb4e6d02ca28ce9eb6ca62ea690feb4b7faffa36832",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/66.png",
+      "sha256": "5b1f6b2645ffaafbd78ff787e11fce0368c5b0738dc925bcd09f4a9c08bad46a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/67.png",
+      "sha256": "49fe5c830415184b27738c4e53f7c0cf7f81948af97b30c548bd18114336b1f2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/70.png",
+      "sha256": "4f61a69371d47b1246e52db2e27f17479efdd2737ab57e0c652b43fa7a6ebed9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/71.png",
+      "sha256": "72198472091863793227110c24a3923c2859665e9b87fe1fa7589799c03531ca",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/72.png",
+      "sha256": "421b241ce1b89fe65d03d231ca641eb1ebd71df070d961b66d692a2ff4404bc7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/73.png",
+      "sha256": "e970072281e899609af0760b61318f36447d94016f03aa80587c9c68a463b852",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/74.png",
+      "sha256": "f366384a9602fa88cefe37b11a52e428aa1f48fadc9504916b35c742f34c43b1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/75.png",
+      "sha256": "2b794347fe60edecae0a09fc259022935e441bfc9fc59984513ae417b4b8dc43",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/78.png",
+      "sha256": "30f7ab348b165df3580f546d4922e3c9549f04f59f1ca67ee0c1f3588a149444",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/79.png",
+      "sha256": "c2812a8109ffbc3348af907e12dc430321a1f048be28dee5bac63542127a266d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/80.png",
+      "sha256": "960a25350e0c820e714e89d94f139db52c90bd5be4430117ffc929d7f27e7578",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/81.png",
+      "sha256": "c7366c8cf3176e7e4904c99afd3f4281328855da2eff23e942301410080bf8da",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/82.png",
+      "sha256": "75ce0ebe58ffa38feb3858a9b8d3c499d3a37461824062dcf6c9d3f407910e02",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/83.png",
+      "sha256": "a9e35b6b468afd4737ad0c255174e2147f20154111df608c9c6e2f1d966e555c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/84.png",
+      "sha256": "2588133418fcf2eab9377a030c978a7d12e3e06a4f21732239d16d748b2d1ada",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/85.png",
+      "sha256": "b9d5899aebae71901aa241b943f000fbcc868de5048e2903b03217b8a0022563",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/86.png",
+      "sha256": "7fb09ebee04adea036fc3104524691e8269a0ff6389af46529f00c684c4dc682",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/87.png",
+      "sha256": "753b2fbcc0cf56c58380b059bc619fb2555f3cd7175eccf56e8b8260a70d4558",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/88.png",
+      "sha256": "57500ef7eafd2feec7f20ff7574b2440ed047635c1fe87433ff4285ffe000d34",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/89.png",
+      "sha256": "d5eb2b99433254c87a179a5225a62bbbc4ccafc58226567a6a1d369915054617",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/90.png",
+      "sha256": "81d5485c8edcf26625368796500022625c94b3e330a1152d24ef904f4f788bc7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/91.png",
+      "sha256": "85ca2467ebdae44cdf3e734bfcaf2f0140698d6b7da55b3426e8b5ad98d2ebf6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/92.png",
+      "sha256": "c5656555a3c075e6dbeb9b6f37e4555fee1ede52908136eaedd7f85e1d93d626",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/93.png",
+      "sha256": "38e14982ea6e710e459851926e9e2de04e27a945660a667b385e8654118bd000",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/94.png",
+      "sha256": "fd311a1a4a95be4f0d9dfb2cca356471e3a15d9b78a4039cd41618e18c50b7d0",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/95.png",
+      "sha256": "b61775bf4ff027899bc0ae502f01334db3eab092f756f65c90f6a31d1654ea7b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/96.png",
+      "sha256": "bd3a609f1661c5cbeb5742327d2c709c988de5bb2557ea7c542a1723bc83728b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/97.png",
+      "sha256": "0673b71a1d0d2a5594c7fa7edbef0a47e9a8f3ca2d181ed4eb33b87adc96677c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/98.png",
+      "sha256": "150da3fe38fb2e552408087ccb5fb5f68d368959740c5dfc83f6e5646631a757",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/99.png",
+      "sha256": "c7d2e6e8a9da19c71e76f7398da3826f85649d1216e62258ce2e8f3db25040df",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/100.png",
+      "sha256": "834cac12f92e69d96817665fd61ce82af6e87e9bfb7401ca32838cba1de181b7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/101.png",
+      "sha256": "0476c8949b8c387ebb252ebc333ecacb76d3974718163026f3092672291c83f5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/102.png",
+      "sha256": "31ea695cc8727e274759dbe3b39005314f202e3b6dd4c140da1661045509f13e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/103.png",
+      "sha256": "d9a97efc41f57119f7a23cd9e87dce22ca04f3d26cefb5dc5f17b133560b52ff",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/104.png",
+      "sha256": "555c7311cbbfa94e1491b62d3987b2ed32ee732febd8bd64955d0fd9acb2e9b4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/105.png",
+      "sha256": "d6b9c5dda722e8d76964d4a72f623557a615d81365cfe9666d790e999f7de85e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/106.png",
+      "sha256": "a5c88e9c8dab1632f6b7fd4f40ff4396746cd7ca97cb383d6b34e1ff8e40d9ae",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/107.png",
+      "sha256": "d4ce4fd646d0a3553fad661d447f640fa1ee2d09362e8525348f7a0a6808b888",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/108.png",
+      "sha256": "35d0a2d1fa0ab802df548e885afc726393da3ea4a2e48b4d25a23a5eb8bfd283",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/109.png",
+      "sha256": "01869a0e4992f52756c13028ebbe6526f4a681949b12ae94bcc9608fb5c5ce68",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/110.png",
+      "sha256": "d73891a57d2890131b34522d8571b203d811bb910ab50596af3fa0c47a6327c1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/111.png",
+      "sha256": "42fb848753b23195f3913a34c2f8f0ed0a6238ba909c3e7144ad87e079c4dc1f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/112.png",
+      "sha256": "a44a71fd7c7b74ef3557766d206661e5c670dc8cb382e25af9239b8e2457eb52",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/113.png",
+      "sha256": "49d9ca10ad1e5645d2d2465eeb00b7f48f760d0746683cde9012315b63bb7a5c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/114.png",
+      "sha256": "cbf58ec8863674958b184eb070db7ef6cedfb1d1fb70b4491389021b0f2053e4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/115.png",
+      "sha256": "65e643cfc9d030becacbbaa17b360d6d89838e1845e47655e8a13dd7a2e74987",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/116.png",
+      "sha256": "971cfa96f356a82962ec63679f31ff651a5c6276e58d02e3cc036dd2bfd749c5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/117.png",
+      "sha256": "3644bde14eac7aa06b5d3f5bca8974c109394da6aa7aa64582fa51fe5a32f409",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/118.png",
+      "sha256": "06c998ae8545b6f26bea1591af57cea0ac679e94b2b8f0f4b300c61efa025c37",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/119.png",
+      "sha256": "9d572a61379e6c4c93a07519314c606485afc68eed2f6f3de95ce6f74135a41e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/120.png",
+      "sha256": "ab20db74ee65cdac5289746e898b02a391482582b1d6bd291456993c59dbfa36",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/compact/121.png",
+      "sha256": "c52ffd2ab5bb12b46361730bf60e56cff04bce219323c5432494c3857616c5a5",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 96,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 62672561,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "e19a07b83f581c8467b4f60de398fca0fda2c3dd6c5096235a3a2336823b9539",
+        "sourcePixelsChecked": 655293
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "78ba13a0dc161daf8bad29c44ca2b0fb8da0105c7687ea0a001657d441cf3824",
+        "sourcePixelsChecked": 655256
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "11a6b9d5e852b736a9737563b404c66c84097f73b77b554c1324b6712274c9e4",
+        "sourcePixelsChecked": 655302
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "1e68a3ef06652fdb7678cedbb17f2988c50407732ccc30bb50f25c01f4aec7da",
+        "sourcePixelsChecked": 655314
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "72edcfb6783fcc5629a4d26e9cc45c9ef15782827f74744f841f5639cc226fde",
+        "sourcePixelsChecked": 659433
+      },
+      {
+        "frameId": 25,
+        "rgbaSha256": "822366acd015def0dfcbd89b4824f1f9f8f622e64cdcd3bbd86385837206de11",
+        "sourcePixelsChecked": 655830
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "c90dce1cbaef173833b6b84d76ffb16cf5edb93af160001d6ec32f77e9eb3adf",
+        "sourcePixelsChecked": 652941
+      },
+      {
+        "frameId": 27,
+        "rgbaSha256": "09dc5112e4df3608abf572004dd686c34a72f162a836da2e26d2a60968efed81",
+        "sourcePixelsChecked": 658312
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "25ce1a6c437638e7c49581dd933f49c86e49580d662f282e0c1cb79cc189ddf6",
+        "sourcePixelsChecked": 658161
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "a6c41ebc8b0c744d19742ca3dd087f33e2e234bbb0c471fa6dc2807dd47b98fe",
+        "sourcePixelsChecked": 657897
+      },
+      {
+        "frameId": 31,
+        "rgbaSha256": "a2f85d8c2379423c76c44b98aaa62d568caeaaac4d610ac836ce5441f350b61c",
+        "sourcePixelsChecked": 656010
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "d33340b176a683f88bb56e4dbbe6b134ec93dd936a94abad2a13b638a14c928f",
+        "sourcePixelsChecked": 656213
+      },
+      {
+        "frameId": 33,
+        "rgbaSha256": "5bcb978cb70caa04f9d1d55f3fb2e6c67e739a2cc5f280bae53d00de4011dc3f",
+        "sourcePixelsChecked": 657341
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "b50edce1a94798ddd0a576c8368f391397afacb351411cfcf2a2ebdc053c1d7d",
+        "sourcePixelsChecked": 659573
+      },
+      {
+        "frameId": 35,
+        "rgbaSha256": "664e4342ec50fa991c274527943507e593b890181f40ac1149f77bba91f9504f",
+        "sourcePixelsChecked": 661324
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "49ea8b39a1bd27c72d8532f9af0335fcbbc95827965b17e1422ea52b52a8ca4f",
+        "sourcePixelsChecked": 667613
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "a053017239f7ba17576cc830ab0327461afaa23744b58f419037b45621df53a0",
+        "sourcePixelsChecked": 669320
+      },
+      {
+        "frameId": 38,
+        "rgbaSha256": "41bdbf6e8a5ce72d923919de2dbe43f95e5533c4389ecabf0bcda92c986e5fbd",
+        "sourcePixelsChecked": 656173
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "a9264eb45e631c9159cc4dade9caa020a8f9524e923906eabe8738ce20c0ee20",
+        "sourcePixelsChecked": 658257
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "7306f41dcfeccef939aa45405f92289a3f9bb499bbcc44208ff21b57d94ae79a",
+        "sourcePixelsChecked": 659162
+      },
+      {
+        "frameId": 41,
+        "rgbaSha256": "c4ea1b41b9f2ba83927f733fc1bde363f9225b9b486d4395ef23b4690bbafd56",
+        "sourcePixelsChecked": 660289
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "affd7360797b518a4fe17224cb342dc9c64f64a8300b3f16b39e8cf97baf088a",
+        "sourcePixelsChecked": 657397
+      },
+      {
+        "frameId": 44,
+        "rgbaSha256": "cd6a9de00ffbb6b342614a2d7380c3919f0fdc22046a2e07d14bd6a58c53c6ef",
+        "sourcePixelsChecked": 659787
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "de8c383dc6ef3e2a90a1b1970999e388ab5ebb14bca22acd25cab2c03ad28df4",
+        "sourcePixelsChecked": 659788
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "5dcfacc8688c52fc95cbe02a65f4bccb7b27e7bd22fc0bfb4f2d748a3961ae60",
+        "sourcePixelsChecked": 657215
+      },
+      {
+        "frameId": 47,
+        "rgbaSha256": "7eef177e518a7f438d8563571d06211181e8611473d6f0fa8d974ee2c8dc8e39",
+        "sourcePixelsChecked": 671031
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "989b557a09a7e929424aaeda7d375dfd4de1d30932eeb4adbc928e4e3a9dc190",
+        "sourcePixelsChecked": 665966
+      },
+      {
+        "frameId": 49,
+        "rgbaSha256": "61e0a13baaca88e1dbc1920782a579da9a5661e7f61e6f0f3dcb7a18b6de718c",
+        "sourcePixelsChecked": 660850
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "6b3e8021ae6e4a60fddf1b8eeb5ec3001b484762e91ffed28149b1e43a3b9987",
+        "sourcePixelsChecked": 661031
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "52ca32574f59c385f76f9867fe509673ffbe108ad740d4414edcba06297ae3cd",
+        "sourcePixelsChecked": 660890
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "1621a31738a48487564c5998fedcbe6196d27f3736a5c6e0fe1d2695332961e4",
+        "sourcePixelsChecked": 659203
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "dcedb3a0be4158b0373167273bb47ca4e9cba8095a625135beae136fa1d57734",
+        "sourcePixelsChecked": 656744
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "a202223f4aa13bace4fedcb00ee6de67c915e4139e1207a3c0bb0b00c53dece4",
+        "sourcePixelsChecked": 664858
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "5963bb358a008bf0ac1b88177405b371e1d2416b5f3b114efa076b010568e7eb",
+        "sourcePixelsChecked": 656295
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "766b89bcecdf984ba798c15625f7cd2d0500631f5aa426a5337c9fa97dc73cdd",
+        "sourcePixelsChecked": 649523
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "75f66df53da2935451ed3b47d62ff4ed2aef825426677c9a10dd0e5949f78fc5",
+        "sourcePixelsChecked": 660826
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "271d5232c297242905dc72e72b09bc0964781eea387a8870b18328c333115af0",
+        "sourcePixelsChecked": 659611
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "daa48c281f742ee94114ed00ed605255b5fe0b5a4cc005e7f1da97582524a0f4",
+        "sourcePixelsChecked": 644120
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "dd793cfaece3a8232fdf3be51271ecc235c6a29fd94a6caa0fb10508a539656f",
+        "sourcePixelsChecked": 657385
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "1f455a421cb49ff88a76021fa5b51e7b4909adf2bc3aa8ad44c2c36638df73a2",
+        "sourcePixelsChecked": 652058
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "7b2640434d50ac82693c6e49e0f00f586eeff4e27354667b51f47c605fd08f4a",
+        "sourcePixelsChecked": 662265
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "828875ea31a2add6f7afb0ff3641944479d8d0a8f6ee51f87ce20669f8909542",
+        "sourcePixelsChecked": 656845
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "23930d4aa5e0243ae7f721f9904d3222430cfce402aabf90b29f1f320eae32df",
+        "sourcePixelsChecked": 665724
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "a3a8a6716e3ee41adaee1d4a0e696d58371b9adfe68b353afd17c2610df03aa0",
+        "sourcePixelsChecked": 660733
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "dd9bcbacf4fe3e409edcfe2bd1153d5d22cf0f3cbbb529a679ebbde9d459a146",
+        "sourcePixelsChecked": 658703
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "2402920979d09c33b79e1e8fbdaf7dec7d7657914b61fcccd4392380d065348a",
+        "sourcePixelsChecked": 643407
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "2a12223017bf3649850230128a6f3f598f594c1286a906f7219c03fda91961fc",
+        "sourcePixelsChecked": 645296
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "0e764f554649838c6a8688c2fb5d11a89d3ef813d5129db20ac0282f75fd1890",
+        "sourcePixelsChecked": 649685
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "b8ffbd4c17d2308f27c18955caf9c60e83e8aa03824ff80b932e3531302ec39d",
+        "sourcePixelsChecked": 649890
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "e78c57563dde0c1bf7e4d8aa3af7eff7d5a41e62e5a1a0801335baa63c051b4c",
+        "sourcePixelsChecked": 649813
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "e2f928fb7dd71c155e891ee7e059574ef48f6cfc095dc3437e54c729ac5bfba3",
+        "sourcePixelsChecked": 653627
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "7a603589bc2efadf1c5e2a81154100c3d31b68e19b36aea1df350037d24bb40f",
+        "sourcePixelsChecked": 652980
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "bd58c7f125f4f8b27729a2b368ec11d5f14c08b07597c3af82dfcd8dd3474761",
+        "sourcePixelsChecked": 652075
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "61f7dbc06c2d4f23ae2395e1fe73b456343ff38181f871a85c3916127fc89a66",
+        "sourcePixelsChecked": 651854
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "25b61c55f0dce022506b266affbf918ad10d03a4b46041569c6b1cf55b1d5c6c",
+        "sourcePixelsChecked": 648947
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "acba6ef6663acc680fb78d049341d4194f742a2e58036771e44bc85dc1a51f2a",
+        "sourcePixelsChecked": 647194
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "81ee0dab03e9823593d6ab37fd5206783446ea27e8451c826fc6c96919799395",
+        "sourcePixelsChecked": 645592
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "6697740adcce4a15db4d935882f6db38c0dc91ca04cea776396ad00fa64b67c3",
+        "sourcePixelsChecked": 642767
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "d9d64a474bf0aed394c61d537bcc6be3bcf7714546919c33944eb68a9dc1b1e3",
+        "sourcePixelsChecked": 640173
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "66359b88389055bf179d36fdab5d0c69e2438ba8b543acdd2c478ddd92c63512",
+        "sourcePixelsChecked": 638257
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "92e7415881159718ad374bb07a6af6f6f01cd4f1e3fbfb7667d1415fccf5e5ca",
+        "sourcePixelsChecked": 643277
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "967392c8724abe8df2d1f467d20e84cc9e07646291e6ca9650f3f5a3961a5962",
+        "sourcePixelsChecked": 643553
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "9f7b4788caf6a7ac15d763237c00d2fe9eee338180957e4bf5866c9d916edbe6",
+        "sourcePixelsChecked": 643846
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "469ebcfad2c9d5078c2555861863bd50e828461ff1a8fc37a8a5e1a6b3639d8b",
+        "sourcePixelsChecked": 643748
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "f4d92270acd8a42196b507a0cef3e22d44518bbfcf46174aae092ee91d5afeb7",
+        "sourcePixelsChecked": 646776
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "b47c596753aa241ff3dccb5f0d7307aa9ae295abb115c525b5b36628890af074",
+        "sourcePixelsChecked": 646502
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "182d9d756c690da3a4f21ee3317d8537d6bf3c851e808e74910e201317869bb6",
+        "sourcePixelsChecked": 647676
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "ff07e76a2e4b3dd2e0832da834abc0f9ad2bf9bc250b8d0dabbf419edc80f97b",
+        "sourcePixelsChecked": 647699
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "ef2da829ac9910b02278efa5f006e00fd6acc44cf92dd142f148e60ef4b6f0ef",
+        "sourcePixelsChecked": 645986
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "955ef645eaaab6fa0b50d97f1bcd406695ce0b995b16fcb308be36f3612b5d52",
+        "sourcePixelsChecked": 641357
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "0465f79d2f188fe726a5d6ecbf959fe692e87ddaa2c9d11dfc486ef0fb9c144b",
+        "sourcePixelsChecked": 639472
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "c54bc0255767b9be44025322bef7b679d9ba1fa49515111a72ceb043bfaa5852",
+        "sourcePixelsChecked": 638753
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "6bd9cdbaf47c07cbfd78ffd02ceaff1fbcdabba2d10b90230809b409e3d34fa8",
+        "sourcePixelsChecked": 645106
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "3f035ef371375c095591fe1860b9015d38fed5500a98ccc123207a9431244497",
+        "sourcePixelsChecked": 647228
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "f80b8e1cd0e3bbf4f96715b31e63bc25381816e9b8d6c2368cce05258d60c273",
+        "sourcePixelsChecked": 648864
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "73e4c94517a1454edeea0dc822a525c4d5bb0622cfd6fc02ceaea9b8af1c9c62",
+        "sourcePixelsChecked": 648469
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "621efaa62a8709f8223d0b7ef9d82f6fbd318619b931af60de1a98e744ce423d",
+        "sourcePixelsChecked": 633686
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "c427d6fe6fb18d4dee1b9bcb133cfc2af68c0d25c3b56ce81ba20912cd10b7ca",
+        "sourcePixelsChecked": 644254
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "005fc57d1818f82f8fc8458c8351772feaec24f1c6a08ff4e7662083d0ae286e",
+        "sourcePixelsChecked": 647274
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "01fc023766602eb07c8b4399b8874bd03cc4970a63aa8e40fa9dfc041ecd8a7f",
+        "sourcePixelsChecked": 650266
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "8ac8cf35641d1e7aba3f3072b385c21ec758d1c9d7024a0b66a0ddc564a455fb",
+        "sourcePixelsChecked": 653312
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "a22acba87673f8b7905bf209f634a138726887a6ce58a38d69fce246ef872588",
+        "sourcePixelsChecked": 649013
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "a2dcc6193df339c0f5076aac5cd2380ead9cc6fa961a7a3e10c01c74e9420c34",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "82ac8166b69bc5b1a9ed9b627a91bfe5555f53616040e32d4b7b68deb8c47414",
+        "sourcePixelsChecked": 640642
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "cbd620335d4121c0a9f4dc8ce1307b15cbe901d224f1c46a54600e727dd5f5c4",
+        "sourcePixelsChecked": 647623
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "675a01e2bd145a5ea82adc91af302c53112b53c5a585f50c7e6bfdc5cfc7327d",
+        "sourcePixelsChecked": 655276
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "dcd9788d089091d934c45c1d32c524a02441f28f1e6fa65df73184b6f620f7fc",
+        "sourcePixelsChecked": 652034
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "9734ac1af19a2ba8d830ef2888da3cfa42a784cd5e734b69d33bd1135253c68f",
+        "sourcePixelsChecked": 649303
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "38ce553ec81007cb4b142c4cdc7e5014f5c53993f1c996dc6ba81db2a12c9c9d",
+        "sourcePixelsChecked": 650888
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "87f36575f34e24ca41b132493804d5a35505656a2905e91e1df5ac82cb11de7d",
+        "sourcePixelsChecked": 652573
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "e581e58b51f32541225929aaa3407bd0e66ef8b64ffbf9097614fdd29556362b",
+        "sourcePixelsChecked": 655135
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "4719e7697fc603f2c9db5eaf4f042c373ffbc6ef2149f9fb27eb6058f58de8fa",
+        "sourcePixelsChecked": 656129
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "78e46134f565ccc4b39e062f0c1186389240ec3b75793075ee09afb38f65dd7f",
+        "sourcePixelsChecked": 656813
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "064fe6705d76dcdfb81bfb6146d13b125585aa8a64023ad5966681c8ec5ef1b4",
+        "sourcePixelsChecked": 652543
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "f3bb280a4138fc308f9bd2fe3a0d75bf682c0949b9d87a80342bd78f0bbf0254",
+        "sourcePixelsChecked": 653333
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "d64dd77ec29bdf471bc36646d869f7d156effec45b32ed32bbc516464a5bb1cb",
+        "sourcePixelsChecked": 654856
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "23f27fbc08c735ae2c2d3617a2af3e785be4e793ceb6fc44cb98c9a3d247d5f4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "d1c9d18571271d92014a67321cb535f52526e88060ee28801be3ac7864c08ee8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "49d738c00f2da9ab02b80748e4054e63dc5b4cc4c424d2e92fcad120cf349812",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "dc778f6cd1fbc03eddcc47c6310e27dfd0a4d6930619bc7ae4ecad0f0fa870db",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "456709dc03b0815b8493cec019874f10458122837323f0599b074894d6fb0a90",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 25,
+      "rgbaSha256": "439127f21ffc566bdcc48fd717be71ba8039306f160e4a1fc3e160f718b8c61f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "e62058ed3fc16ccb4d04b102a1943151d5258a1443f29e54555c02b9d135d9ab",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 27,
+      "rgbaSha256": "425023c9b36f3d75331b640246013aea30c920c30943971386790a380a615161",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "26e0f1762a7c419feba20f7fab17c60cda55e01af4f22ae3fe09d60b7197f712",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "ec18b4dbf8a42d4348ea2554d83a658eb28f77c3df6511c1b3785c307ccc2bd2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 31,
+      "rgbaSha256": "c8243380b93de361e562dca86fc8f4f356efce64abf27f543e01aada9bd521f9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "ab7f758a1868a5463082c1eea81b36c820eb60b686b029341e66590eda6258f6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 33,
+      "rgbaSha256": "9d4264ea273d1683c5aaf74e8176e720d17c705170cfb2c95a79e1fe61bfe013",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "a6b0e709f89b05c422a929ccd02abd6dc59ea105e2ae01db09866b2f247deff8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 35,
+      "rgbaSha256": "a03ba93754f11f9428a0d273023c605e66bca500a5d500875bc88e3cf14ae7a4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "4b359c59b07c2d0075e065a1253f625c0fd95a67db4da69824422c713832deda",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "be52808000e9cdd038f85bfb4510dd2405e863a851fad63aa5f8acb11999d700",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 38,
+      "rgbaSha256": "d3c1b194471f1acc2db67d0538fcd543d935e97608e267084d3e7414f31f955b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "769e96506e2c3f2f076d548e851b330926e0b5b0eef0f71f8d05d99ca817b6a1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "c1439e5bc568b347ec9eed133dc9610a89b0d646896d3798fa36ebb98a5210d1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 41,
+      "rgbaSha256": "e0f3d052dcc147f3efe3887e9f77a6f7570c3aab85075f0c16b473f44de3e674",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "8f105ca3a995215fa86a52e3db4071da9b2c1764a5607d7e6040d2f0ccc5bb17",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 44,
+      "rgbaSha256": "d25742a3b45cb1cb4fb9bf6b5ffd2724ebbf19ed1791884ff189fa5e4554b22c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "1f96bfa2d2d5f91775d7f7ec27ef24940eb12563fa62a8448b275bc7df9222e4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "bd54609b514a81bcf10cc2729a99a280efa0ca5e50e5afbc47c3d6590ee42ea8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 47,
+      "rgbaSha256": "01345b6c0e6b62ea5e55c331c52a13dd4884a2e5a6ee1454229f242613390ebe",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "98bda214ebacc88b86e5558cec79806a138369b57f21f2b45ea0f208fef5eafc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 49,
+      "rgbaSha256": "98f3d0146388f2cbfbeda5567efacf7183f899916e9093d2554fabc88b422426",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "01f0eb5aa6f90811a578a71063d44c473c1388acb9863e53f6fc1f44bffb5830",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "7a0e9c7ce5bfaaf74ace9eca6ab2c07b62a64f8f401c3e0b811afce0625848ed",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "ecf03b99efe6c9cd08adf28f4d9f1c8e9a3d724fb1f7258b7ed8ba807aa729c8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "cfd829632ed70643164774dad2909a317f80be79e2f289c4d9008a32892f1214",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "68ce15973146bbcfee028b6b777c4403d70c75042701413f0641edf11ee2e21c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "a31d8510d3fae3581351e9559bb5e6aa9ddae6557d18390bf0b067569ac32071",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "6f69c241c4ab2d072d6011397e8f3b689092a54bf9fbcadf832d386ea18af0ef",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "4586056532a3ad18a4f074bcd744c88df24219465ce2315d2f758f2ec578f95a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "f1702a2ecb638435d7e4e42995b89e7c718dc7002287c36a92566ae94f1d69b6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "47e73f1b2c637aaa66da8d976033e86c445b44f278534ab3ef67985910c87bba",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "992e84e8853b37ca7b561bf84c93004fb8bca65db2546043d1b2395a545dce4b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "38ff17a6db9cc3b6fa7bc3e5e1d675ddd629c86407cacf2bcb1788b61ccebbad",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "ba19a8bfd243c06ce3016d8f5d577e7a86c8ee405d1ffb860f70ba2b37df9558",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "ccd9edde824a066e5fe9912485a8e27686a64557fd47229712f190e17a01f8d5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "5280da52dd6cdd41ddd51ade0085892cc71e8dbf808d7417bde0c4d02968b6af",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "f02271c70e66d38b3cd19e1bf506d06fda362206829679a7707fe21f8f12c2b4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "05862906fc64f8d5b3fc9d6a44110da6cad7167d394a6ee0a929114c593286ed",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "33909bc7f88265ca32a490023260b75875d17213db2ce4c5b0014412e373b06a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "112dfbe63ca616a2f6b5a8e2bf0d7f448563fdcd5606934cd04b043c782d3ded",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "b6442e859ab20e3aab529566a5a5733186fc79d2f0f92b7fb7ff79178fe22465",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "60a4b2c452a379658cb881c7e3dcfa8bfdcf709bbe6f205c9cce90938c041cdc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "9037066762c26d5c7da95a0bf0664f818baec3111300763ac25e67dd18740a79",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "f1793a9060fd88e44e6f88870ec791957a7914d9031830284bca50eec33a6688",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "888ecf0686ffa876caeb5a509b9be3c944e7564993fe7572c3c91d455754c208",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "9d045a3e9deedd57eebb28b7f6700e8e952a6571688d4e5d07063f7a1e214733",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "c8cb808ebf32fa5a76aca05342c6526363749be26251d226600e8ed4d4df245a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "25c88bba5d251d33e99b618c0b2e989ff5cbf5a5b897e82c9ac8c8158b78df7b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "1ded3eeb311c7458730fab80ca0631957c34611accb9ae00793dd1b8f22e602a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "10826d81fef8594d517d45c3a2e02f61cefad3b159cc3d69a4ebc8b3fc0d41c5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "316f1d7424a4dad7beb9857be33bd18dca8cb5803ca18ab1c34808673a8721e1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "90701e960da48bb174af1f67223c1afca459e7fa59054b960aadc78db16191f4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "0e278e1955d9ead058b1a361c73f0cd2d48e33392e726e39630a0153f9443583",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "30d64fbb5ddc4c2e8f22f1ed9e93e0e738066f44c5b5d77dd6659af569328317",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "5674365f0925b632d0193acec3ba3ae367557b08ad688b24800810be2f3560bf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "01710645d783f73979898982ec66f0fdd5969a9b7583cf8abb76e958b06be8f1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "2558a85b58f49f6e5d81eece791efb8d252c4912aeb00583c4ebff0fe5b4ba82",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "e974e8d45cb0823f2cfcaf39d4066f4e7862cae71f0022650ad4516ef38aca29",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "3fa491e4e3143441d79b9b2cd20e28e2d215940c98af05e5adf087f6cf2bd46d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "070384bf0c5cd2062104e677e6b9052aed0c672481dab464216aa7c04bed9ed7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "961bb4e9881272295cbe9e32a4004b8f1eb685c2231172ad6ffd141d7f035eee",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "b38b8acb598fd075956501befd8b7a15a64dd32bacdb037ade7033a33798aa68",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "cf4545ea9b148acd18bc7a8b51e418c9112d72ff16ee3dcaecd0d2a67de011cf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "920f50c71a04b6459f4b6ce4b357d6c6f96b16a2d137ab3b7402daea96d67962",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "70b73b6cf07a8e55493e32e53e9dec6faba07a79ebfb5edfde1c291a57de21c4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "821b52182750b9f0b66e2fba70ec8d35e179199f247be20d08c5c25a45dfdf9d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "37fb1103728cac845d57dd8e5a4cb1c944907f895889eb353c87e30cee3539ef",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "a8669fa6bffea7dec127913b284f9d02bd7d0235c90b5d70da44e003e727db59",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "f8badc5f6cdbb81af4d4a5709d4d110e9810e66add6d2bd079ed1908ddf9e06a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "541f27b05fb6ef042106772edecd96926b315e7018b1f557896c35d5a2242942",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "8ef7d9812855788a98d16a0a18520de69963c7484985a234bc87d18363deaea7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "6cb18d621bd71e15b4d43143210ce439a0764ccb15f56b60a1ddaf5bf835076d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "ae913c9409e0b633cdc9ace859ed23ddad489df8aa52ed9bf34c11b2f88116fc",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "1996e61fa5b39814b567c5c15e8a6acef4dd4b0d1e1dcb0cb9aa38c69fdecd8c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "36fe3d5b47f49d854208edb4a41841a8b11c1f1b2af65aeeaed4fe4cd714c744",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "c9f5503121907514132e1bbb7f44b0dc1ce65740be1e79dcdd4837104f22a577",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "a6f428aa978aefd23319e2f1f45829f8c47c9a3b4281feda254902e3b08d00f6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "baa1574638a0ad7bde0802002667572efb7a5faf0fb1f7d405de35fa40337787",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "d01d74eb578fd0bd7654e06b687fb136b83e258e8b5507905831dd182a020f1d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "ea22f8c898d9b611b38eef6caedc27d93e21aed6e1a5e68c2c5f79c99586001f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "e53a0c3f584544cc8969d41e7cf12ae79e74c9174fff8a6ddbf3e252092236c1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "e9cf5c5a29a9b4fb7c0a0614d36821d23b2a5e2d36a2d87a9cc919d819a17448",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "4d6ec0f8f5e65e3107c1a54317cb10d272ca3a624202ac727b18e5feb0e1bc67",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "016303289d35dd3ef4c67b5ff8193186625a686c68bbe696dc3954a22570a250",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "1b39a8f476ce186b7e9732c87a32b99b20eecd2c08baf5ec74c65d27c07a31ee",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "2d5fe2040287091c64a35c21fc27e9e33721f548bf0cda5abc9e85f7cf0f22d7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "4ebfa7bfb59ca1aef1b06db0fd9a53d81719e9b952f63e031c71c35b7ac0c3d1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "76f87cfa4105c90621fda8218ce59fe37d05b7e9682240a545851e60de270ad2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "dac86fd47dc02da318d12936014ebb3a628f8b7e664f04a699557175012a2b99",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/project.wardrobe.zip",
+      "sha256": "5210b892c76884660ef6d8f2a0af8cb0a75a1a30b28885316f8a83a77f3184d9",
+      "bytes": 75001137
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-atelier-24/female-day/atelier24-peach-scandi-v1/export.character.zip",
+      "sha256": "4572d50625802c8574dc176a138885c60c622eeb23d94dd7f621e91ce0d15052",
+      "bytes": 55661032
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}

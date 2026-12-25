@@ -1,0 +1,84 @@
+Studio32: previous CI comparison and targeted side-entry validation
+
+Previous push CI 46887583528: checkout 1fd9f74b1bbe29bcd347ca9fb08a484b213714ec; 189 passed (47.5m).
+
+Previous PR CI 46887610572: checkout 547cb4ec64a4439019c496fde7c389569844324f; 188 passed (33.1m), 1 failed.
+
+Both checkout trees: a375666170a59ab56f90bf37000c4d7d58f1ac0a.
+
+Only failed step: Run npm run test:e2e. Exact prior failure excerpt:
+
+2026-12-02T13:56:01.2157779Z   1) tests/e2e/core-look-side-entry.spec.ts:23:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing
+2026-12-02T13:56:01.2158556Z
+2026-12-02T13:56:01.2158790Z     Error: expect(locator).toHaveAttribute(expected) failed
+2026-12-02T13:56:01.2159068Z
+2026-12-02T13:56:01.2159422Z     Locator:  locator('[data-testid="side-session"][data-active="true"]').getByTestId('side-stage')
+2026-12-02T13:56:01.2159910Z     Expected: "4"
+2026-12-02T13:56:01.2160133Z     Received: "0"
+2026-12-02T13:56:01.2160351Z     Timeout:  5000ms
+2026-12-02T13:56:01.2160506Z
+2026-12-02T13:56:01.2160607Z     Call log:
+2026-12-02T13:56:01.2161226Z       - Expect "toHaveAttribute" locator('[data-testid="side-session"][data-active="true"]').getByTestId('side-stage') with timeout 5000ms
+2026-12-02T13:56:01.2162140Z       - waiting for locator('[data-testid="side-session"][data-active="true"]').getByTestId('side-stage')
+2026-12-02T13:56:01.2165237Z         14 × locator resolved to <canvas width="1200" height="820" tabindex="0" data-flow="" data-fps="24" data-frame="39" data-pending="" data-action="run" class="side-stage" data-frame-id="39" data-paused="true" data-ended="false" data-phase="cycle" data-facing="right" data-camera="fixed" data-frame-index="0" data-mode="in-place" data-lead-in="false" data-position="0.000" data-preview-rate="1" data-frame-count="18" data-character="male" data-frame-position="0" data-elapsed-ms="0.000" data-timing="native-1x" data-testid="side-stage"…></canvas>
+2026-12-02T13:56:01.2167141Z            - unexpected value "0"
+2026-12-02T13:56:01.2167357Z
+2026-12-02T13:56:01.2167367Z
+2026-12-02T13:56:01.2167608Z       18 |   await side(page).getByTestId("side-action-run").click();
+2026-12-02T13:56:01.2168082Z       19 |   await side(page).getByTestId("side-frame").fill("4");
+2026-12-02T13:56:01.2168516Z     > 20 |   await expect(stage(page)).toHaveAttribute("data-frame-position", "4");
+2026-12-02T13:56:01.2168946Z          |                             ^
+2026-12-02T13:56:01.2169233Z       21 | }
+2026-12-02T13:56:01.2169468Z       22 |
+2026-12-02T13:56:01.2170050Z       23 | test("male: core daily opens its exact bank and retains edits independently of earlier tailored clothing", async ({
+2026-12-02T13:56:01.2171014Z         at pausedRun (/home/runner/work/gathria-character/gathria-character/tests/e2e/core-look-side-entry.spec.ts:20:29)
+2026-12-02T13:56:01.2171814Z         at /home/runner/work/gathria-character/gathria-character/tests/e2e/core-look-side-entry.spec.ts:44:3
+2026-12-02T13:56:01.2172250Z
+
+Local reruns after approved test-only readiness synchronization (default expectation timeout; retries=0):
+
+$ PLAYWRIGHT_BROWSERS_PATH=/tmp/capsule24/pw-browsers npm run test:e2e -- tests/e2e/core-look-side-entry.spec.ts --workers=1 --retries=0 --output=/tmp/studio32-side-entry-ci/file-results
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (25.5s)
+
+  ✓  2 tests/e2e/core-look-side-entry.spec.ts:86:1 › female keeps both sleeve editions selectable and retains edits independently of tailored and male sessions (40.0s)
+
+  ✓  3 tests/e2e/core-look-side-entry.spec.ts:158:1 › unknown side collection remains on the original material edition (9.5s)
+
+  3 passed (1.3m)
+
+$ PLAYWRIGHT_BROWSERS_PATH=/tmp/capsule24/pw-browsers npm run test:e2e -- tests/e2e/core-look-side-entry.spec.ts --grep 'male: core daily opens its exact bank' --repeat-each=10 --workers=2 --retries=0 --output=/tmp/studio32-side-entry-ci/repeat-results
+
+Running 10 tests using 2 workers
+
+  ✓   2 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (34.1s)
+
+  ✓   1 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (34.4s)
+
+  ✓   3 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (33.6s)
+
+  ✓   4 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (36.7s)
+
+  ✓   5 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (30.0s)
+
+  ✓   6 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (32.0s)
+
+  ✓   7 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (27.2s)
+
+  ✓   8 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (25.8s)
+
+  ✓   9 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (24.8s)
+
+  ✓  10 tests/e2e/core-look-side-entry.spec.ts:41:1 › male: core daily opens its exact bank and retains edits independently of earlier tailored clothing (24.2s)
+
+  10 passed (2.8m)
+
+Read-only formatting check: npx prettier --check tests/e2e/core-look-side-entry.spec.ts: exit 0; All matched files use Prettier code style!
+
+Whitespace check: git diff --check -- tests/e2e/core-look-side-entry.spec.ts: exit 0.
+
+Scope: 3 whole-file cases plus 10 male-case repetitions; this does not claim a new 189-case full GitHub E2E run.
+
+Unchanged tested input hashes: {"tests/e2e/core-look-side-entry.spec.ts": "b2468d460aecde1891d65eecc7776ac0dfe5f6ef8ddcfe95f49fc876cffaa3d4", "src/side-view/SideViewPlayground.tsx": "d2fcf694e7e34b05df8683193550bbd979177a9b7597a5d0d36a87b5ae75fad3", "playwright.config.ts": "4d73ce2743b94b38a1a9086413e82b9e643578ef5733c3e9d2f48fc6580a9c59", "docs/kling-wardrobe/catalog.json": "fd5b7c591c74203dafa8405f64c468a25829fdaf76eb8df243dc0ae8802ad4a7"}

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-02T12:26:14.708113+00:00",
+  "environment": {
+    "PYTHONPATH": "/tmp/capsule24-python-deps",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "groups": [
+    {
+      "command": "python scripts/test_kling_dress_fit.py",
+      "exitCode": 0,
+      "tests": 4,
+      "seconds": 0.68,
+      "log": "/tmp/atelier24-ci-python-tests/test_kling_dress_fit.log",
+      "logSha256": "80144f3bf12d071a1497821467ab02765712cb11da3f547a5e2b5cf79f938e9a"
+    },
+    {
+      "command": "python scripts/test_kling_hair_ear_fit.py",
+      "exitCode": 0,
+      "tests": 6,
+      "seconds": 7.12,
+      "log": "/tmp/atelier24-ci-python-tests/test_kling_hair_ear_fit.log",
+      "logSha256": "c686f134f07832a85e5de1c58c376d8992233219c149bab774b4dfb77bb3b8f6"
+    },
+    {
+      "command": "python scripts/test_kling_hair_ear_overlap.py",
+      "exitCode": 0,
+      "tests": 8,
+      "seconds": 7.65,
+      "log": "/tmp/atelier24-ci-python-tests/test_kling_hair_ear_overlap.log",
+      "logSha256": "b7bb8b9bf4ff00e70c5189b62f9b62c2b594fe516a39cafbac390511d70329f9"
+    },
+    {
+      "command": "python scripts/test_kling_hair_expansion.py",
+      "exitCode": 0,
+      "tests": 4,
+      "seconds": 10.22,
+      "log": "/tmp/atelier24-ci-python-tests/test_kling_hair_expansion.log",
+      "logSha256": "eabd52ffe37e9ae15ee35f7d6d78a667c6e1ffd3b39ad8105268909aeddd2ed7"
+    },
+    {
+      "command": "python scripts/test_kling_garment_recipe.py",
+      "exitCode": 0,
+      "tests": 6,
+      "seconds": 0.8,
+      "log": "/tmp/atelier24-ci-python-tests/test_kling_garment_recipe.log",
+      "logSha256": "6e8c7fa54f7a343cc8e8aa0e0a860009cf92b59fc2afd0163392338176a05bee"
+    },
+    {
+      "command": "python scripts/test_coverage_export_audit.py",
+      "exitCode": 0,
+      "tests": 5,
+      "seconds": 0.57,
+      "log": "/tmp/atelier24-ci-python-tests/test_coverage_export_audit.log",
+      "logSha256": "4bfd484eecb555a9e27518c1fddc544e74e5cc1e951a04b275b10c1aad3556c9"
+    },
+    {
+      "command": "python scripts/test_wardrobe_finish_audit.py",
+      "exitCode": 0,
+      "tests": 5,
+      "seconds": 1.02,
+      "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_finish_audit.log",
+      "logSha256": "ee037b55f3336db548927950ef9764f04e060c2565cdfadd6ff4e238145deef0"
+    },
+    {
+      "command": "python scripts/test_wardrobe_finish_preservation.py",
+      "exitCode": 0,
+      "tests": 22,
+      "seconds": 0.23,
+      "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_finish_preservation.log",
+      "logSha256": "ef62cef24a1a61ac0c289b64e8c26c0765b42a293e886fc451649aed41f4965d"
+    },
+    {
+      "command": "python scripts/test_wardrobe_collection_baseline.py",
+      "exitCode": 0,
+      "tests": 4,
+      "seconds": 0.16,
+      "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_collection_baseline.log",
+      "logSha256": "7137eeba0f1475e79f6dce65a349431fdd4c73ecad493315cc596f599d3a273f"
+    },
+    {
+      "command": "python scripts/test_wardrobe_temporal_triage.py",
+      "exitCode": 0,
+      "tests": 3,
+      "seconds": 0.26,
+      "log": "/tmp/atelier24-ci-python-tests/test_wardrobe_temporal_triage.log",
+      "logSha256": "b77b3eecbb8b58408bbf2c56825f5a7e1c3ea451dc9b20633ade6ed8a8a1e8e9"
+    }
+  ],
+  "commands": 10,
+  "tests": 67,
+  "failedGroups": [],
+  "passed": true,
+  "postPublicationProtectionRerun": "docs/kling-atelier-24/validation/final-protection-unit-tests.json",
+  "note": "67 distinct tests; the 22 preservation and 4 baseline tests were additionally repeated against the final published registry. Those repeated executions are not added to the distinct test count."
+}

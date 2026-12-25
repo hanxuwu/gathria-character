@@ -1,0 +1,139 @@
+{
+  "format": "gathria-studio32-final-verification",
+  "version": 1,
+  "passed": true,
+  "verifiedAt": "2026-12-02T15:14:54.523138+00:00",
+  "baseCommit": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "newLooks": 32,
+  "maleLooks": 16,
+  "femaleLooks": 16,
+  "nativeOutfitFramePairs": 2944,
+  "actualBrowserSelections": 32,
+  "actualBrowserFullExports": 2,
+  "actualBrowserExportFramePairs": 184,
+  "oldGarmentArchivesRetained": 169,
+  "currentRegisteredGarmentArchives": 201,
+  "originalViewCatalogGarments": 142,
+  "outfitPreviewCount": 135,
+  "sourceViews": [
+    "original"
+  ],
+  "checks": {
+    "unitTests": {
+      "command": "npm test -- --maxWorkers=1",
+      "files": 83,
+      "passed": 1032,
+      "failed": 0,
+      "logSha256": "5a752d4aef3db90fe16cdf6f32b56e0a23999bc6cfb5c6fa2599c66aac092e8b"
+    },
+    "pythonUnitTests": {
+      "distinctPassed": 72,
+      "files": 11,
+      "finalProtectionTestsRepeated": 31,
+      "failed": 0
+    },
+    "assetChecks": {
+      "commandsPassed": 12,
+      "failed": 0
+    },
+    "browserRegressions": {
+      "wardrobeRecommendationsPassed": 1,
+      "sideEntryCasesPassed": 3,
+      "sideEntryMaleRepetitionsPassed": 10,
+      "failed": 0,
+      "full189CaseSuiteRerunLocally": false,
+      "recommendationsLogSha256": "7c1719c5bdeed13bb094ffe09fc7f1d600c277a2d82499f3abba694c3ecbd9fa"
+    },
+    "productionBuild": {
+      "command": "npm run build",
+      "includesTypecheck": true,
+      "passed": true,
+      "logSha256": "204dbd65dbe6db7ed7da799564afb99c94c4af0d29e0af5b0150b598ae4ffe68"
+    },
+    "registeredOriginalGarmentArchivesInProductionBuild": 142,
+    "rejectedCityReferenceExcludedFromProductionBuild": true,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "localMarkdownLinksChecked": 98,
+    "previousCollectionFilesAndEnginesByteExact": 1164,
+    "sourceCodecCompositorAndExportUnchanged": true
+  },
+  "evidence": [
+    {
+      "file": "docs/kling-studio-32/publication.json",
+      "sha256": "781ee7eec4438fb306caa2c7bf2d92860b31ed25842d64808ddac091554c6aed"
+    },
+    {
+      "file": "docs/kling-studio-32/acceptance/collection-summary.json",
+      "sha256": "ff35738e6a265979f23a9dff362b45af8bf3464f737ba99309eaf57335f85eb0"
+    },
+    {
+      "file": "docs/kling-studio-32/review/collection-presentation.json",
+      "sha256": "9c2c2d13f88363a94e537001e0a9a6682507fdb162f654657cd32ad3dc683090"
+    },
+    {
+      "file": "docs/kling-studio-32/ui/report.json",
+      "sha256": "78c13f3691ed2c30b6ceee1d2b525e99c25f730f47914ef8d681542c3e266309"
+    },
+    {
+      "file": "docs/kling-studio-32/thumbnails/report.json",
+      "sha256": "8fd2f39674219b51f9307ffc7ccdc83185aaff64415b9bc9b411e97a55eb0ae9"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/integration-summary.json",
+      "sha256": "d9e3840cea54456b01eb6efd2231b0450dbe8b59f39a488179d5317bf66d752d"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/ci-asset-checks.json",
+      "sha256": "d122b652a1ebd177c035cc9d9c273be582918c7ef1aa134fc4ea181a125ddd85"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/python-unit-tests.json",
+      "sha256": "f1216add5736ca0905f90d2fecb93c5d3fdd9dd6d1a7140d298e52029c57245d"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/bundling.json",
+      "sha256": "f48c4dc135e32dc90bbc8754b28275fa5a8b527e2095e16d7795dc8965a3b5b0"
+    },
+    {
+      "file": "docs/kling-studio-32/validation/city-path-production-parity.json",
+      "sha256": "6cbf86910749852a8f467e76d7360ecf2a09048c485e9e1daae588e8e776d755"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/prototype-visual-review.json",
+      "sha256": "bef54235bd15efb26977a3903d2ce9c8e9de384341372c89bb91af1bf552a133"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/production-visual-review.json",
+      "sha256": "a2bc08b2e3451794e506ac38ef15b549df93c593623261f92b1a1931a503ca3c"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/male-day-independent-visual-review.json",
+      "sha256": "eff11983f744846b2dcf26bee58cb019ee9bb0804ba0e92a2a112ac656a24247"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/female-day-independent-visual-review.json",
+      "sha256": "e927bd90dd8e00884410014fe65fbcf59aff979b4de807c22a37202130de569a"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/female-evening-independent-visual-review.json",
+      "sha256": "4c227db4f1642b1a10bc125fa7b2358e4d49ba9277deeb57e0f1c816ed62015b"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/side-entry-ci-validation.json",
+      "sha256": "74f2b775338cd2f3164b582614bfce651c9bfb3e2c405196f4739aad8139efb9"
+    },
+    {
+      "file": "docs/kling-studio-32/audit/ui-visual-review.json",
+      "sha256": "c60d74bbb21c4ae530dcfa94bb0c4c86935bd729e3453b55bbd5539c0a12f2fa"
+    }
+  ],
+  "notes": [
+    "All32 full source-frame checks use the production compositor. Actual UI selection/download checks separately cover all32 outfits and two complete mixed projects/exports.",
+    "Male looks add new tops paired with existing trousers/shoes. Female looks add new dresses. Approved short-sleeve/A-line cuts are retained; these assets are original-view only.",
+    "All previous169 registered archives and catalog prefixes remain exact, alongside103 previous preview rows/images. The retained rejected city ZIP is an unpublished before-reference, excluded from the production bundle.",
+    "The eight showcase GIFs preserve clip frame order/cadence with explicit action cuts, looping clips twice and jump once. This collection does not add cross-action transitions.",
+    "Visual reviews inspect native difficult poses, decoded GIF grids and consecutive pose samples; they do not claim all possible appearance combinations or perfect cloth physics. Existing sleeve folds, skirt/waist compression, flatter mint side cloth, source blur and prior hair-neck limitations remain documented.",
+    "This report captures tested working-tree hashes. No merge was performed."
+  ]
+}

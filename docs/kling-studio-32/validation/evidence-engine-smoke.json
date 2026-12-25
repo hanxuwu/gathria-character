@@ -1,0 +1,63 @@
+{
+  "format": "gathria-studio-evidence-engine-smoke",
+  "version": 1,
+  "passed": true,
+  "scope": "One frozen Atelier24 male outfit, all 88 native frames. Regression parity for new configurable verification/presentation engines; this is not Studio32 artwork acceptance. Production groupSize=8 and 16-look overview layout are verified separately by the final collection reports.",
+  "referenceRelease": "docs/kling-atelier-24/male-day/release.json",
+  "referenceReleaseSha256": "3199c7f06770834fec9349385fe5db9455bb3a23dbcdb92db05eb4689d0266c6",
+  "referenceReport": "docs/kling-atelier-24/acceptance/male-day/atelier24-espresso-apron-v1/report.json",
+  "referenceReportSha256": "fd6661242bbc2b51a7b54b1a16afb96c1923f367b168b4eed6a0db420dd611cf",
+  "itemId": "atelier24-espresso-apron-v1",
+  "nativeFrames": 88,
+  "oldReleaseExactParity": {
+    "clothesOnly": true,
+    "styledFrameHashes": true,
+    "actions": true,
+    "motion": true,
+    "anchor": true,
+    "sourceSha256": true,
+    "registrationSha256": true,
+    "editableProject": true,
+    "characterPack": true,
+    "nativeThumbnail": true
+  },
+  "actualNativeThumbnailSha256": "f234e6bafa02514be97c255032563068da5963dc6983706b2ebdeb08b8aa1fcd",
+  "actualSavedProjectSha256": "30f7a880aa6bac196891d0bafa4b53689da776e73f1539db553877fff4eb351f",
+  "actualCharacterPackSha256": "c39cd8497e45f079d741b4894f3abb97e722b8c301675ac36ae2fb8d00c9652d",
+  "actualNativeGifFrames": 205,
+  "actualGifFiles": 2,
+  "allDecodedFrameTimingExact": true,
+  "allDecodedLeftRightPanelsExact": true,
+  "presentationBytesStableAfterVerificationRerun": true,
+  "missingReleaseInvalidatesGroupBeforeFailure": true,
+  "reuseValidRehashedAllArtifacts": true,
+  "partialSummaryFilename": "summary-partial-5acb5db5a80dc727.json",
+  "viteSsrWebsocketDisabledWithoutWarnings": true,
+  "codeSha256": {
+    "scripts/verify-kling-studio-32.mjs": "0c0eb6da0cf49127fead7160476a824f79a57e5ead4f3ddf78bd7da6375914bc",
+    "scripts/lib/kling-collection-verify-v2.mjs": "3ecc38ddfbc520fdc2e50a8c7f1969428e81c4162fdb46dbaa8ede13d4336f10",
+    "scripts/present-kling-studio-32.mjs": "3a1ee1906262f4882b0f1602ba6a5a249390978c0e8bc4d38878c2a75295f76e",
+    "scripts/lib/kling-collection-present-v2.mjs": "97246c92424e95b136df100f975559be561a457bf22ffed7a48439ac7c2c20f3",
+    "scripts/present-kling-studio-32-overviews.py": "d0ab8ea6459390bfcb698df29e68d304d41815bfdebfbe9aa2e7116bb8e8a6cc",
+    "scripts/lib/kling_collection_overviews_v2.py": "02b5fc5e2eb5fd2659793ff2e2cf0ebb3e8c94de7f1861760d4d56acaffa2b3a"
+  },
+  "logs": [
+    {
+      "file": "/tmp/studio32-engine-smoke-final.log",
+      "sha256": "93b970ea6361cd2e8055a53f0495e9e3887376a11c7df913b7974fce43e4690c"
+    },
+    {
+      "file": "/tmp/studio32-engine-present-smoke-final.log",
+      "sha256": "6ec8a1115ef105aba5d9bbf772eadf8b5e996be2841447789966659635af192f"
+    },
+    {
+      "file": "/tmp/studio32-engine-smoke-reuse.log",
+      "sha256": "ab8a8f3ccc140169d5642df152a1235efee5cc457ec7d9f9603217171005d29c"
+    },
+    {
+      "file": "/tmp/studio32-smoke-missing-release.log",
+      "sha256": "fb0469c11d28a90e37834fc3ffc0f6b17f2e2af0ae76e7e04ab2bf05c904a25c"
+    }
+  ],
+  "temporaryEvidenceRetainedUnder": ".review-tmp/studio32-engine-smoke-docs"
+}

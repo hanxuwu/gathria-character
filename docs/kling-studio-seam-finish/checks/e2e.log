@@ -1,0 +1,18 @@
+
+> gathria-character@0.1.0 test:e2e
+> playwright test tests/e2e/studio-side.spec.ts tests/e2e/persistence-audit.spec.ts --workers=1
+
+[WebServer] (node:20977) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:20995) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/persistence-audit.spec.ts:7:3 › original editor cancels Save wardrobe without a late download (4.9s)
+  ✓  2 tests/e2e/persistence-audit.spec.ts:7:3 › original editor cancels Export CharacterPack without a late download (3.9s)
+  ✓  3 tests/e2e/persistence-audit.spec.ts:79:1 › paired native side save reopens the exact paused jump pose (43.8s)
+  ✓  4 tests/e2e/studio-side.spec.ts:14:3 › male: matched Studio route and retained side outfit (27.8s)
+  ✓  5 tests/e2e/studio-side.spec.ts:14:3 › female: matched Studio route and retained side outfit (44.0s)
+
+  5 passed (2.1m)

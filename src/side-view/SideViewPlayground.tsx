@@ -65,10 +65,12 @@ import {
 import {
   SIDE_CHARACTERS,
   loadSideProject,
+  isStudioSideCollection,
   sideIdentityOf,
   sideLookSelection,
   sideLookPresets,
   sideProjectCollection,
+  sideProjectLookSelection,
   type SideCharacterId,
   type SideCollection,
 } from "./catalog";
@@ -80,6 +82,7 @@ import {
 } from "./motion";
 import { sideKeyboardIntent } from "./input";
 import { sideInspectionPose } from "./inspection-pose";
+import { updateSideStageReadout } from "./stage-readout";
 import SideReviewPanel from "./SideReviewPanel";
 import { type ReviewNote, type ReviewRate } from "./review";
 import "./side-view.css";
@@ -264,15 +267,23 @@ function isEditing(target: EventTarget | null) {
   );
 }
 
+const STUDIO_COORDINATE_LABELS: Record<string, string> = {
+  "studio32-side-navy-trousers-v1": "深蓝长裤",
+  "studio32-side-ochre-trousers-v1": "麦芽色长裤",
+  "studio32-side-brown-shoes-v1": "棕色皮鞋",
+};
+
 export default function SideViewPlayground({
   initialCharacter = "male",
   initialCollection = "material",
+  initialLook,
   active = true,
   onNavigate,
   onIdentityChange,
 }: {
   initialCharacter?: SideCharacterId;
   initialCollection?: SideCollection;
+  initialLook?: string;
   active?: boolean;
   onNavigate?: (character: SideCharacterId, collection: SideCollection) => void;
   onIdentityChange?: (identity: {
@@ -497,10 +508,13 @@ export default function SideViewPlayground({
         const restored = gameplay
           ? restoreSidePlaybackCheckpoint(saved.playback, gameplay)
           : null;
-        if (restored) {
-          const nextPreferences = {
+        // A source position can be in the second jump, outside the gameplay clip.
+        // Bind it to the source mode even when this browser last used single jump.
+        const sourcePosition = saved.position;
+        if (restored || sourcePosition !== undefined) {
+          const nextPreferences: Preferences = {
             ...preferencesRef.current,
-            playbackMode: "single-jump" as const,
+            playbackMode: restored ? "single-jump" : "source",
           };
           preferencesRef.current = nextPreferences;
           setPreferences(nextPreferences);
@@ -509,7 +523,12 @@ export default function SideViewPlayground({
           ...createSideGameplayState(),
           action,
           facing: saved.facing,
-          paused: reviewRef.current.open,
+          elapsedMs:
+            sourcePosition === undefined
+              ? 0
+              : (sourcePosition * 1000) /
+                renderer.manifest.animations[action]!.fps,
+          paused: sourcePosition !== undefined || reviewRef.current.open,
         };
         runJumpPreviewRef.current = null;
         pendingKeyboardSyncRef.current = false;
@@ -551,9 +570,22 @@ export default function SideViewPlayground({
         controller.signal,
         collection,
       );
-      if (collection === "tailored") {
-        const look = sideLookSelection(character, collection);
-        for (const slot of ["top", "bottom", "shoes"] as const)
+      if (
+        collection === "tailored" ||
+        collection === "core-daily" ||
+        isStudioSideCollection(collection)
+      ) {
+        // The workbench consumes entry commands before this lazy view finishes
+        // loading. Read the captured entry, never the subsequently cleaned URL.
+        const requested = initialLook;
+        const matched = isStudioSideCollection(collection)
+          ? sideLookPresets(character, collection).find(
+              (p) => p.id === requested,
+            )
+          : undefined;
+        const look =
+          matched?.selection ?? sideLookSelection(character, collection);
+        for (const slot of ["top", "bottom", "shoes", "fullBody"] as const)
           if (look[slot])
             candidate = selectWardrobeGarment(candidate, slot, look[slot]);
       }
@@ -643,7 +675,7 @@ export default function SideViewPlayground({
       await prepare(candidate, controller, token, true);
       if (live(token, controller))
         setStatus(
-          "项目已打开，搭配、动作和朝向已恢复；保存的单次跳跃帧位与暂停状态会一同恢复。",
+          "项目已打开，搭配、动作和朝向已恢复。项目中保存的暂停帧会一同恢复。",
         );
     } catch (failure) {
       if (live(token, controller))
@@ -1014,26 +1046,30 @@ export default function SideViewPlayground({
             : "正在准备下载…",
     );
     try {
+      const profile = playbackProfile(open);
       const project = updateWardrobePreview(open.project, {
         action: motion.action,
         facing: motion.facing,
-        ...(playbackProfile(open)
-          ? {
-              playback: createSidePlaybackCheckpoint(
-                motion,
-                playbackProfile(open)!,
-              ),
-            }
-          : {}),
+        ...(profile
+          ? { playback: createSidePlaybackCheckpoint(motion, profile) }
+          : motion.paused
+            ? {
+                position: sideMotionFeedback(motion, open.renderer.manifest)
+                  .frameIndex,
+              }
+            : {}),
       });
       let bytes: Uint8Array;
       let filename: string;
       let mime = "application/zip";
       if (kind === "project") {
-        bytes = await exportWardrobeProject(project);
+        bytes = await exportWardrobeProject(project, {
+          signal: controller.signal,
+        });
         filename = `${stem}.wardrobe.zip`;
       } else if (kind === "pack") {
         bytes = await exportWardrobeCharacterPack(project, {
+          signal: controller.signal,
           gameplayMotion: playbackProfile(open) ?? undefined,
           onProgress: ({ completedPages, totalPages }) => {
             if (live(token, controller))
@@ -1099,7 +1135,7 @@ export default function SideViewPlayground({
       if (kind === "project") setSavedProject(open.project);
       setStatus(
         kind === "project"
-          ? "项目已保存，包含原片、服装、当前搭配及动作朝向；单次跳跃帧位、衔接与暂停状态可在此恢复。"
+          ? "项目已保存，包含原片、服装、当前搭配及动作朝向。重新打开时可恢复暂停帧和单次跳跃衔接。"
           : kind === "pack"
             ? "角色包已导出，包含当前搭配的全部动作，可独立播放。"
             : kind === "flow-gif"
@@ -1300,45 +1336,49 @@ export default function SideViewPlayground({
         const transitionMs = gameplay
           ? gameplayTransitionWait(gameplay, sideGameplayState(motion))
           : (feedback.transition?.remainingMs ?? null);
-        canvas.dataset.action = motion.action;
-        canvas.dataset.frame = String(frame);
-        canvas.dataset.frameIndex = String(index);
-        canvas.dataset.frameId = String(frame);
-        canvas.dataset.framePosition = String(index);
-        canvas.dataset.facing = motion.facing;
-        canvas.dataset.mode = prefs.mode;
-        canvas.dataset.position = motion.worldX.toFixed(3);
-        canvas.dataset.camera = prefs.mode === "travel" ? "follow" : "fixed";
-        canvas.dataset.groundOffset = (
-          prefs.mode === "travel" ? -motion.worldX : 0
-        ).toFixed(3);
-        if (travelReadoutRef.current)
-          travelReadoutRef.current.textContent = `${motion.worldX >= 0 ? "+" : ""}${Math.round(motion.worldX).toLocaleString()} px`;
-        canvas.dataset.elapsedMs = motion.elapsedMs.toFixed(3);
-        canvas.dataset.leadIn = String(!!motion.leadIn);
-        canvas.dataset.leadInElapsedMs = String(motion.leadIn?.elapsedMs ?? 0);
-        canvas.dataset.fps = String(clip.fps);
-        canvas.dataset.timing = rate === 1 ? "native-1x" : `review-${rate}x`;
-        canvas.dataset.previewRate = String(rate);
-        canvas.dataset.paused = String(motion.paused);
-        canvas.dataset.pending = pending ?? "";
-        canvas.dataset.playbackMode = gameplay ? "single-jump" : "source";
-        canvas.dataset.frameCount = String(clip.frames.length);
-        canvas.dataset.ended = String(ended);
-        canvas.dataset.character = open.character;
-        canvas.dataset.collection = sideProjectCollection(open.project);
-        canvas.dataset.flow = runJumpPreviewRef.current ? "run-jump-run" : "";
         const bridge = motion.leadIn
           ? motion.leadIn.from === "jump"
             ? "landing-recovery"
             : "takeoff"
           : null;
-        canvas.dataset.phase = bridge ?? feedback.phase;
-        canvas.dataset.appearance = JSON.stringify(
-          getWardrobeAppearanceSelection(open.project),
-        );
-        canvas.dataset.selection = JSON.stringify(
-          open.project.document.selection,
+        updateSideStageReadout(
+          canvas,
+          {
+            action: motion.action,
+            frame: String(frame),
+            frameIndex: String(index),
+            frameId: String(frame),
+            framePosition: String(index),
+            facing: motion.facing,
+            mode: prefs.mode,
+            position: motion.worldX.toFixed(3),
+            camera: prefs.mode === "travel" ? "follow" : "fixed",
+            groundOffset: (prefs.mode === "travel"
+              ? -motion.worldX
+              : 0
+            ).toFixed(3),
+            elapsedMs: motion.elapsedMs.toFixed(3),
+            leadIn: String(!!motion.leadIn),
+            leadInElapsedMs: String(motion.leadIn?.elapsedMs ?? 0),
+            fps: String(clip.fps),
+            timing: rate === 1 ? "native-1x" : `review-${rate}x`,
+            previewRate: String(rate),
+            paused: String(motion.paused),
+            pending: pending ?? "",
+            playbackMode: gameplay ? "single-jump" : "source",
+            frameCount: String(clip.frames.length),
+            ended: String(ended),
+            character: open.character,
+            collection: sideProjectCollection(open.project),
+            flow: runJumpPreviewRef.current ? "run-jump-run" : "",
+            phase: bridge ?? feedback.phase,
+            appearance: JSON.stringify(
+              getWardrobeAppearanceSelection(open.project),
+            ),
+            selection: JSON.stringify(open.project.document.selection),
+          },
+          travelReadoutRef.current,
+          `${motion.worldX >= 0 ? "+" : ""}${Math.round(motion.worldX).toLocaleString()} px`,
         );
         const readoutKey = [
           open.character,
@@ -1478,10 +1518,9 @@ export default function SideViewPlayground({
   const appearance = session
     ? getWardrobeAppearanceSelection(session.project)
     : null;
-  const preset = sideLookSelection(
-    session?.character ?? initialCharacter,
-    collection,
-  );
+  const preset = session
+    ? sideProjectLookSelection(session.project)
+    : sideLookSelection(initialCharacter, collection);
   const presetAvailable =
     !!session &&
     Object.values(preset).every(
@@ -1495,9 +1534,23 @@ export default function SideViewPlayground({
     (["top", "bottom", "shoes", "fullBody"] as WardrobeSlot[]).every(
       (slot) => selection[slot] === preset[slot],
     );
-  const candidatePresets = landingCandidate
-    ? sideLookPresets("male", "landing-candidate")
-    : [];
+  const candidatePresets =
+    landingCandidate || isStudioSideCollection(collection)
+      ? sideLookPresets(
+          session?.character ?? initialCharacter,
+          collection,
+          session?.project,
+        )
+      : [];
+  const matchingOriginal = isStudioSideCollection(collection)
+    ? candidatePresets.find(
+        (p) =>
+          p.id !== "original" &&
+          (Object.keys(selection) as WardrobeSlot[]).every(
+            (slot) => p.selection[slot] === selection[slot],
+          ),
+      )
+    : undefined;
   const jumpLocked =
     readout.action === "jump" && !readout.ended && !readout.paused;
   const inspectedPose = session
@@ -1993,6 +2046,11 @@ export default function SideViewPlayground({
               >
                 <option value="material">原版型配色</option>
                 <option value="tailored">新款试装 · 上衣与下装</option>
+                <option value="core-daily">核心日常 · 接缝修订</option>
+                <option value="studio-day">风格系列 · 日常旅行 · 8 套</option>
+                <option value="studio-evening">
+                  风格系列 · 节庆礼服 · 8 套
+                </option>
                 {(session?.character ?? initialCharacter) === "male" && (
                   <option value="landing-candidate">
                     落地衔接实验 · 待美术验收
@@ -2005,8 +2063,20 @@ export default function SideViewPlayground({
                 ? "切换角色或服装组会保留各自搭配与修正草稿；刷新前请保存项目。"
                 : "切换服装组会打开对应项目；当前搭配可先保存。"}
             </p>
+            {matchingOriginal && (
+              <p className="side-small-note">
+                <a
+                  data-testid="studio-matching-original"
+                  href={`./workbench.html?character=${session?.character ?? initialCharacter}&mode=wardrobe&outfit=${encodeURIComponent(matchingOriginal.id)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  查看这套的原视角搭配
+                </a>
+              </p>
+            )}
             <div className="side-look-presets">
-              {landingCandidate ? (
+              {landingCandidate || isStudioSideCollection(collection) ? (
                 candidatePresets.map((look) => (
                   <button
                     key={look.id}
@@ -2044,7 +2114,9 @@ export default function SideViewPlayground({
                     onClick={() => void changeSelection(ORIGINAL)}
                   >
                     <span className="side-swatch side-swatch-original" />
-                    {collection === "tailored" ? "原片服装" : "原片造型"}
+                    {collection === "tailored" || collection === "core-daily"
+                      ? "原片服装"
+                      : "原片造型"}
                   </button>
                   <button
                     type="button"
@@ -2056,7 +2128,11 @@ export default function SideViewPlayground({
                     <span
                       className={`side-swatch side-swatch-${session?.character ?? initialCharacter}`}
                     />
-                    {collection === "tailored" ? "新款搭配" : "日常搭配"}
+                    {collection === "core-daily"
+                      ? "核心日常搭配"
+                      : collection === "tailored"
+                        ? "新款搭配"
+                        : "日常搭配"}
                   </button>
                 </>
               )}
@@ -2065,34 +2141,53 @@ export default function SideViewPlayground({
               [
                 ["top", "上装"],
                 ["bottom", "下装"],
+                ["fullBody", "连衣裙"],
                 ["shoes", "鞋履"],
               ] as const
-            ).map(([slot, label]) => (
-              <label className="side-field" key={slot}>
-                {label}
-                <select
-                  data-testid={`side-${slot}`}
-                  disabled={!session || controlsLocked}
-                  value={selection[slot] ?? ""}
-                  onChange={(event) =>
-                    void changeSelection({
-                      ...selection,
-                      fullBody: null,
-                      [slot]: event.currentTarget.value || null,
-                    })
-                  }
-                >
-                  <option value="">原片{label}</option>
-                  {session?.project.items
-                    .filter((item) => item.manifest.slot === slot)
-                    .map((item) => (
-                      <option key={item.manifest.id} value={item.manifest.id}>
-                        {item.manifest.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            ))}
+            )
+              .filter(
+                ([slot]) =>
+                  slot !== "fullBody" ||
+                  session?.project.items.some(
+                    (item) => item.manifest.slot === "fullBody",
+                  ),
+              )
+              .map(([slot, label]) => (
+                <label className="side-field" key={slot}>
+                  {label}
+                  <select
+                    data-testid={`side-${slot}`}
+                    disabled={!session || controlsLocked}
+                    value={selection[slot] ?? ""}
+                    onChange={(event) =>
+                      void changeSelection(
+                        slot === "fullBody"
+                          ? {
+                              top: null,
+                              bottom: null,
+                              shoes: selection.shoes,
+                              fullBody: event.currentTarget.value || null,
+                            }
+                          : {
+                              ...selection,
+                              ...(slot === "shoes" ? {} : { fullBody: null }),
+                              [slot]: event.currentTarget.value || null,
+                            },
+                      )
+                    }
+                  >
+                    <option value="">原片{label}</option>
+                    {session?.project.items
+                      .filter((item) => item.manifest.slot === slot)
+                      .map((item) => (
+                        <option key={item.manifest.id} value={item.manifest.id}>
+                          {STUDIO_COORDINATE_LABELS[item.manifest.id] ??
+                            item.manifest.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+              ))}
             <p className="side-small-note">
               {landingCandidate
                 ? "三套造型使用各自适配的候选服装，包含新增落地帧。混搭与发型修改需单独检查。"

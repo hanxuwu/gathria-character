@@ -1,0 +1,81 @@
+{
+  "format": "gathria-capsule24-final-verification",
+  "version": 1,
+  "verifiedAt": "2026-12-02T11:16:02.838294+00:00",
+  "passed": true,
+  "baseCommit": "7a964ccdd56d459d894d653569faa758c2972e40",
+  "newLooks": 24,
+  "maleLooks": 12,
+  "femaleLooks": 12,
+  "nativeOutfitFramePairs": 2208,
+  "actualBrowserSelections": 24,
+  "actualBrowserFullExports": 2,
+  "actualBrowserExportFramePairs": 184,
+  "oldGarmentArchivesRetained": 121,
+  "currentGarmentArchives": 145,
+  "outfitPreviewCount": 79,
+  "sourceViews": [
+    "original"
+  ],
+  "checks": {
+    "unitTests": {
+      "command": "npm test -- --maxWorkers=1",
+      "files": 82,
+      "passed": 971,
+      "failed": 0,
+      "logSha256": "55a17de838d042c74afcf090825294afba904288d141cdd0f66f1b66c889b4b9"
+    },
+    "pythonUnitTests": {
+      "authoringAndReview": 41,
+      "preservation": 21,
+      "passed": 62
+    },
+    "browserRegression": {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/tmp/capsule24/pw-browsers npx playwright test tests/e2e/wardrobe-recommendations.spec.ts --workers=1",
+      "passed": 1,
+      "failed": 0
+    },
+    "typecheck": true,
+    "productionBuild": true,
+    "inventoryAndCatalogBindings": true,
+    "pageErrors": 0,
+    "httpErrors": 0
+  },
+  "evidence": [
+    {
+      "file": "docs/kling-capsule-24/publication.json",
+      "sha256": "d2cbd1866f870a6e58dd73ae0d4604116b09b2ff490df5cd0fc26d1ab74bc445"
+    },
+    {
+      "file": "docs/kling-capsule-24/acceptance/collection-summary.json",
+      "sha256": "9391ffd0916f826a7f22bd60194a53e6dd3f7e7797549b7506cc4bdccd3fe735"
+    },
+    {
+      "file": "docs/kling-capsule-24/acceptance/export-revalidation.json",
+      "sha256": "98ebfac243bded6fe300a3e728d7cbda0360e94b3154d0bd758d059ef22d4f90"
+    },
+    {
+      "file": "docs/kling-capsule-24/review/collection-presentation.json",
+      "sha256": "b78f9aa593616b15036a2c0293f9ce6d8742d0c6aa2e52da3aa31c383bf3ba56"
+    },
+    {
+      "file": "docs/kling-capsule-24/review/independent-female-visual-review.json",
+      "sha256": "1098d9ce1810b52da5dc9d1a2c844568826c5dcd917d474c4a6b38cc206192b7"
+    },
+    {
+      "file": "docs/kling-capsule-24/ui/report.json",
+      "sha256": "44cf06731eac816ab30d9e4c7b84e55bc2f898e4269d01199fc84921e79c8e45"
+    },
+    {
+      "file": "docs/kling-capsule-24/export-compression-regression.json",
+      "sha256": "4fa9f7e50b7d4cedd066d2ce1d374b3beaa1702fbc925878ec835e90e176ebfb"
+    }
+  ],
+  "notes": [
+    "The full final unit suite passed with production UI/asset jobs finished; the normal five-second case and existing theme timeouts were not relaxed.",
+    "The growing thumbnail integrity check is parameterized per outfit while preserving all existing assertions.",
+    "All24 complete source-frame persistence and export checks use the production compositor; the real UI additionally checks24 selections and two complete downloadable projects/packs.",
+    "New designs retain the approved short-sleeve and A-line 2D cuts; original motion blur and documented difficult-pose contours remain.",
+    "No merge performed; this evidence was captured from the working tree with exact input/runtime hashes."
+  ]
+}

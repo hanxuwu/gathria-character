@@ -174,7 +174,11 @@ test("Joyful survives base/library hair changes, exact save/reopen and export wi
     fullBody: null,
     shoes: null,
   });
-  expect(saved.document.preview).toEqual({ action: "run", facing: "left" });
+  expect(saved.document.preview).toEqual({
+    action: "run",
+    facing: "left",
+    position: 1,
+  });
   expect(saved.source).toEqual(fixture.fixtures.female.source);
 
   await page.reload();
@@ -201,7 +205,9 @@ test("Joyful survives base/library hair changes, exact save/reopen and export wi
       value,
     );
   }
-  await wardrobe.getByLabel("Wardrobe frame", { exact: true }).fill("1");
+  await expect(
+    wardrobe.getByLabel("Wardrobe frame", { exact: true }),
+  ).toHaveValue("1");
   await expect(preview).toHaveAttribute("data-frame-position", "1");
   expect(await canvasPixels(preview)).toBe(acceptedPixels);
   expect(fixture.bankRequests()).toBe(2);

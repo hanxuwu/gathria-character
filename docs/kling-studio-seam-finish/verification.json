@@ -1,0 +1,111 @@
+{
+  "format": "gathria-studio-seam-verification",
+  "version": 1,
+  "baseCommit": "ad6bbbe46ffe64b564d80a5a0f2caeed3e6a624e",
+  "technicalPassed": true,
+  "release": {
+    "file": "docs/kling-studio-seam-finish/release.json",
+    "sha256": "afd7fd9b8633466eeceaf3fa9dd6c2c8c0b42b576dd31b82ea9c628cea4539d8"
+  },
+  "pixelScope": {
+    "passed": true,
+    "archives": 16,
+    "nativeFrames": 1712,
+    "preservedPreviousArchives": 284,
+    "pixelScopeChecked": true,
+    "revisedPosePairs": 416,
+    "unchangedPosePairs": 1296
+  },
+  "runtime": {
+    "outfits": 16,
+    "nativeFrames": 1712,
+    "changedPosePairs": 416,
+    "unchangedPosePairs": 1296,
+    "regeneratedV4BeforeFrames": 1712,
+    "saveReopenAllFramesExact": true,
+    "embeddedBanksExact": true,
+    "deterministicResaveExact": true,
+    "independentCharacterPackAllFramesExact": true,
+    "anchorsAndMotionExact": true
+  },
+  "browser": {
+    "report": {
+      "file": "docs/kling-studio-seam-finish/ui/report.json",
+      "sha256": "be235b7b02535e3d752e69e28adcc32f10317cb4f5b1008927d0f3926c88ccf8"
+    },
+    "outfitSelections": 16,
+    "changedFramePngDownloads": 192,
+    "idlePngDownloads": 16,
+    "mixedFreshContextRoundTrips": 1,
+    "mixedPackFrames": 107,
+    "legacyEditions": 4,
+    "legacyPackFrames": 428,
+    "legacyReplacementDownloads": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "legacyFixtureProvenance": "Current serialized fixtures with exact immutable V1-V4 banks; not original historical user-save files."
+  },
+  "checks": {
+    "unitFiles": 85,
+    "unitTests": 1065,
+    "targetedBrowserTests": 5,
+    "preservationFixtures": 27,
+    "typeScriptAndBuild": true,
+    "inventory": {
+      "activeGarmentReferenceCount": 343,
+      "uniqueActiveGarmentFiles": 300,
+      "uniqueGarmentFramePairs": 29559,
+      "groups": 35,
+      "sourcePacks": 5,
+      "registrationFiles": 10,
+      "originalGarments": 142,
+      "sideStandaloneGarments": 145,
+      "dualGarmentReferences": 56,
+      "dualUniqueGarmentFiles": 42,
+      "originalPresetsIncludingBare": 137,
+      "sidePresetsIncludingBare": 123,
+      "dualPairedOutfitPalettes": 14,
+      "dualRepresentationPresets": 28,
+      "archivedNonCatalogGarmentFiles": 45,
+      "bindingOrFrameIssues": 0,
+      "originalViewUniqueFiles": 158,
+      "sideViewUniqueFilesIncludingLanding": 142
+    },
+    "format": true,
+    "fullBrowserSuiteRerun": false
+  },
+  "assetPayload": {
+    "currentSixteenZipBytes": 37395334,
+    "previousSixteenZipBytes": 37674914
+  },
+  "visual": {
+    "presentation": {
+      "file": "docs/kling-studio-seam-finish/review/presentation.json",
+      "sha256": "c97d929e405a181eb011f09095055c89b3abab92582b58da1a5c11a984f11aa5"
+    },
+    "boundedReview": {
+      "file": "docs/kling-studio-seam-finish/review/visual-review.json",
+      "sha256": "4fc5838a0868bb41c83ea11297e846f8288c2c45919280c9cc95d8ed0a07498e"
+    },
+    "artifacts": 11,
+    "gifs": 6,
+    "globalFlawlessClaim": false,
+    "collarRepairReleased": false,
+    "collarDecision": {
+      "file": "docs/kling-studio-seam-finish/collar-review/decision.json",
+      "sha256": "cc61e88a027e6a567fc5c4ae445c56b044dfc6f4a2b69b3fa202ca2bdb08384f"
+    }
+  },
+  "executionNotes": [
+    "The first UI attempt ran before every native report existed and stopped. It is not counted as a passing run.",
+    "A second UI attempt exposed stale React slider bounds after a canvas action change. The capture helper now waits for both states and rejects stale or incomplete runtime evidence before opening Chromium. No application change was required.",
+    "An initial sleeve endpoint candidate was revised after decoded boundary review. Final archives, full runtime proofs, build, unit tests, targeted browser tests and presentation were regenerated after the six-frame endpoint taper."
+  ],
+  "remainingLimits": [
+    "The large screen-left sleeve silhouette and texture change at90-to-91 exists in V4 and remains in V5. Native91-106 is the retained second source hop and is outside the sleeve correction. These diagnostic source frames are not the standalone gameplay Jump.",
+    "The collar is deliberately unchanged. Repeated cloth texture and hard collar plateaus in some72-90 poses remain unresolved after the collar fitting candidates were rejected.",
+    "The throat opening at67 is source skin outside garment ownership and is intentionally preserved; it is not filled or recolored as missing cloth.",
+    "Source motion blur, inherited creases, and cloth outside the recorded local sleeve scope remain. In particular, the native90 blur and existing67-to-68 pose change are retained.",
+    "This review covers three representative designs and the listed native IDs. It does not certify every clothing combination, every pose, or every animation as visually flawless."
+  ]
+}

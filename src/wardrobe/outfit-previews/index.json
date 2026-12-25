@@ -1,10 +1,10 @@
 {
   "format": "gathria-outfit-preview-index",
   "version": 1,
-  "producedAt": "2026-10-24T03:00:51.493Z",
-  "commitAtCapture": "59505a0ee39075dffc434738913975beb2aa57c4",
-  "catalogSha256": "91d7c71b8029fbd1173fbdda3b5747cb31a9486c9144e41f47503e6ce53aede7",
-  "recipe": "Production UI Save current PNG at idle frame 0, right, original head. Browser Canvas draws the decoded download at width 176 with proportional height, smooth downsampling and unchanged transparency. No crop, recolor or repaint.",
+  "producedAt": "2026-12-02T14:57:47.085Z",
+  "commitAtCapture": "1fd9f74b1bbe29bcd347ca9fb08a484b213714ec",
+  "catalogSha256": "fd5b7c591c74203dafa8405f64c468a25829fdaf76eb8df243dc0ae8802ad4a7",
+  "recipe": "Verified production clothes-only idle frame 0 PNG; Chrome Canvas smooth scale to width 176, unchanged transparency, no crop or repaint. Actual workbench downloads are independently compared in ui/report.json.",
   "previews": [
     {
       "character": "male",
@@ -1609,10 +1609,2922 @@
       "captureMode": "vite-development",
       "captureReport": "docs/kling-collection/warm-date-v1/evidence/thumbnails-v1/capture-report.json",
       "recipe": "Development UI Save current PNG at idle source frame 0, right, original hairstyle and Natural source face. Browser Canvas downsamples each actual native download to width 176 with proportional height, high-quality smoothing and unchanged transparency. No crop, recolor or repaint."
+    },
+    {
+      "character": "male",
+      "presetId": "day-joined-sleeve",
+      "name": "Everyday reviewed arm join",
+      "selection": {
+        "top": "teal-camp-shirt-v5",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "teal-camp-shirt-v5",
+          "sha256": "7f1061da764078597c7f4ac0683f5bb8405710646372766ff75c3ef2c95c07d8"
+        }
+      ],
+      "file": "male-day-joined-sleeve.png",
+      "thumbnailSha256": "a5d51bc40c51acd20746dc9654c588a872fd57911029186d355d01e1b99bbaa0",
+      "thumbnailBytes": 40842,
+      "nativeFile": "docs/core-look-release/thumbnails/native/male-day-joined-sleeve.png",
+      "nativeSha256": "a1ef83bb6adc38857ddb2dcdc8b939e11edf6c21c9432103cdfd11027ac2a353",
+      "nativeBytes": 319254,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "day-reviewed-arm",
+      "name": "Everyday reviewed arm join",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "coral-daydress-v9",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "coral-daydress-v9",
+          "sha256": "74f0a6d6b29dac83d63bc823d90917a552a75039582937bdc8b5b52025c8362f"
+        }
+      ],
+      "file": "female-day-reviewed-arm.png",
+      "thumbnailSha256": "cbcde1fabf8debd47e197440554af073bfb420583acfbb37ff00426c2164868b",
+      "thumbnailBytes": 41447,
+      "nativeFile": "docs/core-look-release/thumbnails/native/female-day-reviewed-arm.png",
+      "nativeSha256": "ce21255f6a55275a1d872647ea99c8270999f1d843da32a548a36e7248933186",
+      "nativeBytes": 321458,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "wedding-reviewed-arm",
+      "name": "Wedding reviewed arm join",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "ivory-wedding-dress-v9",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "ivory-wedding-dress-v9",
+          "sha256": "a1cd2b03ea4ef54be3499f517b40a90fad95bebec046eb18990b63024e2c1a17"
+        }
+      ],
+      "file": "female-wedding-reviewed-arm.png",
+      "thumbnailSha256": "d7d27033ff1b1078e4bfac52b1c7531a9bcbfa201540a072c325572abaaac697",
+      "thumbnailBytes": 42558,
+      "nativeFile": "docs/core-look-release/thumbnails/native/female-wedding-reviewed-arm.png",
+      "nativeSha256": "d5a89f6aa5c48caabd5f2ca24bdf84067d80f04db6a68d5694edc7a8c8cebc2a",
+      "nativeBytes": 330520,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "wedding-core-cuff",
+      "name": "Wedding crouch cuff revision",
+      "selection": {
+        "top": "navy-core-cuff-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "navy-core-cuff-v1",
+          "sha256": "eb2a569e1d5d0c4af047415813d9fc2d117c7c31272809c512adf3b05db675d5"
+        }
+      ],
+      "file": "male-wedding-core-cuff.png",
+      "thumbnailSha256": "617852165827feeec77af477df93b6706d16e8ff83933e66c30fb585aac9e97c",
+      "thumbnailBytes": 38605,
+      "nativeFile": "docs/core-look-release/thumbnails/native/male-wedding-core-cuff.png",
+      "nativeSha256": "c4b9d9f5db9694fb7e717a23f38d51c3d869bcd9b9bd977e6e913839e38d341f",
+      "nativeBytes": 297679,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "wedding-core-waist",
+      "name": "Wedding jumping waist contour",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "ivory-wedding-dress-v10",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "ivory-wedding-dress-v10",
+          "sha256": "5d3dfa50ed06a0d007ee6da77a434fded20a3b07da76963d3c2467fae2b5eb3b"
+        }
+      ],
+      "file": "female-wedding-core-waist.png",
+      "thumbnailSha256": "d7d27033ff1b1078e4bfac52b1c7531a9bcbfa201540a072c325572abaaac697",
+      "thumbnailBytes": 42558,
+      "nativeFile": "docs/core-look-release/thumbnails/native/female-wedding-core-waist.png",
+      "nativeSha256": "d5a89f6aa5c48caabd5f2ca24bdf84067d80f04db6a68d5694edc7a8c8cebc2a",
+      "nativeBytes": 330520,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "day-raised-collar",
+      "name": "Coral raised neckline",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "core-coral-raised-collar-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "core-coral-raised-collar-v1",
+          "sha256": "aeb486ce3051fd330e763edd5bd3712229870342c5dbf2eaaf0affcea528c9b0"
+        }
+      ],
+      "file": "female-day-raised-collar.png",
+      "thumbnailSha256": "cbcde1fabf8debd47e197440554af073bfb420583acfbb37ff00426c2164868b",
+      "thumbnailBytes": 41447,
+      "nativeFile": "docs/core-look-followup/thumbnails/native/female-day-raised-collar.png",
+      "nativeSha256": "ce21255f6a55275a1d872647ea99c8270999f1d843da32a548a36e7248933186",
+      "nativeBytes": 321458,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "wedding-raised-collar",
+      "name": "Ivory raised neckline",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "core-ivory-raised-collar-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "core-ivory-raised-collar-v1",
+          "sha256": "2f49fd65b63fde9db7ae52d87a4ca62d943adbfcb43812ad348829dcb3a1113f"
+        }
+      ],
+      "file": "female-wedding-raised-collar.png",
+      "thumbnailSha256": "d7d27033ff1b1078e4bfac52b1c7531a9bcbfa201540a072c325572abaaac697",
+      "thumbnailBytes": 42558,
+      "nativeFile": "docs/core-look-followup/thumbnails/native/female-wedding-raised-collar.png",
+      "nativeSha256": "d5a89f6aa5c48caabd5f2ca24bdf84067d80f04db6a68d5694edc7a8c8cebc2a",
+      "nativeBytes": 330520,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "wedding-finished-collar",
+      "name": "Ivory finished neckline",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "core-ivory-finished-collar-v2",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "core-ivory-finished-collar-v2",
+          "sha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0"
+        }
+      ],
+      "file": "female-wedding-finished-collar.png",
+      "thumbnailSha256": "5f6489674cdab38383397bd3e37163fe105f5428b75f8ef4a4a7ed7dbe3289fb",
+      "thumbnailBytes": 42537,
+      "nativeFile": "docs/core-look-continuity/thumbnails/native/female-wedding-finished-collar.png",
+      "nativeSha256": "c34d110188b062f0b50047a4db6c344c03e4bf049a9ad4f3b70b79e5f908af99",
+      "nativeBytes": 330587,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-botanical-resort",
+      "name": "新套装 · 植叶度假",
+      "selection": {
+        "top": "capsule24-botanical-resort-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "capsule24-botanical-resort-v1",
+          "sha256": "af65aa50085b3551cb801afd017dd5720063af09940a5301882aaeec3f6caeb1"
+        }
+      ],
+      "file": "male-capsule24-botanical-resort.png",
+      "thumbnailSha256": "b3bfd328ed7d35526b6b569f985c67ee6557ed73e37f7d4514c77da0458477c6",
+      "thumbnailBytes": 41843,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-botanical-resort.png",
+      "nativeSha256": "554a4e8e9efe6e1e99f80c240a7ecbec224f75655f31f71a4904a1c045e045f6",
+      "nativeBytes": 340327,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-indigo-sashiko",
+      "name": "新套装 · 靛蓝刺子",
+      "selection": {
+        "top": "capsule24-indigo-sashiko-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-indigo-sashiko-v1",
+          "sha256": "01ca65bd0dbe3eb4962d40efd19f8af61785a79ccb109a0d1f153596f91e3914"
+        }
+      ],
+      "file": "male-capsule24-indigo-sashiko.png",
+      "thumbnailSha256": "6c0f7eaefb1c69a3e77254241b36077f89afb16defd6af5a8f6c0a26f3a3eddc",
+      "thumbnailBytes": 39282,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-indigo-sashiko.png",
+      "nativeSha256": "f8638ac8ec9ca6ed2167f1d5328c52e0bd9620327c9a0c5c6f4bb4ea0d9710cf",
+      "nativeBytes": 318173,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-sand-geometric",
+      "name": "新套装 · 砂岩织纹",
+      "selection": {
+        "top": "capsule24-sand-geometric-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "capsule24-sand-geometric-v1",
+          "sha256": "bf68888d196919ab574ebd960bd6779f3dcc1ca2fc96c4f07ae9f320be1979c8"
+        }
+      ],
+      "file": "male-capsule24-sand-geometric.png",
+      "thumbnailSha256": "e40002040495453d4aa18720a37f9474ec81e54dde6effe67efd017ac321da4e",
+      "thumbnailBytes": 42011,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-sand-geometric.png",
+      "nativeSha256": "4520ff0652b27caf85a95d2b70d786a2c697abe87b7b3678dc548e5a395e7693",
+      "nativeBytes": 348591,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-petrol-racing",
+      "name": "新套装 · 蓝绿竞速",
+      "selection": {
+        "top": "capsule24-petrol-racing-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-petrol-racing-v1",
+          "sha256": "d0d3363d9e08fbce331bace4ebf79e0ecc34c40b07aa86c3e2e6a2d30291ec3e"
+        }
+      ],
+      "file": "male-capsule24-petrol-racing.png",
+      "thumbnailSha256": "3f029b0d63700e6f26af93403a91acae97dd7de9449f12be3e5134f5054d28b7",
+      "thumbnailBytes": 38581,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-petrol-racing.png",
+      "nativeSha256": "5fbb54fd9eef5d2d67dbe6ec758c52e7382f4bcffadd2b1bfb4098f04277c2ab",
+      "nativeBytes": 289629,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-olive-field",
+      "name": "新套装 · 橄榄原野",
+      "selection": {
+        "top": "capsule24-olive-field-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "capsule24-olive-field-v1",
+          "sha256": "ad7548eb66f75c6662fff9ce9b822a1ec862d465cd176d3227d2910c1800d033"
+        }
+      ],
+      "file": "male-capsule24-olive-field.png",
+      "thumbnailSha256": "c97c3c4acf74698eae98b65269ca1ddccdfa269cbbf601b00daa19cc9d7445a2",
+      "thumbnailBytes": 40091,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-olive-field.png",
+      "nativeSha256": "7a25f9c4c4f81e4d83b02254e2dc5be9705be5f0fad1f8fe310d19c44acb8022",
+      "nativeBytes": 316598,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-terracotta-guayabera",
+      "name": "新套装 · 陶土古巴褶",
+      "selection": {
+        "top": "capsule24-terracotta-guayabera-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-terracotta-guayabera-v1",
+          "sha256": "9cf2540790333e7ca197ca887c1c094bae7807403ba89e371da00953cdeaabca"
+        }
+      ],
+      "file": "male-capsule24-terracotta-guayabera.png",
+      "thumbnailSha256": "04582e27ad770f6de0b79dcb6e2a7d4548116e55eb7eb208a6bba33450b1e5e4",
+      "thumbnailBytes": 39431,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-terracotta-guayabera.png",
+      "nativeSha256": "c91b7a40faaf868ef76e637c83d589a34dac4a05304b4487430232c505154ee5",
+      "nativeBytes": 301306,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-navy-crimson-rugby",
+      "name": "新套装 · 海军蓝酒红橄榄球衫",
+      "selection": {
+        "top": "capsule24-navy-crimson-rugby-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-navy-crimson-rugby-v1",
+          "sha256": "a86584119539537e91288e5a0008701817144577e8d5e2b98f43dffef9a6cf54"
+        }
+      ],
+      "file": "male-capsule24-navy-crimson-rugby.png",
+      "thumbnailSha256": "7f3fc0edfd0543b2672b153722bf25b1a6b23b95cca1075cf95f58fa3f7f7344",
+      "thumbnailBytes": 38946,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-navy-crimson-rugby.png",
+      "nativeSha256": "1fcaa237d79eca393e7ce663f775eabbe525dcbfac80c294b9fca12a46922170",
+      "nativeBytes": 291769,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-graphite-deco-vest",
+      "name": "新套装 · 石墨金线装饰背心",
+      "selection": {
+        "top": "capsule24-graphite-deco-vest-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-graphite-deco-vest-v1",
+          "sha256": "f27558c36a9564e50db7e9fdf142e73e04c65429496a5e38bf8e6f5e02fa2f76"
+        }
+      ],
+      "file": "male-capsule24-graphite-deco-vest.png",
+      "thumbnailSha256": "52684e92f7a7a5977ebb42fb077c0aff7861cf8012c915bd0325f631d197a320",
+      "thumbnailBytes": 38977,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-graphite-deco-vest.png",
+      "nativeSha256": "c9f00d8e55ed821b8aa05f8f4d079f1a161c460a3471c62720fbc7735b4c086f",
+      "nativeBytes": 294888,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-ivory-bow-bib",
+      "name": "新套装 · 象牙白领结褶襟衬衫",
+      "selection": {
+        "top": "capsule24-ivory-bow-bib-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-ivory-bow-bib-v1",
+          "sha256": "7f1cfd434f20e39867abf89002abb3031124a76e3e11084ea7b248b2871bf590"
+        }
+      ],
+      "file": "male-capsule24-ivory-bow-bib.png",
+      "thumbnailSha256": "927ef8c96bc2fa4ec010e1de500eaeae87e50947f5fd33c66e65ca31dcb84ffe",
+      "thumbnailBytes": 38611,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-ivory-bow-bib.png",
+      "nativeSha256": "03cfa3ca1dc2035c3891ef349c307b14dccd6d970856142fd3a99b52d7a2d942",
+      "nativeBytes": 286284,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-mint-argyle",
+      "name": "新套装 · 薄荷菱格针织衫",
+      "selection": {
+        "top": "capsule24-mint-argyle-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "capsule24-mint-argyle-v1",
+          "sha256": "2a67e8ee6ca6d1dfd5483f1cfebc1d7da6b4e794abff6851506e36389d5200b6"
+        }
+      ],
+      "file": "male-capsule24-mint-argyle.png",
+      "thumbnailSha256": "509f5276f27d2cf147202942fb5fcdf80935c0a30f74d16b377489870e5a6c73",
+      "thumbnailBytes": 41466,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-mint-argyle.png",
+      "nativeSha256": "d2a97119a0a2cf9ac5d86cdee9b33555c6ecb39ee8c31c7b7dcaa3dfe5624d7b",
+      "nativeBytes": 347955,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-brick-denim-layer",
+      "name": "新套装 · 砖红牛仔叠穿",
+      "selection": {
+        "top": "capsule24-brick-denim-layer-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "capsule24-brick-denim-layer-v1",
+          "sha256": "acca6eeb363d3d69db0fa75fd2fa6744c70160e72eb22ad5aedb1c94c5ad6e3a"
+        }
+      ],
+      "file": "male-capsule24-brick-denim-layer.png",
+      "thumbnailSha256": "f367b2854d7ba11d6c2c2619bc762682fb8308e43f79b5b8bd2408f0da8c7203",
+      "thumbnailBytes": 40146,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-brick-denim-layer.png",
+      "nativeSha256": "7428bf5ec3c65f6e0d0e7d2a144e1b19f01fa1ec6f441f0fcc209b5ea1473e20",
+      "nativeBytes": 325319,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "capsule24-ecru-woven-border",
+      "name": "新套装 · 米白织纹边衬衫",
+      "selection": {
+        "top": "capsule24-ecru-woven-border-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "capsule24-ecru-woven-border-v1",
+          "sha256": "191818243a39465e9dff7191c1ede362c88b887819939648b653cabf9bbaeffd"
+        }
+      ],
+      "file": "male-capsule24-ecru-woven-border.png",
+      "thumbnailSha256": "2b0751cf6ce10913d0fa4ec407d2382dfb48f4e540eb08b0d398682a228cdef5",
+      "thumbnailBytes": 41210,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/male-capsule24-ecru-woven-border.png",
+      "nativeSha256": "734bbc1b31696776201800333fd8e1848f9d2ee94f61e6f77a155a68165485fa",
+      "nativeBytes": 341582,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-navy-sailor",
+      "name": "新套装 · 海军水手裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-navy-sailor-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-navy-sailor-v1",
+          "sha256": "1506e662f1962e857fd35af09082680592eeadb86cc08e22e8ff9e20829ef131"
+        }
+      ],
+      "file": "female-capsule24-navy-sailor.png",
+      "thumbnailSha256": "b868c4e6d457a6997c07e5344593eb0335102cdc1422d25abb718d70e5e90a17",
+      "thumbnailBytes": 44446,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-navy-sailor.png",
+      "nativeSha256": "d8439e8b2fb3ec9f7064eab565c6c1e131c4b0d2b263fd7c47fc5c4a71248aa1",
+      "nativeBytes": 365161,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-charcoal-tweed",
+      "name": "新套装 · 黑白粗花呢裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-charcoal-tweed-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-charcoal-tweed-v1",
+          "sha256": "1edfc6cb389aa1fc555a5787106b0a6550b60287b0356ffef244091ea11c402f"
+        }
+      ],
+      "file": "female-capsule24-charcoal-tweed.png",
+      "thumbnailSha256": "64bf07136c6be97de762603bdf0fa095afffb4cdc7947ce9b188ea7cbc9226f1",
+      "thumbnailBytes": 48293,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-charcoal-tweed.png",
+      "nativeSha256": "97d9bc23f0779e487f8d40a098fc00cefe75b0b38f8e0c82f09e15ae3cd1513e",
+      "nativeBytes": 453844,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-porcelain-garden",
+      "name": "新套装 · 蓝瓷花园裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-porcelain-garden-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-porcelain-garden-v1",
+          "sha256": "f40785df22e927c8681a482eb1ede048656df11956140b814a1d00b48d8bd297"
+        }
+      ],
+      "file": "female-capsule24-porcelain-garden.png",
+      "thumbnailSha256": "527140a036d53792888179e75cefba2b16ea1ffe2de9fe35cad718b002db22e8",
+      "thumbnailBytes": 47260,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-porcelain-garden.png",
+      "nativeSha256": "5ac0b282345ad137d0b9fefa98fa0f6bc92a3658870ac2c45507c60b96bc65f9",
+      "nativeBytes": 415995,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-coral-tennis",
+      "name": "新套装 · 珊瑚网球裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-coral-tennis-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-coral-tennis-v1",
+          "sha256": "1387a6431bd2c8ff500444f35378c71cda7e7d787d7e5bfcea99ec4a179c9ee6"
+        }
+      ],
+      "file": "female-capsule24-coral-tennis.png",
+      "thumbnailSha256": "434ed8c5ae7e72d975498be2820ec67d9d34541918d217181021c1e6c8fc977e",
+      "thumbnailBytes": 44107,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-coral-tennis.png",
+      "nativeSha256": "53ac2b1404b27bc18bbc957819d1eae22c31a93308bcb4ccff984b9ef6ed64ff",
+      "nativeBytes": 361045,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-lavender-meadow",
+      "name": "新套装 · 薰衣草花园裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-lavender-meadow-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-lavender-meadow-v1",
+          "sha256": "33d03cbaf2e16cc0ad947214e5a4647886d5d3c796906917e79e648f7720456b"
+        }
+      ],
+      "file": "female-capsule24-lavender-meadow.png",
+      "thumbnailSha256": "b66522dccc62fb7c63dcd50bf41cb1e2887ea2ab94ddd6d9074a1c1be7289de8",
+      "thumbnailBytes": 46261,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-lavender-meadow.png",
+      "nativeSha256": "88522620f59a8a42ec570328c3e05be99c7e8aaa5a433e05f308d1ba112a2466",
+      "nativeBytes": 393749,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-tea-jade",
+      "name": "新套装 · 青玉盘扣裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-tea-jade-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-tea-jade-v1",
+          "sha256": "c0328187a6676878e77c4211464826eec5fdf871796fb5b84e2c31e6cd4f848c"
+        }
+      ],
+      "file": "female-capsule24-tea-jade.png",
+      "thumbnailSha256": "3eff1403cd6a1636cef622527baa561686c24c62a4e4216238d3abe7149fa608",
+      "thumbnailBytes": 45334,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-tea-jade.png",
+      "nativeSha256": "4527bc8edd49036c40635390b97cd328354a144ef529fdd8aef46e90142f95eb",
+      "nativeBytes": 385032,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-celestial-midnight",
+      "name": "新套装 · 星月夜宴",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-celestial-midnight-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-celestial-midnight-v1",
+          "sha256": "b06ecffb55946a6c409c392acb54926ae4d8477687819a701098f01b94b7be2b"
+        }
+      ],
+      "file": "female-capsule24-celestial-midnight.png",
+      "thumbnailSha256": "622db4358472269d57f16c5055b2cbf480e0bf5f2911d2a3b66e3a223fdf7e25",
+      "thumbnailBytes": 45203,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-celestial-midnight.png",
+      "nativeSha256": "61a1c7899b693c67ff07cae7c746565535b853e4c9623e582acb30b6ef0dd93d",
+      "nativeBytes": 372225,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-wine-bow",
+      "name": "新套装 · 酒红缎带",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-wine-bow-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-wine-bow-v1",
+          "sha256": "5483f817ea94a62bc1c113b749aacde068e06eceee95a9f2594e34554ee005a9"
+        }
+      ],
+      "file": "female-capsule24-wine-bow.png",
+      "thumbnailSha256": "65c3ababc205c7832c4f2155ad42f1606c3e8e08a4b89355295c0bc4b4fea336",
+      "thumbnailBytes": 43646,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-wine-bow.png",
+      "nativeSha256": "239b4dff0c7e6cc32a4694ca1948bfe2a262903cf873db883531765803073f43",
+      "nativeBytes": 344776,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-lemon-riviera",
+      "name": "新套装 · 柠檬海岸",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-lemon-riviera-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-lemon-riviera-v1",
+          "sha256": "41f18628eb90badecd82e179242bf8fbecf1f49b437e814ce4c04b6b781c8e66"
+        }
+      ],
+      "file": "female-capsule24-lemon-riviera.png",
+      "thumbnailSha256": "6f3193312ce1b4688184f336ad393e714930a66b673cedeeb24deff5e1c2b6b9",
+      "thumbnailBytes": 46849,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-lemon-riviera.png",
+      "nativeSha256": "5d485c3d6152544002429a71b8c5a6ddf0101912d606330aa4461bf4c67f1ffc",
+      "nativeBytes": 404312,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-rose-gingham",
+      "name": "新套装 · 玫瑰野餐",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-rose-gingham-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-rose-gingham-v1",
+          "sha256": "ed056f6fec12b386088271f85e99bda27df894de8a6867fa21eeb7181ff49ea3"
+        }
+      ],
+      "file": "female-capsule24-rose-gingham.png",
+      "thumbnailSha256": "60fa44274ad13271389a26c59d26989eabf66cab593f098d1c5f929e4a84c8ec",
+      "thumbnailBytes": 46134,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-rose-gingham.png",
+      "nativeSha256": "fd28fe8ebce47823e6372b04dc5aa8d4c3458ec0836252ac1ca017dc85f0f835",
+      "nativeBytes": 385722,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-mod-monochrome",
+      "name": "新套装 · 黑白摩登",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-mod-monochrome-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-mod-monochrome-v1",
+          "sha256": "d3f9338f737b7f8330fb857bd83a46905d2b9370e96d850b1546c33ee4014185"
+        }
+      ],
+      "file": "female-capsule24-mod-monochrome.png",
+      "thumbnailSha256": "e234c58da3b0d5a0885a743943b6076854da0a6f3218bbcdbb51f8b1b4435658",
+      "thumbnailBytes": 43081,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-mod-monochrome.png",
+      "nativeSha256": "d14ef36a93a3e2e3ce938fb4c004168d90d7d67246edcc0db979df51a873e71d",
+      "nativeBytes": 341121,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "female",
+      "presetId": "capsule24-ice-pearl",
+      "name": "新套装 · 冰蓝花礼",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "capsule24-ice-pearl-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "capsule24-ice-pearl-v1",
+          "sha256": "1d60a2aca3594e6e4f135d5c746193143e573955882d5088ea320a9f909b241c"
+        }
+      ],
+      "file": "female-capsule24-ice-pearl.png",
+      "thumbnailSha256": "daa2cc151bfb64d2eb0641da2249e03fb3e3095b067be8ea8650cea7a51735b2",
+      "thumbnailBytes": 46511,
+      "nativeFile": "docs/kling-capsule-24/thumbnails/native/female-capsule24-ice-pearl.png",
+      "nativeSha256": "d7f70b2b684a234a91e51ceada81d8af47800093fbae41d2f760e2ee0361ff99",
+      "nativeBytes": 396367,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056,
+      "captureMethod": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-espresso-apron",
+      "name": "新衣橱 · 浓醇咖啡围裙",
+      "selection": {
+        "top": "atelier24-espresso-apron-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-espresso-apron-v1",
+          "sha256": "9cf39b3c9531a96aa143364b568864c4bf6e3428df10a218caf24e96dea9cbc4"
+        }
+      ],
+      "file": "male-atelier24-espresso-apron.png",
+      "thumbnailSha256": "499c1c8bddc26ad72ab386db5bb86776703f3a599fde79f083557e72c7ff59e8",
+      "thumbnailBytes": 39904,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-espresso-apron.png",
+      "nativeSha256": "f234e6bafa02514be97c255032563068da5963dc6983706b2ebdeb08b8aa1fcd",
+      "nativeBytes": 308711,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-cream-safari",
+      "name": "新衣橱 · 奶油旅行多袋",
+      "selection": {
+        "top": "atelier24-cream-safari-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "atelier24-cream-safari-v1",
+          "sha256": "e4a89bc054df3570663f58f7de8dbca41b51a6882c5f06e7282743fea72a7301"
+        }
+      ],
+      "file": "male-atelier24-cream-safari.png",
+      "thumbnailSha256": "f741010d2fed99adf40481f889f08749dd61d57da658091e018a471c3bd1ded1",
+      "thumbnailBytes": 40994,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-cream-safari.png",
+      "nativeSha256": "a50fbfeed2c330d25a4f959b69bb0d68712a29f12724f97aa59a737e35841748",
+      "nativeBytes": 324452,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-cobalt-varsity",
+      "name": "新衣橱 · 钴蓝学院拼片",
+      "selection": {
+        "top": "atelier24-cobalt-varsity-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-cobalt-varsity-v1",
+          "sha256": "984b51858a85b3c25e83efe6f0ba66cd30d5e0cb10deb92cc1e4220c17b741aa"
+        }
+      ],
+      "file": "male-atelier24-cobalt-varsity.png",
+      "thumbnailSha256": "57b27bc68c5b669ce533afd26e98b78ca89de785383ed52939a590274c7e2f7e",
+      "thumbnailBytes": 39732,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-cobalt-varsity.png",
+      "nativeSha256": "47c53822c0e4b6307f5c018ac56a5ac64a3bd985fb20923e72c3309a8eefdcc0",
+      "nativeBytes": 304889,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-sage-striped-knit",
+      "name": "新衣橱 · 鼠尾草绞花针织",
+      "selection": {
+        "top": "atelier24-sage-striped-knit-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "atelier24-sage-striped-knit-v1",
+          "sha256": "405cea3525ac1d18cb48c6d5a7dbd8172b11395b8cc892ff5f8489cf5b6a6290"
+        }
+      ],
+      "file": "male-atelier24-sage-striped-knit.png",
+      "thumbnailSha256": "ea61085a9859fb29db1cf5b75913940344f909ab9e1b255394c36e8411415192",
+      "thumbnailBytes": 42409,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-sage-striped-knit.png",
+      "nativeSha256": "e7101965d72b63b71460d0818f19654878f6ee111ec7208490dac9d51b2b9ef7",
+      "nativeBytes": 354889,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-sunset-patchwork",
+      "name": "新衣橱 · 落日手作拼布",
+      "selection": {
+        "top": "atelier24-sunset-patchwork-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-sunset-patchwork-v1",
+          "sha256": "bbf66982a1c30dd2d654fe5b94dc9eb58e1f00b3944bbb7482725a0f0b90b6bb"
+        }
+      ],
+      "file": "male-atelier24-sunset-patchwork.png",
+      "thumbnailSha256": "8e73be7976737d5a31d3f73a66ce5faf7001a7e6d3001065612bc7d20d4f0d83",
+      "thumbnailBytes": 40301,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-sunset-patchwork.png",
+      "nativeSha256": "f83a254b6f2a470d327bf778c3d6a57de34cadbf1ccab58c93c5eae0b950bcfa",
+      "nativeBytes": 326830,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-black-minimal-zip",
+      "name": "新衣橱 · 黑银极简都市",
+      "selection": {
+        "top": "atelier24-black-minimal-zip-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-black-minimal-zip-v1",
+          "sha256": "87ebd797cfab45a30c0939f69a23ff6bdc3bbdb70d080af6c57faf2fb48d1bd7"
+        }
+      ],
+      "file": "male-atelier24-black-minimal-zip.png",
+      "thumbnailSha256": "b93f0aaef9f67799367094f010d192e25bf9c2ba78fc1f6f59123d05945cbce6",
+      "thumbnailBytes": 39330,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-black-minimal-zip.png",
+      "nativeSha256": "d91d7586f6619968d77379e3c0fd2f3e406a32a3bc34a42d63382e7c7a6a9c87",
+      "nativeBytes": 306535,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-emerald-jacquard",
+      "name": "新衣橱 · 祖母绿织纹礼服",
+      "selection": {
+        "top": "atelier24-emerald-jacquard-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-emerald-jacquard-v1",
+          "sha256": "a98b10518b50fa03113900aa88e75e5f803852a0c51b551da48255ed34e958b5"
+        }
+      ],
+      "file": "male-atelier24-emerald-jacquard.png",
+      "thumbnailSha256": "7686b94e9ee0f399176c6487b659a5ba423037f56a283f825dfb9d3920e82009",
+      "thumbnailBytes": 39660,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-emerald-jacquard.png",
+      "nativeSha256": "815266f7bbb5aa2427c5eeef822b244402b0ae42613183b7c6a4f3bd71105314",
+      "nativeBytes": 309897,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-ivory-rose-boutonniere",
+      "name": "新衣橱 · 象牙玫瑰胸花礼服",
+      "selection": {
+        "top": "atelier24-ivory-rose-boutonniere-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-ivory-rose-boutonniere-v1",
+          "sha256": "966ed374f325f76e0d3ab0aa43cf88e20d28a54d2e5fd20bdcebc628de722ba3"
+        }
+      ],
+      "file": "male-atelier24-ivory-rose-boutonniere.png",
+      "thumbnailSha256": "145e470c10cfd666db9cef9cd72d030e26e3e1dc08594e8b566b7bc12495dc3e",
+      "thumbnailBytes": 38705,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-ivory-rose-boutonniere.png",
+      "nativeSha256": "1be5198daf912133a7985788dc6cdeb3423c8641c23c34201e0b8bf5316869c6",
+      "nativeBytes": 293466,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-burgundy-brocade",
+      "name": "新衣橱 · 酒红金叶锦缎",
+      "selection": {
+        "top": "atelier24-burgundy-brocade-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-burgundy-brocade-v1",
+          "sha256": "52340979a944c3b5a1dfe942f77ba3638be52984dad3cc3ade105504567820dc"
+        }
+      ],
+      "file": "male-atelier24-burgundy-brocade.png",
+      "thumbnailSha256": "d61c050b5a00022d1fe7050e3a0455922e06be0c32b81b1298c2f247290d5a80",
+      "thumbnailBytes": 39002,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-burgundy-brocade.png",
+      "nativeSha256": "c6b12c7e48a4f35b64a9daaee2d70bd2066fb48d4a7d5e979985a5d9e5601806",
+      "nativeBytes": 300473,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-midnight-mandarin",
+      "name": "新衣橱 · 午夜青玉盘扣衫",
+      "selection": {
+        "top": "atelier24-midnight-mandarin-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-midnight-mandarin-v1",
+          "sha256": "89df467545c131ab5d591ecac2f37c17f93e3331b32fe3ec9ea19d5d8315c79e"
+        }
+      ],
+      "file": "male-atelier24-midnight-mandarin.png",
+      "thumbnailSha256": "03d80cee1762247c6d1812a43bf9b50f1afa6964777abc7fab38c5111980d0c8",
+      "thumbnailBytes": 38437,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-midnight-mandarin.png",
+      "nativeSha256": "5c6de867b2c858f79ee9b8ae7e8815b103500cc68368e4dd9485f7899c8e6d11",
+      "nativeBytes": 292475,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-champagne-double-breast",
+      "name": "新衣橱 · 香槟双排扣礼服",
+      "selection": {
+        "top": "atelier24-champagne-double-breast-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-champagne-double-breast-v1",
+          "sha256": "9347aea84120f3ee101f8d21d54a94a6d9cf3ef77bc3d9389ff42f6a4ded1a86"
+        }
+      ],
+      "file": "male-atelier24-champagne-double-breast.png",
+      "thumbnailSha256": "bfaa2f6a5c1d8220e345286183bbe5c4b7b3316dc92ec8675b7d3deb26c914b0",
+      "thumbnailBytes": 38795,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-champagne-double-breast.png",
+      "nativeSha256": "0fae9a8a2f7a396f8f97a1e26d7441ecf0d88339ebf2fdfbe8cdef937ef745ba",
+      "nativeBytes": 291175,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "atelier24-silver-stage",
+      "name": "新衣橱 · 银灰几何舞台衫",
+      "selection": {
+        "top": "atelier24-silver-stage-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "atelier24-silver-stage-v1",
+          "sha256": "6559383777502829dd4cbff0f5ae1656b9ac8611b09117b937ebde8ae84f04d5"
+        }
+      ],
+      "file": "male-atelier24-silver-stage.png",
+      "thumbnailSha256": "7cce24cd4d99db2416f9940be4faf6982715a5190804742f4b994c8cd44ff048",
+      "thumbnailBytes": 39760,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/male-atelier24-silver-stage.png",
+      "nativeSha256": "492fb27d55e3caa35f712faa8afdb3d2fffb697ba807fc8092c105febb27762d",
+      "nativeBytes": 299908,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-denim-daisy",
+      "name": "新衣橱 · 牛仔雏菊",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-denim-daisy-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-denim-daisy-v1",
+          "sha256": "3c6196ca4e1197a6f2b811dec42aa3062bc9f2ae39a950139267862ded09e9d2"
+        }
+      ],
+      "file": "female-atelier24-denim-daisy.png",
+      "thumbnailSha256": "4fce7e4ae18a3a3025fc524742f6a9cec988e1e32235c1382b92c7d22178ad0e",
+      "thumbnailBytes": 46835,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-denim-daisy.png",
+      "nativeSha256": "8aa99b7dbf19a880375c5a36f33a0b2b993e5a8c32ecaad84e4b26057ebc063e",
+      "nativeBytes": 429359,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-cocoa-bookshop",
+      "name": "新衣橱 · 可可书店",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-cocoa-bookshop-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-cocoa-bookshop-v1",
+          "sha256": "2e0881f8ac5a0a12cc137097e47aa6a27a91e1ee0ce6fa56dda1c729fffa807c"
+        }
+      ],
+      "file": "female-atelier24-cocoa-bookshop.png",
+      "thumbnailSha256": "bed5bd75754dc8accd4285063c840cb70d7e4cd8cb1ab88c6fdf9ce34a645a0b",
+      "thumbnailBytes": 45615,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-cocoa-bookshop.png",
+      "nativeSha256": "a6fc96475467ad2bcf4fcf3afca543b7b80b7ff35c80e2ee48609b69cc5de85c",
+      "nativeBytes": 387994,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-peach-scandi",
+      "name": "新衣橱 · 蜜桃花语",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-peach-scandi-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-peach-scandi-v1",
+          "sha256": "f258f19b45ddce709ba8f990f1e02bfdd2f8fa08567478a7882cf67913c89977"
+        }
+      ],
+      "file": "female-atelier24-peach-scandi.png",
+      "thumbnailSha256": "349f9bc558cb7471692544bf450999d4593702d650d44fa583dc5d371fce6399",
+      "thumbnailBytes": 45108,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-peach-scandi.png",
+      "nativeSha256": "db55e6bd858aef25410ac75e65d95f864129f486733a18421a26cf4dbfaa40e4",
+      "nativeBytes": 375502,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-sage-utility",
+      "name": "新衣橱 · 鼠尾草工装",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-sage-utility-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-sage-utility-v1",
+          "sha256": "d9aec0b95c490c53564898d0d2a96db399f6043cf5fd69ab3b1f1ed2316947ce"
+        }
+      ],
+      "file": "female-atelier24-sage-utility.png",
+      "thumbnailSha256": "b019e4d3094dfbd6e0fcc11f6df6aeef119fcd5b172301000b5f7f66cc06bd84",
+      "thumbnailBytes": 45645,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-sage-utility.png",
+      "nativeSha256": "7f6f8ee7c02a97bf5fa72f27ce1a6159d34268032f832d4015fee8a5fb142115",
+      "nativeBytes": 389697,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-azure-seaside",
+      "name": "新衣橱 · 海蓝假日",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-azure-seaside-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-azure-seaside-v1",
+          "sha256": "69b975692a5c47ea4b7cc2958b8736e5357b1b6633e77338b6012b469c61b2a4"
+        }
+      ],
+      "file": "female-atelier24-azure-seaside.png",
+      "thumbnailSha256": "20834df1250ecbc246c62abcaa772ce058a471d544692b22bd5da1beb62c6438",
+      "thumbnailBytes": 44674,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-azure-seaside.png",
+      "nativeSha256": "4b9d1772fc3fb7a3b8c73d904a6fc8f8925efd7c34ee02ae0fbf203770276fa1",
+      "nativeBytes": 372233,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-strawberry-milk",
+      "name": "新衣橱 · 草莓牛奶",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-strawberry-milk-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-strawberry-milk-v1",
+          "sha256": "dd669eb93d21d50eab1ff9677f73e6128daeda27cd3afbbc1609c99ec8beb10a"
+        }
+      ],
+      "file": "female-atelier24-strawberry-milk.png",
+      "thumbnailSha256": "50279c4faf321947080ebcf06015a00495e8cb05eaf049748ff977e3b6267aa7",
+      "thumbnailBytes": 46220,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-strawberry-milk.png",
+      "nativeSha256": "6b2f28a3903fc7d308b2aa183650c85b0756b7b020c1df4079883e83e0067bcd",
+      "nativeBytes": 401877,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-emerald-velvet",
+      "name": "新衣橱 · 翡翠丝绒",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-emerald-velvet-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-emerald-velvet-v1",
+          "sha256": "2faeb815f274f0d868511996f213a0e336f114fad699735ba6b73c11012f2438"
+        }
+      ],
+      "file": "female-atelier24-emerald-velvet.png",
+      "thumbnailSha256": "5d40da184c64c3e8f3b1fec1c3bf7d1854ded83acbc3b2a9b303dcf4429ba3a0",
+      "thumbnailBytes": 45783,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-emerald-velvet.png",
+      "nativeSha256": "7f2876a7379ef62690388b4410a669b1165735cbb960db451f9f29ba57858906",
+      "nativeBytes": 416593,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-ivory-lace",
+      "name": "新衣橱 · 象牙花礼",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-ivory-lace-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-ivory-lace-v1",
+          "sha256": "de5efda01d11484510eb6286a38f05b56c1814252d6c791d0fd3bce60ecfecba"
+        }
+      ],
+      "file": "female-atelier24-ivory-lace.png",
+      "thumbnailSha256": "8f4832f6fbc83bbcb876c8bbdeaac7aef94c55ab821420117a223c2affd4be20",
+      "thumbnailBytes": 45738,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-ivory-lace.png",
+      "nativeSha256": "6b65f5026336edc983644621312d0087b02bff471c1ac71bd06ccf3172ec049b",
+      "nativeBytes": 407665,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-sapphire-art-deco",
+      "name": "新衣橱 · 宝蓝几何",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-sapphire-art-deco-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-sapphire-art-deco-v1",
+          "sha256": "fbb693106f970dd81a12b885d2ede56d7de306fe51f167bfcb9b1a972b419ff0"
+        }
+      ],
+      "file": "female-atelier24-sapphire-art-deco.png",
+      "thumbnailSha256": "817573ed1c2ad081d1431f4356f618c7e1efb6fec0500d3b759feaab01f6f419",
+      "thumbnailBytes": 47764,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-sapphire-art-deco.png",
+      "nativeSha256": "2230e67ab1d43cdad4b34240efa2201ac9be9ba0bc84e55687268b2e5978c565",
+      "nativeBytes": 432382,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-plum-orchid",
+      "name": "新衣橱 · 梅紫兰语",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-plum-orchid-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-plum-orchid-v1",
+          "sha256": "12526a5655c06eb3c5e34860ced64a7606c033fffd50daec221dc9e81dfd186d"
+        }
+      ],
+      "file": "female-atelier24-plum-orchid.png",
+      "thumbnailSha256": "250cba647352075c57286fe7f5c4ed8303a4bbca5f83a39574ad0caeb1afe637",
+      "thumbnailBytes": 46241,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-plum-orchid.png",
+      "nativeSha256": "a58a104919e9b63f24c8a9a1faaba91ed9aec6f469d4431dd85a376ac938443c",
+      "nativeBytes": 406953,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-black-gold-baroque",
+      "name": "新衣橱 · 黑金华章",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-black-gold-baroque-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-black-gold-baroque-v1",
+          "sha256": "2f51f7368f35cec9713242bf65901003a6e36c68cb6f3b83eeb332d1d3d2de06"
+        }
+      ],
+      "file": "female-atelier24-black-gold-baroque.png",
+      "thumbnailSha256": "b7cd040998ec4548c69256c3df3f71248c7d31f1a62056b94571c9c163de6c72",
+      "thumbnailBytes": 46689,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-black-gold-baroque.png",
+      "nativeSha256": "0395b07862244c894dced192b88ca2d583ed1a41d8400e6ef55e0eeaec6a2a80",
+      "nativeBytes": 409559,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "atelier24-blush-ballet",
+      "name": "新衣橱 · 芭蕾柔粉",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "atelier24-blush-ballet-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "atelier24-blush-ballet-v1",
+          "sha256": "ad8e0527d67ec6a8f70a31c114dcbffa8b81f0c6ba0604997ab491c15ffa728d"
+        }
+      ],
+      "file": "female-atelier24-blush-ballet.png",
+      "thumbnailSha256": "d4ace0198fffc046a6a12dba61903b0808198509fd243a131c850b0846b65446",
+      "thumbnailBytes": 45119,
+      "nativeFile": "docs/kling-atelier-24/thumbnails/native/female-atelier24-blush-ballet.png",
+      "nativeSha256": "0f83ebef03be069d8ea5bf1fe2137a69facb4bc15aa1716031b82916154ff365",
+      "nativeBytes": 388038,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-coral-bowling",
+      "name": "风格系列 · 珊瑚复古保龄",
+      "selection": {
+        "top": "studio32-coral-bowling-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-coral-bowling-v1",
+          "sha256": "f309a33a76d44c3d20f0c85674e93d38d467a0ba0d56f358afec6672b8fca140"
+        }
+      ],
+      "file": "male-studio32-coral-bowling.png",
+      "thumbnailSha256": "200349aabe2891c0ce325fb1fe6c27355cbd32d6134c20fdb416ff72575e946d",
+      "thumbnailBytes": 39626,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-coral-bowling.png",
+      "nativeSha256": "804f4104833de42224fc81d3258c080f2c4f94b4117b58baa55e06967122cb20",
+      "nativeBytes": 309422,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-chalk-sailor",
+      "name": "风格系列 · 粉蓝海风水手",
+      "selection": {
+        "top": "studio32-chalk-sailor-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-chalk-sailor-v1",
+          "sha256": "84ebffe16248c33358f274132a8210cc00a902fdccbdce8c337b367ba6cc4be0"
+        }
+      ],
+      "file": "male-studio32-chalk-sailor.png",
+      "thumbnailSha256": "23606f73bde3ca44765aa7ca552893e3e3815f3e2a63de7adc7ba293a59b3f21",
+      "thumbnailBytes": 39665,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-chalk-sailor.png",
+      "nativeSha256": "3d74c012460ae7eecb2b836a881573a41713745977b747bdd037800a4ace4aca",
+      "nativeBytes": 309516,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-honey-baseball",
+      "name": "风格系列 · 蜂蜜复古棒球",
+      "selection": {
+        "top": "studio32-honey-baseball-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "studio32-honey-baseball-v1",
+          "sha256": "b667b26b0ebd6d9f87bb7928e875a69e983ee7c3919cb1ccd27688c002e7d8d6"
+        }
+      ],
+      "file": "male-studio32-honey-baseball.png",
+      "thumbnailSha256": "d7a5404bd95b636cdd59cf4e664ad6ab0ea101ce9387126cec599d02054360e2",
+      "thumbnailBytes": 41448,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-honey-baseball.png",
+      "nativeSha256": "403cc537c46edbed3f3f4f942e0928985b840b0a3ba60fec12fe6f022418c8e2",
+      "nativeBytes": 334901,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-olive-ranger",
+      "name": "风格系列 · 橄榄指南针游侠",
+      "selection": {
+        "top": "studio32-olive-ranger-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-olive-ranger-v1",
+          "sha256": "f8d8d7b51ee7548cf5579e9d53fcc0facc3f6f3f56a3d39165dd43a954f83251"
+        }
+      ],
+      "file": "male-studio32-olive-ranger.png",
+      "thumbnailSha256": "4bd51e075815356d5dbbfcf6837a259b723c6499473440e1ef5ff507d413adbb",
+      "thumbnailBytes": 39964,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-olive-ranger.png",
+      "nativeSha256": "9f36fc08b0e56366b55f2d3d48b9c4e7eaf3d8f94d4b9623b2e41d9c701bdec4",
+      "nativeBytes": 317129,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-slate-mechanic",
+      "name": "风格系列 · 岩蓝机修工坊",
+      "selection": {
+        "top": "studio32-slate-mechanic-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-slate-mechanic-v1",
+          "sha256": "d74c0f2d039ae923ad42eeeaeadab48bbb72ea1e7d7f65cea6a6ad29f85bd3e1"
+        }
+      ],
+      "file": "male-studio32-slate-mechanic.png",
+      "thumbnailSha256": "84de5eed96711cd8155ae61cfb10bf22b154b06a2d8e64d21f21d58ef9af822c",
+      "thumbnailBytes": 39232,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-slate-mechanic.png",
+      "nativeSha256": "3d728af01666e735577d96d4551f73ce9cd3ad10fe848e6c86c53b820f3fe2b3",
+      "nativeBytes": 305010,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-indigo-western",
+      "name": "风格系列 · 靛蓝西部牛仔",
+      "selection": {
+        "top": "studio32-indigo-western-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "studio32-indigo-western-v1",
+          "sha256": "5bb57ea40e78861d7370a3913c5107888ff93688ba726826359dd8b011a87bbd"
+        }
+      ],
+      "file": "male-studio32-indigo-western.png",
+      "thumbnailSha256": "c8d729909b829285243a1217defc65cb227f432d3b1495d97363bc8fbbd09470",
+      "thumbnailBytes": 41372,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-indigo-western.png",
+      "nativeSha256": "9f9683adcd7c3504a61c40c777100727a3e6d0dad31cc49e7f7b3d67d3bd9d2a",
+      "nativeBytes": 346477,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-cocoa-leather",
+      "name": "风格系列 · 可可皮革绅士",
+      "selection": {
+        "top": "studio32-cocoa-leather-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-cocoa-leather-v1",
+          "sha256": "d218e3c93a0a8a64457ac8260aa73a2efec7ac62537df36c614f303aad78332f"
+        }
+      ],
+      "file": "male-studio32-cocoa-leather.png",
+      "thumbnailSha256": "73238a9a46b4dfdde7fe9ab2a7d8985aba3c48944b203c031f94439d1fee225f",
+      "thumbnailBytes": 39536,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-cocoa-leather.png",
+      "nativeSha256": "401ffe7948d1e20b53295343f36edb0c37cabf8f018efd14a93dd09e40761300",
+      "nativeBytes": 307807,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-mint-tennis",
+      "name": "风格系列 · 薄荷网球俱乐部",
+      "selection": {
+        "top": "studio32-mint-tennis-v1",
+        "bottom": "ochre-chinos-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "ochre-chinos-v1",
+          "sha256": "c3e5ba6f53748ee5dd39ff0954383f61f3e6dc01ec4370faffb80849ad0c2a33"
+        },
+        {
+          "id": "studio32-mint-tennis-v1",
+          "sha256": "838fbb9c98c682349f837d56afd2bd03fbc3c73ad3b36b87874cc3c691c8fdc9"
+        }
+      ],
+      "file": "male-studio32-mint-tennis.png",
+      "thumbnailSha256": "c69b9664e435ec3bfde9faa7081e65a86165a1aa0cbb2ff403645232d8465d3c",
+      "thumbnailBytes": 40867,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-mint-tennis.png",
+      "nativeSha256": "273134a2b3ccc5259342fe455ae7b9a16fc02c1af0c3b9e57da6b2873f8dc256",
+      "nativeBytes": 326845,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-harlequin-theatre",
+      "name": "风格系列 · 黑白剧场菱格",
+      "selection": {
+        "top": "studio32-harlequin-theatre-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-harlequin-theatre-v1",
+          "sha256": "4d8dbecda333173f36301a4110c007e274cefd7ffe3ac83e4d811a40bb1154d0"
+        }
+      ],
+      "file": "male-studio32-harlequin-theatre.png",
+      "thumbnailSha256": "572fbd777d924c944e159894e269714e52d98595a9090de4df95707cae361d30",
+      "thumbnailBytes": 39711,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-harlequin-theatre.png",
+      "nativeSha256": "0f04769b2848b76a440d7ef2ee06142eefb4dec0fbbf4a12e6e62d2e3ec9d0c1",
+      "nativeBytes": 303449,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-royal-acanthus",
+      "name": "风格系列 · 紫金莨苕礼服",
+      "selection": {
+        "top": "studio32-royal-acanthus-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-royal-acanthus-v1",
+          "sha256": "e4a1fe3dc7daf1d16fb20046a36e1289fbafd24f572d4d41ef7f735789529b29"
+        }
+      ],
+      "file": "male-studio32-royal-acanthus.png",
+      "thumbnailSha256": "408d8558d63358a5921a34074d42d8dafb1dea2c96787eafe246d8bb23e15274",
+      "thumbnailBytes": 39741,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-royal-acanthus.png",
+      "nativeSha256": "a68e029b0b6f42c45ca8c5aad8e7af8fb527e0c663cb39d8d3618553347d3a18",
+      "nativeBytes": 316016,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-powder-silver",
+      "name": "风格系列 · 雾蓝银叶礼服",
+      "selection": {
+        "top": "studio32-powder-silver-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-powder-silver-v1",
+          "sha256": "dd404a381805e4bc66e14f06e81a2204b8e2241a1746fd362ee8d6dfc02e973f"
+        }
+      ],
+      "file": "male-studio32-powder-silver.png",
+      "thumbnailSha256": "58381ef2ac913ec786ab8469f13d8f049bd0481d34f4e11dfca92c4acce59411",
+      "thumbnailBytes": 40522,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-powder-silver.png",
+      "nativeSha256": "9ff925509c6ad48d19691b1ee09e9053d113b09bf57a8e72cf1b9bc77296dde6",
+      "nativeBytes": 316055,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-copper-paisley",
+      "name": "风格系列 · 赤铜佩斯利盛装",
+      "selection": {
+        "top": "studio32-copper-paisley-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-copper-paisley-v1",
+          "sha256": "d8d94895894a7d31b8938983ead5183a6424510c12ac2063d42e06dd9f283523"
+        }
+      ],
+      "file": "male-studio32-copper-paisley.png",
+      "thumbnailSha256": "4b6bcd9ae9a808c7d44e14e99d79839ab10f91fed3a5f94171dd221449745602",
+      "thumbnailBytes": 40181,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-copper-paisley.png",
+      "nativeSha256": "a39e10d4daf7e1bf10bc590882e4fa3495c8e7a66368eaf573019299859afd5d",
+      "nativeBytes": 324856,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-maroon-vintage",
+      "name": "风格系列 · 枣红复古双排扣",
+      "selection": {
+        "top": "studio32-maroon-vintage-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-maroon-vintage-v1",
+          "sha256": "17777bb189e4e092ae923337fc7df4321c653adb05cdf64b3d600c786a092aa1"
+        }
+      ],
+      "file": "male-studio32-maroon-vintage.png",
+      "thumbnailSha256": "af4ff8e1e07e4e2d99731361ee433cf270064a654c31d47b0661fe74e2e13563",
+      "thumbnailBytes": 39004,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-maroon-vintage.png",
+      "nativeSha256": "079e6d21608ab61629a6f2cd50f8b9dd1cef663ba51721bf13bd4516b85fa82e",
+      "nativeBytes": 304237,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-ivory-ginkgo",
+      "name": "风格系列 · 象牙银杏婚礼装",
+      "selection": {
+        "top": "studio32-ivory-ginkgo-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-ivory-ginkgo-v1",
+          "sha256": "2e9351179bea3453ff6149d86ba4bf452caf9d006bb2512201e6784c0ddb252c"
+        }
+      ],
+      "file": "male-studio32-ivory-ginkgo.png",
+      "thumbnailSha256": "0a97c4ee17e3cbb1dcb8c85b57bbd756234a3ba25e71eb390c6fdee2cbbc93a2",
+      "thumbnailBytes": 39867,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-ivory-ginkgo.png",
+      "nativeSha256": "12eeba8c95a0aa3fe8227efd4574527ba0e316f894545fac2550c4b54fbb0388",
+      "nativeBytes": 312759,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-teal-peacock",
+      "name": "风格系列 · 孔雀青羽盛装",
+      "selection": {
+        "top": "studio32-teal-peacock-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": "brown-shoes"
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "brown-shoes",
+          "sha256": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+        },
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-teal-peacock-v1",
+          "sha256": "112cbe51df090ecbe5a90b4705489021cb5c197de6da61078344818506d87ca6"
+        }
+      ],
+      "file": "male-studio32-teal-peacock.png",
+      "thumbnailSha256": "20c8e9c429d73093f1202dbc506e19573e51aa37ac34380456703bac650c7780",
+      "thumbnailBytes": 39093,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-teal-peacock.png",
+      "nativeSha256": "e51dd7d18be2fd87f549f0cc1fd270299fe36da487da0e2bdff6b915b272abd6",
+      "nativeBytes": 313684,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "male",
+      "presetId": "studio32-celestial-chart",
+      "name": "风格系列 · 午夜星图礼服",
+      "selection": {
+        "top": "studio32-celestial-chart-v1",
+        "bottom": "navy-suit-trousers-v1",
+        "fullBody": null,
+        "shoes": null
+      },
+      "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+      "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+      "items": [
+        {
+          "id": "navy-suit-trousers-v1",
+          "sha256": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c"
+        },
+        {
+          "id": "studio32-celestial-chart-v1",
+          "sha256": "32ed0325265863caff41af0ecc7a6be79a2f4645f4dffa1aae8a7db50f0281f6"
+        }
+      ],
+      "file": "male-studio32-celestial-chart.png",
+      "thumbnailSha256": "f33cc3e3d4e0871f2fbac65d2697602ef30b1885574a4d506077c86b91a2bba6",
+      "thumbnailBytes": 39860,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/male-studio32-celestial-chart.png",
+      "nativeSha256": "712415508b77fae479263c86740cd0aa99a414b20934f54759f45c72b5f32110",
+      "nativeBytes": 313635,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-coral-sailor",
+      "name": "风格系列 · 珊瑚港湾水手裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-coral-sailor-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-coral-sailor-v1",
+          "sha256": "f36637cd5b8827ea26ab776590a9dffca42d5ef689919b301a00322801e5884c"
+        }
+      ],
+      "file": "female-studio32-coral-sailor.png",
+      "thumbnailSha256": "12bcb6c0a5fc8c74ebd12dc0d9c201bf2ffd6bd74d7d76ec42cb759317c5be6a",
+      "thumbnailBytes": 45797,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-coral-sailor.png",
+      "nativeSha256": "31140af151bf244955e7d3665aa30e92f375742fcd641eeb0ad3216d914320fc",
+      "nativeBytes": 408699,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-cherry-denim",
+      "name": "风格系列 · 樱桃果园背带裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-cherry-denim-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-cherry-denim-v1",
+          "sha256": "a62e3a9ca6159591e0195182b05191b4ebb85b67aa491eba41cb0de7c0c83bbd"
+        }
+      ],
+      "file": "female-studio32-cherry-denim.png",
+      "thumbnailSha256": "410afe50262c6d35a202a20065fa0d54638d22acb2249811c615c1bc1611833c",
+      "thumbnailBytes": 45482,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-cherry-denim.png",
+      "nativeSha256": "a376b28e25aaff9c07b78600a6bf284229675493a719d73496ba8bc3a3914104",
+      "nativeBytes": 436627,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-forest-tartan",
+      "name": "风格系列 · 森林书房格纹裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-forest-tartan-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-forest-tartan-v1",
+          "sha256": "0530cc45d094edf09592fca48cdca0e25fb4ca092362a9fd0c75d5ef3298c5ec"
+        }
+      ],
+      "file": "female-studio32-forest-tartan.png",
+      "thumbnailSha256": "de987b7edba48cf00ea9561d23be479a1c1dba395f278cba419ed1ab4d274ea9",
+      "thumbnailBytes": 47736,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-forest-tartan.png",
+      "nativeSha256": "427e6f6ed2d4fd0c37f9222915156a4e98d6202b2b6a1951ba2982accaa9af55",
+      "nativeBytes": 455480,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-sunflower-picnic",
+      "name": "风格系列 · 向日葵野餐裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-sunflower-picnic-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-sunflower-picnic-v1",
+          "sha256": "9382a64e7c5523804322a7f451bffdbb9be94a0ac0cf2f59e58056d38f42720c"
+        }
+      ],
+      "file": "female-studio32-sunflower-picnic.png",
+      "thumbnailSha256": "11a7a9f322b978f667b977871462802735ec74af96f552df8ef18a64ec037005",
+      "thumbnailBytes": 46808,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-sunflower-picnic.png",
+      "nativeSha256": "80012e56f3555dabc30530a913e13db5b280021242548d1e0f3cf48f98dc36a4",
+      "nativeBytes": 426814,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-cloud-scallop",
+      "name": "风格系列 · 晴空云朵波边裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-cloud-scallop-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-cloud-scallop-v1",
+          "sha256": "22f936837884240b016f9b91dde5811fe6c85610dcaa20193afd5ef2e5440321"
+        }
+      ],
+      "file": "female-studio32-cloud-scallop.png",
+      "thumbnailSha256": "728013a3ee29bd768fddbe03d8177d8be904b75025a762d7e6c250affc79afc1",
+      "thumbnailBytes": 46337,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-cloud-scallop.png",
+      "nativeSha256": "db60e8d13205cce7b4d26d9e882246eb2fb95e7c7058b41f5d86195e656543c5",
+      "nativeBytes": 416222,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-autumn-patchwork",
+      "name": "风格系列 · 秋叶拼布散步裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-autumn-patchwork-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-autumn-patchwork-v1",
+          "sha256": "89764c7aef2c8f0ca0ced4327562d22bf8889951289cff3ea3e8d589e051fc4e"
+        }
+      ],
+      "file": "female-studio32-autumn-patchwork.png",
+      "thumbnailSha256": "2ec473c7eaa347ca7c55f9a03f75ba376dd5a8c4635d51d76e2fb1bf2efa772b",
+      "thumbnailBytes": 46822,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-autumn-patchwork.png",
+      "nativeSha256": "646202df624c1d4fa4ff1495f96f7222de6186a9f4244798fd03d37eb38f9414",
+      "nativeBytes": 439591,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-moss-meadow-apron",
+      "name": "风格系列 · 苔绿花园围裙裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-moss-meadow-apron-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-moss-meadow-apron-v1",
+          "sha256": "d984baccdc4902e83baecc44946cd8bf9ea3ca31392d361726dd7912803c810f"
+        }
+      ],
+      "file": "female-studio32-moss-meadow-apron.png",
+      "thumbnailSha256": "30dde379501a31633aa4f7136e3f1eebac483a2bcdd6bdb841e4fa3e955af623",
+      "thumbnailBytes": 46937,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-moss-meadow-apron.png",
+      "nativeSha256": "12be645a2c0e01ec5dacd257f98c2c8a094e5c3f11e922d2ddc9585ffa87a40b",
+      "nativeBytes": 435959,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-city-houndstooth",
+      "name": "风格系列 · 都会千鸟格连衣裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-city-houndstooth-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-city-houndstooth-v1",
+          "sha256": "e15fca5e6d1fcbf200f0c0cd94bb7e526db899c9373b1373119a2840a5f9bf10"
+        }
+      ],
+      "file": "female-studio32-city-houndstooth.png",
+      "thumbnailSha256": "178e5ba40fcb97251dab41c2fd988b80a8f0ac5589b44c8e321a60bb89d27ae0",
+      "thumbnailBytes": 48746,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-city-houndstooth.png",
+      "nativeSha256": "2f60ec74fc860ecc84cf0e47df7d8127104b56677edfae3b1297840187be2ed4",
+      "nativeBytes": 458293,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-moonlit-silver",
+      "name": "风格系列 · 银月星河礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-moonlit-silver-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-moonlit-silver-v1",
+          "sha256": "49c3db9fb0246aef020d7c3412aeb5ab5a8611ef22b124dd386d99f7dd3b8f2b"
+        }
+      ],
+      "file": "female-studio32-moonlit-silver.png",
+      "thumbnailSha256": "eaa1973114d3c0638e098a8d92a78d23e152b098f3c1a7d823b6f03f2a432aad",
+      "thumbnailBytes": 46755,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-moonlit-silver.png",
+      "nativeSha256": "c174d7202bd72e40ad12f324fb27364e6492de16eddc3afc7ac01620e49952a9",
+      "nativeBytes": 422695,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-ruby-rose-satin",
+      "name": "风格系列 · 绯红玫瑰礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-ruby-rose-satin-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-ruby-rose-satin-v1",
+          "sha256": "defa3c233cacffc8596106a08bb82d6df8f26faa171a7a49590bad203f50a175"
+        }
+      ],
+      "file": "female-studio32-ruby-rose-satin.png",
+      "thumbnailSha256": "5ae6a4adf169bedc3091d3b1f78d785de1a14d0a02663155ddec0fba39f2f182",
+      "thumbnailBytes": 46833,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-ruby-rose-satin.png",
+      "nativeSha256": "9df35cf27c501e3ca118a355312af2ef4bd95868fc1832e45319f1870ede4fb7",
+      "nativeBytes": 425912,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-ivory-pearl-vow",
+      "name": "风格系列 · 珍珠金百合婚礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-ivory-pearl-vow-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-ivory-pearl-vow-v1",
+          "sha256": "dc121bf5e9ad7d6b757c92bb195a7d90faf78d94b9a6feed9c1f1b8db518e220"
+        }
+      ],
+      "file": "female-studio32-ivory-pearl-vow.png",
+      "thumbnailSha256": "ce3337277634411250db72ada79425a200d0a9412ff6ed18a896982b69b32c1a",
+      "thumbnailBytes": 47102,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-ivory-pearl-vow.png",
+      "nativeSha256": "e09e39bab03380d0aaf5e6b6949f2c3e663a1794f75fb2c2ad524ff9e892617e",
+      "nativeBytes": 433341,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-amethyst-butterfly",
+      "name": "风格系列 · 紫晶蝶翼礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-amethyst-butterfly-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-amethyst-butterfly-v1",
+          "sha256": "77577d6796d2fac4a6017d21641b2593be3384fe40d2145bc19cf4072bc11a50"
+        }
+      ],
+      "file": "female-studio32-amethyst-butterfly.png",
+      "thumbnailSha256": "ce2d9feac734a9cec8dd88d2de534acae66de088fbf82d05352388781efab988",
+      "thumbnailBytes": 47867,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-amethyst-butterfly.png",
+      "nativeSha256": "3a9026b7c4c110ab063ffae4fb16213b555c0ed95f206a05a6a0dacdd5dafbed",
+      "nativeBytes": 440837,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-peacock-fanfare",
+      "name": "风格系列 · 孔雀翎羽礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-peacock-fanfare-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-peacock-fanfare-v1",
+          "sha256": "650318ced428003759e1793517dc8d258801483ad9438ffaeabb80f527d243d4"
+        }
+      ],
+      "file": "female-studio32-peacock-fanfare.png",
+      "thumbnailSha256": "5533fe453f336a8a5880a0f52bea44fc8d4c1a9306e751a78f084e8402538df5",
+      "thumbnailBytes": 47449,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-peacock-fanfare.png",
+      "nativeSha256": "6a2219e9d956c0a2e26f381bb80dacff40d9a3577758fc1cc7dbbec7c7087756",
+      "nativeBytes": 433213,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-champagne-scallop",
+      "name": "风格系列 · 香槟流光礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-champagne-scallop-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-champagne-scallop-v1",
+          "sha256": "5d498b724a11a5fa595622a825eba9c3493f2757540b5195bd1004197b061620"
+        }
+      ],
+      "file": "female-studio32-champagne-scallop.png",
+      "thumbnailSha256": "79e06b2c6d9aba3d642929c434893b82970e8adaaca1d87ff8ed752f92ad034b",
+      "thumbnailBytes": 46389,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-champagne-scallop.png",
+      "nativeSha256": "c34c7a18057442748312115411df4b075273e4ad5482eb2191b1a5a4f6cb7347",
+      "nativeBytes": 409229,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-noir-pearl-deco",
+      "name": "风格系列 · 黑珍珠几何礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-noir-pearl-deco-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-noir-pearl-deco-v1",
+          "sha256": "8893ade4b5fc0158ebde3e4043cb6fbe02b0a8a1ef633f1e60760ea945693f90"
+        }
+      ],
+      "file": "female-studio32-noir-pearl-deco.png",
+      "thumbnailSha256": "8458fd7b0aa8a012525da371b851cc4de0a40fe506f744835a85191fe2f1578f",
+      "thumbnailBytes": 47113,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-noir-pearl-deco.png",
+      "nativeSha256": "8bb9ef71f94fa41d9e3694a09c02ae9e9deab72ed167d8ccbfe0e5f670524e1e",
+      "nativeBytes": 415529,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
+    },
+    {
+      "character": "female",
+      "presetId": "studio32-rose-camellia",
+      "name": "风格系列 · 玫瑰金山茶礼裙",
+      "selection": {
+        "top": null,
+        "bottom": null,
+        "fullBody": "studio32-rose-camellia-v1",
+        "shoes": null
+      },
+      "sourceSha256": "90a7d2a227910a399dabab805ac1a335240684c06d8d8eb57e88f236a5cbad23",
+      "registrationSha256": "c2b19a7a63aa40619babcc23eaa97d1673e79e82e6f8aa157a733869c7a2f953",
+      "items": [
+        {
+          "id": "studio32-rose-camellia-v1",
+          "sha256": "f3b703a294959fc81f863d8013f4c3b610dafa5e6e835f76769ef11497cc10f7"
+        }
+      ],
+      "file": "female-studio32-rose-camellia.png",
+      "thumbnailSha256": "2037f6a18aebde7a3009de6bf6fa7dc5e35e11b2bca77b52f7d2ce36c673c616",
+      "thumbnailBytes": 47967,
+      "nativeFile": "docs/kling-studio-32/thumbnails/native/female-studio32-rose-camellia.png",
+      "nativeSha256": "b042a1c50c1a8d75be8aa3d80505048f90e68172da508698772bc540ba701bab",
+      "nativeBytes": 433691,
+      "sourceFrame": 0,
+      "width": 176,
+      "height": 264,
+      "nativeWidth": 704,
+      "nativeHeight": 1056
     }
   ],
   "errors": [],
-  "finishedAt": "2026-10-24T03:03:20.152Z",
+  "finishedAt": "2026-12-02T14:57:47.085Z",
   "coverageRevalidation": {
     "report": "docs/wardrobe-coverage/thumbnail-revalidation.json",
     "method": "Current WardrobeCompositor compared with retained actual-UI native PNGs; no new capture.",
@@ -1621,5 +4533,43 @@
     "checkedPresets": 47,
     "nativeRgbaExactForEveryPreset": true,
     "originalCaptureMetadataAndPngFilesPreserved": true
-  }
+  },
+  "incrementalCaptures": [
+    {
+      "report": "docs/core-look-release/thumbnails/capture-ba4942c252c7.json",
+      "catalogSha256": "ba4942c252c7ec662931f587cb076463345e9915e20a096825b8e928d93a2f05",
+      "count": 3,
+      "recipe": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "report": "docs/core-look-release/thumbnails/capture-4acbd15d92ba.json",
+      "catalogSha256": "4acbd15d92ba7bfb360aa0a08c62cc5f4f1c23a50daeaf8242de4adca50309ad",
+      "count": 1,
+      "recipe": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "report": "docs/core-look-release/thumbnails/capture-a0ad7b6de052.json",
+      "catalogSha256": "a0ad7b6de0527ea8dabf7cde25ff82c90567f23634dbaba9c7a52cd17b3bd992",
+      "count": 1,
+      "recipe": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "report": "docs/core-look-followup/thumbnails/capture-c62e6c833b21.json",
+      "catalogSha256": "c62e6c833b2162689754f90496da6185edefc86949d45e8a4cb5efba5d114214",
+      "count": 2,
+      "recipe": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "report": "docs/core-look-continuity/thumbnails/capture-885c9d28549b.json",
+      "catalogSha256": "885c9d28549b031b7ae1258d57ae89b12fbc72a5a1a2c30928984ae4ba836ae6",
+      "count": 1,
+      "recipe": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    },
+    {
+      "report": "docs/kling-capsule-24/thumbnails/capture-b243f866282f.json",
+      "catalogSha256": "b243f866282fb6ad7c9c7ddfd5f05f5b8792fafb7d4671e743ebe00f4af87cfb",
+      "count": 24,
+      "recipe": "Production createWardrobeCompositor.renderFrame at idle frame 0, right, original head; encoded with the same encodeSourceRgbaPng call as Save current PNG. Not a UI download. Browser Canvas downsamples that native PNG to width 176 with proportional height and high-quality smoothing; no crop, repaint, recolor or per-pose recentering."
+    }
+  ]
 }

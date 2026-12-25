@@ -1,0 +1,117 @@
+{
+  "format": "gathria-studio-collar-review",
+  "version": 1,
+  "sourceSha256": "7322f38e39f321fb2eb54afe33bdad456bff1bd2d9739358c278971a51bc5d42",
+  "registrationSha256": "e4dc7c47dd3111a6a4941174a020fbec8d45ab7ead3fba1db0d91cdbb4e1aa31",
+  "neckRelativeBounds": [
+    -45,
+    -22,
+    48,
+    -5
+  ],
+  "excludedSourceSkin": {
+    "frameId": 67,
+    "samples": [
+      {
+        "x": 296,
+        "y": 486,
+        "sourceRgba": [
+          234,
+          191,
+          165,
+          255
+        ]
+      },
+      {
+        "x": 299,
+        "y": 486,
+        "sourceRgba": [
+          228,
+          185,
+          152,
+          255
+        ]
+      }
+    ],
+    "reason": "The apparent front throat notch is real unowned source skin, confirmed by the frozen source skin guide. It is not missing gray tank fabric and is deliberately not filled or recolored."
+  },
+  "status": "rejected-no-collar-release",
+  "diagnosticFrameScope": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "frameScope": [],
+  "method": "No-op. Preserve the exact incoming collar RGBA and ownership. Neither reviewed fitting candidate produced a consistently better collar while preserving the authored seam, tie and source skin.",
+  "rejectedCandidates": [
+    {
+      "id": "negative-torso-uv",
+      "reason": "Continuing v below zero crosses traced donor boundaries or authored collar motifs. Trace validity alone does not preserve the seam design.",
+      "examples": [
+        {
+          "style": "studio32-celestial-chart-v1",
+          "frameId": 88,
+          "changedPixels": 314,
+          "outsideTracedDonorPixels": 285,
+          "observation": "New horizontal gold/brown streaks above the left collar."
+        },
+        {
+          "style": "studio32-chalk-sailor-v1",
+          "frameId": 74,
+          "changedPixels": 329,
+          "outsideTracedDonorPixels": 0,
+          "observation": "New dark rectangular notch despite valid donor coordinates."
+        },
+        {
+          "style": "studio32-coral-bowling-v1",
+          "frameId": 72,
+          "changedPixels": 445,
+          "outsideTracedDonorPixels": 0,
+          "observation": "New broken cream collar stripe despite valid donor coordinates."
+        }
+      ]
+    },
+    {
+      "id": "horizontal-only-torso-uv",
+      "reason": "Preserving the original donor row while extrapolating its horizontal transform does not resolve the repeated plateau and breaks a thin authored seam.",
+      "examples": [
+        {
+          "style": "studio32-celestial-chart-v1",
+          "frameId": 88,
+          "changedPixels": 262,
+          "observation": "Thin gold seam becomes a disconnected hook."
+        },
+        {
+          "style": "studio32-chalk-sailor-v1",
+          "frameId": 74,
+          "changedPixels": 247,
+          "observation": "No clear correction of the visible repeated collar plateau."
+        }
+      ]
+    }
+  ],
+  "unresolved": "The repeated cloth texture above the registered neck in some frames72\u201390 remains unchanged. Do not describe it as repaired by V5. The source-skin opening at67 is a separate, intentional preservation exclusion."
+}

@@ -1,0 +1,91 @@
+{
+  "format": "gathria-finished-ivory-collar-real-ui-check",
+  "version": 1,
+  "startedAt": "2026-12-02T00:44:37.945Z",
+  "origin": "http://127.0.0.1:5192",
+  "codeSha256": {
+    "dist/workbench.html": "4c6a952a24525cff6c754cc98118a319a77fb2fc8f768503f8b67835280bb6bd",
+    "docs/kling-wardrobe/catalog.json": "885c9d28549b031b7ae1258d57ae89b12fbc72a5a1a2c30928984ae4ba836ae6",
+    "src/wardrobe/compositor.ts": "feba152ae4312e472c1e2f280c26686ebd440924fbadabc4e96959403e223e27",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "d6fa35129c188297e016bdb90a73543b9b71c91b0a28558774853ba9afc3399a"
+  },
+  "cases": [
+    {
+      "look": "female-original-wedding",
+      "presetId": "wedding-finished-collar",
+      "id": "core-ivory-finished-collar-v2",
+      "sourceFrameId": 109,
+      "appearance": {
+        "bankSha256": "d8b137b124372186ea6e1953e7c81b1c5115571bffce373e57edc71a8c3702c8",
+        "hairId": "soft-bob",
+        "faceId": "joyful-v2",
+        "hairColor": "chestnut"
+      },
+      "exactBankSha256": "8ee989dc3289733593756e141f080d50a608936873962ac6cdba29d95c7dc3b0",
+      "originalHeadPngMatchesCompositor": true,
+      "mixedPngMatchesCompositor": true,
+      "mixedNativeRgbaSha256": "902ef045233f85b2b2b1d697eb09e0b62eb32651f7d3da08ca5ad3f234c388c6",
+      "mixedUiCanvasRgbaSha256": "05492c94c59f584bc8da7512d2440a2f655c01c8602ea78f916d76bf018b082a",
+      "freshContextReopenCanvasExact": true,
+      "actualUiPackAllFramesPixelExact": 96,
+      "actualUiPackAnimationAnchorGameplayExact": true,
+      "independentPlayerLoadedFrame109": true,
+      "screenshots": [
+        {
+          "file": "female-original-wedding-native109-original-head-canvas.png",
+          "sha256": "33fe2e936bbc2642751c819b59322cd205e6a0ef73a60c468afc7942bbed29d2"
+        },
+        {
+          "file": "female-original-wedding-native109-mixed-canvas.png",
+          "sha256": "1a3dd82b3591238b6d4116cc479f2c468fada77f66ce7100c11b0bc70824dcfc"
+        },
+        {
+          "file": "female-original-wedding-mixed-workbench.png",
+          "sha256": "c7490047e316f4339124f19ccd4ab74fba790c29552f313b81139729e154cf95"
+        },
+        {
+          "file": "female-original-wedding-fresh-reopen-canvas.png",
+          "sha256": "1a3dd82b3591238b6d4116cc479f2c468fada77f66ce7100c11b0bc70824dcfc"
+        },
+        {
+          "file": "female-original-wedding-independent-player-native109.png",
+          "sha256": "b953711d748e518301c5e7c1cb49dcc98a3b7d261925df62cdcc93f0e0274d09"
+        }
+      ],
+      "downloads": [
+        {
+          "path": "/tmp/core-look-continuity/ui-downloads/female-original-wedding-native109-original-head.png",
+          "bytes": 287283,
+          "sha256": "e09329dc26a11f1e2b29c81af055d5befd19494300003bb39af7055816b645ad"
+        },
+        {
+          "path": "/tmp/core-look-continuity/ui-downloads/female-original-wedding.wardrobe.zip",
+          "bytes": 83994168,
+          "sha256": "57448cba9f686402f9788d90a9ea30e001d9f0668f793537e9617bd25eb7083d"
+        },
+        {
+          "path": "/tmp/core-look-continuity/ui-downloads/female-original-wedding-native109-mixed.png",
+          "bytes": 426880,
+          "sha256": "464c707e1284195fc7c609746daf798b774410cd0d2694cc4121523451428148"
+        },
+        {
+          "path": "/tmp/core-look-continuity/ui-downloads/female-original-wedding.character.zip",
+          "bytes": 40864889,
+          "sha256": "59e106e016417d62fb9d07d818f19e8c34a6823f5cdf8bfbc9799dcd83d8e852"
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "scope": "Actual production UI deep links for the female finished-ivory-collar preset; source jump frame109 original head and soft-bob/joyful-v2 mix; actual downloaded project/PNG/CharacterPack; fresh browser context import; independent player import. No mocked resources.",
+  "browser": "156.0.8078.4",
+  "passed": true,
+  "completedAt": "2026-12-02T00:48:39.900Z",
+  "limitations": "Checks the new original-female ivory collar preset with one explicit hair/face combination; not every appearance permutation or side-view outfit. Independent player draws its own guides/scale; its screenshot is separate visual evidence, while actual pack native pixels are verified against the compositor for every frame."
+}

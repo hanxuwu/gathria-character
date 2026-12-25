@@ -238,7 +238,11 @@ test("older appearance previews without changing the open outfit and saves a sep
   );
   expect(saved.appearanceBank?.bytes).toEqual(fixture.variants.male.current);
   expect(saved.document.selection).toEqual(kept.document.selection);
-  expect(saved.document.preview).toEqual({ action: "run", facing: "left" });
+  expect(saved.document.preview).toEqual({
+    action: "run",
+    facing: "left",
+    position: 1,
+  });
   expect(saved.source).toEqual(kept.source);
   expect(saved.registrationBytes).toEqual(kept.registrationBytes);
   expect(saved.document.version).toBe(2);
@@ -260,7 +264,10 @@ test("older appearance previews without changing the open outfit and saves a sep
   await expect(wardrobe.getByRole("status")).toContainText(
     "Saved outfit and action settings restored",
   );
-  await wardrobe.getByLabel("Wardrobe frame", { exact: true }).fill("1");
+  await expect(
+    wardrobe.getByLabel("Wardrobe frame", { exact: true }),
+  ).toHaveValue("1");
+  await expect(main).toHaveAttribute("data-frame-position", "1");
   expect(await canvasPixels(main)).toBe(updatedPixels);
   await expect(
     wardrobe.getByRole("button", {

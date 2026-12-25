@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { unzipSync, zipSync } from "fflate";
+import { unzipSync } from "fflate";
+import { reviewLandingPlayerVariants } from "./landing-player-review";
 
 // The PNGs are actual application downloads. Keep them separate from the
 // previous single-jump review and keep memory-heavy exports serial.
@@ -26,7 +27,9 @@ type AirborneInput = {
   at: number;
   action: string;
   position: number;
-  target: "run" | "idle";
+  frame: number;
+  returnAction: string;
+  target: "run" | "idle" | "jump";
 };
 
 async function ready(page: Page) {
@@ -124,7 +127,7 @@ async function armAirborneInput(
       win.landingInputObserver?.disconnect();
       win.landingInput = null;
       const button = document.querySelector<HTMLButtonElement>(
-        `[data-testid="dual-${target}"]`,
+        `[data-testid="dual-${target === "jump" ? "jump-once" : target}"]`,
       );
       if (!button) throw Error(`Missing ${target} movement control`);
       const trigger = () => {
@@ -140,6 +143,8 @@ async function armAirborneInput(
           at: performance.now(),
           action: node.dataset.action,
           position,
+          frame: Number(node.dataset.frameId),
+          returnAction: node.dataset.returnAction ?? "",
           target,
         };
         win.landingInputObserver?.disconnect();
@@ -284,14 +289,30 @@ for (const character of ["male", "female"] as const) {
 
       await pose(page, "run");
       await observe(stage(page));
+      await armAirborneInput(stage(page), "jump", landing.exit);
       await page.getByTestId("dual-run").click();
       await page.getByTestId("dual-jump-once").click();
-      await expect(stage(page)).toHaveAttribute("data-action", "jump", {
-        timeout: 5000,
-      });
-      await expect(stage(page)).toHaveAttribute("data-return-action", "run");
+      // Dispatch the repeated press in the same browser task that observes an
+      // airborne frame. Polling Jump then clicking can land before the click.
+      await page.waitForFunction(
+        () =>
+          Boolean(
+            (window as unknown as { landingInput: AirborneInput | null })
+              .landingInput,
+          ),
+        undefined,
+        { timeout: 5000 },
+      );
+      const repeatedJump = await airborneInput(stage(page));
+      expect(repeatedJump.action).toBe("jump");
+      expect(repeatedJump.target).toBe("jump");
+      expect(repeatedJump.returnAction).toBe("run");
+      expect(repeatedJump.position).toBeGreaterThanOrEqual(9);
+      expect(repeatedJump.position).toBeLessThan(landing.exit);
+      expect(repeatedJump.frame).toBe(
+        profile.actions.jump.frames[repeatedJump.position],
+      );
       // Repeated presses cannot restart the jump or reinstate the discarded tail.
-      await page.getByTestId("dual-jump-once").click();
       await expect(stage(page)).toHaveAttribute("data-action", "run", {
         timeout: 5000,
       });
@@ -474,128 +495,7 @@ for (const character of ["male", "female"] as const) {
     );
     await page.close();
 
-    for (const row of rows) {
-      const context = await browser.newContext({
-        viewport: { width: 1280, height: 900 },
-      });
-      const player = await context.newPage();
-      const requests: string[] = [];
-      player.on("request", (request) => {
-        if (
-          /\/src\/(?:wardrobe|appearance|side-view|skeletal)\/|\/workbench\.html/.test(
-            request.url(),
-          )
-        )
-          requests.push(request.url());
-      });
-      try {
-        await player.goto("/player.html");
-        const variants =
-          row.view === "side"
-            ? ["current", "historical-v1", "historical-v2"]
-            : ["current", "historical-v1"];
-        for (const variant of variants) {
-          let file = String(row.pack);
-          if (variant !== "current") {
-            // Reconstruct the old review package from its committed actual JSON
-            // and the byte-identical published atlas; no previous /tmp is needed.
-            const files = unzipSync(await readFile(String(row.baseline)));
-            const historicalRoot =
-              variant === "historical-v2"
-                ? `docs/kling-landing-run/review/${character}/${row.view}`
-                : null;
-            files["manifest.json"] = await readFile(
-              historicalRoot
-                ? `${historicalRoot}.manifest.json`
-                : String(row.previousManifest),
-            );
-            files["character.json"] = await readFile(
-              historicalRoot
-                ? `${historicalRoot}.character.json`
-                : String(row.previousMetadata),
-            );
-            file = `${directory}/${row.view}-${variant}.character.zip`;
-            await writeFile(
-              file,
-              zipSync(files, { level: 0, mtime: new Date(2020, 0, 1) }),
-            );
-          }
-          const bytes = await readFile(file),
-            files = unzipSync(bytes);
-          const profile = json(files["character.json"]).sourceMetadata
-            .gameplayMotion;
-          const exit = profile.routes.find(
-            (r: { from: string; to: string }) =>
-              r.from === "jump" && r.to === "run",
-          ).exit;
-          await player.goto("/player.html");
-          await player.locator("#player-zip").setInputFiles(file);
-          await expect(player.locator(".player-status")).toContainText(
-            "Loaded:",
-            { timeout: 180_000 },
-          );
-          const canvas = player.getByTestId("consumer-canvas");
-          await expect(canvas).toHaveAttribute("data-gameplay-motion", "true");
-          await player
-            .getByRole("button", { name: "Run", exact: true })
-            .click();
-          await expect(canvas).toHaveAttribute("data-action", "run", {
-            timeout: 5000,
-          });
-          await observe(canvas);
-          await player
-            .getByRole("button", { name: "Jump", exact: true })
-            .click();
-          await expect(canvas).toHaveAttribute("data-action", "jump", {
-            timeout: 5000,
-          });
-          await expect(canvas).toHaveAttribute("data-action", "run", {
-            timeout: 5000,
-          });
-          const records = await samples(canvas);
-          expect(phases(records)).toEqual(["run", "jump", "run"]);
-          const positions = records
-            .filter((r) => r.action === "jump")
-            .map((r) => r.position);
-          expect(Math.max(...positions)).toBeLessThan(exit);
-          expect(Math.max(...positions)).toBeGreaterThanOrEqual(exit - 3);
-          await writeFile(
-            `${directory}/${row.view}-${variant}-player.json`,
-            JSON.stringify(
-              {
-                profileId: profile.id,
-                exit,
-                records,
-                legacyProfileRetained: variant !== "current",
-              },
-              null,
-              2,
-            ) + "\n",
-          );
-          if (variant === "current") {
-            await player.screenshot({
-              path: `${directory}/${row.view}-independent-player.png`,
-              fullPage: true,
-            });
-            const pending = player.waitForEvent("download");
-            await player
-              .getByRole("button", {
-                name: "Export selected CharacterPack",
-                exact: true,
-              })
-              .click();
-            const download = await pending,
-              path = `${directory}/${row.view}-reexport.zip`;
-            await download.saveAs(path);
-            expect(sha(await readFile(path))).toBe(sha(bytes));
-            await rm(path);
-          } else await rm(file);
-        }
-        expect(requests).toEqual([]);
-      } finally {
-        await context.close();
-      }
-    }
+    await reviewLandingPlayerVariants({ browser, character, directory, rows });
     const audit = execFileSync(
       "node",
       ["scripts/verify-landing-run-exports.mjs", `${directory}/exports.json`],

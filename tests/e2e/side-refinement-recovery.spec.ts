@@ -169,7 +169,11 @@ for (const character of ["male", "female"] as const) {
       expect(saved[name], `Saved embedded file ${name}`).toBeDefined();
       expect(sha(saved[name])).toBe(sha(bytes));
     }
-    expect(savedDocument.preview).toEqual({ action: "jump", facing: "left" });
+    expect(savedDocument.preview).toEqual({
+      action: "jump",
+      facing: "left",
+      position: manifest.animations.jump.frames.indexOf(poses.at(-1)!.frame),
+    });
     if (character === "male") {
       expect(
         workerUrls,

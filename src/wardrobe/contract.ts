@@ -117,8 +117,8 @@ export interface WardrobeGarmentManifest {
   frames: WardrobeGarmentFrame[];
   provenance: string;
   handProtectionReviews?: HandProtectionReview[];
-  /** V3 explicitly opts into a shipped, source-bound cloth-only review. It does
-   * not permit arbitrary editing or shrinking of the head protection polygon. */
+  /** V3 opts into a shipped source-bound cloth-remnant or authored collar
+   * review. It never permits arbitrary replacement of the head polygon. */
   necklinePermissionProfile?: string;
 }
 export interface WardrobeGarment {
@@ -138,6 +138,9 @@ interface WardrobeDocumentBase {
   preview: {
     action: PortableAnimationName;
     facing: Facing;
+    /** Paused source-action position, including repeated frame IDs. Omitted
+     * legacy previews reopen at position zero. Exclusive with playback. */
+    position?: number;
     /** Exact source-bound controller clock for resuming an inspected seam. */
     playback?: SidePlaybackCheckpoint;
   };
@@ -708,6 +711,7 @@ export function validateWardrobeDocument(
   const preview = wardrobeObject(data.preview, "Preview", [
     "action",
     "facing",
+    "position",
     "playback",
   ]);
   if (
@@ -721,6 +725,23 @@ export function validateWardrobeDocument(
     fail("Preview action is unavailable in the source pack.");
   if (preview.facing !== "right" && preview.facing !== "left")
     fail("Preview facing must be right or left.");
+  let position: number | undefined;
+  if (Object.hasOwn(preview, "position")) {
+    const clip =
+      project.archive.manifest.animations[
+        preview.action as PortableAnimationName
+      ]!;
+    if (
+      !Number.isSafeInteger(preview.position) ||
+      (preview.position as number) < 0 ||
+      (preview.position as number) >= clip.frames.length ||
+      Object.hasOwn(preview, "playback")
+    )
+      fail(
+        "Preview position must identify one source-action frame without a playback checkpoint.",
+      );
+    position = preview.position as number;
+  }
   let playback: SidePlaybackCheckpoint | undefined;
   if (Object.hasOwn(preview, "playback")) {
     const profile = resolveGameplayMotion(
@@ -752,6 +773,7 @@ export function validateWardrobeDocument(
     preview: {
       action: preview.action as PortableAnimationName,
       facing: preview.facing,
+      ...(position !== undefined ? { position } : {}),
       ...(playback ? { playback } : {}),
     },
   };

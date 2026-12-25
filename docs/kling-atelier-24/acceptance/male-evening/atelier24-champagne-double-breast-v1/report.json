@@ -1,0 +1,2345 @@
+{
+  "format": "gathria-atelier-complete-look-acceptance",
+  "version": 1,
+  "passed": true,
+  "group": "male-evening",
+  "id": "atelier24-champagne-double-breast-v1",
+  "name": "Champagne double breast",
+  "cnName": "香槟双排扣礼服",
+  "character": "male",
+  "preset": {
+    "id": "atelier24-champagne-double-breast",
+    "name": "新衣橱 · 香槟双排扣礼服",
+    "selection": {
+      "top": "atelier24-champagne-double-breast-v1",
+      "bottom": "navy-suit-trousers-v1",
+      "fullBody": null,
+      "shoes": "brown-shoes"
+    }
+  },
+  "appearance": {
+    "url": "/docs/kling-expression-refined/banks/male-soft-curls.zip",
+    "sha256": "580f8fef8fdd6f435279692c4ae7a448da7398d1c3e1587bcb68db13f6814895",
+    "bankId": "kling-male-soft-curls-expressions-refined-v2",
+    "selection": {
+      "hairId": "soft-curls",
+      "hairColor": "chestnut",
+      "faceId": "gentle-v2"
+    }
+  },
+  "sourceTemplate": "docs/kling-wardrobe/garments/male/teal-camp-shirt-v5.zip",
+  "baselineSha256": "7f1061da764078597c7f4ac0683f5bb8405710646372766ff75c3ef2c95c07d8",
+  "garmentGeometry": {
+    "baselineId": "teal-camp-shirt-v5",
+    "atlasGeometryExact": true,
+    "ownershipPngBytesExact": true,
+    "alphaExact": true,
+    "alphaPixelsChecked": 6905856,
+    "permissionsExact": true
+  },
+  "baseCommit": "946272fbed7024fa45d1490bbdd7da2494bcf2d1",
+  "producer": "scripts/verify-kling-atelier-24.mjs",
+  "inputSignature": "9472e05cf0b9f2a5eb31d28e3bb8896e9ab84abc845999c6e3478c4e74c9f2fc",
+  "codeSha256": {
+    "artwork/core-look-followup/neckline/female-core-collar-occlusion-v1.json": "7184dd0d808a7af45c6d1c28f610d316dff729a8549b1c6dd160f2fa1fb59f50",
+    "artwork/kling-mask-workbench/female-neckline-cloth-v1.json": "9a24590ab1434480c822a577379de7d92479ee1871e44e11d688ab9ef1d5185c",
+    "artwork/wardrobe-coverage/neckline-profiles-v1.json": "1eb4ef33afebd223b0a825406514d796c611b03f40b33a5ac19c16f938d3a71e",
+    "artwork/wardrobe-finish/female/neckline-profiles-v2.json": "41b94905eb00f7224091a4b75ec52ed1c00f5c0ddd5ae02df91aa4fdcc27675d",
+    "package-lock.json": "1757dcc698effdb8d2136c5ae18f42db69f79c527cb75eb7af6158639ed50a08",
+    "package.json": "e14b66ed647170613f6cb98138e57221d3ed2c7415e26a9d3c3b44622d48567b",
+    "scripts/lib/kling-collection-verify.mjs": "6d83821659e4900fc9be68cd49e9e6e4876d12d67ea2dfb770ade13618dd0e74",
+    "scripts/verify-kling-atelier-24.mjs": "66da5e25dfb5ee1b9fb8a1ee6662dece7b1721cf2ba9ca70b297c3ffc78b7d6b",
+    "src/appearance/bank.ts": "88c9035dc68f6e9e07665aa508d8d173023285734b63ac7eafd1e5dc9df465ee",
+    "src/appearance/contract.ts": "4336ec3053a7590ba13e0ee5d9da8117101af0842c92ed504fd59f33dc47da4e",
+    "src/appearance/render.ts": "9aa5f5e609970400e9950e9bf4229920da123c1eb4d550e60d7ea6c0a2f625c7",
+    "src/core/baked-source.ts": "90ca8688e82e17e730a67c4b0643b80cbe984a550bb7ff421a72707b3059133f",
+    "src/core/bounded-archive.ts": "7a7c7e22be055d21b4b780a1cd17fb329b870af45fd0c84d4e556c61ccf3bebf",
+    "src/core/bounded-inflate.ts": "888f9e60916ab168f9e86ee76d03f562945b25ca6b50f7345fbed50f74c6d5c7",
+    "src/core/cooperative-yield.ts": "352ba5c76e67732e201c5e79a5c44efd5d1cbc2b95810ae334ce72a898193a06",
+    "src/core/gameplay-motion-legacy-profiles.json": "c7ac45de7f33146531e9fec135f47abcbe651d914ad3bbffba6b5820a3a8b667",
+    "src/core/gameplay-motion-profiles.json": "c908bf83b1d09f99898c352f1e1530820852b86296edf950751d4ba9aa34486b",
+    "src/core/gameplay-motion.ts": "b3b6977d8e453c4c9b92176bf524cb0fca56a737a4b58ceea0d2793469439775",
+    "src/core/pack-v2.ts": "ff497c58c58e054a0590e36a6de5020446d7e31ba945d7c405e8123c5afd82e1",
+    "src/core/pack-v3.ts": "1e1a7bd8e1324e0e95de1dfeda0b31c04f1fa1409211fb808147e632dd7bedef",
+    "src/core/pack-v4.ts": "bc1b1901ff0a7272737328644c7be7dfa89646c38d7f8181697a1baae7abd3b4",
+    "src/core/pack.ts": "85670240583c19800c459dfc88c661390f0b3970d00cf323312d8d9d63719fff",
+    "src/core/sha256.ts": "9dadabe2eade2c115bb3f61da9920c24b00b5c13808956dd6e9116523d20d4b9",
+    "src/core/source-preparation.ts": "da592a51a1e34e3d1ed20fb3336c1a4df977e40d752b415ab09ad8150d1af531",
+    "src/side-view/gameplay.ts": "0cd070536cf29928bce95275273df451fd2fbbd125199cd34e8c9dc7db15f81b",
+    "src/side-view/motion.ts": "0e773f868616ee1185fdbb424f10b003f8bee9a9523af131f3bb068483fbec36",
+    "src/wardrobe/action-gif.ts": "640832e84e48517bd9077e27f62327fe39bd7d01f16ac5670af323933ed8a6ac",
+    "src/wardrobe/compositor.ts": "7df6d3dbe3e6a156396373c38cefcd50771524faf4e676dee648cb2586c5d170",
+    "src/wardrobe/contract.ts": "cfb0b999d4b6523bb1b844fd6dbc119c1e94514948b87ce204c8e0143f385b9a",
+    "src/wardrobe/garment-page-codec.ts": "23793b2fc021bd146deb98f0a77cde8ccef8c1f5eff066a4a08ff88f32f18311",
+    "src/wardrobe/garment-page-preparation.ts": "5efdfbb7467d3cf4dd3e8fa1f90ff143526367fc21f7ee59ec56a597ea805c0a",
+    "src/wardrobe/garment-pages.ts": "5602f367db90b9fa49a16e0fc9690ab9b36df7892bd66775df4d47abe4253640",
+    "src/wardrobe/gif-comparison.ts": "c46faed006bacd19f6b7ae828b3ddfd731c9f0ac3c0a2f0616b9056eeb8b7511",
+    "src/wardrobe/neckline-permissions.ts": "c8866b6af5899a4d207a80d1d7829b7e8ffd44673ffb405c78e439dc4f7c86c5",
+    "src/wardrobe/project.ts": "c190a6026201442324b25d0b7a553ce9d5d31f4a21969db194a61fb13a01f01b",
+    "src/wardrobe/protection.ts": "caa11abbc1289c867001c1bd97cc00bc3430d59235fe06806680036bde27007e",
+    "src/wardrobe/source-page-cache.ts": "61431fb757c9c184a1ec7820d909ebe53197966e7505d7cfce475f87d4be25e0"
+  },
+  "inputsSha256": {
+    "/docs/kling-motion/exports/male.character.zip": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+    "/docs/kling-wardrobe/registration/male-full-outfits-v1.json": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+    "docs/kling-wardrobe/garments/male/teal-camp-shirt-v5.zip": "7f1061da764078597c7f4ac0683f5bb8405710646372766ff75c3ef2c95c07d8",
+    "/docs/kling-expression-refined/banks/male-soft-curls.zip": "580f8fef8fdd6f435279692c4ae7a448da7398d1c3e1587bcb68db13f6814895",
+    "artwork/kling-atelier-24/male-evening/source/board-b.png": "35e563c138feb4a8f40e5c1771ac2e5b3407d946de265d897322e798f8cf66f1",
+    "docs/kling-atelier-24/assets/male-evening/atelier24-champagne-double-breast-v1.zip": "9347aea84120f3ee101f8d21d54a94a6d9cf3ef77bc3d9389ff42f6a4ded1a86",
+    "/docs/kling-wardrobe/garments/male/navy-suit-trousers-v1.zip": "f76ef3c51fca9eaf46ccc1cff154b99cdcff0a169799be187dc4b794d7d2424c",
+    "/docs/kling-wardrobe/garments/male-full-outfits-v1/brown-shoes.zip": "cec06c062690d12134c485f85a9e413e1d4311cc219b4c5e2f404ca7e24b5693"
+  },
+  "catalogSha256AtCapture": "b243f866282fb6ad7c9c7ddfd5f05f5b8792fafb7d4671e743ebe00f4af87cfb",
+  "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+  "registrationSha256": "49230e86e853aad1e053db9ca8506828218f5e27ec1a54cc0e90e8a29cf89e48",
+  "profileId": "kling-male-original-single-jump-v2",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        24,
+        24,
+        26,
+        26,
+        28,
+        28,
+        30,
+        30,
+        32,
+        32,
+        34,
+        34,
+        36,
+        37,
+        37,
+        39,
+        40,
+        40,
+        42,
+        43,
+        43,
+        45,
+        46,
+        46,
+        48,
+        48,
+        50
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "fps": 24,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "fps": 24,
+      "loop": false
+    },
+    "celebrate": {
+      "frames": [
+        67,
+        67,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "fps": 24,
+      "loop": true
+    }
+  },
+  "motion": {
+    "format": "gathria-gameplay-motion",
+    "version": 1,
+    "id": "kling-male-original-single-jump-v2",
+    "sourceSha256": "ae589b93e234d17427b6680290a9b46df7d5fcd58f97446ed9fe314296d612d1",
+    "characterId": "male",
+    "view": "original",
+    "actions": {
+      "idle": {
+        "frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          24,
+          24,
+          26,
+          26,
+          28,
+          28,
+          30,
+          30,
+          32,
+          32,
+          34,
+          34,
+          36,
+          37,
+          37,
+          39,
+          40,
+          40,
+          42,
+          43,
+          43,
+          45,
+          46,
+          46,
+          48,
+          48,
+          50
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66
+        ],
+        "fps": 24,
+        "loop": true
+      },
+      "jump": {
+        "frames": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121
+        ],
+        "fps": 24,
+        "loop": false
+      },
+      "celebrate": {
+        "frames": [
+          67,
+          67,
+          67,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "fps": 24,
+        "loop": true
+      }
+    },
+    "routes": [
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 6,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 6,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 6,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "walk",
+        "to": "run",
+        "exit": 26,
+        "entry": 12
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 5,
+        "entry": 10
+      },
+      {
+        "from": "run",
+        "to": "walk",
+        "exit": 13,
+        "entry": 24
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 5,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "idle",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "jump",
+        "to": "walk",
+        "exit": 39,
+        "entry": 10
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 30,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "run",
+        "exit": 39,
+        "entry": 4
+      },
+      {
+        "from": "jump",
+        "to": "celebrate",
+        "exit": 39,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "idle",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "celebrate",
+        "to": "walk",
+        "exit": 16,
+        "entry": 10
+      },
+      {
+        "from": "celebrate",
+        "to": "run",
+        "exit": 16,
+        "entry": 4
+      },
+      {
+        "from": "celebrate",
+        "to": "jump",
+        "exit": 16,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 12,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 18,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "walk",
+        "exit": 24,
+        "entry": 10
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 12,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 18,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "run",
+        "exit": 24,
+        "entry": 4
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "jump",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 12,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 18,
+        "entry": 0
+      },
+      {
+        "from": "idle",
+        "to": "celebrate",
+        "exit": 24,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "idle",
+        "exit": 26,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "jump",
+        "exit": 26,
+        "entry": 0
+      },
+      {
+        "from": "walk",
+        "to": "celebrate",
+        "exit": 26,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "idle",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "jump",
+        "exit": 13,
+        "entry": 0
+      },
+      {
+        "from": "run",
+        "to": "celebrate",
+        "exit": 13,
+        "entry": 0
+      }
+    ],
+    "jumpReturn": "previous-locomotion"
+  },
+  "nativeFrames": 88,
+  "styledFrameSize": {
+    "width": 768,
+    "height": 1184
+  },
+  "anchor": {
+    "x": 384,
+    "y": 1126,
+    "units": "pixels",
+    "origin": "top-left"
+  },
+  "nativePreviews": [
+    {
+      "file": "docs/kling-atelier-24/thumbnails/native/male-atelier24-champagne-double-breast.png",
+      "frameId": 0,
+      "stage": "clothes-only",
+      "presetId": "atelier24-champagne-double-breast",
+      "sha256": "0fae9a8a2f7a396f8f97a1e26d7441ecf0d88339ebf2fdfbe8cdef937ef745ba",
+      "bytes": 291175,
+      "width": 704,
+      "height": 1056
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-0-styled.png",
+      "frameId": 0,
+      "stage": "styled",
+      "sha256": "c5fe9c867b6147220ad2956b35cf6d588e596c78bbdd0ee4f5a7cb30b20e2406"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-56-styled.png",
+      "frameId": 56,
+      "stage": "styled",
+      "sha256": "a91aee20f293fcc5e317e78f736a9339d9fae5b4ffb95c829d31df2cff44973f"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-59-styled.png",
+      "frameId": 59,
+      "stage": "styled",
+      "sha256": "94344f65127e4b8c3ab179934705b4dc77742cdec4bcc7ac33cc882eafa9161e"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-86-styled.png",
+      "frameId": 86,
+      "stage": "styled",
+      "sha256": "9a9e3693cc0c6b50f2943b526521e60fa17d614a460adda4f6c6c32a49975265"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-102-styled.png",
+      "frameId": 102,
+      "stage": "styled",
+      "sha256": "514e09bf19745e0a5093eb395a485724bffd164f557c7aac4c954c78fa7bc233"
+    },
+    {
+      "file": "docs/kling-atelier-24/acceptance/male-evening/atelier24-champagne-double-breast-v1/frame-104-styled.png",
+      "frameId": 104,
+      "stage": "styled",
+      "sha256": "03f7af7622f802118b4513bdeee481202f8e70b62174dbee28803157109f1024"
+    }
+  ],
+  "nativeThumbnail": {
+    "file": "docs/kling-atelier-24/thumbnails/native/male-atelier24-champagne-double-breast.png",
+    "frameId": 0,
+    "stage": "clothes-only",
+    "presetId": "atelier24-champagne-double-breast",
+    "sha256": "0fae9a8a2f7a396f8f97a1e26d7441ecf0d88339ebf2fdfbe8cdef937ef745ba",
+    "bytes": 291175,
+    "width": 704,
+    "height": 1056
+  },
+  "elapsedMs": 68249,
+  "compactFrames": [
+    {
+      "frameId": 0,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/0.png",
+      "sha256": "1c27b11418f4fdca7cddb4bf6bdfacd94920700ef84b7ffbfae150c186454b3a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 6,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/6.png",
+      "sha256": "a3cf9fd0f0beaece705c6054acfe7751779c712268e01e925677c8b7705083a2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 12,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/12.png",
+      "sha256": "9864fd83e3fdca3f8455a4360d9c6c67a8fe16351dbcfe24ab5c9ef958fcc9c1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 18,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/18.png",
+      "sha256": "22d2af0810cec4f383667ab489a9b874da7940ac12a5267b16597b75ead1fab2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 24,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/24.png",
+      "sha256": "b7ea736654875948d2c7c072d9427e1716a789e9da0e34beb1def1be2d9c635c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 26,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/26.png",
+      "sha256": "6b8402855272c7293d169c7b673c7c18e9005e119fd92051480c44da87e2f2bc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 28,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/28.png",
+      "sha256": "96a10182d176d605d398bf2179538011311db8a9f142301bfddea0ff8f2ba261",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 30,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/30.png",
+      "sha256": "35e8b24ac6024b414211eac0911332d8b13b8d090da11990c9ad63ace9670591",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 32,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/32.png",
+      "sha256": "aa43e42d712e722c7dec5a7b08ef6381866d344afbf5166e70f9d9569430940e",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 34,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/34.png",
+      "sha256": "2938fae53359b4d20a0eef5ba8d56595903cd119b3209aef8e077905d516c597",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 36,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/36.png",
+      "sha256": "2ad6a0b438e886eca2c6a10346c63e9cc3c475697c292820dfe362f9d279e010",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 37,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/37.png",
+      "sha256": "3c1fa30534a964efe5f295926525e665937c05ae4a97b3a5cb82d980d9e98aa5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 39,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/39.png",
+      "sha256": "cf2add6e96a1a556ccfea2bc2af00d4820423cecf605b302de2ce299077d1ea5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 40,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/40.png",
+      "sha256": "dfcdfaa2b6b9b56aa5b284780cc782076fa0b24be4958e4c6496c20ed74d96f6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 42,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/42.png",
+      "sha256": "6d9c295e4835d5bb96a2ecb723e64d4c21473e6a1530db312b58dc6575b3932a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 43,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/43.png",
+      "sha256": "4bdb8cd96e9eed84f3142e85261e06fa5831cfec5cd6dad0288a8456051000f2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 45,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/45.png",
+      "sha256": "4678ea9a4aaba0abd73bdb719986a451169eb2c2cef3a7a74ed6672608b650c2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 46,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/46.png",
+      "sha256": "7fc3abe5c9b742bb59e78cc3c4e56b7e44f8ad0805884234478c84f7fe9a7e06",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 48,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/48.png",
+      "sha256": "fab661b7bac53927d684363d8289bf17f2ab2a914092a7d00ac8935e5b541c73",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 50,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/50.png",
+      "sha256": "f28b8ac56efb5b47500313db2c5bbd5b0e8e2a596e2ec16c42d3502b8137e64d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 51,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/51.png",
+      "sha256": "a8b7731a1c5e77e998b86249c53410b36b205e1a2891d70d4d9676ae48a679d1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 52,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/52.png",
+      "sha256": "57b8e8ee8b8d1c2de881c9b1a372456d1b574279ea94b2ba83c22047056a9f23",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 53,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/53.png",
+      "sha256": "46835ef85af993b64f308acde37102648257ba673f16706dcd1e358e79a40468",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 54,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/54.png",
+      "sha256": "c1f8270dfb85a3b8de82e511c9ea77f2f1dc9aec4d3150edad27b1dd17a56863",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 55,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/55.png",
+      "sha256": "f467d024948eadd964c1bb3f431ecc6195d1d548259bf130c2edb3c2f42ee901",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 56,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/56.png",
+      "sha256": "381a78b74ec14136df5e4b2633e3b8786355ca4a86a7ac8c920ceba8d54a1169",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 57,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/57.png",
+      "sha256": "a2f609f76bd6910618771871d5ba7265d92606de26d2a27bb6e27a92c24c9f42",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 58,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/58.png",
+      "sha256": "69aa99f547e21a57395e1c302b074f63bb13194f769b1462db066a20b28ecf77",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 59,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/59.png",
+      "sha256": "8448785ddd7b688b508ff1508b9e18d89274757d732e23c62a8d2c79528af020",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 60,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/60.png",
+      "sha256": "6cd9ef098c80213c19062624c74409d32b36e4fa6e97345627edd80e2ce36649",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 61,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/61.png",
+      "sha256": "9a870273d7b5bc69795cfd95d3830d58a913a30d782e13581f74eaee123799b6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 62,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/62.png",
+      "sha256": "4a6aff319478ef374ef8b6cc3a68a8db841260d1129b8f83aa11fdccce838d22",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 63,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/63.png",
+      "sha256": "c21f6f94fae931ed2dcdfca99e64230d494692b331046499fb8f0a0a5ae63dcd",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 64,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/64.png",
+      "sha256": "2bfc46f3ba77b6d647e79000f859cf65d74914c39646efbedb51f9764cd2c9a2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 65,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/65.png",
+      "sha256": "90218d8de528ef19ebd4f7b58912890c40df093052e207deed0ab9f0e8fa3797",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 66,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/66.png",
+      "sha256": "488d13ff6572561e1c46908471a0ac168f6f1c7821a864d8f6d07fa52a8a8ce6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 67,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/67.png",
+      "sha256": "e3bfebc9b7df9e9fe2a99c21a509d0267a0e8f195c5a36e4187c91b83c46d4e8",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 70,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/70.png",
+      "sha256": "f48a57b71ecd0a1e8c56d29a29ad73ef22cac41f407d42797071543d1732b7b1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 71,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/71.png",
+      "sha256": "4cee9366141ffdc9b08bcd40962b96ed01dc362445ddb859530ae5a750ee719f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 72,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/72.png",
+      "sha256": "8e4c788763e1b7f85c5008e913116da8c8ec34454e19356085fda3624f91a586",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 73,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/73.png",
+      "sha256": "27a02118e59be979b9237d8b0917caa475f362a11b1cb4bdf96c053727f3fe44",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 74,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/74.png",
+      "sha256": "45983f6a9b07ee3d41b5d2e33a3c31f4c106694202e27df844e2cc5ec0f8d3e7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 75,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/75.png",
+      "sha256": "20612342e29680dae908286580befafca3bec0a5aab8a755a1040591c99b32f5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 77,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/77.png",
+      "sha256": "6339eb506240dbf9a44ee76816ef7a8589945d4e75fd47538505140ac218fde5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 78,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/78.png",
+      "sha256": "4e80a44c9395ec774f9fb6708934f7958ab67e05bc837cf17a92f5eacb9a999b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 79,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/79.png",
+      "sha256": "e16d07e531dc6c1ecd1fed7ac39f236acf50071a84a47b743677136151153375",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 80,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/80.png",
+      "sha256": "a0f809c549e7f61a1d7e99b4db164be3091994187a76c748357e1c0b9cfbeeda",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 81,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/81.png",
+      "sha256": "b0ef247e2db7fd6f20fe5cc86833bed529485800ff84c0322a7bc62f566092bb",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 82,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/82.png",
+      "sha256": "672451c965e6c39175eba1e93b3a8ce9ce8e8821d80c124780a8e4ffadc6f0d5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 83,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/83.png",
+      "sha256": "9efc4bc840ace95639a03071c39782c4d96d7a3a1b4476792d85e23777d2e67a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 84,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/84.png",
+      "sha256": "52898d354ecac7168b7663a1a48e68a6c356ef96b75039fb5e01ea6e54261d5a",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 85,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/85.png",
+      "sha256": "d9794ecb4e9c3d07e07303a46636a09a1e8aba76b2143b293f979d13a18942a2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 86,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/86.png",
+      "sha256": "0a01bec50910a75606d62db4e8d523821aef7daf98903527c6a76daa544a09d7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 87,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/87.png",
+      "sha256": "3a98f6c2010b2f97d6ae5c4c33f0ce1442239365ab673eee90fce85b2f08c568",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 88,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/88.png",
+      "sha256": "ba55bf35c6cbbd345ccb6be0ff1b799428ece6258c95fb1a8d13d24edca0494f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 89,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/89.png",
+      "sha256": "812bd970a53991edad2af20ccd88c987dfb79efccfd1a70f692a5d4727b7174b",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 90,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/90.png",
+      "sha256": "55926829e26d1150ad8817fcfb1f111666094720f14c378963f0a1bb2398d8a7",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 91,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/91.png",
+      "sha256": "1539788170170a1992131ca37987338fda3624b51e79442f34a08bcb4bbd1602",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 92,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/92.png",
+      "sha256": "3649b3c33b7464581fb6f471f5ec8248cddd4a8f6f461e9b1cab44035ed33e04",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 93,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/93.png",
+      "sha256": "353c1505bf5f03e539bc236a3e8f6bd1aaa9249e7e06ebbec9bc1eb9a3fbd3d2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 94,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/94.png",
+      "sha256": "6817c44cb00c26d2f0efcf468193934e9034f4d9578839a679e7f999f148bce3",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 95,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/95.png",
+      "sha256": "1e36db811277339b2850bc84971d19aaedaf6157efae48695fc036c0ecc9d1a9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 96,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/96.png",
+      "sha256": "1ea2f5bbffa8999f6294bc08d4eac5fc1836d557a337f7bd549aeaae7cef1b9f",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 97,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/97.png",
+      "sha256": "d0617605beb5115e70dcbdcbb91b11943025768499ba0216979254025f8e93d1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 98,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/98.png",
+      "sha256": "2a8b2dbdf91a4e260348c79fcfae46fcc0ceea225e8574d3a51ecf82e6a725df",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 99,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/99.png",
+      "sha256": "f081e969b8b1f4135dbd174b5594cbfef922e9634efb5e1d97a3ad1160cd764d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 100,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/100.png",
+      "sha256": "0350d5604b9cbecbcde1fc1cb85aa8ef3ae23a9ca4ba2fc6d775ff511c2c8ad6",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 101,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/101.png",
+      "sha256": "5b53c765ab2954b7ccda87330fc4718c3cdc176b9fbec06a59815036e19d57b9",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 102,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/102.png",
+      "sha256": "76ee81d5e0d77822f6b47d9baa9e4117f79586f7d7e9a18228b0fb472e10a475",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 103,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/103.png",
+      "sha256": "a09827db09a9e09642e6e1af301ab447dec45669af0c9a2b3e03bef98b62d164",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 104,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/104.png",
+      "sha256": "670dc6649b76f87e91715b6997509d8e01b2637cc89c7370f8f9ecd0da606a83",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 105,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/105.png",
+      "sha256": "7da2735e26667259368723598d22ec7b4aef1d36fdcb4056895041d2f8cd2bbc",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 106,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/106.png",
+      "sha256": "67fe0334f2d174497189244d12a01e3d1721ca6587498518611d7d013c1a9ab4",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 107,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/107.png",
+      "sha256": "db1887fa3401c2e4904b3d0f61e6b46ff7d43930456820f4bf1fd5b6962c63ae",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 108,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/108.png",
+      "sha256": "0164cda8583e64b3e9cc6bd50bd8acb692be3b393a87986bed235519417f34c5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 109,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/109.png",
+      "sha256": "0957dd61eee22d4c620749ccee883a1434ded9c3a828a82b6ca4198e5a0b69f5",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 110,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/110.png",
+      "sha256": "0536348545ce0dfb475b942ae25a172b3e5c286a50419676ab95c9584c44b423",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 111,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/111.png",
+      "sha256": "2c44841bcc3241ec0ecd07557e29239b35af0824ee2373c949271895510202e2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 112,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/112.png",
+      "sha256": "ca380fb60e65a75f1cc4815d73ec72ae7e19d2cea07e27672b2265f8fdf302b1",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 113,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/113.png",
+      "sha256": "39b14c4c289388cc56cd1da5e7d5af942a9b416927dec245b50c664d97a1f1f2",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 114,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/114.png",
+      "sha256": "f627f51f2dd9f17ec3a87afca012b3e5a9f45d5aa5afba5664ccd528fa748334",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 115,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/115.png",
+      "sha256": "662a89fa57fd03e47d6f1a7a2640bb1bd77cef3a508ede038a2e4c10c131a032",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 116,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/116.png",
+      "sha256": "61d9627c9f6980c7ee178cf994b1460d634c44438a8a026ef79d8fe6380c4d7c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 117,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/117.png",
+      "sha256": "69e0febb29e1eff7a4d2e2bd316fda7d391d6cf77f90aa78b2602a585a0fd44d",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 118,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/118.png",
+      "sha256": "5cfc72fe6291c2eb5cbc2f1b127e3d655f97bb218b1aeaa846e39e2e4cb5a932",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 119,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/119.png",
+      "sha256": "92579ec8db99444596eac27b13b89e83929df6d464d8f4715651973c090e4544",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 120,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/120.png",
+      "sha256": "d274b600c7fcbaf2966c39f00bf910cae768edbeb881425c3feadd84e270760c",
+      "width": 192,
+      "height": 296
+    },
+    {
+      "frameId": 121,
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/compact/121.png",
+      "sha256": "5fbf24e600be95cefd860bd03351fbc12354c13ee5ee71bd3debe444cc98a5a0",
+      "width": 192,
+      "height": 296
+    }
+  ],
+  "clothesOnly": {
+    "nativeFrames": 88,
+    "sourceOutsideSelectedOwnershipExact": true,
+    "checkedSourcePixels": 56959242,
+    "rendererHeadAndHandProtectionValidated": true,
+    "frameHashes": [
+      {
+        "frameId": 0,
+        "rgbaSha256": "5648d427d585e32bbe62dd8cd9efeea56ad654e597d8720bee6f50727ce98a23",
+        "sourcePixelsChecked": 643869
+      },
+      {
+        "frameId": 6,
+        "rgbaSha256": "2c0426fbd7d5a3f49be0c4bae07f0358b8c622a9aaff57295be81d762721cfb3",
+        "sourcePixelsChecked": 643849
+      },
+      {
+        "frameId": 12,
+        "rgbaSha256": "97de182e23004ee672db4d06a48a8e5dc76a9021d203ffb7606dbb8ab904356e",
+        "sourcePixelsChecked": 643829
+      },
+      {
+        "frameId": 18,
+        "rgbaSha256": "2ac37f50fd0f37be1b3169604fa8f0a31241df4062fe1f5394b2b7e2f458bb17",
+        "sourcePixelsChecked": 643877
+      },
+      {
+        "frameId": 24,
+        "rgbaSha256": "b396b53e0e7564d82c92165025a0079c318fbf58867360825e3a06cf13413130",
+        "sourcePixelsChecked": 660571
+      },
+      {
+        "frameId": 26,
+        "rgbaSha256": "1999d059524b3307238e83585a4bdf813a6d5dbdc5c9cb8ad05c9d005e9a8675",
+        "sourcePixelsChecked": 650421
+      },
+      {
+        "frameId": 28,
+        "rgbaSha256": "0ce2c5e70596bc4919e24c3c393951cf20d11a268ffbd4b457c0832dd60328ba",
+        "sourcePixelsChecked": 648116
+      },
+      {
+        "frameId": 30,
+        "rgbaSha256": "d9ce99578de02f8c8e5276b7f790090dc826755b27ee5309ae59a49fa7b899cc",
+        "sourcePixelsChecked": 648475
+      },
+      {
+        "frameId": 32,
+        "rgbaSha256": "829763c94481322299755095180aec39a387e23c79e4dab677673a8e0dbf30f3",
+        "sourcePixelsChecked": 651463
+      },
+      {
+        "frameId": 34,
+        "rgbaSha256": "743175df90e6fef54aa8fb329d1e6bb07d87351f4c5348df10d61cfaa2847129",
+        "sourcePixelsChecked": 654551
+      },
+      {
+        "frameId": 36,
+        "rgbaSha256": "a861ef93d3fdf9cebc34f10dcb3e85c331fa758842b2c94a5ad0c10cd8734350",
+        "sourcePixelsChecked": 654427
+      },
+      {
+        "frameId": 37,
+        "rgbaSha256": "6ac5a725f5650a64b32083712a7bee16fae90984e52ad150e19a0a4cbd85538d",
+        "sourcePixelsChecked": 653189
+      },
+      {
+        "frameId": 39,
+        "rgbaSha256": "d9b4e170f12c809309f95c725b781b6857abaa40250a29dbaa8d1bca42bc846b",
+        "sourcePixelsChecked": 655641
+      },
+      {
+        "frameId": 40,
+        "rgbaSha256": "6684fad6c9e362b089eb48bb2589cbe904b192c92bbe88b8a73fbe8c288e3f95",
+        "sourcePixelsChecked": 655981
+      },
+      {
+        "frameId": 42,
+        "rgbaSha256": "593d320fb4bbee4d9a5df5168fc34daea481002d4bd4155c5c36f795508f534a",
+        "sourcePixelsChecked": 655885
+      },
+      {
+        "frameId": 43,
+        "rgbaSha256": "1b9fcea272d46099ba8c18f1e1244e7c8c1e016ffc2b349c23594b0d76d0034d",
+        "sourcePixelsChecked": 656555
+      },
+      {
+        "frameId": 45,
+        "rgbaSha256": "dc362073214406daa282569fd178720f59b3278358dddd3bd48345610d85e3ea",
+        "sourcePixelsChecked": 657122
+      },
+      {
+        "frameId": 46,
+        "rgbaSha256": "6d6a2f0f4a455480da12b1e1dc9fbaefa85de1e010355e408eb492cd138b29ca",
+        "sourcePixelsChecked": 656528
+      },
+      {
+        "frameId": 48,
+        "rgbaSha256": "a5a3cdc0c6ae3f244b4af313462a0db4e7cd883d3c46ad8a47328d9ce97f76c3",
+        "sourcePixelsChecked": 657806
+      },
+      {
+        "frameId": 50,
+        "rgbaSha256": "7e69cbe93cfacd865f3a2c65d4c5292023fe7109b1416d3593b19916b248b906",
+        "sourcePixelsChecked": 663083
+      },
+      {
+        "frameId": 51,
+        "rgbaSha256": "be1b5fb6ea02493c11b8544a9f78903b2ba4f1c320b63d06eaa928190a20040f",
+        "sourcePixelsChecked": 637822
+      },
+      {
+        "frameId": 52,
+        "rgbaSha256": "cd95be156818365ee8a6646a5c4a4990b24f1ade8c262407fe1c207610b119bb",
+        "sourcePixelsChecked": 639932
+      },
+      {
+        "frameId": 53,
+        "rgbaSha256": "0ab3c051b99ee0646223485c398a6bafe0e6688fd084abbe39df8cd9fef44123",
+        "sourcePixelsChecked": 646239
+      },
+      {
+        "frameId": 54,
+        "rgbaSha256": "4dd249d315476584ab0d505b9fd77aa67076bdaf191619641d9f1acabf14bc42",
+        "sourcePixelsChecked": 661885
+      },
+      {
+        "frameId": 55,
+        "rgbaSha256": "2d53e6fe1e57f2222d1bd8151bad43452ed178f461dc373af946215196111118",
+        "sourcePixelsChecked": 669122
+      },
+      {
+        "frameId": 56,
+        "rgbaSha256": "007123784654e5261d3ea6820bd23366d9d980998d1685e91e11cd8667a488ab",
+        "sourcePixelsChecked": 662985
+      },
+      {
+        "frameId": 57,
+        "rgbaSha256": "69eb0b5bb59317479d7a67c25a69f100c2d7214c526bb100dc111346e242e95b",
+        "sourcePixelsChecked": 653667
+      },
+      {
+        "frameId": 58,
+        "rgbaSha256": "6ed67c6005cba0345f1178d5bb1e0d0df1b1a5a4f6953ae1caf8f31087fb8c5b",
+        "sourcePixelsChecked": 648303
+      },
+      {
+        "frameId": 59,
+        "rgbaSha256": "f18dabce77043880a4d06a1c21442ae9328a0b44f93b5c0a6962da101d06cc79",
+        "sourcePixelsChecked": 646688
+      },
+      {
+        "frameId": 60,
+        "rgbaSha256": "74996b3d36d829435de0058fe53ecea954daca9ed6a63a4888bfd4306fad607f",
+        "sourcePixelsChecked": 648671
+      },
+      {
+        "frameId": 61,
+        "rgbaSha256": "65cc3629adae7b22a86f5eab35f79aa94d5d16b8ad921cfc91218e3fb1be1249",
+        "sourcePixelsChecked": 654988
+      },
+      {
+        "frameId": 62,
+        "rgbaSha256": "82f6ca0ee46110eeb0d4ef7321118bff9046560f6ea1507c53aeecb7195815db",
+        "sourcePixelsChecked": 661322
+      },
+      {
+        "frameId": 63,
+        "rgbaSha256": "73bf233ac79d8f8ab8ed1bbb011c6bbf1955ebf868783a155a8a0606f1728b51",
+        "sourcePixelsChecked": 663584
+      },
+      {
+        "frameId": 64,
+        "rgbaSha256": "7559754c22d83e8066d75f247ae6ebaa0cdae2cbed44d65a2c3cd566f0d4b9e7",
+        "sourcePixelsChecked": 661831
+      },
+      {
+        "frameId": 65,
+        "rgbaSha256": "8db35caa3fd69609edd41c66a2a3a482552384d59f23484589299985e0848707",
+        "sourcePixelsChecked": 645993
+      },
+      {
+        "frameId": 66,
+        "rgbaSha256": "552ac92ddb2373776fbe86b3327b540c299c4e95363361d6248cb1b790ac8b2a",
+        "sourcePixelsChecked": 638941
+      },
+      {
+        "frameId": 67,
+        "rgbaSha256": "da811ab0f2e2bbb0de6c930b94691e60bd862df04a750ea5ea4ced0aaf00fcda",
+        "sourcePixelsChecked": 640167
+      },
+      {
+        "frameId": 70,
+        "rgbaSha256": "c6e99ad09bcb6c1ffdfe2d74e886ebd581bbde1217580dd7c05095ed2265072e",
+        "sourcePixelsChecked": 638618
+      },
+      {
+        "frameId": 71,
+        "rgbaSha256": "2b7ccf8203cd32489bb39a1cbde582423ea8610e87da0e1e1f4754ef14365329",
+        "sourcePixelsChecked": 636199
+      },
+      {
+        "frameId": 72,
+        "rgbaSha256": "07e6968ca0528cef31a24a2092e0b73a2b0d257d25b92dad8b03e658e841f755",
+        "sourcePixelsChecked": 635034
+      },
+      {
+        "frameId": 73,
+        "rgbaSha256": "a7eabd13247b292da0ed2ff6b5688beca8392f140525db4659b8f2239b51b28e",
+        "sourcePixelsChecked": 634727
+      },
+      {
+        "frameId": 74,
+        "rgbaSha256": "32b5d319eb58f8ca07049f6fdea35af8ab0089bdec247b75f2df85570e0b9d23",
+        "sourcePixelsChecked": 632995
+      },
+      {
+        "frameId": 75,
+        "rgbaSha256": "5221e25a4c9f31c0d16d470c23165272d80e0d8c3b32f71482a98a42d7e9d1a7",
+        "sourcePixelsChecked": 632005
+      },
+      {
+        "frameId": 77,
+        "rgbaSha256": "e8b251c4941bc63271d6c1e0f9e4a73360ed7b79e8fbb03f9c67e205e2308550",
+        "sourcePixelsChecked": 632294
+      },
+      {
+        "frameId": 78,
+        "rgbaSha256": "7851ab20995bf315f41bade8f2863885bfde4e1ab5090e84988e2fdb798a170f",
+        "sourcePixelsChecked": 633814
+      },
+      {
+        "frameId": 79,
+        "rgbaSha256": "dd9c6ba657cc84900801e807418c66edadb8b171eb0984ea7b20f0c4538ae1f0",
+        "sourcePixelsChecked": 634676
+      },
+      {
+        "frameId": 80,
+        "rgbaSha256": "4463090b661f3d59b501fcfa22a66f3d2c81f2711dfa4ed4d1144290d170b88d",
+        "sourcePixelsChecked": 635903
+      },
+      {
+        "frameId": 81,
+        "rgbaSha256": "31a4f005628f64d8317fc459b660f335e256595e09157b6b526c0f20350d66b4",
+        "sourcePixelsChecked": 637776
+      },
+      {
+        "frameId": 82,
+        "rgbaSha256": "8e19c40c8ff8d5856a75ebabd2f464e25e5533b19b21ee6e1a82e89c82d51d68",
+        "sourcePixelsChecked": 639066
+      },
+      {
+        "frameId": 83,
+        "rgbaSha256": "25eba3077b8d42bbb40caa7f77253853741d4f7085d64f53233a3df1d779bf0c",
+        "sourcePixelsChecked": 659450
+      },
+      {
+        "frameId": 84,
+        "rgbaSha256": "ac0c2faa788c666a57e18fbbb4f91f37ca4c6aaa14d3dce89326ea31bdc42ad2",
+        "sourcePixelsChecked": 659678
+      },
+      {
+        "frameId": 85,
+        "rgbaSha256": "c8a5ff49fd786b0e4fa83aaaf4cafc80e34e3cb9bc71e7ea148cbc7c264e97cd",
+        "sourcePixelsChecked": 660378
+      },
+      {
+        "frameId": 86,
+        "rgbaSha256": "b209e1c027eca1eabe9a64607e101b2a84889be6bf2e909a2ed35f5a1c2aa03e",
+        "sourcePixelsChecked": 661738
+      },
+      {
+        "frameId": 87,
+        "rgbaSha256": "936515060134e3886ff2e7fb948f29a5b40d76a292dcd2b87714122c7442c40e",
+        "sourcePixelsChecked": 662106
+      },
+      {
+        "frameId": 88,
+        "rgbaSha256": "fb88a3e1520aa27fe715d966df7737c82e7cb79e4ad55e9ce996d8bd0aa117a6",
+        "sourcePixelsChecked": 661311
+      },
+      {
+        "frameId": 89,
+        "rgbaSha256": "4afb594a89f9dbcd2e8ce8579fc99a1122b895fe9539c8896d70f39e6acf6ff8",
+        "sourcePixelsChecked": 649138
+      },
+      {
+        "frameId": 90,
+        "rgbaSha256": "32a97d0240b6912ab3a4a40e7b53777d7af6427aa66596c90fce7bf04cece9c4",
+        "sourcePixelsChecked": 635617
+      },
+      {
+        "frameId": 91,
+        "rgbaSha256": "b24a760452e89a418f807d1cb8b3127dc6a9c6eb0dfe40e7a2326b9dd85cfe9b",
+        "sourcePixelsChecked": 627864
+      },
+      {
+        "frameId": 92,
+        "rgbaSha256": "572df48f9737abb179c1740652867246a1a9bccb262e57f95650e3987c550409",
+        "sourcePixelsChecked": 628559
+      },
+      {
+        "frameId": 93,
+        "rgbaSha256": "138c7e555a5adb547f9f207f800b47b3e3aafeafcea76c86112ee90e0c350848",
+        "sourcePixelsChecked": 631574
+      },
+      {
+        "frameId": 94,
+        "rgbaSha256": "d90f251e10d5c7d45399b7397286bedee7ba459806018fe42223b691966a75cf",
+        "sourcePixelsChecked": 636636
+      },
+      {
+        "frameId": 95,
+        "rgbaSha256": "c7182b2fcc2f36a3c241c8d1f80ff63367520ad1f07b07afeb0273af5ae5a54c",
+        "sourcePixelsChecked": 640203
+      },
+      {
+        "frameId": 96,
+        "rgbaSha256": "41680cb355ffc6cff89e705eb50640186b3fb0e5ff2e7e0df7b2c813fc44e689",
+        "sourcePixelsChecked": 642990
+      },
+      {
+        "frameId": 97,
+        "rgbaSha256": "484d746754e973175374147b4114f471ccb8a75637278cd3da0eeac996170970",
+        "sourcePixelsChecked": 642601
+      },
+      {
+        "frameId": 98,
+        "rgbaSha256": "b0d5ab891b3186380a7a5226b036dc98ce48ad2e34c6e3f28be3c9304eed7e05",
+        "sourcePixelsChecked": 639182
+      },
+      {
+        "frameId": 99,
+        "rgbaSha256": "15a6a34da1f99ba7ab3598a4adfc664853d96c0094d5b18feed24e254e1abde1",
+        "sourcePixelsChecked": 633572
+      },
+      {
+        "frameId": 100,
+        "rgbaSha256": "2f3515be1082c4acd2cf286eb316330f1d1269829f5d20aaec2a63d293cf5819",
+        "sourcePixelsChecked": 629240
+      },
+      {
+        "frameId": 101,
+        "rgbaSha256": "f46993e5575e68f4f02d545c9f94486ce1a2dd8848d906dede86f87b6512cfd6",
+        "sourcePixelsChecked": 629499
+      },
+      {
+        "frameId": 102,
+        "rgbaSha256": "439cc55ff2e0d10bc0eedaaa734aad0b37339f53e6f742b499b019d4ee53d3f9",
+        "sourcePixelsChecked": 636109
+      },
+      {
+        "frameId": 103,
+        "rgbaSha256": "9a40e85925a083372b7bf5482bf17e28043592c258d00b3f962a840e4d4b2d34",
+        "sourcePixelsChecked": 642988
+      },
+      {
+        "frameId": 104,
+        "rgbaSha256": "613090ddb3c09778fc058beaa75cd3c4703deca528aa80678c2198bf9197d64d",
+        "sourcePixelsChecked": 652073
+      },
+      {
+        "frameId": 105,
+        "rgbaSha256": "dddfbe908c708d007bf1893fc4e1e3b3fc84e20e1649398db5a3e8571bdf3a3f",
+        "sourcePixelsChecked": 661344
+      },
+      {
+        "frameId": 106,
+        "rgbaSha256": "594e3d21870bc46fa30cf9fde8287e5c4dff3cc2107a3c287bd46999f3e73973",
+        "sourcePixelsChecked": 666215
+      },
+      {
+        "frameId": 107,
+        "rgbaSha256": "3caeafe59d535996a06c98a4372799896468f2acf9bd4ec317ba327d31bad5c7",
+        "sourcePixelsChecked": 665738
+      },
+      {
+        "frameId": 108,
+        "rgbaSha256": "1e2defcf62618179697d98b5da49e35c8ea930eb3b03f130508f3f322675f1f2",
+        "sourcePixelsChecked": 662445
+      },
+      {
+        "frameId": 109,
+        "rgbaSha256": "52fbc22a584b45317cfe6bf3b12e5a9c4905b0a2f6d5c39cdafea22fdab4ab44",
+        "sourcePixelsChecked": 657478
+      },
+      {
+        "frameId": 110,
+        "rgbaSha256": "936a213bd00067989ea557e4f8b85eddf8fcc2cba4caed6a6bfb439508598b17",
+        "sourcePixelsChecked": 652280
+      },
+      {
+        "frameId": 111,
+        "rgbaSha256": "94646a8e045619ff131d71ce9dedbbf16ced2faec0890477ca5fa95fbc6bdf98",
+        "sourcePixelsChecked": 647217
+      },
+      {
+        "frameId": 112,
+        "rgbaSha256": "d58c0d07fb74a85caa646f825c243fdb6af685fb7b5d77a34770182d5302626d",
+        "sourcePixelsChecked": 643526
+      },
+      {
+        "frameId": 113,
+        "rgbaSha256": "abd66fc7c1baa9cbe8941af395d1324fc6bb4aa7f6e8727e14a6174d598ddd91",
+        "sourcePixelsChecked": 645042
+      },
+      {
+        "frameId": 114,
+        "rgbaSha256": "950d079cc8913592ebcc877d2dc7a2402537e182598404817d142edbad17ae14",
+        "sourcePixelsChecked": 643349
+      },
+      {
+        "frameId": 115,
+        "rgbaSha256": "5ad03c8c5b4dcf62d6d261e6ebd0285f52a560a86f81e80d5c63149659c12da4",
+        "sourcePixelsChecked": 641938
+      },
+      {
+        "frameId": 116,
+        "rgbaSha256": "e3cda3701671cb65db708921396c737a44be00543df0ecbd85e09df4e4cbe885",
+        "sourcePixelsChecked": 640881
+      },
+      {
+        "frameId": 117,
+        "rgbaSha256": "36381485155015c524daf3620f40a1ec8a4e779f90c93d56312423387d651fd6",
+        "sourcePixelsChecked": 641228
+      },
+      {
+        "frameId": 118,
+        "rgbaSha256": "8de5c5b8c402c0db521796f1dec27c22888e99e2cbcc8bcd7c742c1007907d84",
+        "sourcePixelsChecked": 641275
+      },
+      {
+        "frameId": 119,
+        "rgbaSha256": "505b01349b3754820c093ab05b7d30a23bb48117bdfacc1aebee0c3386ae2440",
+        "sourcePixelsChecked": 641616
+      },
+      {
+        "frameId": 120,
+        "rgbaSha256": "d32e3b4aca62e7eaada84db74db27af323383ee44999b65bfdf464213ca49681",
+        "sourcePixelsChecked": 642148
+      },
+      {
+        "frameId": 121,
+        "rgbaSha256": "47d1dd8eb22bf1c0c0c87c62b88f1d49e32fad407104eb200261b6eb4b344470",
+        "sourcePixelsChecked": 642531
+      }
+    ]
+  },
+  "styledFrameHashes": [
+    {
+      "frameId": 0,
+      "rgbaSha256": "bd9dcc37287cd32486bcf7253530da5b347f69dbf3c4405fbbff0a90f55d62c1",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 6,
+      "rgbaSha256": "47201937bc1697fff952264c9eb881c59bab808caa3de3b38b53654b1bce7674",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 12,
+      "rgbaSha256": "d0a8525932e98377d08a0df97f07f7d88a2b3853c366021b69fa19cb813ec57a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 18,
+      "rgbaSha256": "50908bb70581d53cdd664575ef332f06f7a96ee93f9a966b8e43c539be5d7d39",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 24,
+      "rgbaSha256": "5038cfc2aca06fa1b3d95e53c854a9a5948aaf8b7a2b4c4d343a33d26020eac7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 26,
+      "rgbaSha256": "d514492cc5cdc3abf256b51eff3a2530a92ab4a5358507c637918e2b53f87068",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 28,
+      "rgbaSha256": "4717c7ce0f4c84756e77b15e1e079fdcb008631b3789b8bb42414e45dbf25bb2",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 30,
+      "rgbaSha256": "e3c3baed8fc433231548e6e183b701418fe88e4e48ba1c8681d5886b5c5708a8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 32,
+      "rgbaSha256": "0bbb1ce8cb28e15de720c762e59c5ca7c08977d81431ded8231fc2869fca1b1f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 34,
+      "rgbaSha256": "c458b4e3a8dcbcf6a5ce397fe03805bfdcfac3dda4ec54f67ea0ba3e1ebcaa2d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 36,
+      "rgbaSha256": "ce302a4cfde1f3e8a9756224ee2e66f0c3f84d84e16c0507f0f1858990bc3a04",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 37,
+      "rgbaSha256": "8199c9e1808d518c5f4fb131308e7df057901d9d5f1a86aa9db18a6f8e1d189f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 39,
+      "rgbaSha256": "cf5bd350a750f81a5cb143ab2a395ee8c169c47f1fb17cdccc800424c4f35d35",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 40,
+      "rgbaSha256": "b7c42adc27a777ad0f6fa4c7c74671f5bb283487248b3e398f5873ac4e742643",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 42,
+      "rgbaSha256": "c3f57329ed30504d57cd7de81032ba4d7eea8440d3303cb6a858b756d307cb94",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 43,
+      "rgbaSha256": "f37e2f0e826aa6383c7888233003a98d4ca8d70d6e0effce2e5e1e694f2502e5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 45,
+      "rgbaSha256": "d8988cb3a35119d6459e6b97e33914e6190e80e11a1395325e4637b9d76036ad",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 46,
+      "rgbaSha256": "cb6cd9163ecf8dbfc34a63e4f1fc4dbbc2514c18bb2b3f2621a6a16ac8582858",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 48,
+      "rgbaSha256": "9f0cef23aad734b1a78093ee884a88f4c6b939ce15134a95800d4711c16a0d74",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 50,
+      "rgbaSha256": "b0195b0228a8afbf76f6c396a2813ef26a2824fc26b09843ac9de78ce7208699",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 51,
+      "rgbaSha256": "983748726fe2cc2e84a27d9b6facde0268eefd5ae9ba6308ef5298bf0de8e54c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 52,
+      "rgbaSha256": "9d84347a34769555de6bd6ee77856def29f0f8071d81359a91dd5bb31b51e23b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 53,
+      "rgbaSha256": "eeec6283a3eca02fa5b9693c8232296b378bdc9f03dc4f058c032dfb60bb0357",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 54,
+      "rgbaSha256": "fc3eb01234814baad12c15aeeab1a623bcee93c17ac671a56d7b4d2e543f01f3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 55,
+      "rgbaSha256": "a0c833854f48b2ee3461f669365417c58d9e8105b3d1463c3ea9f706b658c795",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 56,
+      "rgbaSha256": "ad86f93463230e713541849476223a9973a2ea18eb8c2c4f2b240e6063c94d16",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 57,
+      "rgbaSha256": "8114f86c0268a20e5db3e376a6a44da064f517fa446205f7539f45483d1d5ce9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 58,
+      "rgbaSha256": "dbc87602ac3041174d28eda45d30e5fed584b9a70aa63d4332ef664a02b01d6e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 59,
+      "rgbaSha256": "93a26b52a9f8034126ba8995a8af6b6190aa7c30cbb117ddab4bbebe775ed34a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 60,
+      "rgbaSha256": "dac48a38d361809bb15adfa00e95710b0480f20a3ccdbb9dd39cb9032559d56a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 61,
+      "rgbaSha256": "6a232bfcb0354d474055895286eb5ccc58a76e8ad2ec48622c4f11d30a6843ab",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 62,
+      "rgbaSha256": "caa596de661bc70dee8465bee98984a2f7383542578c4af60fde48495ce34626",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 63,
+      "rgbaSha256": "837ad12df13907aeec3f64b5d2d629e777e74602e66042e2cd94e47a0fd3bb2d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 64,
+      "rgbaSha256": "3a6637de0cbdf27312eea6e67effe279061f207b20f057effe4b08bfcc93a302",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 65,
+      "rgbaSha256": "0ecfa10c951f8059251c1733f3d07df2e9d6b87a65db9fdc553ecce51291a85f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 66,
+      "rgbaSha256": "eb8a48084f913c748e169504796d89bd00d2bc68982424f9b0e05f3e7928383f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 67,
+      "rgbaSha256": "423da875f9949b5f109caba2e8a1894fd1262a0b8f71da82f97866689096857e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 70,
+      "rgbaSha256": "d49ba0e0bdb4b6c0a5a163b27c0872fd83947b6fb1783285dd2450ca2dd53fee",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 71,
+      "rgbaSha256": "f26bdf8ace26e20d82bd65a800559bfd6274b503ab34005c086fba3ccdb89514",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 72,
+      "rgbaSha256": "a0d9106bb673c984bde11825332f551095749202dbcc94f141f8c105a7f7ae40",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 73,
+      "rgbaSha256": "0b37dea78ec5f82d695b7b048f80dd54fe20a125bd7581f8c9a0a4024830b234",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 74,
+      "rgbaSha256": "f699261b535c497daabfa2b42f4d1c7209f2f5b09e30f1519875e3b03a00a235",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 75,
+      "rgbaSha256": "7f62d969f93f42204f46bd59007ebf89f8ee6d54db80f52e3beaa9f9a3de69c5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 77,
+      "rgbaSha256": "0b0047f178a40da2c82ac8b0fb7f0bba3e19d355e2446fb30cbdd6080ecdc05d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 78,
+      "rgbaSha256": "97de8a20dc1ad37362b9875c8710c867dbf3b48c3e0fdfed3da73cae72993933",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 79,
+      "rgbaSha256": "f59b0f84fc45c655181d01a36a4f7b210c17c2395246e77756b841e8cf2f9cd5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 80,
+      "rgbaSha256": "a24d807eb760ad8af3d55a878792b140ae562701855161473c4188f77e9bb1a5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 81,
+      "rgbaSha256": "e4c4ffb6054f9cc2352e35b5ed52d3d684ddef11dcc7d31f75a5edd161f363ea",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 82,
+      "rgbaSha256": "f36b073f61e01e8670c44499014ef8d221c71486e78309e160cbb9660055a3a4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 83,
+      "rgbaSha256": "c8cd60f6f4bb05c9b8ec2f0708f2088e0b9280b8969d35352eba721067775c3c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 84,
+      "rgbaSha256": "812df0c045a8fbc80daf5871f04dd8a673636f7785bc13eb1d6bb6ba36bc9eef",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 85,
+      "rgbaSha256": "f4d750bf12689c6cb66be2f4912d62aa25c47bb1909404c419027b82b14b6fcf",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 86,
+      "rgbaSha256": "5e33123bceceade100dcf4c6973cacc260cd15f383ae2e4401f33d4d8dad111c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 87,
+      "rgbaSha256": "c8b83ace8f9490cff3e6b6e648ea9bb17e0319b457b9a3c6256e4f116a80609a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 88,
+      "rgbaSha256": "988776bc6269cc429bd53b6ca2b3887edbbe01258ac8651cd166065acb5800c7",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 89,
+      "rgbaSha256": "ef5dea2346da9f760fe52e5a95b32563718c4a0cf80ae314ce6861fdc42b4016",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 90,
+      "rgbaSha256": "8a2acd526717eb780250758833fbe1eef9f10f99e379cdd732d47b917ea9c8a0",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 91,
+      "rgbaSha256": "3bfb52ae6f4f9295d47fcc25313443e46e119248c172bba2136469f5a5b24a51",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 92,
+      "rgbaSha256": "eb01566c72d0230672b3c5b35d521f32e16c940c3431c8d164d8bcf305176732",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 93,
+      "rgbaSha256": "97d3ec9ca8d5387317be42ae98eee64d852493472d695c610c80fef053ad6f50",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 94,
+      "rgbaSha256": "f63f2d5052ebc26fbe4beba5352f2cebf53e87bee01c069434ca218a5c2a88c8",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 95,
+      "rgbaSha256": "0d6aad882943f0d8deec533220ce8c0551676dcfaf6b2348e188254932940184",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 96,
+      "rgbaSha256": "d1a78fd9b0621c7c427b1f93506f06aaac47cae4361450726e358c5a472d3950",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 97,
+      "rgbaSha256": "191d3aaae1f8a25701abe9530e795d073d899390448d2157bd47959cf73dbda9",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 98,
+      "rgbaSha256": "8715588ceee60c263979b19643747edb9037f384877a26873ad957aef2ac8ae5",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 99,
+      "rgbaSha256": "17aec656af8eaf77bfb5a9880fd09790549fe4cbbbe5d8b0c65a2236107c1a69",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 100,
+      "rgbaSha256": "71010555fea46b0b7461be024b806dfd9d347d0f0e1c74432f19cddbf95c7f6f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 101,
+      "rgbaSha256": "bbf0735e368448519d6294d68718cfc9a1bd3cffe1a0ea11b9d94d188d60c049",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 102,
+      "rgbaSha256": "fbf7e21c734e5e7fdbdca6f866f0bfbd835ba57a88b31aee39390cc1912a973f",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 103,
+      "rgbaSha256": "abc8b7e89e406510aafde6ce710a02b1a3f6c936bc8fd07d1203d6e907236d2c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 104,
+      "rgbaSha256": "49875a5ed1e0ddc2218d3dab9f02c783e53731b5abcbb56392935c336b1630b6",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 105,
+      "rgbaSha256": "1af336118f985ccf92d736980cefc34db0750915f309a2b80d364660142af7eb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 106,
+      "rgbaSha256": "3822c33e62ae58ca9a4163a1256f9f71eb96e1fc9a079265117a741b194b6366",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 107,
+      "rgbaSha256": "635af7e5308011b2384bfc8f0606d88df907eef4167f9b06a7e041bac29ec83a",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 108,
+      "rgbaSha256": "5ea47ea53cbbc7ba51fece5c8ce1036e8a31487479fe38a25ce32d17d33816d4",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 109,
+      "rgbaSha256": "d149b1f27a9fb8cb2bf38b92225f18ce4ada0a8489ef52449ab427fd00a5cb42",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 110,
+      "rgbaSha256": "8832fa9afb68700cb1205288fe06fd038afd4ed97cf6d664cfb6717d5432a2a3",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 111,
+      "rgbaSha256": "dbe99bd35872de4f779910be460615a861c83924e2aa8ab69db081b1c1f6be9d",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 112,
+      "rgbaSha256": "edb4d6fa7047e97fb07b21228159954e79fb6945a6263495cfd347c06c7214af",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 113,
+      "rgbaSha256": "1d7e29f198e2f00c25a8d1ff5eea9684282c636e90bd7e8be3e1fd031884859e",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 114,
+      "rgbaSha256": "9fc7f608be6e70cdc0a210251913af34828bc1c47232ce34878ce87a8b849a48",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 115,
+      "rgbaSha256": "3484b9cc4371fa0a3529df0fc42952f46a70e9dacc3eb7c667aa70918587d277",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 116,
+      "rgbaSha256": "222b18a40c6fb99084fe95cff0a122eb45f83a847ec35a531254cb9c3716b51c",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 117,
+      "rgbaSha256": "b7381c07829985aaa646adbf2efec20dd90f39f88cc0d37a4d995f93358e7a0b",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 118,
+      "rgbaSha256": "e662ca26dd006ac0847cff4e7b555d7389297d7869611e585cb744ce766e9342",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 119,
+      "rgbaSha256": "0e3e832b92c1bca9d9ab9aed1711ba2c5b243f55278d1af09c84cb9722147cfb",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 120,
+      "rgbaSha256": "dc106ee3c2956bc5450b9746a3410afb1474082256933d24615d43341cb2e221",
+      "width": 768,
+      "height": 1184
+    },
+    {
+      "frameId": 121,
+      "rgbaSha256": "49eb085a175702ed4d49fe126d689899cb0d38c830cfccc6835606cc65848dbf",
+      "width": 768,
+      "height": 1184
+    }
+  ],
+  "roundTrip": {
+    "savedProjectAllFramesPixelExact": true,
+    "sourceAndRegistrationByteExact": true,
+    "independentPackAllFramesPixelExact": true,
+    "independentGameplayMetadataExact": true,
+    "anchorExact": true,
+    "editableProject": {
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/project.wardrobe.zip",
+      "sha256": "b29c60adb9a40f97131eacaea9820e63441dcf33aced5ea5e2cac0a26a5a1dd0",
+      "bytes": 50648021
+    },
+    "characterPack": {
+      "file": ".review-tmp/kling-atelier-24/male-evening/atelier24-champagne-double-breast-v1/export.character.zip",
+      "sha256": "ee1e8df7cc149ad0565225926d09a52f349398fccc80367de7261407d195fc48",
+      "bytes": 37130938
+    }
+  },
+  "visualAcceptance": "Requires separate actual-image review; numeric checks do not prove every seam is natural."
+}
