@@ -1,0 +1,109 @@
+// Run from project root with project dev dependencies. Compact comparison strips
+// show Kling / earlier rig / current rig at the same phase, 2 native px per px.
+const { chromium } = require('playwright')
+const { buildSync } = require('esbuild')
+const fs = require('node:fs')
+const catalog = require('../assets/kling/index.json')
+// Approximate centers of the visible fists, manually read from chalk-sailor
+// rects on the 512x768 canvas. Far-hand fragments hidden by the shirt are
+// omitted. Use the same proxy on both rigs, 14 px distal to each wrist.
+const fists=[
+  [253,528,298,536],[281,509],[299,487],[314,473],[317,468],[314,478],
+  [303,500],[287,522],[256,535,312,537],[226,533,338,516],
+  [196,526,350,493],[174,516,354,472],[159,507,353,461],
+  [154,507,350,460],[158,515,349,473],[173,530,345,495],
+  [196,539,335,525],[227,540,317,539]
+]
+async function main(){
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
+  try {
+    const page=await browser.newPage()
+    for (const [name,dir] of [['Earlier','qa/review/v2'],['Current','src']]) {
+      const src=buildSync({stdin:{contents:`export * from "./${dir}/motion.js"; export * from "./${dir}/character.js"; export * from "./${dir}/wardrobe.js"`,resolveDir:process.cwd()},bundle:true,write:false,format:'iife',globalName:name}).outputFiles[0].text
+      await page.addScriptTag({content:src})
+    }
+    const rows=['action,frame,feature,kling,v2,v3']
+    for(const action of ['run','jump']){
+      const style=Number(process.env.LOOK || 0)
+      const {file,rects}=catalog.sheets[catalog.styles[style]][action]
+      const url='data:image/webp;base64,'+fs.readFileSync('assets/kling/'+file).toString('base64')
+      const frames=catalog.actions[action].frames
+      const data=await page.evaluate(async ({url,rects,action,frames,style})=>{
+        const im=new Image()
+        im.src=url
+        await im.decode()
+        const raw=document.createElement('canvas')
+        raw.width=512
+        raw.height=768
+        const ctx=raw.getContext('2d',{willReadFrequently:true})
+        const clearance=()=>{
+          const pixels=ctx.getImageData(0,0,512,768).data
+          for(let y=767;y>=0;--y) {
+            let n=0
+            for(let x=0;x<512;++x) if(pixels[(y*512+x)*4+3]>=128 && ++n===3) return 710-(y+1)
+          }
+          throw Error('empty frame')
+        }
+        const measures=frames.map((_,i)=>{
+          const t=i/frames.length
+          if(action==='run') return [Earlier,Current].map(rig=>{
+            const p=rig.pose(action,t)
+            return [p.near,p.far].flatMap(l=>l.wrist.map((w,d)=>Math.round(w+14*(w-l.elbow[d])/44)))
+          })
+          return [null,Earlier,Current].map(rig=>{
+            ctx.clearRect(0,0,512,768)
+            const [x,y,w,h,a,b]=rects[i]
+            if(rig) rig.drawFrame(ctx,action,t,rig.looks[style])
+            else ctx.drawImage(im,x,y,w,h,a,b,w,h)
+            return clearance()
+          })
+        })
+        const cv=document.createElement('canvas')
+        const jump=action==='jump', cols=jump?7:6, w=206,h=jump?376:302
+        cv.width=w*cols
+        cv.height=h*3*frames.length/cols
+        const c=cv.getContext('2d')
+        for(let i=0;i<frames.length;i++) for(let j=0;j<3;j++){
+          c.save()
+          c.translate((i%cols)*w,(3*Math.floor(i/cols)+j)*h)
+          c.fillStyle=['#ebe6dc','#f7f3ef','#e7f0e8'][j]
+          c.fillRect(0,0,w-1,h)
+          c.beginPath();c.rect(0,0,w,h);c.clip()
+          c.fillStyle='#3e4957'
+          c.font='bold 13px sans-serif'
+          c.fillText(['K','V2','V3'][j]+' '+frames[i],4,16)
+          c.translate(w*.5,h-8)
+          c.scale(.5,.5)
+          c.translate(-256,-710)
+          c.fillStyle='#d2c9c1'
+          c.fillRect(0,710,512,1)
+          if(!j) {
+            const [x,y,w,h,a,b]=rects[i]
+            c.drawImage(im,x,y,w,h,a,b,w,h)
+          } else {
+            const rig=j===1?Earlier:Current
+            rig.drawFrame(c,action,i/frames.length,rig.looks[style])
+          }
+          c.restore()
+        }
+        return {img:cv.toDataURL(),measures}
+      },{url,rects,action,frames,style})
+      fs.writeFileSync('qa/kinetics-'+action+'.png',Buffer.from(data.img.split(',')[1],'base64'))
+      if(style===0) data.measures.forEach((values,i)=>{
+        if(action==='run') ['nearX','nearY','farX','farY'].forEach((label,k)=>{
+          rows.push([action,frames[i],label,fists[i][k]??'',values[0][k],values[1][k]].join(','))
+        })
+        else rows.push([action,frames[i],'soleClearance',...values].join(','))
+      })
+    }
+    if(rows.length>1) {
+      fs.writeFileSync('qa/kinetics.csv',rows.join('\n')+'\n')
+      for(const label of ['nearX','nearY','farX','farY','soleClearance']) {
+        const samples=rows.map(s=>s.split(',')).filter(r=>r[2]===label&&r[3]!=='')
+        const mae=k=>samples.reduce((total,r)=>total+Math.abs(r[k]-r[3]),0)/samples.length
+        console.log(label,samples.length,mae(4).toFixed(1),mae(5).toFixed(1))
+      }
+    }
+  }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

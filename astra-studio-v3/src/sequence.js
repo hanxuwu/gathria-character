@@ -1,0 +1,103 @@
+import {pose, periods, solveLeg, roll, gait, curve} from './motion.js'
+import {expressionAt} from './head.js'
+
+// Segment, not action, determines which stride leads into the next clip.
+// Single-clip playback, original comparison frames and baked clips stay raw.
+export const playlist=['idle','walk','walk','run','run','jump']
+const mix=(a,b,u)=>a+(b-a)*u
+const point=(a,b,u)=>[mix(a[0],b[0],u),mix(a[1],b[1],u)]
+const ease=u=>u*u*(3-2*u)
+const angle=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])
+const end=([x,y],a,len)=>[x+len*Math.sin(a),y+len*Math.cos(a)]
+function sample(action,t) {
+  return {body:pose(action,t),face:expressionAt(action,t)}
+}
+
+function pole(m){
+  if(!m.kneeDepth)return 0
+  const [x,y]=point(m.hip,m.ankle,.5)
+  return Math.atan2(m.kneeDepth,Math.hypot(m.knee[0]-x,m.knee[1]-y))
+}
+
+// Interpolate rotations, then rebuild rigid bones. Project the knee toward
+// the viewer as the stance opens from profile to the three-quarter rest.
+function blend(from,to,u,{feet,drive=0,freeSwing=false}={}) {
+  const {body:a,face}=from, b=to.body
+  const hip=point(a.hip,b.hip,u)
+  const tilt=mix(angle(a.neck,a.hip),angle(b.neck,b.hip),u)
+  const lean=mix(tilt,-.32,drive)
+  const neck=end(hip,lean,-128)
+  function limb(side) {
+    const l=a[side],r=b[side],floor=side==='near'?710:698
+    const socket=point(l.hip,r.hip,u)
+    const footAngle=mix(l.footAngle,r.footAngle,u)
+    const ankle=feet?feet(side,footAngle):point(l.ankle,r.ankle,u)
+    if(!feet){
+      const base=roll(0,floor,footAngle)[1]
+      const height=m=>roll(0,floor,m.footAngle)[1]-m.ankle[1]
+      // Interpolate clearance over the rolling sole when approaching stance.
+      // During free swing the ankle can pass level without changing pivots.
+      if(!freeSwing || side==='near')ankle[1]=base-mix(height(l),height(r),u)
+      else ankle[1]=Math.min(ankle[1],base)
+    }
+    const leg=solveLeg(socket,ankle,footAngle,Math.cos(mix(pole(l),pole(r),u)))
+    const shoulder=point(l.shoulder,r.shoulder,u)
+    // The last push retains the opposed arms of a running takeoff.
+    shoulder[0]+=86*(Math.sin(tilt)-Math.sin(lean))
+    shoulder[1]+=86*(Math.cos(tilt)-Math.cos(lean))
+    const near=side==='near'
+    const rotation=(p,q,key)=>mix(mix(angle(l[p],l[q]),angle(r[p],r[q]),u),key,drive)
+    const elbow=end(shoulder,rotation('shoulder','elbow',near?-1.84:.98),55)
+    return {...leg,shoulder,elbow,wrist:end(elbow,rotation('elbow','wrist',near?-1.39:2.52),44)}
+  }
+  const body={hip,neck,headAngle:mix(mix(a.headAngle,b.headAngle,u),.18,drive),
+    hair:mix(a.hair,b.hair,u),scarf:mix(a.scarf,b.scarf,u),near:limb('near'),far:limb('far')}
+  for(const k of Object.keys(face))face[k]=mix(face[k],to.face[k],u)
+  return {body,face}
+}
+
+export function sampleSequence(segment,t) {
+  const action=playlist[segment],frames=periods[action]*24
+  const remaining=(1-t)*frames
+  if(segment===0&&t*frames<3){
+    const u=t*frames/3
+    return sample('idle',t*u*(2-u))
+  }
+  if(segment===0 && remaining<8){
+    // The back boot rolls into push-off as the other takes a short first
+    // step. Match the walking belt's speed at the first heel strike.
+    const x=1-remaining/8,u=ease(x)
+    const {reach,stride}=gait.walk
+    const foot=(side,a)=>{
+      if(side==='near'){
+        const travel=208-(236+reach-stride*.5)
+        return roll(208-travel*x**(8*stride/(18*travel)),710,a)
+      }
+      const advance=(262+reach-286)*u+8*stride/18*x*x*(1-x)
+      // Track the heel through the whole step, even when the toe dips.
+      const lift=26*(4*x*(1-x))**2
+      return [286+advance-17*(1-Math.cos(a))+31*Math.sin(a),
+        698-lift-31*Math.cos(a)+17*Math.sin(a)]
+    }
+    return blend(sample('idle',t),sample('walk',-(1-x*x)*4/18),u,{feet:foot})
+  }
+  if((segment===2&&remaining<8)||(segment===3&&t*frames<3)){
+    // Walk and run open on different feet. Align the support leg before
+    // blending the two strides, then release the phase offset smoothly.
+    const f=segment===2?-remaining:t*frames, u=ease((f+8)/11)
+    return blend(sample('walk',(f-4.2*u)/18),sample('run',(f+4.2*(1-u))/18),u,{freeSwing:true})
+  }
+  if((segment===4&&remaining<6)||(segment===5&&t*frames<3)){
+    // Load the leading leg while the rear foot is still coming through.
+    // Rejoin the existing crouch before push-off, without a rest frame.
+    const f=segment===4?-remaining:t*frames,u=ease((f+6)/9)
+    const gather=curve(f,[[-6,0],[0,1.32,.44],[3,3,1]])
+    const drive=curve(f,[[-6,0],[-4,0],[.15,1],[3,0]])
+    const frame=blend(sample('run',(f-2.4*u)/18),sample('jump',gather/28),u,{drive})
+    // The body starts gathering early. Keep one blink across the cut,
+    // joining the closed jump lids at zero velocity before frame 66.
+    frame.face.blink=curve(f,[[-6,0],[-2,0],[0,.446,.26],[2.12,1],[3,1]])
+    return frame
+  }
+  return sample(action,t)
+}

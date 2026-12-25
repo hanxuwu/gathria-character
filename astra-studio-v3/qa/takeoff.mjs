@@ -1,0 +1,61 @@
+// Check the continuous rig separately from the painted soles in kinetics.cjs.
+import assert from 'node:assert/strict'
+import {pose, periods} from '../src/motion.js'
+import {pose as previous, periods as previousPeriods} from './review/v2/motion.js'
+
+assert.deepEqual(periods, previousPeriods)
+// This isolation check is specific to the first revision.
+if (process.argv.includes('--kickoff')) for (const action of ['idle', 'walk', 'run']) {
+  for (let i=0; i<240; ++i) assert.deepEqual(pose(action,i/240),previous(action,i/240))
+}
+
+function clearance({ankle:[,y],footAngle:a},floor) {
+  return floor-y-42*Math.sin(a)-31*Math.cos(a)
+}
+
+const sides=['near','far']
+const last={near:-Infinity,far:-Infinity}, apex={near:0,far:0}
+const lastPitch={near:Infinity,far:Infinity}
+let minGap=Infinity
+for (let i=2000; i<=5800; ++i) {
+  const t=i/10000, body=pose('jump',t), old=previous('jump',t)
+  const gap=body.far.knee[0]-body.near.knee[0]
+  minGap=Math.min(minGap,gap)
+  assert.ok(gap>49,`knees too close at ${t}`)
+  for (const side of sides) {
+    const floor=side==='near'?710:698
+    const h=clearance(body[side],floor)
+    if (i>2000 && i<5800) assert.ok(h>0,`${side} toe grounded at ${t}`)
+    if (h<last[side]) {
+      if (!apex[side]) apex[side]=(i-1)/10000
+    } else {
+      assert.ok(!apex[side],`${side} toe bounced before contact at ${t}`)
+    }
+    last[side]=h
+    // The soles should level out through descent, with no toe jab between frames.
+    if(t>=.39){
+      const angle=body[side].footAngle
+      assert.ok(angle>=-1e-8 && angle<=lastPitch[side]+1e-8, `${side} shoe reversed at ${t}`)
+      lastPitch[side]=angle
+    }
+    if (t>=.36 && t<=.39) assert.deepEqual(body[side],old[side])
+  }
+}
+for (const t of Object.values(apex)) assert.ok(t>.36 && t<.39)
+for (const [frame,target] of [[69,31],[70,86],[77,90],[78,35]]) {
+  const h=clearance(pose('jump',(frame-63)/28).near,710)
+  assert.ok(Math.abs(h-target)<3,`Kling ${frame} toe height ${h}`)
+}
+// Project each 3D knee bend onto the same screen plane used by the renderer.
+function flexion(leg) {
+  const tilt=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])
+  return (tilt(leg.hip,leg.knee)-tilt(leg.knee,leg.ankle))*180/Math.PI
+}
+const jumpFrame=n=>pose('jump',(n-63)/28)
+const extension=flexion(jumpFrame(69).near)
+assert.ok(extension>5 && extension<45,'near knee must extend before the tuck')
+assert.ok(flexion(jumpFrame(70).near)>extension+15,'tuck must follow extension')
+for(const side of sides){
+  assert.ok(Math.abs(jumpFrame(78)[side].footAngle)<Math.PI/18,`${side} shoe still pointed before landing`)
+}
+console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180/Math.PI})

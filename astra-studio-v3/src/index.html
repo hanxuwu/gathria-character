@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fa">
+<title>Astra Studio V3 · 角色动作实验室</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="wordmark"><svg viewBox="0 0 40 40" width="39" height="39" fill="none" aria-hidden="true"><path d="M18 3a2.6 2.6 0 0 1 4 .1l4 10.8 10.7 4.2a2.2 2.2 0 0 1 0 4L26 26.3l-4 10.6a2.4 2.4 0 0 1-4 0L13.7 26 3 22a2.4 2.4 0 0 1 0-4l10.8-4.2Z" fill="#7154ea"/><path d="m20 11 2.5 6.5L29 20l-6.5 2.5L20 29l-2.4-6.5L11 20l6.6-2.5Z" fill="white"/><path d="M32 1.5 33.7 6 38 7.5 33.7 9 32 13.5 30.4 9 26 7.5 30.4 6Z" fill="#ffab46"/></svg>
+   Astra<span>Studio</span></div><span class="sep"></span><h1>角色动作实验室</h1>
+  <div class="spacer"></div>
+  <button data-icon="kbd" id="help" class="plain" aria-label="使用说明和快捷键" title="使用说明和快捷键">快捷键</button>
+  <div class="menuBox">
+   <button class="primary" id="export" data-icon="save" aria-label="导出" aria-expanded="false" aria-controls="formats"><span class="export-label">导出</span><span data-icon="down"></span></button>
+   <div id="formats" class="popup" hidden>
+    <div class="smallcap">导出 Astra 角色</div>
+    <button data-type="png" data-icon="pic"><span>当前帧 PNG<small>透明背景 · 512 × 768</small></span></button>
+    <button data-type="gif" data-icon="film"><span>动作 GIF<small>当前动作 · 24 FPS</small></span></button>
+    <button data-type="pack" data-icon="box"><span>CharacterPack<small>四种动作 · 向右 · V3 ZIP</small></span></button>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="workspace" class="surface">
+  <div class="bar">
+    <div class="switch" role="group" aria-label="预览模式">
+     <button data-icon="split" id="duo" aria-pressed="true">并排对照</button>
+     <button data-icon="solo" id="solo" aria-pressed="false">单人预览</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="tool" id="sequence" data-icon="queue" aria-pressed="false" aria-label="四个动作连播" title="依次播放四种动作 S"><span>连播</span></button>
+    <button class="tool" id="bones" data-icon="rig" aria-pressed="false" aria-label="显示骨骼和衣料网格" title="骨骼与衣料网格 B"><span>骨骼</span></button>
+    <button class="tool" id="flip" data-icon="flip" aria-label="切换朝向" aria-pressed="false" title="切换朝向 F"><span>转向</span></button>
+    <span class="sep"></span><button data-icon="expand" class="tool" id="expand" title="放大预览" aria-label="放大预览" aria-pressed="false"></button>
+  </div>
+  <div class="stage" id="stage">
+   <div class="mesh"></div>
+   <div id="left" class="pane">
+     <button class="tag" id="baseline" aria-label="切换左侧参考角色" title="切换 Kling V7、Astra V2 和 Astra V1 · C">
+       <span class="badge">A</span><strong id="baseline-name">Kling V7</strong><span data-icon="swap"></span>
+     </button>
+     <canvas id="reference" aria-label="Kling 侧视原版"></canvas>
+   </div>
+   <div class="pane" id="right">
+     <div class="tag"><span class="badge">B</span>Astra V3</div>
+     <canvas id="rig" aria-label="Astra 实时角色"></canvas>
+   </div>
+   <div class="centerline"></div>
+   <div id="message" role="status" hidden></div>
+  </div>
+  <div class="deck">
+   <nav aria-label="切换动作" id="actions">
+    <button data-icon="idle" data-action="idle" aria-pressed="true">待机</button>
+    <button data-icon="walk" data-action="walk" aria-pressed="false">行走</button>
+    <button data-icon="run" data-action="run" aria-pressed="false">跑步</button>
+    <button data-icon="jump" data-action="jump" aria-pressed="false">跳跃</button>
+   </nav>
+   <div class="timeline">
+    <button id="prev" class="step" data-icon="back" title="上一帧 ←" aria-label="上一帧"></button>
+    <button id="play" class="play" data-icon="pause" title="暂停" aria-label="暂停"></button>
+    <button id="next" class="step" data-icon="next" title="下一帧 →" aria-label="下一帧"></button>
+    <div class="track"><input type="range" id="seek" aria-label="Astra 动作帧" min="1" max="48" step="1" value="1"></div>
+    <output class="counter" id="counter" title="Astra 帧序号"><b id="current">01</b> / <span id="total">48</span></output>
+    <button id="loop" data-icon="loop" class="tool" aria-pressed="true" title="循环播放 L" aria-label="循环播放"></button>
+    <label class="speed"><select id="speed" aria-label="播放速度">
+      <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+    </select><span data-icon="down"></span></label>
+   </div>
+  </div>
+ </section>
+ <aside class="surface">
+  <div class="closetTitle"><span data-icon="shirt"></span><h2>试衣间</h2><div class="spacer"></div><span class="totalLooks">5 套</span></div>
+  <div id="closet" role="group" aria-label="选择服装"></div>
+  <div class="sync"><span data-icon="link"></span>双侧同步换装</div>
+ </aside>
+</main>
+<footer><span><i></i><span id="info">同相位播放</span></span><span class="tech">512 × 768 <em></em> 24 FPS</span></footer>
+<dialog id="guide">
+ <div class="dhead"><h2>预览与快捷键</h2><button id="close" data-icon="close" aria-label="关闭"></button></div>
+ <p>左边使用 Kling V7 的原生换装帧。点左上角的角色名或按 C，可以依次切换到 Astra V2、Astra V1 和 Kling V7。右边始终是新版 Astra V3。两侧共用地面基准，按动作进度同步。Kling 待机的 21 帧对应新版 48 帧，跳跃取单跳片段。</p>
+ <div class="keys">
+ <div><span>播放 / 暂停</span><kbd>空格</kbd></div><div><span>逐帧</span><kbd>←</kbd><kbd>→</kbd></div>
+ <div><span>切换动作</span><kbd>1 – 4</kbd></div><div><span>换装</span><kbd>[</kbd><kbd>]</kbd></div>
+ <div><span>骨骼网格</span><kbd>B</kbd></div><div><span>镜像转向</span><kbd>F</kbd></div>
+ <div><span>四动作连播</span><kbd>S</kbd></div><div><span>退出放大</span><kbd>Esc</kbd></div>
+ </div>
+ <p>连播依次播放待机、两轮行走、两轮跑步和跳跃。右侧角色会提前迈步并从跑步接入起跳。方向键可跨动作逐帧查看，随时可以换装。按 L 关闭循环后，连播会在落地后停止。</p>
+ <p>PNG 保存当前姿势。GIF 和角色包保留独立动作，可关闭连播逐帧查看。PNG 和 GIF 使用当前朝向，角色包收录向右动作，支持镜像。导出只包含新角色，辅助线和预览倍速不写入文件。</p>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script>/* APP */</script>
+</body></html>
