@@ -430,10 +430,12 @@ export function pose(action, phase, {blending=false}={}) {
   // Let it relax before the apex, without lifting the collar or hem.
   const clothRise=rise+(jump ? 8*pulse(jumpFrame,5,7.25,10) : 0)
   if(clothRise)body.shoulderRise=clothRise
-  // The back panel of the near trouser leg fills out as the shin
-  // swings forward, then settles just before the foot plants.
-  if(jump && jumpFrame>12 && jumpFrame<16.2)
-    body.near.drape=11*pulse(jumpFrame,12,14.3,16.2)
+  // The near thigh fills out as the shin folds underneath it. Hold
+  // the fabric through the apex and ease into the existing landing
+  // fold without shifting the cuff, the pocket or either leg.
+  if(jump && jumpFrame>6 && jumpFrame<16.2)
+    body.near.drape=17*settle((jumpFrame-6)/2.5)*settle((14-jumpFrame)/2.15)
+      +11*pulse(jumpFrame,12,14.3,16.2)
   // The front of the far leg draws taut as the knee extends.
   if(jump && jumpFrame>13 && jumpFrame<16)
     body.far.tension=2.2*pulse(jumpFrame,13,14.55,16)

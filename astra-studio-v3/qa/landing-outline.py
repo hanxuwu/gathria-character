@@ -65,8 +65,16 @@ def lift_centres(alpha, floor, threshold):
     return shoes, legs, shoes - legs
 
 
+# Maximum horizontal errors in native pixels (leg centre, shoe relative
+# to leg). The planted takeoff, folded legs and descent differ in profile.
+LIFT_LIMITS = {
+    68: (50, 16), 69: (44, 16), 70: (11, 16), 71: (18, 12),
+    72: (13, 8), 73: (13, 8), 74: (19, 14), 75: (19, 14), 76: (14, 12),
+}
+
+
 def check_lift(style, frames):
-    if [k for k, _, _ in frames] != [68, 69, 70, 71]:
+    if [k for k, _, _ in frames] != list(LIFT_LIMITS):
         raise ValueError(f'{style} incomplete lift sequence')
     previous = {}
     for frame, reference, candidate in frames:
@@ -76,11 +84,9 @@ def check_lift(style, frames):
             ref = lift_centres(a, y0, threshold)
             cur = lift_centres(b, y1, threshold)
             shoes, legs, local = (v-u for u, v in zip(ref, cur))
-            # The planted feet are farthest from Kling at push-off. Keep
-            # separate tolerances so a later mismatch cannot hide there.
-            limit = {68: 50, 69: 44, 70: 11, 71: 22}[frame]
+            leg_limit, local_limit = LIFT_LIMITS[frame]
             label = f'{style} frame {frame} alpha {threshold}'
-            if abs(legs) > limit or abs(local) > 16:
+            if abs(legs) > leg_limit or abs(local) > local_limit:
                 raise ValueError(f'{label} leg or relative shoe drift {(legs, local)}')
             if threshold in previous:
                 old_shoes, old_local = previous[threshold]
@@ -93,11 +99,11 @@ if __name__ == '__main__':
     styles = json.loads((ASSETS / 'index.json').read_bytes())['sheets']
     report = {}
     for style in styles:
-        frames = list(jump_frames((68, 69, 70, 71, 77, 78), style))
-        check_lift(style, frames[:4])
-        report[style] = [check(style, *pair) for pair in frames[4:]]
+        frames = list(jump_frames((*LIFT_LIMITS, 77, 78), style))
+        check_lift(style, frames[:-2])
+        report[style] = [check(style, *pair) for pair in frames[-2:]]
     if len(report) != 5:
         raise ValueError('Expected all five outfits')
     (QA / 'landing-outline.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('Verified lower leg and shoe alignment in 5 packs at frames 68–71')
+    print('Verified lower leg and shoe alignment in 5 packs at frames 68–76')
     print('Verified both trouser edges and sole placement in 5 packs at frames 77 and 78')
