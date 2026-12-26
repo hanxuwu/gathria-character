@@ -113,7 +113,9 @@ function leap(t) {
 // Sync the first backward pull with the vertical release. Both ankles
 // start at rest, then travel back as the toes lift off the ground.
 const release=.273
-const tuckOffset=[[take,0],[release,-1,-710],[.287,-4.5],[.328,-21,-600],[.367,-24,220],
+// Carry more of the backward motion through the fold so the toes
+// decelerate gradually instead of braking just after release.
+const tuckOffset=[[take,0],[release,-1,-710],[.287,-4.5],[.328,-21.075,-795],[.367,-24,220],
   [.44,-20,-40],[.49,-21],[.56,-10,180],[.64,0]]
 // Ease the angle itself through the fold. Interpolating its cosine up
 // to 1 stopped the knee in depth while it was still turning in profile.
@@ -414,5 +416,9 @@ export function pose(action, phase, {blending=false}={}) {
   // Let it relax before the apex, without lifting the collar or hem.
   const clothRise=rise+(jump ? 8*pulse(jumpFrame,5,7.25,10) : 0)
   if(clothRise)body.shoulderRise=clothRise
+  // The back panel of the near trouser leg fills out as the shin
+  // swings forward, then settles just before the foot plants.
+  if(jump && jumpFrame>12 && jumpFrame<16.2)
+    body.near.drape=11*pulse(jumpFrame,12,14.3,16.2)
   return body
 }

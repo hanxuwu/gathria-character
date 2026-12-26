@@ -271,6 +271,12 @@ for(const side of sides){
     assert.ok(peak(v)<96 && peak(acc)<1450,label+' snaps at push-off')
     assert.ok(peak(acc.slice(sub))<175 && peak(acc.slice(3.75*sub))<55,
       label+' jerks during tuck or recovery')
+    if(point==='heel' || point==='toe'){
+      // A high upward speed at release can hide a second, horizontal
+      // snap as the feet pull back. Check the two components separately.
+      assert.ok(v.every(([vx])=>vx > -70) && peak(acc.slice(sub))<162,
+        label+' brakes too sharply as the legs fold')
+    }
     if(point==='knee'){
       const limit=side==='far' ? 840 : 1000
       assert.ok(peak(acc.slice(0,sub-1))<limit,label+' accelerates too sharply at push-off')
