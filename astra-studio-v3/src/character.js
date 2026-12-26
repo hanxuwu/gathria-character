@@ -38,7 +38,11 @@ function leg(c,l,look,far) {
   local(c,...l.ankle,l.footAngle,()=>shoe(c,look,far));
   // Let the back of the trouser leg billow while the pocket, front
   // edge and knee stay on the bone. At rest the back is a straight line.
-  const slack=far ? 0 : l.drape || 0;
+  const slack=l.drape || 0;
+  // The far leg folds behind the near knee. Let the extra fabric
+  // continue down the calf and taper it before the shoe opening.
+  const calf=far ? slack*.75 : 0;
+  const hem=far ? slack*.25 : 0;
   // Take in just the front outline, keeping the seam and cuff fixed.
   const pinch=l.tension||0;
   const seat=29+slack*.35;
@@ -50,7 +54,7 @@ function leg(c,l,look,far) {
       const {path,grad,line,dot}=paint(c);
       const shape=upper?
         `M-${seat} 0 Q-26 -27 0 -28 Q${33-pinch} -26 ${32-pinch} 2 C${31-pinch} 34 ${26-pinch} 48 ${23-pinch} 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
-        `M-24 -3 Q-20 -24 1 -23 Q${22-pinch} -18 ${23-pinch} -3 Q${25-pinch} 24 ${20-pinch} 53 L23 62 Q15 73 -19 68 Q-23 65 -20 55 C-25 30 -26 14 -24 -3 Z`;
+        `M-24 -3 Q-20 -24 1 -23 Q${22-pinch} -18 ${23-pinch} -3 Q${25-pinch} 24 ${20-pinch} 53 L23 62 Q15 73 -19 68 Q-23 65 ${-20-hem} 55 C${-25-calf} 30 ${-26-calf} 14 -24 -3 Z`;
       if(!pass){path(shape,stroke,stroke,4.2);return}
       path(shape,far?grad(-30,0,31,6,stroke,shade,leg,shade):grad(-31-(upper?slack*.45:0),0,32,3,shade,leg,leg,shade));
       if(upper) {

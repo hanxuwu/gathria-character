@@ -73,6 +73,23 @@ LIFT_LIMITS = {
 }
 
 
+def leg_opening(alpha, floor, threshold):
+    # At takeoff the opening may still reach the background. Count
+    # clear pixels between the legs, not just fully enclosed holes.
+    # Exclude swinging hands, shoes and isolated edge highlights.
+    band = alpha.crop((200, floor-135, 320, floor-76))
+    data = band.point(lambda a: int(a >= threshold)).tobytes()
+    widths = []
+    solid = bytes([1, 1, 1])
+    for start in range(0, len(data), band.width):
+        row = data[start:start+band.width]
+        left, right = row.find(solid), row.rfind(solid)
+        if left < 0:
+            raise ValueError('Missing inner leg silhouette')
+        widths.append(row.count(0, left, right))
+    return sum(widths), max(widths)
+
+
 def check_lift(style, frames):
     if [k for k, _, _ in frames] != list(LIFT_LIMITS):
         raise ValueError(f'{style} incomplete lift sequence')
@@ -88,6 +105,16 @@ def check_lift(style, frames):
             label = f'{style} frame {frame} alpha {threshold}'
             if abs(legs) > leg_limit or abs(local) > local_limit:
                 raise ValueError(f'{label} leg or relative shoe drift {(legs, local)}')
+            if 69 <= frame <= 72:
+                ref_area, ref_width = leg_opening(a, y0, threshold)
+                area, width = leg_opening(b, y1, threshold)
+                # Keep the legs visibly apart at release. They overlap
+                # as the near shin swings across the far leg.
+                if frame == 69:
+                    if area < ref_area / 2 or area > ref_area + 420 or width > ref_width + 12:
+                        raise ValueError(f'{label} opening at release {(area, width)}')
+                elif area > ref_area + 16 or width > ref_width + 3:
+                    raise ValueError(f'{label} opening during tuck {(area, width)}')
             if threshold in previous:
                 old_shoes, old_local = previous[threshold]
                 if abs(shoes-old_shoes) > 41 or abs(local-old_local) > 11:
@@ -106,4 +133,5 @@ if __name__ == '__main__':
         raise ValueError('Expected all five outfits')
     (QA / 'landing-outline.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Verified lower leg and shoe alignment in 5 packs at frames 68–76')
+    print('Verified inner leg spacing in 5 packs at frames 69–72')
     print('Verified both trouser edges and sole placement in 5 packs at frames 77 and 78')

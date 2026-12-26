@@ -436,6 +436,10 @@ export function pose(action, phase, {blending=false}={}) {
   if(jump && jumpFrame>6 && jumpFrame<16.2)
     body.near.drape=17*settle((jumpFrame-6)/2.5)*settle((14-jumpFrame)/2.15)
       +11*pulse(jumpFrame,12,14.3,16.2)
+  // The far leg gathers first. Release the fold as the near shin
+  // passes across it, keeping the knee and ankle trajectories intact.
+  if(jump && jumpFrame>5 && jumpFrame<10)
+    body.far.drape=16*pulse(jumpFrame,5,7.4,10)
   // The front of the far leg draws taut as the knee extends.
   if(jump && jumpFrame>13 && jumpFrame<16)
     body.far.tension=2.2*pulse(jumpFrame,13,14.55,16)

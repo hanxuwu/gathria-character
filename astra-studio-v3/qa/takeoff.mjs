@@ -95,12 +95,15 @@ const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub)
 const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
 // Check the fabric separately from the rig. A smooth knee can still
 // leave a one-frame crease as the shin passes in front of the thigh.
-const panel=Array.from({length:12*sub+1},(_,i)=>[jumpFrame(68+i/sub).near.drape??0])
-const panelRate=diff(panel)
-assert.ok(panel.every(([v],i)=>v>=0 && v<=18 &&
-  (v===0 || (i>sub && i<11.25*sub))), 'trouser panel outside the flight window')
-assert.ok(peak(panelRate)<14 && peak(diff(panelRate))<18,'near trouser panel snaps')
-console.log({panelRate:peak(panelRate),panelAccel:peak(diff(panelRate))})
+const fabric=Array.from({length:12*sub+1},(_,i)=>jumpFrame(68+i/sub))
+for(const [side,start,end] of [['near',69,79.25],['far',68,73]]){
+  const panel=fabric.map(body=>[body[side].drape??0])
+  const panelRate=diff(panel)
+  assert.ok(panel.every(([v],i)=>v>=0 && v<=18 &&
+    (v===0 || (68+i/sub>start && 68+i/sub<end))), side+' panel outside the flight window')
+  assert.ok(peak(panelRate)<14 && peak(diff(panelRate))<18,side+' trouser panel snaps')
+  console.log({side,panelRate:peak(panelRate),panelAccel:peak(diff(panelRate))})
+}
 // Check the rotation itself: moving the toe smoothly does not rule out
 // an abrupt change of pitch over a moving ankle.
 const shoePitch=Array.from({length:5*sub+1},(_,i)=>[jumpFrame(72+i/sub).near.footAngle*180/Math.PI])
