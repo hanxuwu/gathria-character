@@ -75,3 +75,25 @@ for(let i=17*sub;i<=28*sub;i++){
 assert.ok(peakReturn<24,'near fist snaps on return to rest')
 assert.ok(peakBend<2.5,'elbow overfolds on landing')
 console.log({peakReturn,peakBend})
+
+// The far fist follows the compression and rises with the torso. Track the
+// elbow separately, since opposing rotations can hide a jerk at the wrist.
+const farTrace=[],elbowTrace=[]
+for(let i=16*sub;i<=28*sub;i++){
+  const {elbow,wrist}=pose('jump',i/(28*sub)).far
+  elbowTrace.push(elbow)
+  farTrace.push(wrist.map((w,d)=>w+14*(w-elbow[d])/44))
+}
+const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
+const farSpeed=diff(farTrace),farAccel=diff(farSpeed)
+const recovery=farSpeed.slice(sub) // Kling frame 80 through rest
+const vertical=recovery.map(v=>Math.sign(v[1])).filter(Boolean)
+assert.ok(recovery.every(v=>v[0]<=1e-6),'far fist rebounds forward after touch-down')
+assert.equal(vertical.filter((s,i)=>i&&s!==vertical[i-1]).length,2,'extra vertical reversal')
+const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
+const settleSpeed=peak(farSpeed.slice(-6*sub)),settleAccel=peak(farAccel.slice(-6*sub))
+const elbowAccel=peak(diff(diff(elbowTrace)))
+assert.ok(settleSpeed<30 && settleAccel<24,'far fist snaps into the resting pose')
+assert.ok(peak(farAccel)<48,'far fist jerks at impact')
+assert.ok(elbowAccel<48,'far elbow jerks at impact')
+console.log({settleSpeed,settleAccel,impactAccel:peak(farAccel),elbowAccel})

@@ -5,7 +5,7 @@ const {build} = require('esbuild')
 const {chromium} = require('playwright')
 const dir = path.resolve(process.env.RIG_DIR || path.join(__dirname,'../src'))
 const output = process.argv[2] || path.join(__dirname,'hand-visibility.json')
-const {styles,actions:{run:{frames}}} = require('../assets/kling/index.json')
+const {styles,actions:{run:{frames},jump:{frames:jumpFrames}}} = require('../assets/kling/index.json')
 
 async function bundle(){
   const result = await build({
@@ -22,7 +22,7 @@ async function bundle(){
   return result.outputFiles[0].text
 }
 
-function measure({frames,style}){
+function measure({frames,jumpFrames,style}){
   const canvas=document.createElement('canvas')
   canvas.width=512
   canvas.height=768
@@ -74,12 +74,12 @@ function measure({frames,style}){
       return typeof value==='function'?value.bind(obj):value
     }
   })
-  function hand(t,far,limb){
+  function hand(t,far,limb,action='run'){
     c.reset()
     target=far
     inside=false
     full=null
-    Rig.drawFrame(ctx,'run',t,look)
+    Rig.drawFrame(ctx,action,t,look)
     if(!full)throw Error('Missing fingers call')
     const visible=read()
     if(visible.area>full.area)throw Error('Visible area exceeds mask')
@@ -95,8 +95,16 @@ function measure({frames,style}){
     const {visibleFraction}=hand(t,true,Rig.pose('run',t).far)
     return {klingFrame,visibleFraction}
   })
+  // Continue past the last export sample up to the idle seam. The far
+  // hand can slide behind the hip while the last pose is relaxing.
+  const landing=Array.from({length:(jumpFrames.at(-1)+1-80)*8+1},(_,i)=>{
+    const klingFrame=80+i/8,t=(klingFrame-jumpFrames[0])/jumpFrames.length
+    const {visibleFraction}=hand(t,true,Rig.pose('jump',t).far,'jump')
+    return {jumpFrame:klingFrame-jumpFrames[0],visibleFraction}
+  })
   return {
     action:'run',look:look.id,
+    landing,
     rearSweep:sweep(41,45),
     emerge:sweep(46,49),
     withdraw:sweep(55,58),
@@ -116,7 +124,7 @@ function measure({frames,style}){
     const page=await browser.newPage({offline:true})
     await page.addScriptTag({content:script})
     const cases=[]
-    for(const style of styles)cases.push(await page.evaluate(measure,{frames,style}))
+    for(const style of styles)cases.push(await page.evaluate(measure,{frames,jumpFrames,style}))
     const [report,...others]=cases
     report.others=others
     fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n')
@@ -129,6 +137,10 @@ function measure({frames,style}){
       console.log(test.look,'min near',near,'far at',rearFrames.join('/'),rearFrames.map(fraction).join('/'))
       // Old rigs are comparison data. Only enforce the current renderer's checks.
       if(process.env.RIG_DIR)continue
+      const landing=test.landing.map(s=>s.visibleFraction)
+      if(landing.length!==89 || Math.min(...landing.slice(0,73))<.99 ||
+         Math.min(...landing)<.85 || landing.some((v,i)=>i>0 && v-landing[i-1]>.01))
+        throw Error('Far hand disappears or flashes while recovering: '+test.look)
       if(test.frames.length!==18 || near<.999 ||
          fraction(39)<.24 || fraction(47)<.60 || fraction(56)<.84 ||
          test.frames.slice(9,17).some(f=>f.far.visibleFraction<.96))

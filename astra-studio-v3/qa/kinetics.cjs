@@ -15,12 +15,16 @@ const fists=[
   [154,507,350,460],[158,515,349,473],[173,530,345,495],
   [196,539,335,525],[227,540,317,539]
 ]
-// Near fist on the same sailor sheet, first grounded sample through
-// final recovery. Keep the two frames returning to rest in the metric.
+// Near and far fists on the same sailor sheet, first grounded sample
+// through final recovery. Include the two frames returning to rest.
 const landing={
-  80:[138,512],81:[165,560],82:[190,565],83:[204,556],84:[210,545],
-  85:[214,535],86:[217,528],87:[222,524],88:[219,524],89:[212,515],90:[204,499]
+  80:[138,512,428,535],81:[165,560,409,567],82:[190,565,392,572],
+  83:[204,556,380,566],84:[210,545,369,556],85:[214,535,360,547],
+  86:[217,528,356,540],87:[222,524,351,537],88:[219,524,350,536],
+  89:[212,515,354,516],90:[204,499,355,482]
 }
+const runLabels=['nearX','nearY','farX','farY']
+const jumpLabels=['landingX','landingY','landingFarX','landingFarY']
 async function main(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
   try {
@@ -98,7 +102,7 @@ async function main(){
       fs.writeFileSync('qa/kinetics-'+action+'.png',Buffer.from(data.img.split(',')[1],'base64'))
       if(style===0) data.centers.forEach((values,i)=>{
         const ref=action==='run'?fists[i]:landing[frames[i]]
-        const labels=action==='run'?['nearX','nearY','farX','farY']:['landingX','landingY']
+        const labels=action==='run'?runLabels:jumpLabels
         if(ref) labels.forEach((label,k)=>{
           rows.push([action,frames[i],label,ref[k]??'',values[0][k],values[1][k]].join(','))
         })
@@ -107,13 +111,19 @@ async function main(){
     }
     if(rows.length>1) {
       fs.writeFileSync('qa/kinetics.csv',rows.join('\n')+'\n')
-      for(const label of ['nearX','nearY','farX','farY','soleClearance','landingX','landingY']) {
+      for(const label of [...runLabels,'soleClearance',...jumpLabels]) {
         const samples=rows.map(s=>s.split(',')).filter(r=>r[2]===label&&r[3]!=='')
         const mae=k=>samples.reduce((total,r)=>total+Math.abs(r[k]-r[3]),0)/samples.length
         console.log(label,samples.length,mae(4).toFixed(2),mae(5).toFixed(2))
         if(label.startsWith('landing')){
           assert.equal(samples.length,11)
-          assert.ok(mae(5)<(label==='landingX'?6:26),label+' recovery drift')
+          const limits={landingX:6,landingY:26,landingFarX:11,landingFarY:15}
+          assert.ok(mae(5)<limits[label],label+' recovery drift')
+          if(label==='landingFarX'){
+            const recovery=samples.filter(r=>+r[1]>=85&&+r[1]<=88)
+            assert.equal(recovery.length,4)
+            assert.ok(recovery.every(r=>Math.abs(r[5]-r[3])<=8),'far hand remains extended')
+          }
         }
         if(label.startsWith('far')){
           assert.equal(samples.length,11)

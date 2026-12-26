@@ -119,6 +119,14 @@ function jumpLeg(t,hip,side,arc) {
   return solveLeg(hip,[hip[0]+dx,arc+lane+dy],a,pole)
 }
 
+// Far arm offsets in radians. Keep the reach for balance at contact, then
+// tuck the elbow beside the ribs while the fist stays forward. Both offsets
+// and their velocities vanish at contact and at the standing loop seam.
+const recoveryUpper=[[land,0],[.744,.053,3.6],[.78,.165],[.84,-.26,-8],
+  [.905,-.434],[.953,-.151,5.92],[1,0]]
+const recoveryBend=[[land,0],[.744,-.107,-6.35],[.78,-.30],[.84,.27,9],
+  [.90,.46],[.95,.29,-7],[1,0]]
+
 function jumpArm(t,near) {
   // At contact, match the previous flight curves in angle and velocity.
   // Keep the elbow behind the ribs through impact. The near fist folds
@@ -140,7 +148,9 @@ function jumpArm(t,near) {
   const brace=t<=.5 ? 0 : curve(t,near ?
     [[.5,0],[.632,-.17,-2],[.71,-.28],[.828,0]] :
     [[.5,0],[.65,.24,2],[.71,.3],[.828,0]])
-  return [curve(t,upper)+brace,curve(t,bend)]
+  const arm=curve(t,upper)+brace,flex=curve(t,bend)
+  if(near || t<=land)return [arm,flex]
+  return [arm+curve(t,recoveryUpper),flex+curve(t,recoveryBend)]
 }
 export function pose(action, phase) {
   const run=action==='run', jump=action==='jump', move=run||action==='walk'
