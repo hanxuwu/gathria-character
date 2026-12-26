@@ -231,6 +231,15 @@ for(const side of sides){
     assert.deepEqual(signs(0),knee?[1,-1,1,-1]:[1,-1],label+' reverses sideways on landing')
     assert.deepEqual(signs(1),knee?[-1,1,-1]:[-1,1],label+' bounces on landing')
     assert.ok(peak(v)<66 && peak(diff(v))<110,label+' snaps on landing')
+    // Bound the unfolding leg separately: a sharp turn in the air
+    // could otherwise be hidden by the much larger impact acceleration.
+    if(side==='near'){
+      const unfold=v.slice(0,4*sub) // Kling 73 through 77
+      const accel=peak(diff(unfold))
+      assert.ok(accel<(knee?40:51),label+' jerks during extension')
+      if(point==='ankle')assert.ok(unfold.slice(sub,3*sub).every(([vx])=>vx>.3),
+        'near ankle stalls before the foot comes down')
+    }
     // The two soles plant at phase 0.58. Check through the deepest bend.
     if(!knee)assert.equal(peak(v.slice(Math.ceil((touchdown*28-10)*sub))),0,label+' slides after contact')
   }

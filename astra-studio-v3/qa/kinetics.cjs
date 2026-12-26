@@ -196,16 +196,17 @@ async function main(){
         const descent=[]
         for(const f of [74,75,76,77,78,79]){
           const [ref,,current]=data.soles[frames.indexOf(f)]
-          assert.ok(Math.abs(current.soleClearance-ref.soleClearance)<=3,'descent height at '+f)
+          const tolerance=f===75 || f===76 ? 1 : 3
+          assert.ok(Math.abs(current.soleClearance-ref.soleClearance)<=tolerance,'descent height at '+f)
           for(const key of ['soleLeft','soleRight']){
             const dx=Math.abs(current[key]-ref[key])
-            if(f===75 && key==='soleLeft')assert.ok(dx<=6,'near heel trails the tuck at 75')
+            if(f===75 && key==='soleLeft')assert.ok(dx<=3,'near heel drifts at 75')
             if(f>=76)assert.ok(dx<=(f===79?12:10),key+' before contact at '+f)
             descent.push(dx)
           }
         }
         const average=descent.reduce((sum,v)=>sum+v,0)/descent.length
-        assert.ok(average<=5,'boots drift forward on descent')
+        assert.ok(average<=4,'boots drift forward on descent')
         console.log('Descent contour MAE (74–79)',average)
       }
     }

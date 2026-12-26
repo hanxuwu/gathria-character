@@ -172,7 +172,12 @@ function jumpLeg(t,hip,side,arc) {
     [.367,near?80:86,near?-570:-415],[.468,near?53:68],
     [.523,near?70:80,365],[.576,near?107:110,760],[.618,near?139:137,730],
     [.66,near?162:160,240],[.684,near?161:159,-390],[land,dy1,-speed]])
-  return solveLeg(hip,[hip[0]+dx(t)+curve(t,tuckOffset),arc+lane+dy],a,pole)
+  // As the near toe levels, let the heel trail and lower a little.
+  // Ease in after the apex and rejoin the ankle path before the shin
+  // straightens, with no added velocity or acceleration at either end.
+  const drop=near ? settle((t-.5)/.046)*settle((.607-t)/.061) : 0
+  const ankle=[hip[0]+dx(t)+curve(t,tuckOffset)-2.05*drop,arc+lane+dy+3.1*drop]
+  return solveLeg(hip,ankle,a,pole)
 }
 
 // Far arm offsets in radians. Keep the reach for balance at contact, then

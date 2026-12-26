@@ -1,7 +1,9 @@
 """Check the visible near-shoe panel in the downloaded pack, independently of the rig."""
 import json
-from math import atan2, degrees
+from math import atan2, degrees, isqrt
 from statistics import mean
+
+from PIL import Image, ImageChops, ImageDraw
 
 from jump_frames import QA, jump_frames
 
@@ -47,11 +49,34 @@ def angle(points):
     return degrees(atan2(2*xy, xx-yy)) / 2
 
 
+def silhouette_iou(kling, astra, reference):
+    """Use the same area around the reference shoe for both silhouettes."""
+    # Include the outline, heel and sole around the light panel. Use a disk
+    # so the margin stays 20 native pixels when the shoe rotates.
+    radius = 20
+    disk = Image.new('1', (2*radius+1, 2*radius+1))
+    draw = ImageDraw.Draw(disk)
+    for dy in range(-radius, radius+1):
+        dx = isqrt(radius**2 - dy**2)
+        draw.line((radius-dx, radius+dy, radius+dx, radius+dy), fill=1)
+    window = Image.new('L', kling.size)
+    for x, y in reference:
+        window.paste(255, (x-radius, y-radius, x+radius+1, y+radius+1), disk)
+    a, b = (im.getchannel('A').point(lambda v: 255 if v >= 128 else 0) for im in (kling, astra))
+    intersection = ImageChops.darker(a, b).histogram(window)[255]
+    union = ImageChops.lighter(a, b).histogram(window)[255]
+    return intersection / union
+
+
 def compare(threshold):
     rows = []
     for frame, kling, astra in jump_frames(range(72, 77)):
-        a, b = (angle(near_panel(image, threshold)) for image in (kling, astra))
-        rows.append(dict(frame=frame, kling=a, astra=b, delta=b-a))
+        reference = near_panel(kling, threshold)
+        a, b = angle(reference), angle(near_panel(astra, threshold))
+        row = dict(frame=frame, kling=a, astra=b, delta=b-a)
+        if frame >= 74:
+            row['iou'] = silhouette_iou(kling, astra, reference)
+        rows.append(row)
     return rows
 
 
@@ -64,4 +89,8 @@ if __name__ == '__main__':
         print(f'Shoe panel {threshold}, MAE (73–75) {mean(errors):.2f}°, max step {max(steps):.2f}°')
         if mean(errors) > 10 or max(errors) > 13 or errors[-1] > 8 or not 0 < min(steps) <= max(steps) < 20:
             raise ValueError(f'Near shoe pitch drift at threshold {threshold}: {rows}')
+        overlap = [r['iou'] for r in rows if 'iou' in r]
+        print(f'Near shoe IoU (74–76) {mean(overlap):.2%} at threshold {threshold}')
+        if mean(overlap) < .69 or overlap[0] < .64 or min(overlap[1:]) < .70:
+            raise ValueError(f'Near shoe silhouette drift: {overlap}')
     (QA / 'shoe-pitch.json').write_text(json.dumps(results, indent=2) + '\n')
