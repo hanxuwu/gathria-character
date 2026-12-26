@@ -147,6 +147,19 @@ async function main(){
         const mean=errors.reduce((sum,v)=>sum+v,0)/errors.length
         assert.ok(mean<=21,'boots drift forward during tuck')
         console.log('Takeoff contour MAE (69–72)',mean)
+        const descent=[]
+        for(const f of [74,75,76,77,78,79]){
+          const [ref,,current]=data.soles[frames.indexOf(f)]
+          assert.ok(Math.abs(current.soleClearance-ref.soleClearance)<=3,'descent height at '+f)
+          for(const key of ['soleLeft','soleRight']){
+            const dx=Math.abs(current[key]-ref[key])
+            if(f>=76)assert.ok(dx<=(f===79?12:10),key+' before contact at '+f)
+            descent.push(dx)
+          }
+        }
+        const average=descent.reduce((sum,v)=>sum+v,0)/descent.length
+        assert.ok(average<=12,'boots drift forward on descent')
+        console.log('Descent contour MAE (74–79)',average)
       }
     }
     if(rows.length>1) {

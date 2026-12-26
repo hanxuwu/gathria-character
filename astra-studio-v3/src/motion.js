@@ -104,8 +104,26 @@ function leap(t) {
 // Pull both ankles back through the first part of flight. Zero endpoint
 // velocities preserve the planted toe and the original apex trajectory.
 const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],[.45,0]]
+// Start braking after the tuck. Keep the old arc through the apex and
+// match its value and tangent where the two feet start to separate.
+const descent=.494
+function anklePath(side,x) {
+  const near=side<0, a=near?-6:26, b=near?5:34
+  const up=[[take,roll(x,0,.67)[0]-(246+side*22),-62],[.325,near?-30:3],
+    [.369,near?-23:8],[.48,a,170],[.576,b]]
+  const u=(descent-.48)/(.576-.48)
+  const rate=6*u*(1-u)*(b-a)/(.576-.48)+170*(1-u)*(1-3*u)
+  // The far boot reaches forward while the near heel comes back. Both
+  // cancel the pelvis velocity at impact so the soles plant without slip.
+  const down=[[descent,curve(descent,up),rate],
+    ...(near ? [[.52,-4,-106],[.60,-14,-95],[.66,-19,-98]]
+             : [[.52,29,-28],[.60,24,-20],[.66,22,-65]]),
+    [land,x-(253+side*22),227]]
+  return {x,dx:t=>curve(t,t<=descent?up:down)}
+}
+const nearAnkle=anklePath(-1,208), farAnkle=anklePath(1,286)
 function jumpLeg(t,hip,side,arc) {
-  const near=side<0, x=near?208:286, floor=near?710:698
+  const near=side<0, {x,dx}=near?nearAnkle:farAnkle, floor=near?710:698
   // Push off the toe, then lower the heel continuously on descent.
   // The knee turns partly towards the camera before the airborne tuck.
   const a=curve(t,[[0,0],[.185,0],[take,.67],[.396,near?1.14:.94],
@@ -114,22 +132,17 @@ function jumpLeg(t,hip,side,arc) {
   if (t<=take || t>=land) {
     return solveLeg(hip,roll(x,floor,a),a,pole)
   }
-  const [x0,y0]=roll(x,floor,.67)
+  const [,y0]=roll(x,floor,.67)
   // The ankle follows the flight arc independently of the torso. At
   // both contacts cancel the arc velocity to keep the world toe still.
   const lane=near?3:-7, dy0=y0-534-lane, dy1=floor-31-534-lane
-  // Start folding at the hip before the apex, then move the ankles
-  // forward under the torso. Keep the feet in separate depth lanes.
-  const dx=curve(t,[[take,x0-(246+side*22),-62],[.325,near?-30:3],
-    [.369,near?-23:8],[.48,near?-6:26,170],
-    [.576,near?5:34],[.68,near?-10:21],[land,x-(253+side*22),227]])
   // Ease the change in vertical velocity as the toe leaves the ground.
   const dy=curve(t,[[take,dy0,speed],[.2722,dy0+.3,-960],[.287,dy0-11.1,-800],
     [.328,near?97.7:100,-340],
     [.367,near?80:86,near?-570:-415],[.468,near?53:68],
     [.523,near?70:80,365],[.576,near?107:110,760],[.618,near?139:137,730],
     [.66,near?162:160,240],[.684,near?161:159,-390],[land,dy1,-speed]])
-  return solveLeg(hip,[hip[0]+dx+curve(t,tuckOffset),arc+lane+dy],a,pole)
+  return solveLeg(hip,[hip[0]+dx(t)+curve(t,tuckOffset),arc+lane+dy],a,pole)
 }
 
 // Far arm offsets in radians. Keep the reach for balance at contact, then

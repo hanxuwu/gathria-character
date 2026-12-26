@@ -107,10 +107,9 @@ for(const continuous of [false,true]){
 
 // A horizontal toe reversal is easy to miss in a 24 Hz contact sheet.
 // Include the heel as well: it can move faster than the ankle as it turns.
-const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))
-for(const side of sides){
+function legTraces(poses,side){
   const traces={knee:[],ankle:[],heel:[],toe:[]}
-  for(const body of launch){
+  for(const body of poses){
     const {ankle,knee,footAngle:a}=body[side]
     const sole=p=>[ankle[0]+p*Math.cos(a)-31*Math.sin(a),ankle[1]+p*Math.sin(a)+31*Math.cos(a)]
     traces.knee.push(knee)
@@ -118,7 +117,11 @@ for(const side of sides){
     traces.heel.push(sole(-17))
     traces.toe.push(sole(42))
   }
-  for(const [point,trace] of Object.entries(traces)){
+  return traces
+}
+const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))
+for(const side of sides){
+  for(const [point,trace] of Object.entries(legTraces(launch,side))){
     const v=diff(trace),acc=diff(v)
     const label=side+' '+point
     assert.ok(peak(v)<96 && peak(acc)<2050,label+' snaps at push-off')
@@ -130,6 +133,26 @@ for(const side of sides){
       assert.ok(turn>sub && turn<2.5*sub && swing.slice(turn).every(([vx])=>vx>=0),
         label+' reverses during tuck')
     }
+  }
+}
+
+// Cover the whole descent, including the brief knee reversal that used
+// to occur between Kling 78 and 79. Ignore zero velocity at rest.
+const descent=Array.from({length:8*sub+1},(_,i)=>jumpFrame(73+i/sub))
+assert.ok(descent.every(p=>p.far.knee[0]-p.near.knee[0]>50),'knees merge during descent')
+for(const side of sides){
+  for(const [point,trace] of Object.entries(legTraces(descent,side))){
+    const v=diff(trace),label=side+' '+point
+    const signs=axis=>{
+      const moving=v.map(p=>Math.sign(p[axis])).filter(Boolean)
+      return moving.filter((s,i)=>s!==moving[i-1])
+    }
+    const knee=point==='knee'
+    assert.deepEqual(signs(0),knee?[1,-1,1,-1]:[1,-1],label+' reverses sideways on landing')
+    assert.deepEqual(signs(1),knee?[-1,1,-1]:[-1,1],label+' bounces on landing')
+    assert.ok(peak(v)<66 && peak(diff(v))<110,label+' snaps on landing')
+    // The two soles plant at phase 0.58. Check through the deepest bend.
+    if(!knee)assert.equal(peak(v.slice(Math.ceil((.58*28-10)*sub))),0,label+' slides after contact')
   }
 }
 
