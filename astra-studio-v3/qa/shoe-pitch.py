@@ -1,4 +1,4 @@
-"""Check the visible near-shoe panel in the downloaded pack, independently of the rig."""
+"""Check the visible shoe panels in the downloaded pack, independently of the rig."""
 import json
 from math import atan2, degrees, isqrt
 from statistics import mean
@@ -8,7 +8,7 @@ from PIL import Image, ImageChops, ImageDraw
 from jump_frames import QA, jump_frames
 
 
-def near_panel(image, threshold):
+def shoe_panel(image, threshold, *, far=False):
     # Exclude the shadow and search only the two cream shoe panels.
     pixels = image.load()
     floor = next(y for y in reversed(range(image.height))
@@ -37,7 +37,7 @@ def near_panel(image, threshold):
     centres = [mean(x for x, y in region) for region in pair]
     if abs(centres[0] - centres[1]) < 45:
         raise ValueError('Ambiguous shoe panels')
-    return pair[centres.index(min(centres))]
+    return pair[centres.index(max(centres) if far else min(centres))]
 
 
 def angle(points):
@@ -68,11 +68,28 @@ def silhouette_iou(kling, astra, reference):
     return intersection / union
 
 
+def check_lift(threshold):
+    # On ascent the far panel is still separate from the near shin.
+    # Stop before the cuff can split the visible panel into fragments.
+    errors = []
+    for frame, kling, astra in jump_frames((69, 70)):
+        reference = shoe_panel(kling, threshold, far=True)
+        current = shoe_panel(astra, threshold, far=True)
+        errors.append(abs(angle(current) - angle(reference)))
+        if frame == 70:
+            overlap = silhouette_iou(kling, astra, reference)
+            if overlap < .795:
+                raise ValueError(f'Far shoe silhouette drift at threshold {threshold}: {overlap}')
+    if errors[0] >= 11 or errors[1] >= 8:
+        raise ValueError(f'Far shoe pitch drift at threshold {threshold}: {errors}')
+    print(f'Far shoe {threshold}, angle errors (69–70) {errors[0]:.2f}°, {errors[1]:.2f}°')
+
+
 def compare(threshold):
     rows = []
     for frame, kling, astra in jump_frames(range(72, 77)):
-        reference = near_panel(kling, threshold)
-        a, b = angle(reference), angle(near_panel(astra, threshold))
+        reference = shoe_panel(kling, threshold)
+        a, b = angle(reference), angle(shoe_panel(astra, threshold))
         row = dict(frame=frame, kling=a, astra=b, delta=b-a)
         if frame >= 74:
             row['iou'] = silhouette_iou(kling, astra, reference)
@@ -83,6 +100,7 @@ def compare(threshold):
 if __name__ == '__main__':
     results = {}
     for threshold in (158, 165, 172):
+        check_lift(threshold)
         rows = results[threshold] = compare(threshold)
         errors = [abs(r['delta']) for r in rows[1:4]]
         steps = [a['astra'] - b['astra'] for a, b in zip(rows, rows[1:])]

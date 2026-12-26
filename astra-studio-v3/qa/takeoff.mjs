@@ -214,13 +214,25 @@ function legTraces(poses,side){
 }
 const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))
 for(const side of sides){
+  // Before the first airborne export, the knee can flick forward and
+  // back even though the ankle moves monotonically. Check the projected
+  // knee and its depth separately through that short release.
+  const lift=launch.slice(0,sub+1)
+  const depth=lift.map(p=>[p[side].kneeDepth])
+  assert.ok(peak(diff(diff(depth)))<1850,side+' knee jerks out of plane at push-off')
+  const contact=lift.slice(0,Math.ceil(.6*sub)).concat(jumpFrame(68.6))
+  const [x,y]=side==='near' ? [250,710] : [328,698]
+  assert.ok(legTraces(contact,side).toe.every(([u,w])=>Math.hypot(u-x,w-y)<1e-8),
+    side+' toe slides at push-off')
   for(const [point,trace] of Object.entries(legTraces(launch,side))){
     const v=diff(trace),acc=diff(v)
     const label=side+' '+point
-    assert.ok(peak(v)<96 && peak(acc)<2050,label+' snaps at push-off')
+    assert.ok(peak(v)<96 && peak(acc)<1450,label+' snaps at push-off')
     assert.ok(peak(acc.slice(sub))<175 && peak(acc.slice(3.75*sub))<55,
       label+' jerks during tuck or recovery')
     if(point==='knee'){
+      assert.ok(peak(acc.slice(0,sub-1))<1000 &&
+        v.slice(0,sub).every(([vx,vy])=>vx<0 && vy<0),label+' recoils at push-off')
       const rise=v.slice(sub) // from frame 69 through 73
       const back=rise.findIndex(([vx])=>vx>=0)
       assert.ok(back>0 && back<sub && rise.slice(back).every(([vx])=>vx>=0) &&

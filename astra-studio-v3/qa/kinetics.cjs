@@ -185,7 +185,7 @@ async function main(){
           }
         }
         const mean=errors.reduce((sum,v)=>sum+v,0)/errors.length
-        assert.ok(mean<=17,'boots drift forward during tuck')
+        assert.ok(mean<=16.5,'boots drift forward during tuck')
         console.log('Takeoff contour MAE (69–72)',mean)
         const apex=[73,74,75].flatMap(f=>{
           const [ref,,current]=data.soles[frames.indexOf(f)]
