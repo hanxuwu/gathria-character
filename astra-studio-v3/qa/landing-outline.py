@@ -1,4 +1,4 @@
-"""Compare trouser edges and sole placement in the actual five jump atlases."""
+"""Compare the leading fist, trouser edges and sole placement in the actual five jump atlases."""
 import json
 from statistics import mean
 
@@ -163,11 +163,33 @@ def check_lift(style, frames):
             previous[threshold] = shoes, local
 
 
+def fist_height(image, threshold):
+    # The near hand is the leftmost shape inside this window at 66–67.
+    # Measure its first 32 columns, well short of the sleeve. Skip sparse
+    # edge pixels and reject empty or truncated silhouettes.
+    alpha = image.getchannel('A').crop((70, 400, 178, 540))
+    mask = alpha.point(lambda a: int(a >= threshold))
+    pixels = mask.load()
+    edge = next((x for x in range(mask.width)
+                 if sum(pixels[x, y] for y in range(mask.height)) >= 4), mask.width)
+    if edge == 0 or edge + 32 > mask.width:
+        raise ValueError('Near fist outside measurement window')
+    rows = [sum(pixels[x, y] for x in range(edge, edge+32)) for y in range(mask.height)]
+    if rows[0] or rows[-1] or sum(rows) < 900:
+        raise ValueError('Near fist missing or clipped')
+    return 400 + sum(y * count for y, count in enumerate(rows)) / sum(rows)
+
+
 if __name__ == '__main__':
     styles = json.loads((ASSETS / 'index.json').read_bytes())['sheets']
     report = {}
     for style in styles:
-        frames = list(jump_frames((*LIFT_LIMITS, 77, 78), style))
+        first, second, *frames = jump_frames((66, 67, *LIFT_LIMITS, 77, 78), style)
+        for frame, reference, candidate in (first, second):
+            for threshold in (112, 128, 144):
+                delta = fist_height(candidate, threshold) - fist_height(reference, threshold)
+                if abs(delta) > (12.5 if frame == 66 else 2):
+                    raise ValueError(f'{style} frame {frame} near fist at {threshold}: {delta:.2f}')
         check_lift(style, frames[:-2])
         for frame, reference, candidate in frames[-3:]:
             gap = sole_gap(candidate)
@@ -177,6 +199,7 @@ if __name__ == '__main__':
     if len(report) != 5:
         raise ValueError('Expected all five outfits')
     (QA / 'landing-outline.json').write_text(json.dumps(report, indent=2) + '\n')
+    print('Verified near fist height in 5 packs at frames 66 and 67')
     print('Verified lower leg and shoe alignment in 5 packs at frames 68–76')
     print('Verified inner leg spacing in 5 packs at frames 68–72')
     print('Verified inner shoe spacing in 5 packs at frames 76–78')

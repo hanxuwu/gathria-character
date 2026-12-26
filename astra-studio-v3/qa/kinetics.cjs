@@ -226,7 +226,7 @@ async function main(){
           assert.ok(mae(5)<limits[label],label+' takeoff drift')
           if(label==='launchY'){
             const crouch=samples.find(r=>+r[1]===66)
-            assert.ok(Math.abs(crouch[5]-crouch[3])<=23,'near fist drops at the shared crouch')
+            assert.ok(Math.abs(crouch[5]-crouch[3])<=10,'near fist drops at the shared crouch')
           }
         }
         if(label.startsWith('impact')){

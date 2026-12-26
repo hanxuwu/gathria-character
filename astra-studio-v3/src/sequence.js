@@ -1,4 +1,4 @@
-import {pose, periods, solveLeg, roll, gait, curve, launchRise} from './motion.js'
+import {pose, periods, solveLeg, roll, gait, curve, launchRise, launchArmOffset} from './motion.js'
 import {expressionAt} from './head.js'
 
 // Segment, not action, determines which stride leads into the next clip.
@@ -124,6 +124,11 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
         [2.54,-.129347,.44028],[3,0]])
       upper+=lift
       forearm+=lift
+      // Use the time of the running clip after blending, so the
+      // standing anticipation is not sampled a second time.
+      const [arm,hand]=launchArmOffset(gatherFrame,true)
+      upper+=arm
+      forearm+=hand
     }
     if(!near && gatherFrame!=null && gatherFrame>-3){
       // Let the running swing finish, then lift the elbow first. The

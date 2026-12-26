@@ -168,7 +168,7 @@ for(const joint of ['elbow','wrist','fist']){
 // while the elbow closes just once on the way to the shared crouch.
 const approach=[6,7,8].map(i=>backswing[i*sub])
 assert.ok(approach.every(({shoulder,fist},i)=>Math.abs(shoulder[1]-[470,483,506][i])<3 &&
-  Math.abs(fist[1]-[461,455,453][i])<[4,4,9][i]),'shoulder or fist drifted during the gather')
+  Math.abs(fist[1]-[461,455,453][i])<[4,4,3][i]),'shoulder or fist drifted during the gather')
 const angular={}
 for(const joint of ['forearm','bend']){
   const speed=backswing.slice(1).map((p,i)=>(p[joint]-backswing[i][joint])*sub)

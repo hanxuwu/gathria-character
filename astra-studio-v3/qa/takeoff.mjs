@@ -177,8 +177,18 @@ for(const continuous of [false,true]){
       // then the hand folds in toward the waist as the shoulder unloads.
       const [x,y]=arm[3*sub].fist
       assert.ok(continuous ? arm[0].fist[1]<470 : arm[0].fist[1]>550,'lost launch distinction')
-      assert.ok(Math.abs(x-134)<4 && Math.abs(y-460)<13,'near fist drift at frame 66')
-      assert.ok(Math.abs(arm[4*sub].fist[1]-484)<2.8,'near fist drift at frame 67')
+      assert.ok(Math.abs(x-134)<4 && Math.abs(y-460)<10,'near fist drift at frame 66')
+      assert.ok(Math.abs(arm[4*sub].fist[1]-484)<1.3,'near fist drift at frame 67')
+      // A smooth wrist path can hide the elbow unfolding and refolding
+      // between keys. The standing launch closes continuously. The
+      // running approach extends once before it closes.
+      const angle=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])
+      const flex=poses.slice(0,5*sub+1).map(({near:{shoulder,elbow,wrist}})=>
+        [(angle(elbow,wrist)-angle(shoulder,elbow))*180/Math.PI])
+      const rate=diff(flex),signs=rate.map(([v])=>Math.sign(v)).filter(Boolean)
+      assert.deepEqual(signs.filter((v,i)=>!i || v!==signs[i-1]),continuous?[-1,1]:[1],
+        'near elbow reverses during the wind-up')
+      assert.ok(peak(diff(rate))<65,'near elbow bends abruptly during the wind-up')
       assert.ok(poses[3*sub].shoulderRise>0 && !poses[5*sub].shoulderRise,'shoulder release')
     }
     for(const joint of ['elbow','wrist','fist']){

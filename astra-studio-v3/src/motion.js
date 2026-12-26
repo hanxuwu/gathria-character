@@ -317,6 +317,28 @@ export function launchRise(f,running=false) {
     [[.36,0],[3,1],[5,0]])
 }
 
+// The elbow leads the wrist into the crouch. Both launches meet at
+// frame 3 (Kling 66) with the same angle and angular velocity. Each key
+// is [frame, offset from the original rotation in radians, slope].
+const upperRelease=[[3,0,.1364],[3.5,.0176],[4,0],[5,0]]
+const foreRelease=[[3,-.0567,-.0961],[3.5,-.0724,.0076],[4,-.0342,.0931],[5,0]]
+const upperWindup=[
+  [0,0],[.65,-.003,-.0105],[1.25,-.0164,-.0102],[1.8,-.0576,-.0601],
+  [2.4,-.0577,-.0067],...upperRelease
+]
+const foreWindup=[
+  [0,0],[.65,-.0117,-.0259],[1.25,-.0094,.0024],[1.8,.0209,.026],
+  [2.4,0,-.0639],...foreRelease
+]
+const upperGather=[[1.2,0],[1.8,-.04],[2.4,-.012],upperRelease[0]]
+const foreGather=[[1.2,0],[1.8,-.0148,-.0117],[2.4,-.0163],foreRelease[0]]
+export function launchArmOffset(frame,running=false) {
+  const gather=running && frame<3
+  if(frame<=(gather?1.2:0) || frame>=5)return [0,0]
+  return [curve(frame,gather?upperGather:upperWindup),
+          curve(frame,gather?foreGather:foreWindup)]
+}
+
 export function pose(action, phase, {blending=false}={}) {
   const run=action==='run', jump=action==='jump', move=run||action==='walk'
   const cycle=wrap(phase)
@@ -423,6 +445,12 @@ export function pose(action, phase, {blending=false}={}) {
     // Let it settle before the hand starts moving up with the torso.
     if(near && jump && jumpFrame>2 && jumpFrame<5)
       bend-=curve(jumpFrame,[[2,0],[3.3,.022],[5,0]])
+    if(near && windup>0 && windup<5){
+      // The rig stores a relative bend. Apply each rotation only once.
+      const [arm,forearm]=launchArmOffset(windup)
+      upper+=arm
+      bend+=forearm-arm
+    }
     const elbow=link(shoulder,upper,55)
     const wrist=link(elbow,upper+bend,44)
     // Rotate the near shoulder around the elbow on release. The forearm
