@@ -139,9 +139,9 @@ function jumpPole(t,near) {
     // shin straightens. Both offsets vanish before the soles plant.
     const fold=near ? .125*pulse(t,.59,.645,.698)
       : .245*pulse(t,.6,.658,.698)+.05*pulse(t,.61,.649,.69)
-    // With the hips rising earlier, let both knees turn slightly more
-    // into profile as the boots separate. Keep the toe paths unchanged.
-    const tuck=near ? .05*pulse(t,.286,.33,.4) : .08*pulse(t,.286,.332,.448)
+    // Turn the near knee into profile more gently so the shin clears
+    // the pointing far boot. Both ankles stay on their flight paths.
+    const tuck=near ? .034*pulse(t,.286,.33,.4) : .08*pulse(t,.286,.332,.448)
     // Keep turning the far knee while the near shin crosses the boot.
     // The two knees reach the tightest part of the fold at different times.
     const turn=near ? 0 : .13*pulse(t,.375,.455,.55)
@@ -175,7 +175,8 @@ function jumpLeg(t,hip,side,arc) {
   const returnPitch=near ? [.527,.49,-7.6] : [.5,.66,-5]
   // The far toe points down earlier, then eases into the apex without
   // changing the planted toe, the near boot or either landing angle.
-  const liftPitch=near ? [[.396,1.14]] : [[.287,.707,3.75],[.328,.873,.85],[.396,.94]]
+  const liftPitch=near ? [[.396,1.14]] :
+    [[.287,.709,3.8],[.334,.912,.35],[.369,.922,.27],[.396,.94]]
   const a=curve(t,[[0,0],[.185,0],[take,.67],...liftPitch,
     returnPitch,[.61,.16,-3],[land,0],[1,0]])
   // Start drawing the far knee back while its toe is still planted.
@@ -398,10 +399,20 @@ export function pose(action, phase, {blending=false}={}) {
     }
     const elbow=link(shoulder,upper,55)
     const wrist=link(elbow,upper+bend,44)
+    // Rotate the near shoulder around the elbow on release. The forearm
+    // keeps its original swing and the upper arm stays 55 pixels long.
+    if(jump && near && jumpFrame>4 && jumpFrame<10){
+      const angle=upper+.16*pulse(jumpFrame,4,7.3,10)
+      shoulder[0]=elbow[0]-55*sin(angle)
+      shoulder[1]=elbow[1]-55*cos(angle)
+    }
     return {...leg,shoulder,elbow,wrist}
   }
   const head=jump ? jumpHead(neck,jumpFrame) : neck
   const body={hip,neck,head,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
-  if(rise)body.shoulderRise=rise
+  // The outer panel takes up the shoulder movement after the crouch.
+  // Let it relax before the apex, without lifting the collar or hem.
+  const clothRise=rise+(jump ? 8*pulse(jumpFrame,5,7.25,10) : 0)
+  if(clothRise)body.shoulderRise=clothRise
   return body
 }

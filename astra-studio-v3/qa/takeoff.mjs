@@ -230,13 +230,31 @@ for(const side of sides){
     side+' knee jerks during compression')
 }
 const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))
+// A shoulder can drop or reverse even with a smooth fist. Track the arm
+// angle through release, and the shoulder relative to the rising neck.
+const armPitch=launch.map(({near:{shoulder:[x,y],elbow:[u,v]}})=>
+  [Math.atan2(u-x,v-y)*180/Math.PI])
+const armRate=diff(armPitch)
+const turns=armRate.map(([v])=>Math.sign(v)).filter(Boolean)
+assert.deepEqual(turns.filter((v,i)=>!i||v!==turns[i-1]),[1,-1],
+  'near shoulder reverses on release')
+assert.ok(peak(armRate)<26 && peak(diff(armRate))<46,'near upper arm snaps during lift')
+const raised=launch.slice(sub,3*sub+1)
+assert.ok(raised.every(({near,neck,shoulderRise})=>
+  near.shoulder[1]-neck[1]<48 && shoulderRise>0 && shoulderRise<=9),
+  'near sleeve and shoulder lag behind the collar during lift')
 for(const side of sides){
   // Before the first airborne export, the knee can flick forward and
   // back even though the ankle moves monotonically. Check the projected
   // knee and its depth separately through that short release.
   if(side==='far'){
     const airborne=launch.slice(Math.ceil(.6*sub))
-    const signs=diff(airborne.map(p=>[p.far.footAngle])).map(([v])=>Math.sign(v)).filter(Boolean)
+    const rate=diff(airborne.map(p=>[p.far.footAngle*180/Math.PI]))
+    // A brief pause under the crossing shin is hard to see at 24 Hz.
+    const crossing=rate.slice(sub,Math.floor(2.6*sub))
+    assert.ok(crossing.every(([v])=>v>.45) && peak(rate)<14 && peak(diff(rate))<38,
+      'far boot stalls or snaps as the knees fold')
+    const signs=rate.map(([v])=>Math.sign(v)).filter(Boolean)
     assert.deepEqual(signs.filter((v,i)=>!i||v!==signs[i-1]),[1,-1],
       'far shoe pitch reverses during lift')
   }
