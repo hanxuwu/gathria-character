@@ -144,6 +144,9 @@ def browser_checks():
             filename = f'fitting{mode}{sample}.json'
             fit = load(QA / filename)
             require(fit['looks'] == styles and fit['frames'] == count and not fit['failures'], filename)
+            for part in ('Trim', 'Knot', 'Brooch'):
+                require(fit['min'][f'landing{part}Area']['value'] > 0 and
+                        fit['max'][f'headOverLanding{part}']['value'] == 0, f'{filename} landing {part}')
     cuffs = load(QA / 'cuff-shading.json')
     for report, frames in ((cuffs, (1, 2, 5.5, 7)), (cuffs['jump'], (5.5, 6.25, 6.5, 7))):
         require(report['samples'] == len(report['rows']) == 40 and
@@ -153,9 +156,9 @@ def browser_checks():
     sequence = load(QA / 'sequence-ui.json')
     saved = sequence['downloads']
     require(sequence['htmlSHA256'] == studio and sequence['passed'] and not sequence['errors'] and
-            len(sequence['checks']) == 25 and sum(d['file'].endswith('.png') for d in saved) == 18 and
+            len(sequence['checks']) == 29 and sum(d['file'].endswith('.png') for d in saved) == 24 and
             all({(d['sequence'], d['flip']) for d in saved if d['file'].endswith(f'-jump-{frame:02}.png')} ==
-                {(True, True), (False, False)} for frame in (4, 8, 11)) and
+                {(True, True), (False, False)} for frame in (4, 8, 11, 19, 20, 26, 28)) and
             any(d['sequence'] and d['flip'] and d['file'].endswith('-jump-02.png') for d in saved),
             'sequence steps, cuts and PNGs')
     for kind in ('gif', 'pack'):

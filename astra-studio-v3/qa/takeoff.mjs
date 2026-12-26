@@ -167,3 +167,24 @@ assert.ok(settleSpeed<30 && settleAccel<24,'far fist snaps into the resting pose
 assert.ok(peak(farAccel)<48,'far fist jerks at impact')
 assert.ok(elbowAccel<48,'far elbow jerks at impact')
 console.log({settleSpeed,settleAccel,impactAccel:peak(farAccel),elbowAccel})
+
+// The head follows the body down. Keep one nod and a small counter-motion
+// before the standing seam. Bound the return separately from the faster fall.
+const pitch=[],chin=[]
+for(let i=13*sub;i<=28*sub;i++){
+  const {headAngle:a,neck:[x,y]}=pose('jump',i/(28*sub))
+  pitch.push([a*180/Math.PI])
+  chin.push([x+90*Math.cos(a)+9*Math.sin(a),y+90*Math.sin(a)-9*Math.cos(a)])
+}
+const rotation=diff(pitch),jawVelocity=diff(chin)
+const bottom=rotation.findIndex(([v])=>v<0)
+const rebound=rotation.findIndex(([v],i)=>i>bottom && v>0)
+assert.ok(bottom>5.5*sub && bottom<6.2*sub && pitch[bottom][0]>18 && pitch[bottom][0]<21,
+  'head misses the landing compression')
+assert.ok(rebound>14*sub && pitch[rebound][0]>-.5 && rotation.slice(rebound).every(([v])=>v>=0),
+  'head bounces during recovery')
+assert.ok(peak(rotation)<6.3 && peak(rotation.slice(6*sub))<5 && peak(diff(rotation))<7,
+  'head turns too abruptly')
+assert.ok(peak(jawVelocity)<68 && peak(diff(jawVelocity))<45,'chin snaps on landing')
+console.log({nodFrame:76+bottom/sub,peakPitch:pitch[bottom][0],returnSpeed:peak(rotation.slice(6*sub)),
+  angularAccel:peak(diff(rotation)),chinAccel:peak(diff(jawVelocity))})

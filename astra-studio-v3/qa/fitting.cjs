@@ -60,7 +60,7 @@ function scan({midpoint,continuous,initial}) {
     return cv.getContext('2d',{willReadFrequently:true})
   }
   const names=['main','drawHead','neck','jacket','jacketInk','frontTrim','near','far',
-    'nearSleeve','farSleeve','nearSleeveInk','farSleeveInk','brooch']
+    'nearSleeve','farSleeve','nearSleeveInk','farSleeveInk','clasp']
   const layers=Object.fromEntries(names.map(name=>[name,layer()]))
   const all=Object.values(layers), main=layers.main
   let scope, shape, warp, order, gemIndex, neckIndex, look, sequence, tie
@@ -100,7 +100,12 @@ function scan({midpoint,continuous,initial}) {
           const save=part=>{tie[part]={order,m:tie.inverse.multiply(main.getTransform())}}
           if(key==='stroke' && main.strokeStyle==='#192044'){
             if(Math.abs(main.lineWidth-1.5)<.001)save('tails')
-            if(Math.abs(main.lineWidth-1.7)<.001)save('knot')
+            if(Math.abs(main.lineWidth-1.7)<.001){
+              save('knot')
+              // Only the sailor and prince use this mask, never together.
+              layers.clasp.fill(...args)
+              layers.clasp.stroke(...args)
+            }
           }
           if(key==='fill' && main.fillStyle==='#fff6dd')save('pearl')
           if(key==='stroke' && main.lineWidth===2)tie.lastFold=order
@@ -108,8 +113,8 @@ function scan({midpoint,continuous,initial}) {
         // The royal brooch's outer circular rim. Flood its interior for QA.
         if(look.i===4 && key==='stroke' && main.strokeStyle==='#9a4930'){
           gemIndex=order
-          layers.brooch.fill(...args)
-          layers.brooch.stroke(...args)
+          layers.clasp.fill(...args)
+          layers.clasp.stroke(...args)
         }
       }
       const item=main[key]
@@ -177,7 +182,7 @@ function scan({midpoint,continuous,initial}) {
       const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)
       return (x,y)=>at(a[0]+(x*dy+y*dx)/d,a[1]+(y*dy-x*dx)/d)
     }
-    const {neck,jacket,drawHead,brooch,main:rgba}=data
+    const {neck,jacket,drawHead,clasp,main:rgba}=data
     let collarGap=0
     const collar=local(p.neck,p.hip)
     // A narrow band from the inside of the jaw to the chest. Verify the
@@ -248,6 +253,26 @@ function scan({midpoint,continuous,initial}) {
         min('gridCellJacobian',+det.toFixed(2));fail('foldedPattern',det<=0?1:0)
       }
     }
+    // During landing, the jaw must clear the front seams, knot and brooch.
+    // A passing arm can hide them naturally, so compare the layers directly.
+    if(!initial && action==='jump' && frame>=14){
+      let trim=0,hidden=0,area=0,covered=0
+      for(let i=3;i<jacket.length;i+=4){
+        if(data.frontTrim[i]>=128){trim++;hidden+=drawHead[i]>=128}
+        if(clasp[i]>=128){area++;covered+=drawHead[i]>=128}
+      }
+      min('landingTrimArea',trim)
+      max('headOverLandingTrim',hidden)
+      fail('missingLandingTrim',trim?0:1)
+      fail('headOverLandingTrim',hidden)
+      if(look.i===0 || look.i===4){
+        const part=look.i===0?'Knot':'Brooch'
+        min('landing'+part+'Area',area)
+        max('headOverLanding'+part,covered)
+        fail('missingLanding'+part,area?0:1)
+        fail('headOverLanding'+part,covered)
+      }
+    }
     if(sequence.frontTrim){
       let spill=0
       const pts=[]
@@ -274,7 +299,7 @@ function scan({midpoint,continuous,initial}) {
     }
     if(look.i===4){
       let area=0,covered=0,arm=0,head=0
-      for(let i=3;i<brooch.length;i+=4)if(brooch[i]>=128){
+      for(let i=3;i<clasp.length;i+=4)if(clasp[i]>=128){
         area++
         covered+=gemIndex<neckIndex && neck[i]>=128
         arm+=Math.max(data.near[i],data.nearSleeve[i])>=128

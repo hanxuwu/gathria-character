@@ -77,6 +77,15 @@ function pelvisOffset(t) {
   return curve(t,[[0,0],[.12,0],[.225,-11],[take,-7,140],[.33,-14],[.45,0],
     [.5,0],[.66,23,160],[land,28],[.81,0]])
 }
+// Follow the landing with the head, then ease out of the nod without
+// snapping upright at the idle seam. Join the old flight arc at 7/8
+// of its last Hermite segment, matching both angle and angular velocity.
+const flightPitch=[[0,0],[.19,.245],[.365,-.113],[.655,.035]]
+const nodStart=.61875
+const landingPitch=[[nodStart,curve(nodStart,flightPitch),6*.875*.125*.148/.29],
+  [.644,.0407,.936],[.703,.1613,2.342],[.76,.3033,2.213],[.798,.3436],
+  [.858,.3052,-.873],[.914,.2215,-2.672],[.963,.0536,-3.747],[.987,-.0018],[1,0]]
+
 function leap(t) {
   const u=(t-take)/span
   const arc=t<take ? curve(t,[[0,544],[.16,604],[take,534,-speed]]) :
@@ -85,7 +94,7 @@ function leap(t) {
   const y=arc+pelvisOffset(t)
   const x=curve(t,[[0,249],[.155,224],[take,246,62],[.65,259],[land,253,-227],[.79,225],[.893,232,80],[.978,250],[1,249]])
   const lean=curve(t,[[0,-.047],[.17,.43],[.33,-.08],[.5,.038],[.65,.115,2],[.79,.46],[.896,.31,-1.5],[.982,-.06],[1,-.047]])
-  const headAngle=curve(t,[[0,0],[.19,.245],[.365,-.113],[.655,.035],[.798,.269],[.903,.16,-1.35],[.987,-.019],[1,0]])
+  const headAngle=curve(t,t<=nodStart?flightPitch:landingPitch)
   // The sailor scarf retains its original timing. The forelock trails
   // the head through push-off and settles over a slightly longer arc.
   const scarf=curve(t,[[0,0],[.123,-.57],[.218,1],[.395,-.44],[.605,-.73],[.738,-1],[.828,.99],[.896,.08],[.972,-.33],[1,0]])
