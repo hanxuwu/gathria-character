@@ -31,6 +31,7 @@ let prev,prevFace,lastFrame
 const contacts={}
 const rearBoot=[]
 const gather=[]
+const backswing=[]
 for(let i=0;i<=playlist.length;i++){
   const segment=i%playlist.length,action=playlist[segment],n=frames[segment]
   const changed=[]
@@ -41,6 +42,10 @@ for(let i=0;i<=playlist.length;i++){
     const inCut=segment!==5||frame<=3
     const {body,face}=sampleSequence(segment,t)
     const cur=points(body)
+    if((segment===4 && frame>=12)||(segment===5 && frame<=3)){
+      const {elbow,wrist}=body.near
+      backswing.push({elbow,wrist,fist:wrist.map((v,k)=>v+14*(v-elbow[k])/44)})
+    }
     if((segment===4 && frame>=15)||(segment===5 && frame<=3)){
       const {far:{elbow,wrist},neck:[x,y],headAngle:a}=body
       const fist=wrist.map((v,d)=>v+14*(v-elbow[d])/44)
@@ -109,6 +114,22 @@ assert.ok(at(0).ankle[0]<192 && gaps[0]>40 && gaps[1]>20 && gaps[2]>4 && Math.ab
 assert.ok(at(-3).toe[0]<at(-3).ankle[0],'trailing shoe turns forward too early')
 const diff=p=>p.slice(1).map(([x,y],i)=>[(x-p[i][0])*sub,(y-p[i][1])*sub])
 const peakNorm=p=>Math.max(...p.map(v=>Math.hypot(...v)))
+// The shared jump pose contributes to the last six running frames.
+// Check both sides of the join, including the last substeps before 66.
+assert.equal(backswing.length,9*sub+1)
+const nearPeaks={}
+for(const joint of ['elbow','wrist','fist']){
+  const v=diff(backswing.map(p=>p[joint]))
+  const turns=[0,1].map(axis=>{
+    const signs=v.map(p=>Math.sign(p[axis])).filter(Boolean)
+    return signs.filter((s,i)=>i && s!==signs[i-1]).length
+  })
+  assert.deepEqual(turns,joint==='elbow'?[3,4]:[3,3],joint+' turns during the backswing')
+  const acceleration=peakNorm(diff(v))
+  assert.ok(acceleration<(joint==='elbow'?51:78),joint+' snaps before the shared crouch')
+  nearPeaks[joint]={acceleration,turns}
+}
+result.backswing={units:'px/frame² at 24 Hz, X and Y direction changes',nearPeaks}
 const limits={}
 for(const joint of ['ankle','toe','heel','knee']){
   const velocity=diff(rearBoot.map(p=>p[joint]))

@@ -84,7 +84,10 @@ for(const continuous of [false,true]){
       const velocity=diff(arm.map(p=>p[joint]))
       const label=(continuous?'running':'standing')+' takeoff '+side+' '+joint
       if(near){
-        assert.ok(peak(velocity)<(continuous?49:61) && peak(diff(velocity))<(continuous?82:100),
+        // Opposing shoulder and forearm rotations can hide an elbow
+        // reversal or a spike in acceleration behind a smooth fist.
+        const accelLimit=joint==='elbow'?51:continuous?78:98
+        assert.ok(peak(velocity)<(continuous?49:61) && peak(diff(velocity))<accelLimit,
           label+' snaps')
       }else{
         // Compression ends at 66. Check the extension separately so its
@@ -94,12 +97,12 @@ for(const continuous of [false,true]){
         assert.ok(peak(extension)<(joint==='elbow'?57:44) && peak(diff(extension))<46,
           label+' snaps during push-off')
       }
-      if(joint==='elbow')continue
+      if(!near && joint==='elbow')continue
       const turns=[0,1].map(d=>{
         const signs=velocity.map(v=>Math.sign(v[d])).filter(Boolean)
         return signs.filter((s,i)=>i && s!==signs[i-1]).length
       })
-      const expected=near?[2,continuous?2:3]:(continuous?[3,2]:[2,1])
+      const expected=joint==='elbow'?[3,1]:near?[2,continuous?2:3]:(continuous?[3,2]:[2,1])
       assert.deepEqual(turns,expected,label+' reverses unexpectedly')
     }
   }

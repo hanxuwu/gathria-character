@@ -185,8 +185,12 @@ async function main(){
         }
         if(label.startsWith('launch')){
           assert.equal(samples.length,7)
-          const limits={launchX:7,launchY:20,launchFarX:9,launchFarY:10}
+          const limits={launchX:3,launchY:11,launchFarX:9,launchFarY:10}
           assert.ok(mae(5)<limits[label],label+' takeoff drift')
+          if(label==='launchY'){
+            const crouch=samples.find(r=>+r[1]===66)
+            assert.ok(Math.abs(crouch[5]-crouch[3])<=23,'near fist drops at the shared crouch')
+          }
         }
         if(label.startsWith('impact')){
           assert.equal(samples.length,7)

@@ -92,10 +92,10 @@ async function main(){
     for(const type of ['gif','pack'])assert.equal(await save(type),reference.downloads[type].sha256)
     await press('ArrowRight');await check('jump',1)
     await press('f');await still(5,'jump',0,28,true)
-    // Include the rear boot crossing at Kling 64, then the blink handoff
-    // and first two opening frames, tuck, apex, descent, nod and recovery.
-    const jumpSamples=[1,3,4,5,7,10,11,12,13,14,15,16,17,18,19,20,21,25,27]
-    for(const i of [1,2,...jumpSamples.slice(1)]){
+    // Check every frame from Kling 63 through 84, plus recovery and
+    // the final frame. Sample 0 is saved separately for both modes.
+    const jumpSamples=[...Array.from({length:21},(_,i)=>i+1),25,27]
+    for(const i of jumpSamples){
       await seek(i+1);await check('jump',i+1);await still(5,'jump',i,28,true)
     }
     await seek(1)

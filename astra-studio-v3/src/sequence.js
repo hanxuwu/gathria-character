@@ -69,8 +69,8 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     if(near && gatherFrame!=null && gatherFrame>-1 && gatherFrame<3){
       // Carry the backswing into the crouch. Rotate both bones together
       // to keep the elbow bend and blend out before the shared jump.
-      const lift=curve(gatherFrame,[[-1,0],[0,-.083,-.16],[1.55,-.47,.115],
-        [2.54,-.105,.391],[3,0]])
+      const lift=curve(gatherFrame,[[-1,0],[0,-.08849,-.19803],[1.55,-.43485,.04399],
+        [2.54,-.10505,.3947],[3,0]])
       upper+=lift
       forearm+=lift
     }

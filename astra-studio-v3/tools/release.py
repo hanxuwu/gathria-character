@@ -208,10 +208,9 @@ def browser_checks(verify_downloads=False):
     sequence = load(QA / 'sequence-ui.json')
     saved = sequence['downloads']
     require(sequence['htmlSHA256'] == studio and sequence['passed'] and not sequence['errors'] and
-            len(sequence['checks']) == 38 and sum(d['file'].endswith('.png') for d in saved) == 42 and
+            len(sequence['checks']) == 41 and sum(d['file'].endswith('.png') for d in saved) == 49 and
             all({(d['sequence'], d['flip']) for d in saved if d['file'].endswith(f'-jump-{frame:02}.png')} ==
-                {(True, True), (False, False)} for frame in (4, 8, *range(11, 23), 26, 28)) and
-            any(d['sequence'] and d['flip'] and d['file'].endswith('-jump-02.png') for d in saved),
+                {(True, True), (False, False)} for frame in (*range(1, 23), 26, 28)),
             'sequence steps, cuts and PNGs')
     for kind in ('gif', 'pack'):
         item = exports['downloads'][kind]

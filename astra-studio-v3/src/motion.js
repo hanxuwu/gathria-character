@@ -160,12 +160,21 @@ const recoveryUpper=[[land,0],[.744,.053,3.6],[.78,.165],[.84,-.26,-8],
 const recoveryBend=[[land,0],[.744,-.107,-6.35],[.78,-.30],[.84,.27,9],
   [.90,.46],[.95,.29,-7],[1,0]]
 
-// Lift the near elbow through push-off, then fold the forearm towards
-// the waist. Both angle offsets ease to zero before the original apex.
-const launchUpper=[[.054,0],[.094,-.09,-4.156],[.144,-.445,-9.15],
-  [.25,-.692,-3.642],[.32,-.568,3.224],[.376,-.357,5.162],[.45,0]]
-const launchBend=[[.054,0],[.103,.036,.244],[.14,.209,10.13],[.18,.503,1.455],
-  [.241,.674,2.295],[.284,.581,-4.519],[.34,.273,-4.538],[.386,.066,-3.908],[.45,0]]
+// One rotation curve per joint carries the near arm from the standing
+// wind-up through push-off. The elbow leads, with the forearm folding
+// towards the waist. The original flight curves resume at .438 and .45.
+const nearJumpUpper=[[0,-.34],[.026,-.48038,-11.0438],[.065,-1.12003,-18.7249],
+  [.105,-1.85289,-17.8952],[.144,-2.43028,-9.38934],[.183,-2.52752,3.45548],
+  [.228,-2.33127,4.36672],[.28,-2.05607,8.15546],[.339,-1.69762,.56516],
+  [.39,-1.44979,4.89032],[.438,-1.28,-3],[.61,-1.88],
+  [land,-1.71655093,3.29156038],[.781,-1.74],[.842,-1.58,3],[.898,-1.31,6.7],
+  [.953,-.68,12],[1,-.34]]
+const nearJumpBend=[[0,.19],[.034,.26064,4.81362],[.082,.58766,3.33579],
+  [.12,.68523,3.62304],[.162,1.05428,12.0938],[.197,1.31385,9.45859],
+  [.244,2.02686,13.4415],[.29,2.34994,3.29317],[.35,2.03498,-8.49874],
+  [.399,1.44314,-14.3531],[.45,1.05,-3],[.604,.32],
+  [land,.528107176,3.79755463],[.76,1.23,20.5],[.814,2.15,8],
+  [.873,2.38],[.915,2.155,-12],[.958,1.1,-31],[1,.19]]
 
 // Guide the far fist past the cheek, then draw the elbow back as the
 // feet tuck. Let both offsets settle before the existing apex pose.
@@ -190,16 +199,10 @@ const farFlex=[[.5,0],[.57,-.0248,-2.115],[.62,-.293,-8.39],[.67,-.6402,-2.351],
 function jumpArm(t,near) {
   // Keep the elbow behind the ribs through impact. The near fist folds
   // back to the waist before the arm relaxes into the loop's standing pose.
-  const upper=near ?
-    [[0,-.34],[.144,-1.78],[.335,-1.06],[.438,-1.28,-3],[.61,-1.88],
-      [land,-1.71655093,3.29156038],[.781,-1.74],[.842,-1.58,3],[.898,-1.31,6.7],
-      [.953,-.68,12],[1,-.34]] :
+  const upper=near ? nearJumpUpper :
     [[0,.19],[.14,.93],[.321,.31],[.436,.69,5],[.604,1.36],
       [.795,.56],[.884,.59],[1,.19]]
-  const bend=near ?
-    [[0,.19],[.14,.51],[.33,1.76],[.45,1.05,-3],[.604,.32],
-      [land,.528107176,3.79755463],[.76,1.23,20.5],[.814,2.15,8],
-      [.873,2.38],[.915,2.155,-12],[.958,1.1,-31],[1,.19]] :
+  const bend=near ? nearJumpBend :
     [[0,.17],[.148,1.15],[.327,1.24],[.475,1.42],[.6,1.1],
       [.79,.95],[.897,1.22],[1,.17]]
   // Keep the arms open for balance as the shoulders follow the pelvis
@@ -209,7 +212,6 @@ function jumpArm(t,near) {
     [[.5,0],[.65,.24,2],[.71,.3],[.828,0]])
   const arm=curve(t,upper)+brace+landingOffset(t,near?nearReach:farReach)
   const flex=curve(t,bend)+landingOffset(t,near?nearFlex:farFlex)
-  if(near && t>.054 && t<.45)return [arm+curve(t,launchUpper),flex+curve(t,launchBend)]
   if(!near && t>.068 && t<.45)return [arm+curve(t,farLaunchUpper),flex+curve(t,farLaunchBend)]
   if(near || t<=land)return [arm,flex]
   return [arm+curve(t,recoveryUpper),flex+curve(t,recoveryBend)]
