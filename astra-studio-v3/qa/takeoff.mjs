@@ -284,7 +284,17 @@ for(const side of sides){
     if(point==='heel' || point==='toe'){
       // A high upward speed at release can hide a second, horizontal
       // snap as the feet pull back. Check the two components separately.
-      assert.ok(v.every(([vx])=>vx > -67) && peak(acc.slice(sub))<151,
+      // A heel can brake and reaccelerate while still moving backwards.
+      // From toe release to peak retraction the pull should build steadily.
+      const pull=v.slice(Math.ceil(.6*sub),2*sub).map(([vx])=>-vx)
+      const fastest=pull.indexOf(Math.max(...pull))
+      assert.ok(fastest>.5*sub && fastest<sub,label+' mistimed retraction')
+      let high=0
+      for(const speed of pull.slice(0,fastest+1)){
+        high=Math.max(high,speed)
+        assert.ok(high-speed<.25,label+' hesitates before peak retraction')
+      }
+      assert.ok(v.every(([vx])=>vx > -65) && peak(acc.slice(sub))<151,
         label+' brakes too sharply as the legs fold')
     }
     if(point==='knee'){

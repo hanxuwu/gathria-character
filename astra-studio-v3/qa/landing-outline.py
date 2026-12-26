@@ -47,11 +47,57 @@ def check(style, frame, reference, candidate):
                 astraSole=(new_left, new_right, bottom), leftRightMAE=results)
 
 
+def lift_centres(alpha, floor, threshold):
+    # Sample below the hem, using alpha so dark and light boots use
+    # the same test. Each pose has its own floor.
+    def centre(start, stop):
+        strip = alpha.crop((0, floor-stop+1, alpha.width, floor-start+1))
+        total = count = 0
+        for i, value in enumerate(strip.tobytes()):
+            if value >= threshold:
+                total += i % alpha.width
+                count += 1
+        if not count:
+            raise ValueError('Missing lower-body silhouette')
+        return total / count
+    shoes = centre(0, 52)
+    legs = centre(84, 111)
+    return shoes, legs, shoes - legs
+
+
+def check_lift(style, frames):
+    if [k for k, _, _ in frames] != [68, 69, 70, 71]:
+        raise ValueError(f'{style} incomplete lift sequence')
+    previous = {}
+    for frame, reference, candidate in frames:
+        a, b = (im.getchannel('A') for im in (reference, candidate))
+        y0, y1 = sole(a)[2], sole(b)[2]
+        for threshold in (112, 128, 144):
+            ref = lift_centres(a, y0, threshold)
+            cur = lift_centres(b, y1, threshold)
+            shoes, legs, local = (v-u for u, v in zip(ref, cur))
+            # The planted feet are farthest from Kling at push-off. Keep
+            # separate tolerances so a later mismatch cannot hide there.
+            limit = {68: 50, 69: 44, 70: 11, 71: 22}[frame]
+            label = f'{style} frame {frame} alpha {threshold}'
+            if abs(legs) > limit or abs(local) > 16:
+                raise ValueError(f'{label} leg or relative shoe drift {(legs, local)}')
+            if threshold in previous:
+                old_shoes, old_local = previous[threshold]
+                if abs(shoes-old_shoes) > 41 or abs(local-old_local) > 11:
+                    raise ValueError(f'{label} abrupt change in shoe alignment')
+            previous[threshold] = shoes, local
+
+
 if __name__ == '__main__':
     styles = json.loads((ASSETS / 'index.json').read_bytes())['sheets']
-    report = {style: [check(style, *pair) for pair in jump_frames((77, 78), style)]
-              for style in styles}
+    report = {}
+    for style in styles:
+        frames = list(jump_frames((68, 69, 70, 71, 77, 78), style))
+        check_lift(style, frames[:4])
+        report[style] = [check(style, *pair) for pair in frames[4:]]
     if len(report) != 5:
         raise ValueError('Expected all five outfits')
     (QA / 'landing-outline.json').write_text(json.dumps(report, indent=2) + '\n')
+    print('Verified lower leg and shoe alignment in 5 packs at frames 68–71')
     print('Verified both trouser edges and sole placement in 5 packs at frames 77 and 78')

@@ -109,7 +109,7 @@ function leap(t) {
   return {x,y,arc,lean,headAngle,hair,scarf}
 }
 // Start the backward pull and vertical release together.
-const release=.273
+const release=.2732
 
 // Ease the angle itself through the fold. Interpolating its cosine up
 // to 1 stopped the knee in depth while it was still turning in profile.
@@ -152,10 +152,12 @@ function anklePath(side,x) {
   // Roll the far heel up a little more. Use the same angle for the
   // grounded pivot and the origin of the airborne trajectory.
   const pitch=near ? .67 : .715
-  // Let the far foot fold back sooner, then keep both boots together
-  // through the apex. No added velocity at the first lift.
-  const tuckOffset=[[take,0],[release,-1,-710],[.287,near?-4.5:-7.5],
-    [.328,-21.075,-795],[.367,-24,220],[.44,-20,-40],[.49,-21],[.56,-10,180],[.64,0]]
+  // Keep pulling through the first airborne pose. A zero tangent at
+  // .287 makes the heel brake and speed up again before the tuck.
+  const tuckOffset=[[take,0],
+    [release,near ? -1.08 : -1.55,near ? -630 : -910],
+    [.287,near ? -5.4 : -8.33,near ? -165 : -175],
+    [.328,-21.075,near ? -835 : -775],[.367,-24,220],[.44,-20,-40],[.49,-21],[.56,-10,180],[.64,0]]
   const up=[[take,roll(x,0,pitch)[0]-(246+side*22),-62],[.325,near?-30:3],
     [.369,near?-23:8],[.48,a,170],[.576,b]]
   const u=(descent-.48)/(.576-.48)
@@ -179,13 +181,15 @@ function jumpLeg(t,hip,side,arc) {
   // The far toe points down earlier, then eases into the apex without
   // changing the planted toe, the near boot or either landing angle.
   const liftPitch=near ? [[.396,1.14]] :
-    [[.287,.741,3],[.334,.912,.35],[.369,.922,.27],[.396,.94]]
+    [[.287,.742,3],[.334,.912,.35],[.369,.922,.27],[.396,.94]]
   const a=curve(t,[[0,0],[near ? .185 : .182,0],[take,pitch],...liftPitch,
     returnPitch,[.61,.16,-3],[land,0],[1,0]])
   // Start drawing the far knee back while its toe is still planted.
   // Ease the projection through lift without moving the ankle or sole.
   const pull=near ? 0 : .08*pulse(t,.2,.286,.327)
-  const pole=jumpPole(t,near)-pull
+  // Turn both knees towards the camera through extension. Return to
+  // the tuck before the near shin crosses the far boot.
+  const pole=jumpPole(t,near)-pull-(near ? .135 : .095)*pulse(t,.21,.278,.327)
   if (t<=take || t>=land) {
     return solveLeg(hip,roll(x,floor,a),a,pole)
   }
@@ -194,7 +198,9 @@ function jumpLeg(t,hip,side,arc) {
   // both contacts cancel the arc velocity to keep the world toe still.
   const lane=near?3:-7, dy0=y0-534-lane, dy1=floor-31-534-lane
   // Ease the change in vertical velocity as the toe leaves the ground.
-  const dy=curve(t,[[take,dy0,speed],[release,dy0+.6,-830],[.287,dy0-(near ? 11.1 : 9.1),-800],
+  const dy=curve(t,[[take,dy0,speed],
+    [release,dy0+(near ? .565 : .83),near ? -873 : -724],
+    [.287,dy0-(near ? 11 : 9),near ? -765 : -705],
     [.328,near?97.7:99.3,-340],
     [.367,near?80:86,near?-570:-415],[.468,near?53:68],
     [.523,near?70:80,365],[.576,near?107:110,760],[.618,near?139:137,730],
