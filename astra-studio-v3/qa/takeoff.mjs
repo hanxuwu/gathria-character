@@ -169,6 +169,12 @@ for(const [name,points] of Object.entries(flight)){
     assert.deepEqual(signs.filter((s,i)=>!i||s!==signs[i-1]),[-1,1],
       name+' reverses in flight on axis '+axis)
   }
+  // Bound the combined torso and head motion during the push. Each
+  // can be smooth in isolation while the visible eye still jerks.
+  if(name==='eye'){
+    const rise=v.slice(0,3*sub)
+    assert.ok(peak(rise)<80 && peak(diff(rise))<49,'eye snaps during takeoff')
+  }
   const apex=v.slice(3*sub,9.75*sub)
   const limit={neck:21,eye:22,shoulder:30,elbow:35,wrist:39,fist:45}[name]
   assert.ok(peak(diff(apex))<limit,name+' snaps during the tuck')

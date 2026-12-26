@@ -283,7 +283,7 @@ function jumpHead(neck,f) {
   // Lead the rising torso slightly, then settle back onto the collar
   // before the flight apex. Keep the head pitch and gaze independent.
   if(f>4 && f<10.8){
-    return [neck[0]+3*pulse(f,4,6.25,8.35),neck[1]-5*pulse(f,4,6.85,10.8)]
+    return [neck[0]+3.85*pulse(f,4,7,9.5),neck[1]-5.8*pulse(f,4,7.2,10.8)]
   }
   if(f<=11.5 || f>=22)return neck
   const down=8*settle((f-11.5)/4.62)*settle((21.5-f)/4.8)
@@ -334,7 +334,11 @@ export function pose(action, phase, {blending=false}={}) {
   const brace=jump ? settle((jumpFrame-13)/3.2)*settle((18-jumpFrame)/2.2) : 0
   // The pelvis leads the ascent while the arms keep their original
   // swing. Solve both legs from the rising hips to the existing ankles.
-  const riseHip=jump ? 7*pulse(jumpFrame,4.6,6.6,10) : 0
+  // Finish the push before the knees fold. Let the shorter lift fade
+  // without shifting the feet or changing the flight apex.
+  const riseHip=jump
+    ? 7*pulse(jumpFrame,4.6,6.6,10)+3*pulse(jumpFrame,5.35,6.35,7.47)
+    : 0
   const hip=[x,y+7*brace-riseHip], neck=link(hip,-lean-carry,-128)
   function limb(side) {
     const near=side<0, q=wrap(p+(near?0:.5))

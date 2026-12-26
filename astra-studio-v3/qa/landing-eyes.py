@@ -100,7 +100,7 @@ def flight(frames):
                 abs(p['dx']) >= peak_x or abs(p['dy']) >= peak_y for p in samples):
             raise ValueError(f'Eye drifts during {name}')
 
-    check(rows[:3], 'Rise (69–71)', 6.5, 17, 10, 28)
+    check(rows[:3], 'Rise (69–71)', 4.5, 14.5, 8, 24)
     check(rows[3:], 'Flight (72–76)', 4.5, 8, 7, 16)
     # The last pair can already be touching in the composite. Check hand
     # occlusion separately with the layer masks in hand-visibility.cjs.
