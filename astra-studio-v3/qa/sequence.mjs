@@ -30,6 +30,7 @@ function points(body) {
 let prev,prevFace,lastFrame
 const contacts={}
 const rearBoot=[]
+const gather=[]
 for(let i=0;i<=playlist.length;i++){
   const segment=i%playlist.length,action=playlist[segment],n=frames[segment]
   const changed=[]
@@ -40,6 +41,13 @@ for(let i=0;i<=playlist.length;i++){
     const inCut=segment!==5||frame<=3
     const {body,face}=sampleSequence(segment,t)
     const cur=points(body)
+    if((segment===4 && frame>=15)||(segment===5 && frame<=3)){
+      const {far:{elbow,wrist},neck:[x,y],headAngle:a}=body
+      const fist=wrist.map((v,d)=>v+14*(v-elbow[d])/44)
+      // A fixed point on the lower cheek in neck-local coordinates.
+      const chin=[x+90*Math.cos(a)+9*Math.sin(a),y+90*Math.sin(a)-9*Math.cos(a)]
+      gather.push({fist,wrist,elbow,pitch:a,gap:distance(fist,chin)})
+    }
     if((segment===4 && frame>=12)||(segment===5 && frame<=3)){
       const {ankle:[x,y],footAngle:a}=body.far
       const heel=[x-17*Math.cos(a)-31*Math.sin(a),y-17*Math.sin(a)+31*Math.cos(a)]
@@ -111,6 +119,24 @@ for(const joint of ['ankle','toe','heel']){
     joint+' reverses before landing')
 }
 result.rearBoot={units:'px, px/frame and px/frame² at 24 Hz',gaps,peaks:limits}
+// Track the nod and arm together. The unmodified jump has a small inward
+// velocity at the join, so bound the overshoot rather than locking the hand.
+assert.equal(gather.length,6*sub+1)
+assert.ok(gather.every((p,i)=>!i || p.pitch>=gather[i-1].pitch),'head lifts during compression')
+const gapsAtJump=gather.slice(3*sub).map(p=>p.gap)
+const overshoot=Math.max(...gapsAtJump)-gapsAtJump.at(-1)
+assert.ok(Math.min(...gapsAtJump)>14 && gapsAtJump[sub]<28 && gapsAtJump[2*sub]<41 &&
+  overshoot<3.5,'far fist leaves the cheek too early or swings back')
+const armPeaks={}
+for(const joint of ['elbow','wrist','fist']){
+  const velocity=diff(gather.map(p=>p[joint]))
+  const speed=peakNorm(velocity),acceleration=peakNorm(diff(velocity))
+  armPeaks[joint]={speed,acceleration}
+  assert.ok(speed<38 && acceleration<(joint==='elbow'?42:55),joint+' snaps during compression')
+}
+result.gather={units:'degrees, px, px/frame and px/frame² at 24 Hz',
+  pitch:gather.filter((_,i)=>i%sub===0).map(p=>p.pitch*180/Math.PI),
+  chinDistance:gapsAtJump.filter((_,i)=>i%sub===0),overshoot,armPeaks}
 console.log(JSON.stringify(result,null,2))
 writeFileSync(new URL('./sequence.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
 assert(result.peakBoneError.value<1e-6&&result.penetration.value<1e-6)

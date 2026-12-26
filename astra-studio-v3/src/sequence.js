@@ -58,8 +58,18 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     shoulder[1]+=86*(Math.cos(tilt)-Math.cos(lean))
     const near=side==='near'
     const rotation=(p,q,key)=>mix(mix(angle(l[p],l[q]),angle(r[p],r[q]),u),key,drive)
-    const elbow=end(shoulder,rotation('shoulder','elbow',near?-1.84:.98),55)
-    return {...leg,shoulder,elbow,wrist:end(elbow,rotation('elbow','wrist',near?-1.39:2.52),44)}
+    let upper=rotation('shoulder','elbow',near?-1.84:.98)
+    let forearm=rotation('elbow','wrist',near?-1.39:2.52)
+    if(!near && gatherFrame!=null && gatherFrame>-3){
+      // Let the running swing finish, then lift the elbow first. The
+      // forearm follows through as the face dips towards the fist.
+      upper+=curve(gatherFrame,[[-3,0],[-1.4,-.251,.096],[0,.126,.24],
+        [1.5,.198,-.212],[2.4,.026,-.094],[3,0]])
+      forearm+=curve(gatherFrame,[[-3,0],[-1.4,-.099,.071],[0,-.031,.013],
+        [1.5,.165,.147],[2.4,.059,-.23],[3,0]])
+    }
+    const elbow=end(shoulder,upper,55)
+    return {...leg,shoulder,elbow,wrist:end(elbow,forearm,44)}
   }
   const body={hip,neck,headAngle:mix(mix(a.headAngle,b.headAngle,u),.18,drive),
     hair:mix(a.hair,b.hair,u),scarf:mix(a.scarf,b.scarf,u),near:limb('near'),far:limb('far')}
@@ -105,6 +115,9 @@ export function sampleSequence(segment,t) {
     const gather=curve(f,[[-6,0],[0,1.32,.44],[3,3,1]])
     const drive=curve(f,[[-6,0],[-4,0],[.15,1],[3,0]])
     const frame=blend(sample('run',(f-2.4*u)/18),sample('jump',gather/28),u,{drive,gatherFrame:f})
+    // Keep nodding into the crouch as the forward drive fades. Rejoin
+    // the raw jump at frame 66 with matching pitch and angular velocity.
+    if(f>-2)frame.body.headAngle+=curve(f,[[-2,0],[.05,-.014],[1.75,.031],[3,0]])
     // The body starts gathering early. Keep one blink across the cut,
     // joining the closed jump lids at zero velocity before frame 66.
     frame.face.blink=curve(f,[[-6,0],[-2,0],[0,.446,.26],[2.12,1],[3,1]])

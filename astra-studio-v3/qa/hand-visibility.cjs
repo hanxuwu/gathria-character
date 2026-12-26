@@ -74,16 +74,16 @@ function measure({frames,jumpFrames,style}){
       return typeof value==='function'?value.bind(obj):value
     }
   })
-  function hand(t,far,limb,action='run'){
+  function hand(t,far,limb,action='run',segment){
     c.reset()
     target=far
     inside=false
     full=null
-    Rig.drawFrame(ctx,action,t,look)
+    Rig.drawFrame(ctx,action,t,look,{segment})
     if(!full)throw Error('Missing fingers call')
     const visible=read()
     if(visible.area>full.area)throw Error('Visible area exceeds mask')
-    return {elbow:limb.elbow.map(round),wrist:limb.wrist.map(round),
+    return {elbow:limb?.elbow.map(round),wrist:limb?.wrist.map(round),
       full,visible,visibleFraction:+(visible.area/full.area).toFixed(5)}
   }
   // Check the continuous swing too: at playback rates above 24 Hz, a
@@ -102,9 +102,18 @@ function measure({frames,jumpFrames,style}){
     const {visibleFraction}=hand(t,true,Rig.pose('jump',t).far,'jump')
     return {jumpFrame:klingFrame-jumpFrames[0],visibleFraction}
   })
+  // Offset zero is the first jumping frame of continuous playback.
+  // The cheek can briefly occlude the far knuckles during the blink.
+  const gather=Array.from({length:5*8+1},(_,i)=>{
+    const f=i/8-2
+    const {visibleFraction}=f<0
+      ?hand(1+f/frames.length,true,null,'run',4)
+      :hand(f/jumpFrames.length,true,null,'jump',5)
+    return {jumpFrame:f,visibleFraction}
+  })
   return {
     action:'run',look:look.id,
-    landing,
+    landing,gather,
     rearSweep:sweep(41,45),
     emerge:sweep(46,49),
     withdraw:sweep(55,58),
@@ -137,6 +146,11 @@ function measure({frames,jumpFrames,style}){
       console.log(test.look,'min near',near,'far at',rearFrames.join('/'),rearFrames.map(fraction).join('/'))
       // Old rigs are comparison data. Only enforce the current renderer's checks.
       if(process.env.RIG_DIR)continue
+      const gather=test.gather.map(s=>s.visibleFraction)
+      const low=gather.indexOf(Math.min(...gather))
+      if(gather[low]<.89 || gather[low]>.99 || Math.abs(test.gather[low].jumpFrame)>.5 ||
+         gather.some((v,i)=>i>0 && (v-gather[i-1])*(i<=low?-1:1)<-.01))
+        throw Error('Far fist flashes or crosses the face during the blink: '+test.look)
       const landing=test.landing.map(s=>s.visibleFraction)
       if(landing.length!==89 || Math.min(...landing.slice(0,73))<.99 ||
          Math.min(...landing)<.85 || landing.some((v,i)=>i>0 && v-landing[i-1]>.01))
