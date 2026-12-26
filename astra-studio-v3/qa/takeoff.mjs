@@ -64,29 +64,45 @@ console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180
 const sub=128
 const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
 const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
-// From Kling 63 to 73 the running takeoff carries the backswing straight
-// into the tuck. A standing jump starts with one additional dip of the hand.
+// From Kling 63 to 73 a standing jump has an extra dip of the near
+// hand. The far fist rises without a second dip past the cheek.
 for(const continuous of [false,true]){
-  const arm=Array.from({length:10*sub+1},(_,i)=>{
+  const poses=Array.from({length:10*sub+1},(_,i)=>{
     const t=i/(28*sub)
-    const {elbow,wrist}=(continuous?sampleSequence(5,t).body:pose('jump',t)).near
-    const fist=wrist.map((w,d)=>w+14*(w-elbow[d])/44)
-    return {elbow,wrist,fist}
+    return continuous?sampleSequence(5,t).body:pose('jump',t)
   })
-  for(const joint of ['elbow','wrist','fist']){
-    const velocity=diff(arm.map(p=>p[joint]))
-    const label=(continuous?'running':'standing')+' takeoff '+joint
-    assert.ok(peak(velocity)<(continuous?49:61) && peak(diff(velocity))<(continuous?82:100),
-      label+' snaps')
-    if(joint==='elbow')continue
-    const turns=[0,1].map(d=>{
-      const signs=velocity.map(v=>Math.sign(v[d])).filter(Boolean)
-      return signs.filter((s,i)=>i && s!==signs[i-1]).length
+  for(const side of sides){
+    const near=side==='near'
+    const arm=poses.map(body=>{
+      const {elbow,wrist}=body[side]
+      const fist=wrist.map((w,d)=>w+14*(w-elbow[d])/44)
+      return {elbow,wrist,fist}
     })
-    assert.deepEqual(turns,[2,continuous?2:3],label+' reverses unexpectedly')
+    if(near && continuous)assert.ok(arm[sub].fist[1]<470 && arm[2*sub].fist[1]<490,
+      'near fist drops during the approach')
+    for(const joint of ['elbow','wrist','fist']){
+      const velocity=diff(arm.map(p=>p[joint]))
+      const label=(continuous?'running':'standing')+' takeoff '+side+' '+joint
+      if(near){
+        assert.ok(peak(velocity)<(continuous?49:61) && peak(diff(velocity))<(continuous?82:100),
+          label+' snaps')
+      }else{
+        // Compression ends at 66. Check the extension separately so its
+        // peaks cannot hide behind the faster standing wind-up.
+        const extension=velocity.slice(3*sub)
+        assert.ok(peak(velocity)<60 && peak(diff(velocity))<(continuous?55:106),label+' snaps')
+        assert.ok(peak(extension)<(joint==='elbow'?57:44) && peak(diff(extension))<46,
+          label+' snaps during push-off')
+      }
+      if(joint==='elbow')continue
+      const turns=[0,1].map(d=>{
+        const signs=velocity.map(v=>Math.sign(v[d])).filter(Boolean)
+        return signs.filter((s,i)=>i && s!==signs[i-1]).length
+      })
+      const expected=near?[2,continuous?2:3]:(continuous?[3,2]:[2,1])
+      assert.deepEqual(turns,expected,label+' reverses unexpectedly')
+    }
   }
-  if(continuous)assert.ok(arm[sub].fist[1]<470 && arm[2*sub].fist[1]<490,
-    'near fist drops during the approach')
 }
 
 // A horizontal toe reversal is easy to miss in a 24 Hz contact sheet.

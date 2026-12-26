@@ -46,7 +46,15 @@ async function main(){
         const c=document.createElement('canvas')
         c.width=512;c.height=768
         Check.drawFrame(c.getContext('2d'),action,index/count,Check.looks[4],{segment,flip})
-        return c.toDataURL().split(',')[1]
+        const rendered=c.toDataURL()
+        if(action==='jump' && segment===5){
+          // The running and standing takeoffs meet at Kling frame 66.
+          c.getContext('2d').reset()
+          Check.drawFrame(c.getContext('2d'),action,index/count,Check.looks[4],{flip})
+          if((c.toDataURL()===rendered)!==(index>=3))
+            throw Error('Unexpected takeoff overlap at Kling frame '+(63+index))
+        }
+        return rendered.split(',')[1]
       },{segment,action,index,count,flip})
       assert.equal(await save('png'),sha(Buffer.from(expected,'base64')))
     }
@@ -80,8 +88,8 @@ async function main(){
     await press('ArrowRight');await check('jump',1)
     await press('f');await still(5,'jump',0,28,true)
     // Include the rear boot crossing at Kling 64, then the blink handoff
-    // and first two opening frames, then the airborne tuck at Kling 70.
-    for(const i of [1,2,3,4,5,7]){
+    // and first two opening frames, tuck and return to the old apex.
+    for(const i of [1,2,3,4,5,7,10]){
       await seek(i+1);await check('jump',i+1);await still(5,'jump',i,28,true)
     }
     await seek(1)
@@ -93,7 +101,7 @@ async function main(){
     await press('ArrowLeft');await check('jump',28)
     await press('s');await seek(1)
     await still(undefined,'jump',0,28,false)
-    for(const i of [1,4,5,7,18,19]){
+    for(const i of [1,3,4,5,7,10,18,19]){
       await seek(i+1);await still(undefined,'jump',i,28,false)
     }
     assert.deepEqual(report.errors,[])

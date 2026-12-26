@@ -23,12 +23,14 @@ const landing={
   86:[217,528,356,540],87:[222,524,351,537],88:[219,524,350,536],
   89:[212,515,354,516],90:[204,499,355,482]
 }
-// Near fist on the same grid, starting where both takeoffs share a pose.
+// Near and far fists from the shared crouch to the last frame before
+// the original apex. The cheek partially hides the far fist at 66–67.
 const launch={
-  66:[134,460],67:[140,484],68:[174,495],69:[182,453],
-  70:[179,416],71:[170,395],72:[160,372]
+  66:[134,460,402,482],67:[140,484,395,483],68:[174,495,369,470],
+  69:[182,453,351,449],70:[179,416,338,416],71:[170,395,335,385],
+  72:[160,372,343,355]
 }
-const launchLabels=['launchX','launchY']
+const launchLabels=['launchX','launchY','launchFarX','launchFarY']
 const runLabels=['nearX','nearY','farX','farY']
 const jumpLabels=['landingX','landingY','landingFarX','landingFarY']
 async function main(){
@@ -159,7 +161,8 @@ async function main(){
         }
         if(label.startsWith('launch')){
           assert.equal(samples.length,7)
-          assert.ok(mae(5)<(label==='launchX'?7:20),label+' takeoff drift')
+          const limits={launchX:7,launchY:20,launchFarX:9,launchFarY:10}
+          assert.ok(mae(5)<limits[label],label+' takeoff drift')
         }
         if(label.startsWith('landing')){
           assert.equal(samples.length,11)
