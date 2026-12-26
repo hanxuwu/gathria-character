@@ -34,7 +34,7 @@ def check(style, frame, reference, candidate):
     new_left, new_right, bottom = sole(b)
     if bottom != floor or max(abs(new_left - left), abs(new_right - right)) > 6:
         raise ValueError(f'{style} frame {frame} sole drift {(new_left-left, new_right-right, bottom-floor)}')
-    limits = (21, 2.6) if frame == 77 else (17.5, 3)
+    limits = (21, 1.7) if frame == 77 else (17.5, 1.4)
     results = {}
     for threshold in (112, 128, 144):
         rows = zip(outline(a, floor, threshold), outline(b, floor, threshold))

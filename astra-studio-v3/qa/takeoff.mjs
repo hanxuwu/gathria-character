@@ -284,7 +284,7 @@ for(const side of sides){
     if(point==='heel' || point==='toe'){
       // A high upward speed at release can hide a second, horizontal
       // snap as the feet pull back. Check the two components separately.
-      assert.ok(v.every(([vx])=>vx > -70) && peak(acc.slice(sub))<162,
+      assert.ok(v.every(([vx])=>vx > -67) && peak(acc.slice(sub))<151,
         label+' brakes too sharply as the legs fold')
     }
     if(point==='knee'){

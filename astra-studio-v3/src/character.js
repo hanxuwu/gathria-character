@@ -39,6 +39,8 @@ function leg(c,l,look,far) {
   // Let the back of the trouser leg billow while the pocket, front
   // edge and knee stay on the bone. At rest the back is a straight line.
   const slack=far ? 0 : l.drape || 0;
+  // Take in just the front outline, keeping the seam and cuff fixed.
+  const pinch=l.tension||0;
   const seat=29+slack*.35;
   const back=slack ? `C${-24-5/3-slack*.75} 46 ${-29+5/3-slack} 23 -${seat} 0 Z` : 'Z';
   // Joined thigh and shin outlines are laid down before the fabric fill.
@@ -47,13 +49,13 @@ function leg(c,l,look,far) {
       c.scale(1,d/72);
       const {path,grad,line,dot}=paint(c);
       const shape=upper?
-        `M-${seat} 0 Q-26 -27 0 -28 Q33 -26 32 2 C31 34 26 48 23 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
-        'M-24 -3 Q-20 -24 1 -23 Q22 -18 23 -3 Q25 24 20 53 L23 62 Q15 73 -19 68 Q-23 65 -20 55 C-25 30 -26 14 -24 -3 Z';
+        `M-${seat} 0 Q-26 -27 0 -28 Q${33-pinch} -26 ${32-pinch} 2 C${31-pinch} 34 ${26-pinch} 48 ${23-pinch} 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
+        `M-24 -3 Q-20 -24 1 -23 Q${22-pinch} -18 ${23-pinch} -3 Q${25-pinch} 24 ${20-pinch} 53 L23 62 Q15 73 -19 68 Q-23 65 -20 55 C-25 30 -26 14 -24 -3 Z`;
       if(!pass){path(shape,stroke,stroke,4.2);return}
       path(shape,far?grad(-30,0,31,6,stroke,shade,leg,shade):grad(-31-(upper?slack*.45:0),0,32,3,shade,leg,leg,shade));
       if(upper) {
         line('M-13 2 L-12 51 Q-10 62 -13 69','#fbdabe19',1.2);
-        path(`M-${seat+1} -4 Q-3 20 30 8 L30 -4 Q-2 -15 -${seat+1} -4 Z`,'#0b0d2b50');
+        path(`M-${seat+1} -4 Q-3 20 ${30-pinch} 8 L${30-pinch} -4 Q-2 -15 -${seat+1} -4 Z`,'#0b0d2b50');
         path('M-22 49 Q-4 63 12 53 L-21 60 Z','#09062237');
         if(look.i===2) {
           path('M-19 14 L12 15 L11 40 Q-7 47 -18 38 Z','#76563f','#462c27',1.4);
