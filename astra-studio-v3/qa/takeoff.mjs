@@ -60,10 +60,40 @@ for(const side of sides){
 }
 console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180/Math.PI})
 
+const sub=128
+const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
+const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
+// A horizontal toe reversal is easy to miss in a 24 Hz contact sheet.
+// Include the heel as well: it can move faster than the ankle as it turns.
+const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))
+for(const side of sides){
+  const traces={knee:[],ankle:[],heel:[],toe:[]}
+  for(const body of launch){
+    const {ankle,knee,footAngle:a}=body[side]
+    const sole=p=>[ankle[0]+p*Math.cos(a)-31*Math.sin(a),ankle[1]+p*Math.sin(a)+31*Math.cos(a)]
+    traces.knee.push(knee)
+    traces.ankle.push(ankle)
+    traces.heel.push(sole(-17))
+    traces.toe.push(sole(42))
+  }
+  for(const [point,trace] of Object.entries(traces)){
+    const v=diff(trace),acc=diff(v)
+    const label=side+' '+point
+    assert.ok(peak(v)<96 && peak(acc)<2050,label+' snaps at push-off')
+    assert.ok(peak(acc.slice(sub))<175 && peak(acc.slice(3.75*sub))<55,
+      label+' jerks during tuck or recovery')
+    if(point==='toe'){
+      const swing=v.slice(Math.ceil(.6*sub)) // ground contact ends at 68.6
+      const turn=swing.findIndex(([vx])=>vx>0)
+      assert.ok(turn>sub && turn<2.5*sub && swing.slice(turn).every(([vx])=>vx>=0),
+        label+' reverses during tuck')
+    }
+  }
+}
+
 // A pose can match the sampled fist positions but snap between them.
 // Follow the same wrist extrapolation as kinetics.cjs, through the loop.
 let lastFist,peakReturn=0,peakBend=0
-const sub=128
 for(let i=17*sub;i<=28*sub;i++){
   const {shoulder,elbow,wrist}=pose('jump',i/(28*sub)).near
   const angle=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])
@@ -84,13 +114,11 @@ for(let i=16*sub;i<=28*sub;i++){
   elbowTrace.push(elbow)
   farTrace.push(wrist.map((w,d)=>w+14*(w-elbow[d])/44))
 }
-const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
 const farSpeed=diff(farTrace),farAccel=diff(farSpeed)
 const recovery=farSpeed.slice(sub) // Kling frame 80 through rest
 const vertical=recovery.map(v=>Math.sign(v[1])).filter(Boolean)
 assert.ok(recovery.every(v=>v[0]<=1e-6),'far fist rebounds forward after touch-down')
 assert.equal(vertical.filter((s,i)=>i&&s!==vertical[i-1]).length,2,'extra vertical reversal')
-const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
 const settleSpeed=peak(farSpeed.slice(-6*sub)),settleAccel=peak(farAccel.slice(-6*sub))
 const elbowAccel=peak(diff(diff(elbowTrace)))
 assert.ok(settleSpeed<30 && settleAccel<24,'far fist snaps into the resting pose')

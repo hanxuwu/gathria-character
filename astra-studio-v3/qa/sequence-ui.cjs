@@ -80,8 +80,8 @@ async function main(){
     await press('ArrowRight');await check('jump',1)
     await press('f');await still(5,'jump',0,28,true)
     // Include the rear boot crossing at Kling 64, then the blink handoff
-    // and first two opening frames, all saved from the mirrored preview.
-    for(const i of [1,2,3,4,5]){
+    // and first two opening frames, then the airborne tuck at Kling 70.
+    for(const i of [1,2,3,4,5,7]){
       await seek(i+1);await check('jump',i+1);await still(5,'jump',i,28,true)
     }
     await seek(1)
@@ -93,7 +93,7 @@ async function main(){
     await press('ArrowLeft');await check('jump',28)
     await press('s');await seek(1)
     await still(undefined,'jump',0,28,false)
-    for(const i of [1,4,5,18,19]){
+    for(const i of [1,4,5,7,18,19]){
       await seek(i+1);await still(undefined,'jump',i,28,false)
     }
     assert.deepEqual(report.errors,[])

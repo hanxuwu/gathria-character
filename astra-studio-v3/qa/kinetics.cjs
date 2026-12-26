@@ -47,11 +47,25 @@ async function main(){
         raw.width=512
         raw.height=768
         const ctx=raw.getContext('2d',{willReadFrequently:true})
-        const clearance=()=>{
+        const sole=()=>{
           const pixels=ctx.getImageData(0,0,512,768).data
+          // Measure the bottom band of both boots in native coordinates.
+          // Require three opaque samples on each axis to reject stray edges.
+          const solid=(x,y)=>pixels[(y*512+x)*4+3]>=128
           for(let y=767;y>=0;--y) {
             let n=0
-            for(let x=0;x<512;++x) if(pixels[(y*512+x)*4+3]>=128 && ++n===3) return 710-(y+1)
+            for(let x=0;x<512 && n<3;++x) if(solid(x,y)) n++
+            if(n<3)continue
+            const columns=[]
+            for(let x=0;x<512;x++){
+              let hits=0
+              for(let j=y;j>y-24 && j>=0;j--)if(solid(x,j) && ++hits===3){
+                columns.push(x)
+                break
+              }
+            }
+            if(!columns.length)throw Error('empty sole band')
+            return {soleClearance:710-(y+1),soleLeft:columns[0],soleRight:columns.at(-1)}
           }
           throw Error('empty frame')
         }
@@ -59,14 +73,14 @@ async function main(){
           const p=rig.pose(action,i/frames.length)
           return [p.near,p.far].flatMap(l=>l.wrist.map((w,d)=>Math.round(w+14*(w-l.elbow[d])/44)))
         }))
-        const heights=action==='jump' && frames.map((_,i)=>{
+        const soles=action==='jump' && frames.map((_,i)=>{
           const t=i/frames.length
           return [null,Earlier,Current].map(rig=>{
             ctx.clearRect(0,0,512,768)
             const [x,y,w,h,a,b]=rects[i]
             if(rig) rig.drawFrame(ctx,action,t,rig.looks[style])
             else ctx.drawImage(im,x,y,w,h,a,b,w,h)
-            return clearance()
+            return sole()
           })
         })
         const cv=document.createElement('canvas')
@@ -97,7 +111,7 @@ async function main(){
           }
           c.restore()
         }
-        return {img:cv.toDataURL(),centers,heights}
+        return {img:cv.toDataURL(),centers,soles}
       },{url,rects,action,frames,style})
       fs.writeFileSync('qa/kinetics-'+action+'.png',Buffer.from(data.img.split(',')[1],'base64'))
       if(style===0) data.centers.forEach((values,i)=>{
@@ -106,8 +120,25 @@ async function main(){
         if(ref) labels.forEach((label,k)=>{
           rows.push([action,frames[i],label,ref[k]??'',values[0][k],values[1][k]].join(','))
         })
-        if(data.heights) rows.push([action,frames[i],'soleClearance',...data.heights[i]].join(','))
+        if(data.soles)for(const key of ['soleClearance','soleLeft','soleRight']){
+          rows.push([action,frames[i],key,...data.soles[i].map(s=>s[key])].join(','))
+        }
       })
+      if(style===0 && data.soles){
+        const errors=[]
+        for(const f of [69,70,71,72]){
+          const [ref,,current]=data.soles[frames.indexOf(f)]
+          assert.ok(Math.abs(current.soleClearance-ref.soleClearance)<=3,'takeoff height at '+f)
+          for(const key of ['soleLeft','soleRight']){
+            const dx=Math.abs(current[key]-ref[key])
+            assert.ok(dx<=(f===69 ? (key==='soleLeft'?43:65) : 18),key+' at '+f)
+            errors.push(dx)
+          }
+        }
+        const mean=errors.reduce((sum,v)=>sum+v,0)/errors.length
+        assert.ok(mean<=21,'boots drift forward during tuck')
+        console.log('Takeoff contour MAE (69–72)',mean)
+      }
     }
     if(rows.length>1) {
       fs.writeFileSync('qa/kinetics.csv',rows.join('\n')+'\n')
@@ -115,6 +146,10 @@ async function main(){
         const samples=rows.map(s=>s.split(',')).filter(r=>r[2]===label&&r[3]!=='')
         const mae=k=>samples.reduce((total,r)=>total+Math.abs(r[k]-r[3]),0)/samples.length
         console.log(label,samples.length,mae(4).toFixed(2),mae(5).toFixed(2))
+        if(label==='soleClearance'){
+          assert.equal(samples.length,28)
+          assert.ok(mae(5)<=2.1,'jump height drift')
+        }
         if(label.startsWith('landing')){
           assert.equal(samples.length,11)
           const limits={landingX:6,landingY:26,landingFarX:11,landingFarY:15}

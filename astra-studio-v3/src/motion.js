@@ -92,6 +92,9 @@ function leap(t) {
   const hair=curve(t,[[0,0],[.106,-.52],[.244,.94],[.395,-.44],[.605,-.73],[.732,-.96],[.842,.93],[.908,.065],[.972,-.30],[1,0]])
   return {x,y,arc,lean,headAngle,hair,scarf}
 }
+// Pull both ankles back through the first part of flight. Zero endpoint
+// velocities preserve the planted toe and the original apex trajectory.
+const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],[.45,0]]
 function jumpLeg(t,hip,side,arc) {
   const near=side<0, x=near?208:286, floor=near?710:698
   // Push off the toe, then lower the heel continuously on descent.
@@ -111,12 +114,13 @@ function jumpLeg(t,hip,side,arc) {
   const dx=curve(t,[[take,x0-(246+side*22),-62],[.325,near?-30:3],
     [.369,near?-23:8],[.48,near?-6:26,170],
     [.576,near?5:34],[.68,near?-10:21],[land,x-(253+side*22),227]])
-  const dy=curve(t,[[take,dy0,speed],[.273,dy0-.825,-750],[.287,dy0-11,-570],
+  // Ease the change in vertical velocity as the toe leaves the ground.
+  const dy=curve(t,[[take,dy0,speed],[.2722,dy0+.3,-960],[.287,dy0-11.1,-800],
     [.328,near?97.7:100,-340],
     [.367,near?80:86,near?-570:-415],[.468,near?53:68],
     [.523,near?70:80,365],[.576,near?107:110,760],[.618,near?139:137,730],
     [.66,near?162:160,240],[.684,near?161:159,-390],[land,dy1,-speed]])
-  return solveLeg(hip,[hip[0]+dx,arc+lane+dy],a,pole)
+  return solveLeg(hip,[hip[0]+dx+curve(t,tuckOffset),arc+lane+dy],a,pole)
 }
 
 // Far arm offsets in radians. Keep the reach for balance at contact, then

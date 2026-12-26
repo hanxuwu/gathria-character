@@ -152,7 +152,9 @@ def browser_checks():
     sequence = load(QA / 'sequence-ui.json')
     saved = sequence['downloads']
     require(sequence['htmlSHA256'] == studio and sequence['passed'] and not sequence['errors'] and
-            len(sequence['checks']) == 23 and sum(d['file'].endswith('.png') for d in saved) == 13 and
+            len(sequence['checks']) == 24 and sum(d['file'].endswith('.png') for d in saved) == 15 and
+            {(d['sequence'], d['flip']) for d in saved if d['file'].endswith('-jump-08.png')} ==
+            {(True, True), (False, False)} and
             any(d['sequence'] and d['flip'] and d['file'].endswith('-jump-02.png') for d in saved),
             'sequence steps, cuts and PNGs')
     for kind in ('gif', 'pack'):
