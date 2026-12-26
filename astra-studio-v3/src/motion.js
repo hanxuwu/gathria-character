@@ -448,6 +448,12 @@ export function pose(action, phase, {blending=false}={}) {
   // passes across it, keeping the knee and ankle trajectories intact.
   if(jump && jumpFrame>5 && jumpFrame<10)
     body.far.drape=16*pulse(jumpFrame,5,7.4,10)
+  // As the feet swing into profile, show a little more of each instep.
+  // Ease back to the planted view without changing the ankle paths.
+  if(jump && jumpFrame>12 && jumpFrame<16){
+    const sideView=settle((jumpFrame-12)/1.2)*settle((16-jumpFrame)/1.5)
+    body.near.bootProfile=body.far.bootProfile=.05*sideView
+  }
   // The front of the far leg draws taut as the knee extends.
   if(jump && jumpFrame>13 && jumpFrame<16)
     body.far.tension=2.2*pulse(jumpFrame,13,14.55,16)

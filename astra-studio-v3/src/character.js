@@ -35,7 +35,16 @@ function leg(c,l,look,far) {
   const {leg,shade}=look;
   const p=paint(c);
   const stroke=far?'#171629':'#16162b';
-  local(c,...l.ankle,l.footAngle,()=>shoe(c,look,far));
+  local(c,...l.ankle,0,()=>{
+    // Anchor the outer heel or toe. Project horizontally in screen
+    // space so shoe pitch cannot lift or lower the sole.
+    if(l.bootProfile){
+      const pivot=far ? 45 : -30;
+      c.transform(1+l.bootProfile,0,0,1,-pivot*l.bootProfile,0);
+    }
+    if(l.footAngle)c.rotate(l.footAngle);
+    shoe(c,look,far);
+  });
   // Let the back of the trouser leg billow while the pocket, front
   // edge and knee stay on the bone. At rest the back is a straight line.
   const slack=l.drape || 0;

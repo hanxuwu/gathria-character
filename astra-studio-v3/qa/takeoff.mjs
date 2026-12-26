@@ -93,6 +93,20 @@ console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180
 const sub=512
 const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
 const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
+
+// Check the turn into profile between samples as well as at contact.
+const profiles=Array.from({length:6*sub+1},(_,i)=>{
+  const k=74+i/sub, {near,far}=jumpFrame(k)
+  const width=near.bootProfile ?? 0
+  assert.equal(width,far.bootProfile ?? 0)
+  assert.ok(width>=0 && width<=.055)
+  if(k<=75 || k>=79)assert.equal(width,0)
+  if(k>=76 && k<=78)assert.ok(width>=.03)
+  return [width]
+})
+const profileRate=diff(profiles)
+assert.ok(peak(profileRate)<.09 && peak(diff(profileRate))<.24,'boot projection snaps')
+console.log({profileRate:peak(profileRate),profileAccel:peak(diff(profileRate))})
 // Check the fabric separately from the rig. A smooth knee can still
 // leave a one-frame crease as the shin passes in front of the thigh.
 const fabric=Array.from({length:12*sub+1},(_,i)=>jumpFrame(68+i/sub))

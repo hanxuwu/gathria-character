@@ -90,6 +90,44 @@ def leg_opening(alpha, floor, threshold):
     return sum(widths), max(widths)
 
 
+def sole_gap(image):
+    # Use just the bottom 44 rows so the trouser legs cannot join the
+    # shoes. Ignore small isolated specks in the reference atlas.
+    alpha = image.getchannel('A')
+    floor = sole(alpha)[2]
+    band = alpha.crop((0, floor-43, alpha.width, floor+1))
+    pending = {(i % band.width, i // band.width)
+               for i, value in enumerate(band.tobytes()) if value >= 128}
+    boots = []
+    while pending:
+        stack = [pending.pop()]
+        component = []
+        while stack:
+            x, y = stack.pop()
+            component.append((x, y))
+            for u in range(x-1, x+2):
+                for v in range(y-1, y+2):
+                    if (u, v) in pending:
+                        pending.remove((u, v))
+                        stack.append((u, v))
+        if len(component) >= 150:
+            boots.append(component)
+    if len(boots) == 1:
+        return 0
+    if len(boots) != 2:
+        raise ValueError(f'Unexpected number of shoe silhouettes {len(boots)}')
+
+    # Measure between the facing edges, allowing for a diagonal gap.
+    left, right = sorted(boots, key=min)
+    inner_left, inner_right = {}, {}
+    for x, y in left:
+        inner_left[y] = max(x, inner_left.get(y, x))
+    for x, y in right:
+        inner_right[y] = min(x, inner_right.get(y, x))
+    return min((a-b)**2 + (u-v)**2 for u, a in inner_left.items()
+               for v, b in inner_right.items()) ** .5
+
+
 def check_lift(style, frames):
     if [k for k, _, _ in frames] != list(LIFT_LIMITS):
         raise ValueError(f'{style} incomplete lift sequence')
@@ -131,10 +169,15 @@ if __name__ == '__main__':
     for style in styles:
         frames = list(jump_frames((*LIFT_LIMITS, 77, 78), style))
         check_lift(style, frames[:-2])
+        for frame, reference, candidate in frames[-3:]:
+            gap = sole_gap(candidate)
+            if gap > sole_gap(reference) + 6:
+                raise ValueError(f'{style} frame {frame} excessive shoe gap {gap:.2f}')
         report[style] = [check(style, *pair) for pair in frames[-2:]]
     if len(report) != 5:
         raise ValueError('Expected all five outfits')
     (QA / 'landing-outline.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Verified lower leg and shoe alignment in 5 packs at frames 68–76')
     print('Verified inner leg spacing in 5 packs at frames 68–72')
+    print('Verified inner shoe spacing in 5 packs at frames 76–78')
     print('Verified both trouser edges and sole placement in 5 packs at frames 77 and 78')
