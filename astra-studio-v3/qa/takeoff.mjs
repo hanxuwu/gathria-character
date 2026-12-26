@@ -107,6 +107,25 @@ const profiles=Array.from({length:6*sub+1},(_,i)=>{
 const profileRate=diff(profiles)
 assert.ok(peak(profileRate)<.09 && peak(diff(profileRate))<.24,'boot projection snaps')
 console.log({profileRate:peak(profileRate),profileAccel:peak(diff(profileRate))})
+
+// Check the visible boot as well as the unprojected ankle and toe.
+// A subpixel reversal of the heel can be hidden between export frames.
+const descentBoots=Array.from({length:4*sub+1},(_,i)=>jumpFrame(75+i/sub))
+for(const [x,y] of [[-24,9],[0,-12],[-20,14],[-17,31],[42,31]]){
+  const track=descentBoots.map(({far})=>{
+    const u=x*Math.cos(far.footAngle)-y*Math.sin(far.footAngle)
+    return [far.ankle[0]+u+(u-45)*(far.bootProfile||0)+(far.bootShift||0)]
+  })
+  const direction=diff(track).map(([v])=>Math.sign(v)).filter(Boolean)
+  assert.deepEqual(direction.filter((s,i)=>s!==direction[i-1]),[1,-1],
+    'far shoe recoils at '+[x,y])
+}
+for(const [i,{far,near}] of descentBoots.entries()){
+  const gap=near.hip[1]-far.hip[1]
+  assert.ok(gap>=2 && gap<=10,'hip planes cross')
+  if(i%sub===0)assert.equal(Math.abs(far.bootShift||0),0)
+  if(i===0 || i===4*sub)assert.equal(gap,10)
+}
 // Check the fabric separately from the rig. A smooth knee can still
 // leave a one-frame crease as the shin passes in front of the thigh.
 const fabric=Array.from({length:12*sub+1},(_,i)=>jumpFrame(68+i/sub))

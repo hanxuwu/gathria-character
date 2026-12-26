@@ -34,7 +34,7 @@ def check(style, frame, reference, candidate):
     new_left, new_right, bottom = sole(b)
     if bottom != floor or max(abs(new_left - left), abs(new_right - right)) > 6:
         raise ValueError(f'{style} frame {frame} sole drift {(new_left-left, new_right-right, bottom-floor)}')
-    limits = (21, 1.7) if frame == 77 else (17.5, 1.4)
+    limits = (21, 1.35) if frame == 77 else (17.5, 1.2)
     results = {}
     for threshold in (112, 128, 144):
         rows = zip(outline(a, floor, threshold), outline(b, floor, threshold))
@@ -171,7 +171,7 @@ if __name__ == '__main__':
         check_lift(style, frames[:-2])
         for frame, reference, candidate in frames[-3:]:
             gap = sole_gap(candidate)
-            if gap > sole_gap(reference) + 6:
+            if gap > sole_gap(reference) + (1 if frame < 78 else 3.5):
                 raise ValueError(f'{style} frame {frame} excessive shoe gap {gap:.2f}')
         report[style] = [check(style, *pair) for pair in frames[-2:]]
     if len(report) != 5:

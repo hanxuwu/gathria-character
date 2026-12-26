@@ -363,9 +363,11 @@ export function pose(action, phase, {blending=false}={}) {
   const hip=[x,y+7*brace-riseHip], neck=link(hip,-lean-carry,-128)
   function limb(side) {
     const near=side<0, q=wrap(p+(near?0:.5))
-    // Match the vertical offset between the two foot planes.
-    const socket=[x+side*(move?13:22)+(move?(run?10:6)*wave(q):0), hip[1]+(near?3:-7)]
-    const leg=move?step(q,run,socket,side):jump?jumpLeg(t,socket,side,arc):
+    // The pelvis levels as the far leg comes forward. Move the socket
+    // and the flight arc together so the knee keeps its turn in depth.
+    const level=jump && !near ? 8*settle((jumpFrame-12)/1.3)*settle((16-jumpFrame)/1.4) : 0
+    const socket=[x+side*(move?13:22)+(move?(run?10:6)*wave(q):0), hip[1]+(near?3:-7)+level]
+    const leg=move?step(q,run,socket,side):jump?jumpLeg(t,socket,side,arc+level):
       solveLeg(socket,near?[208,679]:[286,667],0,restPole)
     // Kling V7 run 43 and 52 mark opposite fist extremes. Shoulder
     // rotation is small. The elbow drives, then the forearm follows.
@@ -449,13 +451,18 @@ export function pose(action, phase, {blending=false}={}) {
   if(jump && jumpFrame>5 && jumpFrame<10)
     body.far.drape=16*pulse(jumpFrame,5,7.4,10)
   // As the feet swing into profile, show a little more of each instep.
-  // Ease back to the planted view without changing the ankle paths.
+  // Ease back to the planted view before touchdown.
   if(jump && jumpFrame>12 && jumpFrame<16){
     const sideView=settle((jumpFrame-12)/1.2)*settle((16-jumpFrame)/1.5)
     body.near.bootProfile=body.far.bootProfile=.05*sideView
+    // Compensate the small sideways recoil of the projected heel as
+    // the shoe turns out and back. Zero at each authored frame.
+    body.far.bootShift=-.3*pulse(jumpFrame,12,12.4,13)+(15-jumpFrame)*pulse(jumpFrame,14,15,16)
   }
   // The front of the far leg draws taut as the knee extends.
-  if(jump && jumpFrame>13 && jumpFrame<16)
+  if(jump && jumpFrame>13 && jumpFrame<16){
     body.far.tension=2.2*pulse(jumpFrame,13,14.55,16)
+    body.far.kneeFold=2.4*pulse(jumpFrame,13,14.2,15.8)
+  }
   return body
 }

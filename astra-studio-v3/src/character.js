@@ -40,7 +40,7 @@ function leg(c,l,look,far) {
     // space so shoe pitch cannot lift or lower the sole.
     if(l.bootProfile){
       const pivot=far ? 45 : -30;
-      c.transform(1+l.bootProfile,0,0,1,-pivot*l.bootProfile,0);
+      c.transform(1+l.bootProfile,0,0,1,-pivot*l.bootProfile+(l.bootShift||0),0);
     }
     if(l.footAngle)c.rotate(l.footAngle);
     shoe(c,look,far);
@@ -55,6 +55,9 @@ function leg(c,l,look,far) {
   const hem=far ? slack*.25 : 0;
   // Take in just the front outline, keeping the seam and cuff fixed.
   const pinch=l.tension||0;
+  // Let the cloth follow the kneecap while it draws in below the bend.
+  const fold=l.kneeFold||0;
+  const kneeInset=pinch-.5*fold;
   const seat=29+slack*.35;
   const back=slack ? `C${-24-5/3-slack*.75} 46 ${-29+5/3-slack} 23 -${seat} 0 Z` : 'Z';
   // Joined thigh and shin outlines are laid down before the fabric fill.
@@ -64,8 +67,8 @@ function leg(c,l,look,far) {
       c.scale(1,(upper ? d : d*shinScale)/72);
       const {path,grad,line,dot}=paint(c);
       const shape=upper?
-        `M-${seat} 0 Q-26 -27 0 -28 Q${33-pinch} -26 ${32-pinch} 2 C${31-pinch} 34 ${26-pinch} 48 ${23-pinch} 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
-        `M-24 -3 Q-20 -24 1 -23 Q${22-pinch} -18 ${23-pinch} -3 Q${25-pinch} 24 ${20-pinch} 53 L23 62 Q15 73 -19 68 Q-23 65 ${-20-hem} 55 C${-25-calf} 30 ${-26-calf} 14 -24 -3 Z`;
+        `M-${seat} 0 Q-26 -27 0 -28 Q${33-pinch} -26 ${32-pinch} 2 C${31-pinch+fold} 34 ${26-pinch+fold} 48 ${23-kneeInset} 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
+        `M-24 -3 Q-20 -24 1 -23 Q${22-kneeInset} -18 ${23-kneeInset} -3 Q${25-pinch-fold} 24 ${20-2*pinch} 53 L23 62 Q15 73 -19 68 Q-23 65 ${-20-hem} 55 C${-25-calf} 30 ${-26-calf} 14 -24 -3 Z`;
       if(!pass){path(shape,stroke,stroke,4.2);return}
       path(shape,far?grad(-30,0,31,6,stroke,shade,leg,shade):grad(-31-(upper?slack*.45:0),0,32,3,shade,leg,leg,shade));
       if(upper) {
