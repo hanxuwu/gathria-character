@@ -21,7 +21,7 @@ function pole(m){
 
 // Interpolate rotations, then rebuild rigid bones. Project the knee toward
 // the viewer as the stance opens from profile to the three-quarter rest.
-function blend(from,to,u,{feet,drive=0,freeSwing=false}={}) {
+function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
   const {body:a,face}=from, b=to.body
   const hip=point(a.hip,b.hip,u)
   const tilt=mix(angle(a.neck,a.hip),angle(b.neck,b.hip),u)
@@ -30,7 +30,7 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false}={}) {
   function limb(side) {
     const l=a[side],r=b[side],floor=side==='near'?710:698
     const socket=point(l.hip,r.hip,u)
-    const footAngle=mix(l.footAngle,r.footAngle,u)
+    let footAngle=mix(l.footAngle,r.footAngle,u)
     const ankle=feet?feet(side,footAngle):point(l.ankle,r.ankle,u)
     if(!feet){
       const base=roll(0,floor,footAngle)[1]
@@ -39,6 +39,17 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false}={}) {
       // During free swing the ankle can pass level without changing pivots.
       if(!freeSwing || side==='near')ankle[1]=base-mix(height(l),height(r),u)
       else ankle[1]=Math.min(ankle[1],base)
+    }
+    if(side==='far' && gatherFrame!=null){
+      // Hold the trailing heel up while the leading foot takes the load.
+      // The toe rolls down sooner than the ankle swings past the shin.
+      // Both offsets and their tangents vanish at either end of the cut.
+      const hold=curve(gatherFrame,[[-6,0],[-3,.5,.22],[-.3,1],[1.7,.32,-.47],[3,0]])
+      const pitch=curve(gatherFrame,[[-6,0],[-4,.28,.23],[-3,.44,.04],
+        [-2,.30,-.31],[-1,0,-.14],[0,0]])
+      ankle[0]-=65*hold
+      ankle[1]-=42*hold
+      footAngle+=.4*hold+pitch
     }
     const leg=solveLeg(socket,ankle,footAngle,Math.cos(mix(pole(l),pole(r),u)))
     const shoulder=point(l.shoulder,r.shoulder,u)
@@ -93,7 +104,7 @@ export function sampleSequence(segment,t) {
     const f=segment===4?-remaining:t*frames,u=ease((f+6)/9)
     const gather=curve(f,[[-6,0],[0,1.32,.44],[3,3,1]])
     const drive=curve(f,[[-6,0],[-4,0],[.15,1],[3,0]])
-    const frame=blend(sample('run',(f-2.4*u)/18),sample('jump',gather/28),u,{drive})
+    const frame=blend(sample('run',(f-2.4*u)/18),sample('jump',gather/28),u,{drive,gatherFrame:f})
     // The body starts gathering early. Keep one blink across the cut,
     // joining the closed jump lids at zero velocity before frame 66.
     frame.face.blink=curve(f,[[-6,0],[-2,0],[0,.446,.26],[2.12,1],[3,1]])

@@ -79,9 +79,9 @@ async function main(){
     for(const type of ['gif','pack'])assert.equal(await save(type),reference.downloads[type].sha256)
     await press('ArrowRight');await check('jump',1)
     await press('f');await still(5,'jump',0,28,true)
-    // Inspect the blink handoff and the first two opening frames in the
-    // mirrored preview, then return to the cut for the backward step.
-    for(const i of [2,3,4,5]){
+    // Include the rear boot crossing at Kling 64, then the blink handoff
+    // and first two opening frames, all saved from the mirrored preview.
+    for(const i of [1,2,3,4,5]){
       await seek(i+1);await check('jump',i+1);await still(5,'jump',i,28,true)
     }
     await seek(1)
