@@ -102,6 +102,10 @@ async function main(){
         look+' rear boot obscured too early at frames 70–71')
       assert.ok(tuck.every(s=>s.fraction>.4) && tuck[40].fraction>.64,
         look+' rear boot disappears behind the knee during the tuck')
+      // A high ratio can also mean the cuff covered most of the shoe.
+      // Check absolute area through frames 77 and 78 in both directions.
+      assert.ok(tuck.slice(64,73).every(s=>s.fraction>.98 && s.visible>2280 && s.exposed>2300),
+        look+' rear boot hidden on descent')
       for(let i=1;i<tuck.length;i++)
         assert.ok(Math.abs(tuck[i].fraction-tuck[i-1].fraction)<.055,
           look+' rear boot flickers during tuck at '+(63+tuck[i].f))

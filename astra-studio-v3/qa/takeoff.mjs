@@ -169,8 +169,8 @@ for(const side of sides){
 
 // Follow the entire turn, including the point around 70.56 where a
 // pole interpolated directly to 1 could stop abruptly in depth.
-const foldStart=69
-const fold=Array.from({length:(78-foldStart)*sub+1},(_,i)=>jumpFrame(foldStart+i/sub))
+const foldStart=69, touchdown=.58
+const fold=Array.from({length:(81-foldStart)*sub+1},(_,i)=>jumpFrame(foldStart+i/sub))
 for(const side of sides){
   const depth=fold.map(p=>p[side].kneeDepth)
   const first=depth.indexOf(Math.max(...depth.slice(0,sub)))
@@ -181,7 +181,12 @@ for(const side of sides){
     side+' knee changes direction at the wrong time during lift')
   assert.ok(depth[low]>12 && depth[low]<27 && depth[top]>depth[low]+3,
     side+' knee should turn partway back to profile before the tuck')
-  assert.ok(Math.abs(turn-(side==='far'?73:74.3))<.35,side+' knee turns at the wrong time')
+  assert.ok(Math.abs(turn-(side==='far'?75.85:74.3))<.35,side+' knee turns at the wrong time')
+  // Both knees are still turned at touchdown. Check the return to
+  // profile through compression, without a second turn as the feet plant.
+  assert.ok(depth[(78-foldStart)*sub]>28 && depth[(79-foldStart)*sub]>20,
+    side+' knee opens too early before landing')
+  assert.ok(pose('jump',touchdown)[side].kneeDepth>20,side+' knee straightens before contact')
   assert.equal(depth.at(-1),0)
   const v=diff(depth.map(z=>[z])),acc=diff(v)
   assert.ok(v.every(([vz],i)=>(i<first || (i>=low && i<top)) ? vz>=0 : vz<=0),
@@ -205,7 +210,7 @@ for(const side of sides){
     assert.deepEqual(signs(1),knee?[-1,1,-1]:[-1,1],label+' bounces on landing')
     assert.ok(peak(v)<66 && peak(diff(v))<110,label+' snaps on landing')
     // The two soles plant at phase 0.58. Check through the deepest bend.
-    if(!knee)assert.equal(peak(v.slice(Math.ceil((.58*28-10)*sub))),0,label+' slides after contact')
+    if(!knee)assert.equal(peak(v.slice(Math.ceil((touchdown*28-10)*sub))),0,label+' slides after contact')
   }
 }
 

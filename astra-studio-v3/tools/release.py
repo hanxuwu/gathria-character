@@ -202,6 +202,8 @@ def browser_checks(verify_downloads=False):
                     for i, row in enumerate(case['tuck'])) and
                 case['tuck'][8]['fraction'] > .91 and case['tuck'][16]['fraction'] > .60 and
                 case['tuck'][40]['fraction'] > .64 and
+                all(s['fraction'] > .98 and s['visible'] > 2280 and s['exposed'] > 2300
+                    for s in case['tuck'][64:73]) and
                 all(abs(a['fraction'] - b['fraction']) < .055
                     for a, b in zip(case['tuck'], case['tuck'][1:])) and
                 (case['look'] != 'chalk-sailor' or

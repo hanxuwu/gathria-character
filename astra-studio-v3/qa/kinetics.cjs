@@ -62,7 +62,7 @@ async function main(){
         raw.width=512
         raw.height=768
         const ctx=raw.getContext('2d',{willReadFrequently:true})
-        const sole=()=>{
+        const sole=(measureOutline,referenceFloor)=>{
           const pixels=ctx.getImageData(0,0,512,768).data
           // Measure the bottom band of both boots in native coordinates.
           // Require three opaque samples on each axis to reject stray edges.
@@ -80,7 +80,20 @@ async function main(){
               }
             }
             if(!columns.length)throw Error('empty sole band')
-            return {soleClearance:710-(y+1),soleLeft:columns[0],soleRight:columns.at(-1)}
+            const result={soleClearance:710-(y+1),soleLeft:columns[0],soleRight:columns.at(-1)}
+            if(measureOutline){
+              const base=referenceFloor??y
+              // Use the same rows for both characters. The front shin
+              // crosses this band before the hand reaches it on recovery.
+              result.outline=Array.from({length:56},(_,i)=>{
+                const row=base-134+i
+                for(let x=511;x>=2;x--){
+                  if(solid(x,row) && solid(x-1,row) && solid(x-2,row))return x
+                }
+                throw Error('missing trouser outline at row '+row)
+              })
+            }
+            return result
           }
           throw Error('empty frame')
         }
@@ -90,12 +103,16 @@ async function main(){
         }))
         const soles=action==='jump' && frames.map((_,i)=>{
           const t=i/frames.length
+          const compareShin=frames[i]>=75 && frames[i]<=80
+          let referenceFloor
           return [null,Earlier,Current].map(rig=>{
             ctx.clearRect(0,0,512,768)
             const [x,y,w,h,a,b]=rects[i]
             if(rig) rig.drawFrame(ctx,action,t,rig.looks[style])
             else ctx.drawImage(im,x,y,w,h,a,b,w,h)
-            return sole()
+            const measures=sole(compareShin,referenceFloor)
+            if(!rig)referenceFloor=709-measures.soleClearance
+            return measures
           })
         })
         const cv=document.createElement('canvas')
@@ -144,6 +161,18 @@ async function main(){
           rows.push([action,frames[i],key,...data.soles[i].map(s=>s[key])].join(','))
         }
       })
+      if(data.soles){
+        const errors=[]
+        for(const [f,limit] of [[75,7],[76,7],[77,7],[78,13],[79,7],[80,14]]){
+          const [ref,,current]=data.soles[frames.indexOf(f)]
+          const dx=ref.outline.map((x,i)=>Math.abs(current.outline[i]-x))
+          const mean=dx.reduce((sum,x)=>sum+x,0)/dx.length
+          assert.ok(mean<=limit && Math.max(...dx)<22,
+            'trouser outline at '+f+' (mean '+mean+', max '+Math.max(...dx)+')')
+          errors.push(mean.toFixed(2))
+        }
+        console.log('Trouser outline MAE (75–80)',errors.join(' '))
+      }
       if(style===0 && data.soles){
         const errors=[]
         for(const f of [69,70,71,72]){
