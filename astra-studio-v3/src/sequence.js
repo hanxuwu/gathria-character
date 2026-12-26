@@ -27,6 +27,11 @@ const gatherForearm=[
   [.6,.08669,-.09961],[1.1,.00925,-.27952],[1.6,-.125994,-.187462],
   [2,-.14922,.088905],[2.45,-.058298,.223316],[3,0]
 ]
+// Ease the leading foot back sooner in the last stride, then slow it
+// through contact. Only the horizontal reach changes. The existing sole
+// roll and ground clearance set the instant the foot takes the load.
+// [frame relative to 63, x offset in px, tangent in px/frame]
+const leadX=[[-6,0],[-2.7,-7],[-1,-.7,5.5],[.72,5.5],[3,0]]
 // Trailing boot offsets in px and radians. Frame -1 is the last stride,
 // 0 is the first jump frame. Ease the ankle forward while the toe is still
 // pointing down, then unroll behind the planted shin. At 3 both the
@@ -71,6 +76,7 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
       if(!freeSwing || side==='near')ankle[1]=base-mix(height(l),height(r),u)
       else ankle[1]=Math.min(ankle[1],base)
     }
+    if(side==='near' && gatherFrame!=null)ankle[0]+=curve(gatherFrame,leadX)
     if(side==='far' && gatherFrame!=null){
       // Hold the trailing heel up while the leading foot takes the load.
       // The toe rolls down sooner than the ankle swings past the shin.

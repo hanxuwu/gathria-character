@@ -29,7 +29,7 @@ function points(body) {
 }
 let prev,prevFace,lastFrame
 const contacts={}
-const rearBoot=[]
+const rearBoot=[],leadingBoot=[]
 const gather=[]
 const backswing=[]
 for(let i=0;i<=playlist.length;i++){
@@ -103,6 +103,8 @@ for(let i=0;i<=playlist.length;i++){
       const x=l.ankle[0]-31*Math.sin(a)-pivot*(1-Math.cos(a))
       if(gap<1e-7&&contacts[side]!=null)
         record(result.forwardSlip,(x-contacts[side])*sub*24,side,segment,frame)
+      if(side==='near' && ((segment===4 && frame>=12)||(segment===5 && frame<=3)))
+        leadingBoot.push({gap,x,ankle:l.ankle,knee:l.knee})
       contacts[side]=gap<1e-7?x:null
     }
   }
@@ -126,6 +128,25 @@ assert.ok(rollRate.slice(4*sub).every(v=>v<=1e-6) && roll.speed<26 && roll.accel
   'trailing boot reverses or rotates too quickly')
 const diff=p=>p.slice(1).map(([x,y],i)=>[(x-p[i][0])*sub,(y-p[i][1])*sub])
 const peakNorm=p=>Math.max(...p.map(v=>Math.hypot(...v)))
+// The lead sole touches down halfway between 55 and 56. After removing
+// rotation around the pivot it should slow continuously into the crouch.
+assert.equal(leadingBoot.length,9*sub+1)
+const landing=leadingBoot.findIndex(p=>p.gap<1e-7)
+assert.equal(landing,4.5*sub)
+const stance=leadingBoot.slice(landing)
+assert.ok(stance.every(p=>Math.abs(p.gap)<1e-7),'leading foot lifts during the gather')
+const drift=stance.slice(1).map((p,i)=>(stance[i].x-p.x)*sub)
+assert.ok(Math.max(...drift)<21,'leading sole retreats too quickly after contact')
+assert.ok(drift.every((v,i)=>v>=-1e-6 && (!i || v<=drift[i-1]+1e-6)),
+  'leading sole accelerates or reverses after contact')
+const leadPeaks={}
+for(const joint of ['ankle','knee']){
+  const v=diff(leadingBoot.map(p=>p[joint]))
+  const speed=peakNorm(v),acceleration=peakNorm(diff(v))
+  assert.ok(speed<35 && acceleration<26,'leading '+joint+' snaps during the last stride')
+  leadPeaks[joint]={speed,acceleration}
+}
+result.leadingBoot={units:'px/frame and px/frame² at 24 Hz',peakDrift:Math.max(...drift),leadPeaks}
 // The shared jump pose contributes to the last six running frames.
 // Check both sides of the join, including the last substeps before 66.
 assert.equal(backswing.length,9*sub+1)
