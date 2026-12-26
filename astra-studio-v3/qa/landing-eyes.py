@@ -1,5 +1,7 @@
-"""Compare the near eye in the exported sailor pack and the original Kling sheet."""
+"""Compare the near eye in downloaded character packs and their Kling sheets."""
+import argparse
 import json
+from itertools import islice
 
 
 # Approximate search centres in native coordinates, not target values.
@@ -101,7 +103,10 @@ def flight(frames):
             raise ValueError(f'Eye drifts during {name}')
 
     check(rows[:3], 'Rise (69–71)', 4.5, 14.5, 8, 24)
-    check(rows[3:], 'Flight (72–76)', 4.5, 8, 7, 16)
+    check(rows[3:], 'Flight (72–76)', 3.3, 7.35, 7, 14)
+    apex = next(row for row in rows if row['frame'] == 74)
+    if max(abs(apex['dx']), abs(apex['dy'])) >= 3.2:
+        raise ValueError('Near eye drifts at frame 74')
     # The last pair can already be touching in the composite. Check hand
     # occlusion separately with the layer masks in hand-visibility.cjs.
     for row, limit in zip(rows[-3:], (4, 6, 3)):
@@ -111,21 +116,26 @@ def flight(frames):
     return rows
 
 
-def compare():
-    from jump_frames import jump_frames
+def compare(frames=None):
+    if frames is None:
+        from jump_frames import jump_frames
+        frames = jump_frames(range(77, 77 + len(WINDOWS)))
     rows = []
-    for frame, reference, candidate in jump_frames(range(77, 77 + len(WINDOWS))):
+    for frame, reference, candidate in frames:
         centre = WINDOWS[frame - 77]
         a, b = eye(reference, centre), eye(candidate, centre)
         rows.append(dict(frame=frame, kling=a, astra=b, dx=b[0]-a[0], dy=b[1]-a[1]))
+    if [p['frame'] for p in rows] != list(range(77, 77 + len(WINDOWS))):
+        raise ValueError('Missing landing frame')
     return rows
 
 
-if __name__ == '__main__':
-    from jump_frames import QA, jump_frames
-    airborne = flight(jump_frames(range(69, 77)))
-    (QA / 'flight-eyes.json').write_text(json.dumps(airborne, indent=2) + '\n')
-    samples = compare()
+def check_outfit(style):
+    from jump_frames import jump_frames
+    # Decode the large atlas once and use consecutive frames for both checks.
+    frames = jump_frames(range(69, 77 + len(WINDOWS)), style)
+    airborne = flight(islice(frames, 8))
+    samples = compare(frames)
     mx, my = (sum(abs(p[k]) for p in samples) / len(samples) for k in ('dx', 'dy'))
     print(f'Landing eye MAE (77–83) {mx:.2f}, {my:.2f} px, frame 79 dy {samples[2]["dy"]:.2f} px')
     # Bound both axes at contact so a forward shift cannot mask a high eye.
@@ -133,4 +143,24 @@ if __name__ == '__main__':
     if (mx >= 2 or my >= 2.5 or abs(contact['dy']) >= 6.5 or abs(contact['dx']) >= 1.5
             or any(abs(samples[i]['dy']) >= 2.5 for i in (1, 3))):
         raise ValueError('Landing eye position drifts from the reference')
+    return airborne, samples
+
+
+if __name__ == '__main__':
+    from jump_frames import ASSETS, QA
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--all-outfits', action='store_true', help='check all five downloaded packs')
+    sailor = 'chalk-sailor'
+    styles = [sailor]
+    if parser.parse_args().all_outfits:
+        styles = list(json.loads((ASSETS / 'index.json').read_bytes())['sheets'])
+        if len(styles) != 5 or sailor not in styles:
+            raise ValueError('Expected all five outfits')
+    reports = {}
+    for style in styles:
+        print(f'Checking eyes and cheek clearance for {style}', flush=True)
+        reports[style] = check_outfit(style)
+    # Preserve the two original, single-outfit reports for older comparisons.
+    airborne, samples = reports[sailor]
+    (QA / 'flight-eyes.json').write_text(json.dumps(airborne, indent=2) + '\n')
     (QA / 'landing-eyes.json').write_text(json.dumps(samples, indent=2) + '\n')

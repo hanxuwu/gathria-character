@@ -119,8 +119,8 @@ for(const continuous of [false,true]){
       // then the hand folds in toward the waist as the shoulder unloads.
       const [x,y]=arm[3*sub].fist
       assert.ok(continuous ? arm[0].fist[1]<470 : arm[0].fist[1]>550,'lost launch distinction')
-      assert.ok(Math.abs(x-134)<4 && Math.abs(y-460)<15,'near fist drift at frame 66')
-      assert.ok(Math.abs(arm[4*sub].fist[1]-484)<5,'near fist drift at frame 67')
+      assert.ok(Math.abs(x-134)<4 && Math.abs(y-460)<13,'near fist drift at frame 66')
+      assert.ok(Math.abs(arm[4*sub].fist[1]-484)<2.8,'near fist drift at frame 67')
       assert.ok(poses[3*sub].shoulderRise>0 && !poses[5*sub].shoulderRise,'shoulder release')
     }
     for(const joint of ['elbow','wrist','fist']){
@@ -180,6 +180,16 @@ for(const [name,points] of Object.entries(flight)){
   assert.ok(peak(diff(apex))<limit,name+' snaps during the tuck')
   if(name==='neck')assert.ok(apex.every(([x])=>x>.25),'neck stalls before descent')
 }
+
+// Follow the head itself through the tuck. A smooth eye trajectory
+// can hide a second nod when the head and torso turn in opposite ways.
+const tilt=Array.from({length:8*sub+1},(_,i)=>[jumpFrame(69+i/sub).headAngle*180/Math.PI])
+const tiltRate=diff(tilt)
+const signs=tiltRate.map(([v])=>Math.sign(v)).filter(Boolean)
+assert.deepEqual(signs.filter((v,i)=>!i||v!==signs[i-1]),[-1,1],
+  'head nods twice through the tuck')
+const acrossApex=tiltRate.slice(2*sub)
+assert.ok(peak(acrossApex)<4.5 && peak(diff(acrossApex))<6.5,'head snaps at the apex')
 
 // Approximate far fist centres on the 512 x 768 sailor reference.
 // Check position as well as visibility, including the approach to the cheek.

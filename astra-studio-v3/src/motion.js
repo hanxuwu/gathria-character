@@ -328,6 +328,9 @@ export function pose(action, phase, {blending=false}={}) {
     headAngle=.026*sin(2*PI*t)-.009*sin(4*PI*t)
     hair=.18*sin(2*PI*t)
   }
+  // Let the chin follow the last part of the ascent, then let
+  // the gaze lead the head back toward the landing.
+  if(jump)headAngle-=.042*pulse(jumpFrame,7.5,10.5,12.5)
   // Draw the torso back during the tuck. On descent let the
   // pelvis sink and the spine straighten, then tip forward as the soles
   // plant at frame 16.24. Keep shoulder and ankle trajectories independent.
@@ -399,6 +402,10 @@ export function pose(action, phase, {blending=false}={}) {
       upper-=.27*pulse(jumpFrame,7.1,9.7,13.5)
       bend+=.435*pulse(jumpFrame,7.2,10.15,14.7)
     }
+    // Keep the forearm lifted as the elbow leaves the shared crouch.
+    // Let it settle before the hand starts moving up with the torso.
+    if(near && jump && jumpFrame>2 && jumpFrame<5)
+      bend-=curve(jumpFrame,[[2,0],[3.3,.022],[5,0]])
     const elbow=link(shoulder,upper,55)
     const wrist=link(elbow,upper+bend,44)
     // Rotate the near shoulder around the elbow on release. The forearm
