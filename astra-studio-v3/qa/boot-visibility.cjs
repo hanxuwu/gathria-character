@@ -97,7 +97,7 @@ async function main(){
       // The reference moves back between 56 and 63. Keep the end of
       // the run stable while reducing how far ahead the gather starts.
       if(look==='chalk-sailor'){
-        assert.ok(Math.abs(outline[0]-159)<=22 && Math.abs(outline[1]-98)<=57,
+        assert.ok(Math.abs(outline[0]-159)<=20 && Math.abs(outline[1]-98)<=53,
           'rear outline drifts at the cut')
       }
       assert.ok(values[0]>.95 && values[8]>.97 && values[24]>.6 && values[32]>.85,

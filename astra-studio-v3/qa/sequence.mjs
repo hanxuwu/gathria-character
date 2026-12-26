@@ -59,7 +59,7 @@ for(let i=0;i<=playlist.length;i++){
     if((segment===4 && frame>=12)||(segment===5 && frame<=3)){
       const {ankle:[x,y],footAngle:a}=body.far
       const heel=[x-17*Math.cos(a)-31*Math.sin(a),y-17*Math.sin(a)+31*Math.cos(a)]
-      rearBoot.push({heel,toe:cur['far.toe'],ankle:body.far.ankle,knee:body.far.knee})
+      rearBoot.push({heel,toe:cur['far.toe'],ankle:body.far.ankle,knee:body.far.knee,roll:a*180/Math.PI})
     }
     if(j%sub===0){
       const raw={body:pose(action,t),face:expressionAt(action,t)}
@@ -113,8 +113,17 @@ for(let i=0;i<=playlist.length;i++){
 assert.equal(rearBoot.length,9*sub+1)
 const at=f=>rearBoot[(6+f)*sub]
 const gaps=[0,1,2,3].map(f=>698-at(f).toe[1])
-assert.ok(at(0).ankle[0]<192 && gaps[0]>40 && gaps[1]>20 && gaps[2]>4 && Math.abs(gaps[3])<1e-6)
+assert.ok(at(0).ankle[0]<187 && gaps[0]>40 && gaps[1]>22 && gaps[2]>5 && Math.abs(gaps[3])<1e-6)
 assert.ok(at(-3).toe[0]<at(-3).ankle[0],'trailing shoe turns forward too early')
+// Check rotation independently of translation. A fast toe roll can be
+// hidden by slowing the ankle down for the same few substeps.
+const rollRate=rearBoot.slice(1).map((p,i)=>(p.roll-rearBoot[i].roll)*sub)
+const roll={
+  speed:Math.max(...rollRate.map(Math.abs)),
+  acceleration:Math.max(...rollRate.slice(1).map((v,i)=>Math.abs(v-rollRate[i])*sub))
+}
+assert.ok(rollRate.slice(4*sub).every(v=>v<=1e-6) && roll.speed<26 && roll.acceleration<34,
+  'trailing boot reverses or rotates too quickly')
 const diff=p=>p.slice(1).map(([x,y],i)=>[(x-p[i][0])*sub,(y-p[i][1])*sub])
 const peakNorm=p=>Math.max(...p.map(v=>Math.hypot(...v)))
 // The shared jump pose contributes to the last six running frames.
@@ -153,7 +162,7 @@ for(const joint of ['ankle','toe','heel','knee']){
   const speed=peakNorm(velocity),acceleration=peakNorm(diff(velocity))
   const step=distance(at(-1)[joint],at(0)[joint])
   limits[joint]={speed,acceleration,step}
-  assert.ok(step<31,joint+' moves too far between the final running step and jump')
+  assert.ok(step<29,joint+' moves too far between the final running step and jump')
   assert.ok(speed<65 && acceleration<50,joint+' snaps in the run-to-jump transition')
   if(joint==='knee'){
     const swing=velocity.slice(5*sub)
@@ -166,7 +175,8 @@ for(const joint of ['ankle','toe','heel','knee']){
   assert.ok(velocity.slice(5*sub).every(([vx,vy])=>vx>=-1e-6 && vy>=-1e-6),
     joint+' reverses before landing')
 }
-result.rearBoot={units:'px, px/frame and px/frame² at 24 Hz',gaps,peaks:limits}
+result.rearBoot={units:'px, px/frame and px/frame² at 24 Hz',gaps,peaks:limits,
+  roll:{units:'degrees/frame and degrees/frame²',...roll}}
 // Track the nod and arm together. The unmodified jump has a small inward
 // velocity at the join, so bound the overshoot rather than locking the hand.
 assert.equal(gather.length,6*sub+1)

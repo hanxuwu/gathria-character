@@ -27,6 +27,22 @@ const gatherForearm=[
   [.6,.08669,-.09961],[1.1,.00925,-.27952],[1.6,-.125994,-.187462],
   [2,-.14922,.088905],[2.45,-.058298,.223316],[3,0]
 ]
+// Trailing boot offsets in px and radians. Frame -1 is the last stride,
+// 0 is the first jump frame. Ease the ankle forward while the toe is still
+// pointing down, then unroll behind the planted shin. At 3 both the
+// offsets and their derivatives vanish at the shared crouch.
+const gatherX=[
+  [-2,0],[-1,1.7094,-8.207],[-.3,-6.7612,-9.9723],[0,-9.4418,-7.474],
+  [.55,-11.2107,2.7316],[1.35,-6.5035,6.2859],[1.95,-2.1675,6.1966],[3,0]
+]
+const gatherY=[
+  [-2,0],[-1,1.0292,-5.4372],[-.3,1.2053,4.3279],[0,2.349,3.8934],
+  [.55,3.5066,-.2372],[1.35,.9857,-2.8775],[1.95,-.0622,-1.4957],[3,0]
+]
+const gatherRoll=[
+  [-2,0],[-1,.095535,.044542],[-.3,.046985,-.155836],[0,.005334,-.101771],
+  [.55,-.058944,-.09568],[1.35,-.040114,.024146],[1.95,-.009992,.042252],[3,0]
+]
 function shoulderRise(f){
   if(f==null || f<=-3.25 || f>=3)return 0
   const u=Math.min(1,(f+3.25)/3.25),v=Math.min(1,(3-f)/1.9)
@@ -65,11 +81,10 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
       ankle[0]-=65*hold
       ankle[1]-=42*hold
       footAngle+=.4*hold+pitch
-      // Let the trailing boot hang back a little longer. Lower the toe
-      // first, then ease the ankle past the shin without changing its roll.
-      if(gatherFrame>-1){
-        ankle[0]+=curve(gatherFrame,[[-1,0],[0,-6,-8.3],[.8,-7.3,5.25],[1.7,-2.3,5],[3,0]])
-        ankle[1]+=curve(gatherFrame,[[-1,0],[0,2.8,4.15],[.8,3.35,-4.8],[1.7,-.7,-.75],[3,0]])
+      if(gatherFrame>-2){
+        ankle[0]+=curve(gatherFrame,gatherX)
+        ankle[1]+=curve(gatherFrame,gatherY)
+        footAngle+=curve(gatherFrame,gatherRoll)
       }
     }
     const leg=solveLeg(socket,ankle,footAngle,Math.cos(mix(pole(l),pole(r),u)))

@@ -198,7 +198,7 @@ def browser_checks(verify_downloads=False):
                 all(row['f'] == i / 8 - 1 for i, row in enumerate(case['samples'])) and
                 case['samples'][8]['fraction'] > .97 and case['samples'][24]['fraction'] > .6 and
                 (case['look'] != 'chalk-sailor' or
-                 (abs(case['outline'][0] - 159) <= 22 and abs(case['outline'][1] - 98) <= 57))
+                 (abs(case['outline'][0] - 159) <= 20 and abs(case['outline'][1] - 98) <= 53))
                 for case in boots), 'trailing boot through takeoff in both directions')
     hands = load(QA / 'hand-visibility.json')
     reach = [hands, *hands['others']]
