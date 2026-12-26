@@ -112,10 +112,18 @@ function leap(t) {
 // preserves their spacing and leaves the vertical arc and pitch intact.
 const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],
   [.44,-20,-40],[.49,-21],[.56,-10,180],[.64,0]]
-// Turn the knees towards the camera as the heels come back. The near
-// shin foreshortens later so it clears more of the far boot.
-const nearTurn=[[.367,0],[.42,.405,8],[.45,.59,3.8],[.515,.78],[.58,.35,-14],[.64,0]]
-const farTurn=[[.367,0],[.45,.47],[.64,0]]
+// Ease the angle itself through the fold. Interpolating its cosine up
+// to 1 stopped the knee in depth while it was still turning in profile.
+// Let the far knee lead, keeping the near shin clear of the far boot.
+const launchPole=.32, launchAngle=Math.acos(launchPole)
+const nearTurn=[[.286,launchAngle],[.338,.62,-17.5],[.374,.28],[.42,.405,8],
+  [.45,.59,3.8],[.515,.78],[.58,.35,-14],[.64,0]]
+const farTurn=[[.286,launchAngle],[.374,.465],[.45,.47],[.64,0]]
+function jumpPole(t,near) {
+  if(t<=.286)return curve(t,[[0,restPole],[.165,1],[.286,launchPole]])
+  if(t<.64)return cos(curve(t,near?nearTurn:farTurn))
+  return curve(t,[[.64,1],[.866,1],[.987,restPole],[1,restPole]])
+}
 // Match value and tangent where the two feet start to separate.
 const descent=.494
 function anklePath(side,x) {
@@ -139,7 +147,7 @@ function jumpLeg(t,hip,side,arc) {
   // The knee turns partly towards the camera before the airborne tuck.
   const a=curve(t,[[0,0],[.185,0],[take,.67],[.396,near?1.14:.94],
     [.5,near?.8:.66,-5],[.61,.16,-3],[land,0],[1,0]])
-  const pole=curve(t,[[0,restPole],[.165,1],[.286,.32],[.351,1],[.866,1],[.987,restPole],[1,restPole]])
+  const pole=jumpPole(t,near)
   if (t<=take || t>=land) {
     return solveLeg(hip,roll(x,floor,a),a,pole)
   }
@@ -153,8 +161,7 @@ function jumpLeg(t,hip,side,arc) {
     [.367,near?80:86,near?-570:-415],[.468,near?53:68],
     [.523,near?70:80,365],[.576,near?107:110,760],[.618,near?139:137,730],
     [.66,near?162:160,240],[.684,near?161:159,-390],[land,dy1,-speed]])
-  const turn=t>.367 ? curve(t,near?nearTurn:farTurn) : 0
-  return solveLeg(hip,[hip[0]+dx(t)+curve(t,tuckOffset),arc+lane+dy],a,pole*cos(turn))
+  return solveLeg(hip,[hip[0]+dx(t)+curve(t,tuckOffset),arc+lane+dy],a,pole)
 }
 
 // Far arm offsets in radians. Keep the reach for balance at contact, then

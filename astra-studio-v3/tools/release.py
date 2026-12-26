@@ -200,7 +200,10 @@ def browser_checks(verify_downloads=False):
                 len(case.get('tuck', [])) == 97 and
                 all(row['f'] == 6 + i / 8 and row['fraction'] > .4
                     for i, row in enumerate(case['tuck'])) and
+                case['tuck'][8]['fraction'] > .91 and case['tuck'][16]['fraction'] > .60 and
                 case['tuck'][40]['fraction'] > .64 and
+                all(abs(a['fraction'] - b['fraction']) < .055
+                    for a, b in zip(case['tuck'], case['tuck'][1:])) and
                 (case['look'] != 'chalk-sailor' or
                  (abs(case['outline'][0] - 159) <= 20 and abs(case['outline'][1] - 98) <= 53))
                 for case in boots), 'trailing boot through takeoff and tuck in both directions')

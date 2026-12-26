@@ -152,6 +152,12 @@ for(const side of sides){
     assert.ok(peak(v)<96 && peak(acc)<2050,label+' snaps at push-off')
     assert.ok(peak(acc.slice(sub))<175 && peak(acc.slice(3.75*sub))<55,
       label+' jerks during tuck or recovery')
+    if(point==='knee'){
+      const rise=v.slice(sub) // from frame 69 through 73
+      const back=rise.findIndex(([vx])=>vx>=0)
+      assert.ok(back>0 && back<sub && rise.slice(back).every(([vx])=>vx>=0) &&
+        rise.every(([,vy])=>vy<0),label+' doubles back as the boots fold')
+    }
     if(point==='toe'){
       const swing=v.slice(Math.ceil(.6*sub)) // ground contact ends at 68.6
       const turn=swing.findIndex(([vx])=>vx>0)
@@ -161,20 +167,26 @@ for(const side of sides){
   }
 }
 
-// A short projected shin must come from a continuous turn in depth.
-// The far knee leads the near knee. Both return to profile before contact.
-const foldStart=70.75
+// Follow the entire turn, including the point around 70.56 where a
+// pole interpolated directly to 1 could stop abruptly in depth.
+const foldStart=69
 const fold=Array.from({length:(78-foldStart)*sub+1},(_,i)=>jumpFrame(foldStart+i/sub))
 for(const side of sides){
   const depth=fold.map(p=>p[side].kneeDepth)
-  const top=depth.indexOf(Math.max(...depth))
+  const first=depth.indexOf(Math.max(...depth.slice(0,sub)))
+  const low=depth.indexOf(Math.min(...depth.slice(sub,3*sub)),sub)
+  const top=depth.indexOf(Math.max(...depth.slice(3*sub)),3*sub)
   const turn=foldStart+top/sub
+  assert.ok(first>0 && first<.5*sub && Math.abs(low/sub-2)<.2,
+    side+' knee changes direction at the wrong time during lift')
+  assert.ok(depth[low]>12 && depth[low]<27 && depth[top]>depth[low]+3,
+    side+' knee should turn partway back to profile before the tuck')
   assert.ok(Math.abs(turn-(side==='far'?73:74.3))<.35,side+' knee turns at the wrong time')
-  assert.equal(depth[0],0)
   assert.equal(depth.at(-1),0)
-  const v=diff(depth.map(z=>[z]))
-  assert.ok(v.every(([vz],i)=>i<top?vz>=0:vz<=0),side+' knee twists back during tuck')
-  assert.ok(peak(v)<35 && peak(diff(v))<55,side+' knee snaps in depth')
+  const v=diff(depth.map(z=>[z])),acc=diff(v)
+  assert.ok(v.every(([vz],i)=>(i<first || (i>=low && i<top)) ? vz>=0 : vz<=0),
+    side+' knee twists back during tuck')
+  assert.ok(peak(v)<35 && peak(acc)<115 && peak(acc.slice(sub))<55,side+' knee snaps in depth')
 }
 
 // Cover the whole descent, including the brief knee reversal that used
