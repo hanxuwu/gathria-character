@@ -145,10 +145,11 @@ def browser_checks():
             fit = load(QA / filename)
             require(fit['looks'] == styles and fit['frames'] == count and not fit['failures'], filename)
     cuffs = load(QA / 'cuff-shading.json')
-    require(cuffs['samples'] == len(cuffs['rows']) == 40 and
-            { (r['look'], r['frame'], r['flip']) for r in cuffs['rows'] } ==
-            {(s, f, flip) for s in styles for f in (1, 2, 5.5, 7) for flip in (False, True)} and
-            max(r['peak'] for r in cuffs['rows']) == cuffs['peak'] <= 16, 'cuff shading')
+    for report, frames in ((cuffs, (1, 2, 5.5, 7)), (cuffs['jump'], (5.5, 6.25, 6.5, 7))):
+        require(report['samples'] == len(report['rows']) == 40 and
+                {(r['look'], r['frame'], r['flip']) for r in report['rows']} ==
+                {(s, f, flip) for s in styles for f in frames for flip in (False, True)} and
+                max(r['peak'] for r in report['rows']) == report['peak'] <= 16, 'cuff shading')
     sequence = load(QA / 'sequence-ui.json')
     saved = sequence['downloads']
     require(sequence['htmlSHA256'] == studio and sequence['passed'] and not sequence['errors'] and

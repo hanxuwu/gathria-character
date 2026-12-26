@@ -23,6 +23,12 @@ const landing={
   86:[217,528,356,540],87:[222,524,351,537],88:[219,524,350,536],
   89:[212,515,354,516],90:[204,499,355,482]
 }
+// Near fist on the same grid, starting where both takeoffs share a pose.
+const launch={
+  66:[134,460],67:[140,484],68:[174,495],69:[182,453],
+  70:[179,416],71:[170,395],72:[160,372]
+}
+const launchLabels=['launchX','launchY']
 const runLabels=['nearX','nearY','farX','farY']
 const jumpLabels=['landingX','landingY','landingFarX','landingFarY']
 async function main(){
@@ -115,8 +121,9 @@ async function main(){
       },{url,rects,action,frames,style})
       fs.writeFileSync('qa/kinetics-'+action+'.png',Buffer.from(data.img.split(',')[1],'base64'))
       if(style===0) data.centers.forEach((values,i)=>{
-        const ref=action==='run'?fists[i]:landing[frames[i]]
-        const labels=action==='run'?runLabels:jumpLabels
+        const lift=action==='jump' && launch[frames[i]]
+        const ref=action==='run'?fists[i]:lift||landing[frames[i]]
+        const labels=action==='run'?runLabels:lift?launchLabels:jumpLabels
         if(ref) labels.forEach((label,k)=>{
           rows.push([action,frames[i],label,ref[k]??'',values[0][k],values[1][k]].join(','))
         })
@@ -142,13 +149,17 @@ async function main(){
     }
     if(rows.length>1) {
       fs.writeFileSync('qa/kinetics.csv',rows.join('\n')+'\n')
-      for(const label of [...runLabels,'soleClearance',...jumpLabels]) {
+      for(const label of [...runLabels,'soleClearance',...launchLabels,...jumpLabels]) {
         const samples=rows.map(s=>s.split(',')).filter(r=>r[2]===label&&r[3]!=='')
         const mae=k=>samples.reduce((total,r)=>total+Math.abs(r[k]-r[3]),0)/samples.length
         console.log(label,samples.length,mae(4).toFixed(2),mae(5).toFixed(2))
         if(label==='soleClearance'){
           assert.equal(samples.length,28)
           assert.ok(mae(5)<=2.1,'jump height drift')
+        }
+        if(label.startsWith('launch')){
+          assert.equal(samples.length,7)
+          assert.ok(mae(5)<(label==='launchX'?7:20),label+' takeoff drift')
         }
         if(label.startsWith('landing')){
           assert.equal(samples.length,11)

@@ -60,6 +60,14 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     const rotation=(p,q,key)=>mix(mix(angle(l[p],l[q]),angle(r[p],r[q]),u),key,drive)
     let upper=rotation('shoulder','elbow',near?-1.84:.98)
     let forearm=rotation('elbow','wrist',near?-1.39:2.52)
+    if(near && gatherFrame!=null && gatherFrame>-1 && gatherFrame<3){
+      // Carry the backswing into the crouch. Rotate both bones together
+      // to keep the elbow bend and blend out before the shared jump.
+      const lift=curve(gatherFrame,[[-1,0],[0,-.083,-.16],[1.55,-.47,.115],
+        [2.54,-.105,.391],[3,0]])
+      upper+=lift
+      forearm+=lift
+    }
     if(!near && gatherFrame!=null && gatherFrame>-3){
       // Let the running swing finish, then lift the elbow first. The
       // forearm follows through as the face dips towards the fist.

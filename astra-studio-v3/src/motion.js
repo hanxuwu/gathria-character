@@ -131,6 +131,13 @@ const recoveryUpper=[[land,0],[.744,.053,3.6],[.78,.165],[.84,-.26,-8],
 const recoveryBend=[[land,0],[.744,-.107,-6.35],[.78,-.30],[.84,.27,9],
   [.90,.46],[.95,.29,-7],[1,0]]
 
+// Lift the near elbow through push-off, then fold the forearm towards
+// the waist. Both angle offsets ease to zero before the original apex.
+const launchUpper=[[.054,0],[.094,-.09,-4.156],[.144,-.445,-9.15],
+  [.25,-.692,-3.642],[.32,-.568,3.224],[.376,-.357,5.162],[.45,0]]
+const launchBend=[[.054,0],[.103,.036,.244],[.14,.209,10.13],[.18,.503,1.455],
+  [.241,.674,2.295],[.284,.581,-4.519],[.34,.273,-4.538],[.386,.066,-3.908],[.45,0]]
+
 function jumpArm(t,near) {
   // At contact, match the previous flight curves in angle and velocity.
   // Keep the elbow behind the ribs through impact. The near fist folds
@@ -153,6 +160,7 @@ function jumpArm(t,near) {
     [[.5,0],[.632,-.17,-2],[.71,-.28],[.828,0]] :
     [[.5,0],[.65,.24,2],[.71,.3],[.828,0]])
   const arm=curve(t,upper)+brace,flex=curve(t,bend)
+  if(near && t>.054 && t<.45)return [arm+curve(t,launchUpper),flex+curve(t,launchBend)]
   if(near || t<=land)return [arm,flex]
   return [arm+curve(t,recoveryUpper),flex+curve(t,recoveryBend)]
 }

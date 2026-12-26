@@ -1,6 +1,7 @@
 // Check the continuous rig separately from the painted soles in kinetics.cjs.
 import assert from 'node:assert/strict'
 import {pose, periods} from '../src/motion.js'
+import {sampleSequence} from '../src/sequence.js'
 import {pose as previous, periods as previousPeriods} from './review/v2/motion.js'
 
 assert.deepEqual(periods, previousPeriods)
@@ -63,6 +64,31 @@ console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180
 const sub=128
 const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
 const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
+// From Kling 63 to 73 the running takeoff carries the backswing straight
+// into the tuck. A standing jump starts with one additional dip of the hand.
+for(const continuous of [false,true]){
+  const arm=Array.from({length:10*sub+1},(_,i)=>{
+    const t=i/(28*sub)
+    const {elbow,wrist}=(continuous?sampleSequence(5,t).body:pose('jump',t)).near
+    const fist=wrist.map((w,d)=>w+14*(w-elbow[d])/44)
+    return {elbow,wrist,fist}
+  })
+  for(const joint of ['elbow','wrist','fist']){
+    const velocity=diff(arm.map(p=>p[joint]))
+    const label=(continuous?'running':'standing')+' takeoff '+joint
+    assert.ok(peak(velocity)<(continuous?49:61) && peak(diff(velocity))<(continuous?82:100),
+      label+' snaps')
+    if(joint==='elbow')continue
+    const turns=[0,1].map(d=>{
+      const signs=velocity.map(v=>Math.sign(v[d])).filter(Boolean)
+      return signs.filter((s,i)=>i && s!==signs[i-1]).length
+    })
+    assert.deepEqual(turns,[2,continuous?2:3],label+' reverses unexpectedly')
+  }
+  if(continuous)assert.ok(arm[sub].fist[1]<470 && arm[2*sub].fist[1]<490,
+    'near fist drops during the approach')
+}
+
 // A horizontal toe reversal is easy to miss in a 24 Hz contact sheet.
 // Include the heel as well: it can move faster than the ankle as it turns.
 const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))

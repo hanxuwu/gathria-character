@@ -111,9 +111,15 @@ function measure({frames,jumpFrames,style}){
       :hand(f/jumpFrames.length,true,null,'jump',5)
     return {jumpFrame:f,visibleFraction}
   })
+  // Quarter frames include the deepest bend, where the wrist comes
+  // closest to the cuff. Only the first three poses differ in playback.
+  const lift=(steps,segment)=>Array.from({length:steps},(_,i)=>{
+    const {visibleFraction}=hand(i/(4*jumpFrames.length),false,null,'jump',segment)
+    return {jumpFrame:i/4,visibleFraction}
+  })
   return {
     action:'run',look:look.id,
-    landing,gather,
+    landing,gather,nearLaunch:lift(41),nearApproach:lift(12,5),
     rearSweep:sweep(41,45),
     emerge:sweep(46,49),
     withdraw:sweep(55,58),
@@ -146,6 +152,8 @@ function measure({frames,jumpFrames,style}){
       console.log(test.look,'min near',near,'far at',rearFrames.join('/'),rearFrames.map(fraction).join('/'))
       // Old rigs are comparison data. Only enforce the current renderer's checks.
       if(process.env.RIG_DIR)continue
+      if([...test.nearLaunch,...test.nearApproach].some(s=>s.visibleFraction<.999))
+        throw Error('Near fist clipped by the cuff during takeoff: '+test.look)
       const gather=test.gather.map(s=>s.visibleFraction)
       const low=gather.indexOf(Math.min(...gather))
       if(gather[low]<.89 || gather[low]>.99 || Math.abs(test.gather[low].jumpFrame)>.5 ||
