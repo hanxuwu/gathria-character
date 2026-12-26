@@ -98,7 +98,7 @@ async function main(){
       const low=values.indexOf(Math.min(...values))
       console.log(look,flip?'left':'right',outline,'56/63/64/65/66',values.filter((_,i)=>i%8===0),'minimum at',samples[low].f)
       if(process.env.RIG_DIR)continue
-      assert.ok(tuck[8].fraction>.95 && tuck[16].fraction>.63,
+      assert.ok(tuck[8].fraction>.985 && tuck[16].fraction>.68,
         look+' rear boot obscured too early at frames 70–71')
       assert.ok(tuck.every(s=>s.fraction>.4) && tuck[40].fraction>.64,
         look+' rear boot disappears behind the knee during the tuck')

@@ -128,7 +128,10 @@ function jumpPole(t,near) {
     // Keep the far shin more upright through extension. Blend the extra
     // turn out before contact, independently of both ankle paths.
     const fold=near ? 0 : .245*settle((t-.6)/.058)*settle((.698-t)/.04)
-    return cos(curve(t,near?nearTurn:farTurn)+fold)
+    // With the hips rising earlier, let both knees turn slightly more
+    // into profile as the boots separate. Keep the toe paths unchanged.
+    const tuck=near ? .05*pulse(t,.286,.33,.4) : .08*pulse(t,.286,.332,.448)
+    return cos(curve(t,near?nearTurn:farTurn)+fold-tuck)
   }
   return curve(t,[[profileReturn,1],[.866,1],[.987,restPole],[1,restPole]])
 }
@@ -251,12 +254,17 @@ function jumpArm(t,near) {
 function settle(u) {
   return u<=0 ? 0 : u>=1 ? 1 : u*u*u*(10+u*(6*u-15))
 }
-// A rotation or translation in clip frames. Position, speed and
+// A rotation or translation in clip frames or normalized phase. Position, speed and
 // acceleration match the original path at both ends.
 function pulse(f,start,peak,end) {
   return settle((f-start)/(peak-start))*settle((end-f)/(end-peak))
 }
-function landingHead(neck,f) {
+function jumpHead(neck,f) {
+  // Lead the rising torso slightly, then settle back onto the collar
+  // before the flight apex. Keep the head pitch and gaze independent.
+  if(f>4 && f<10.8){
+    return [neck[0]+3*pulse(f,4,6.25,8.35),neck[1]-5*pulse(f,4,6.85,10.8)]
+  }
   if(f<=11.5 || f>=22)return neck
   const down=8*settle((f-11.5)/4.62)*settle((21.5-f)/4.8)
   const forward=6.94*settle((f-15.77545)/2.75503)*settle((22-f)/3.46952)
@@ -304,7 +312,10 @@ export function pose(action, phase, {blending=false}={}) {
     -.116*pulse(jumpFrame,7,11,14.6)
     -.035*settle((jumpFrame-13)/2.45)*settle((17.72-jumpFrame)/2.38) : 0
   const brace=jump ? settle((jumpFrame-13)/3.2)*settle((18-jumpFrame)/2.2) : 0
-  const hip=[x,y+7*brace], neck=link(hip,-lean-carry,-128)
+  // The pelvis leads the ascent while the arms keep their original
+  // swing. Solve both legs from the rising hips to the existing ankles.
+  const riseHip=jump ? 7*pulse(jumpFrame,4.6,6.6,10) : 0
+  const hip=[x,y+7*brace-riseHip], neck=link(hip,-lean-carry,-128)
   function limb(side) {
     const near=side<0, q=wrap(p+(near?0:.5))
     // Match the vertical offset between the two foot planes.
@@ -365,7 +376,7 @@ export function pose(action, phase, {blending=false}={}) {
     const wrist=link(elbow,upper+bend,44)
     return {...leg,shoulder,elbow,wrist}
   }
-  const head=jump ? landingHead(neck,jumpFrame) : neck
+  const head=jump ? jumpHead(neck,jumpFrame) : neck
   const body={hip,neck,head,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
   if(rise)body.shoulderRise=rise
   return body

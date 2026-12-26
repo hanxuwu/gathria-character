@@ -47,6 +47,7 @@ def eye(image, centre):
 
 # Fixed windows locate the two features independently in each native frame.
 # Re-centre once so that a large offset cannot crop the edge of the iris.
+LIFT = [(305, 292), (287, 243), (287, 216)]
 FLIGHT = [(294, 204), (293, 194), (296, 193), (300, 206), (307, 235)]
 CHEEK = {74: (328, 190, 512, 294), 75: (334, 203, 512, 286), 76: (338, 240, 512, 306)}
 
@@ -82,21 +83,28 @@ def gap(image, box, alpha=128):
 def flight(frames):
     rows = []
     for frame, reference, candidate in frames:
-        seed = FLIGHT[frame - 72]
+        seed = (LIFT + FLIGHT)[frame - 69]
         a, b = centred_eye(reference, seed), centred_eye(candidate, seed)
         row = dict(frame=frame, kling=a, astra=b, dx=b[0]-a[0], dy=b[1]-a[1])
         if frame in CHEEK:
             row['gaps'] = [gap(im, CHEEK[frame]) for im in (reference, candidate)]
         rows.append(row)
-    if [p['frame'] for p in rows] != list(range(72, 77)):
+    if [p['frame'] for p in rows] != list(range(69, 77)):
         raise ValueError('Missing flight frame')
-    mx, my = (sum(abs(p[k]) for p in rows) / len(rows) for k in ('dx', 'dy'))
-    print(f'Flight eye MAE (72–76) {mx:.2f}, {my:.2f} px')
-    if mx >= 4.5 or my >= 9 or max(abs(p['dx']) for p in rows) >= 7:
-        raise ValueError('Eye drifts during tuck')
+    # Keep distinct limits for the faster rise and the apex. A small
+    # offset on descent should not mask a delayed lift or vice versa.
+    def check(samples, name, x_limit, y_limit, peak_x, peak_y):
+        mx, my = (sum(abs(p[k]) for p in samples) / len(samples) for k in ('dx', 'dy'))
+        print(f'{name} eye MAE {mx:.2f}, {my:.2f} px')
+        if mx >= x_limit or my >= y_limit or any(
+                abs(p['dx']) >= peak_x or abs(p['dy']) >= peak_y for p in samples):
+            raise ValueError(f'Eye drifts during {name}')
+
+    check(rows[:3], 'Rise (69–71)', 6.5, 17, 10, 28)
+    check(rows[3:], 'Flight (72–76)', 4.5, 8, 7, 16)
     # The last pair can already be touching in the composite. Check hand
     # occlusion separately with the layer masks in hand-visibility.cjs.
-    for row, limit in zip(rows[2:], (4, 6, 3)):
+    for row, limit in zip(rows[-3:], (4, 6, 3)):
         a, b = row['gaps']
         if abs(b - a) > limit:
             raise ValueError(f'Far fist drifts from cheek at {row["frame"]}')
@@ -115,7 +123,7 @@ def compare():
 
 if __name__ == '__main__':
     from jump_frames import QA, jump_frames
-    airborne = flight(jump_frames(range(72, 77)))
+    airborne = flight(jump_frames(range(69, 77)))
     (QA / 'flight-eyes.json').write_text(json.dumps(airborne, indent=2) + '\n')
     samples = compare()
     mx, my = (sum(abs(p[k]) for p in samples) / len(samples) for k in ('dx', 'dy'))

@@ -198,6 +198,24 @@ function scan({midpoint,continuous,initial}) {
       if(!jaw||!edge)collarGap++
     }
     fail('openCollar',collarGap)
+    // During lift the back of the neck is exposed beyond the central
+    // collar band. Measure contact with the head and visible neck length
+    // against the jacket and trim, independent of sleeve occlusion.
+    if(!initial && action==='jump' && frame>=4 && frame<=11){
+      for(let x=-19;x<=-15;x++){
+        let buried=0,exposed=0
+        for(let y=-27;y<=22;y++){
+          const i=collar(x,y)
+          if(neck[i]>=128){
+            if(drawHead[i]>=128)buried++
+            else if(Math.max(jacket[i],data.frontTrim[i])<128)exposed++
+          }
+        }
+        min('napeDepth',buried)
+        max('napeExposure',exposed)
+        fail('detachedNape',buried<12 || exposed>21 ? 1:0)
+      }
+    }
     for(const side of ['near','far']){
       const {shoulder,elbow,wrist,knee,ankle,hip}=p[side]
       const sleeve=data[side+'Sleeve'],skin=data[side],arm=local(shoulder,elbow)

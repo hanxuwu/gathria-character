@@ -182,6 +182,22 @@ for(const [frame,x,y] of [[72,343,355],[73,350,325],[74,359,301],[75,364,291],[7
   assert.ok(Math.hypot(x-u,y-v)<6,'far fist drift at '+frame)
 }
 
+// The head leads the collar on ascent. Resolve the two motions separately
+// so a forward snap cannot be hidden by a smooth vertical trajectory.
+const lead=Array.from({length:7*sub+1},(_,i)=>{
+  const {head,neck}=jumpFrame(67+i/sub)
+  return head.map((x,k)=>x-neck[k])
+})
+for(const axis of [0,1]){
+  const offsets=lead.map(p=>[axis ? -p[axis] : p[axis]])
+  const v=diff(offsets)
+  const signs=v.map(([x])=>Math.sign(x)).filter(Boolean)
+  assert.deepEqual(signs.filter((s,i)=>!i||s!==signs[i-1]),[1,-1],'head recoils during lift')
+  assert.ok(offsets[0][0]===0 && offsets.at(-1)[0]===0 && peak(offsets)<(axis?6:4),
+    'head separates from collar during lift')
+  assert.ok(peak(v)<3.5 && peak(diff(v))<4.5,'head snaps relative to neck during lift')
+}
+
 // A horizontal toe reversal is easy to miss in a 24 Hz contact sheet.
 // Include the heel as well: it can move faster than the ankle as it turns.
 function legTraces(poses,side){
