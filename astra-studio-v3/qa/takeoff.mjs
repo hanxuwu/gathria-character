@@ -44,14 +44,24 @@ for (let i=2000; i<=5800; ++i) {
     }
     if (atApex) {
       // The near shoe levels earlier. Keep the V2 ankle elevations,
-      // far pitch and both arm poses locked throughout the apex.
+      // far pitch and near arm. The far shoulder dips as the elbow folds
+      // toward the ribs. Check its reach against Kling below.
       const {ankle:[x,y],knee,kneeDepth,footAngle,...fixed}=body[side]
       const {ankle:[ox,oy],knee:oldKnee,kneeDepth:oldDepth,footAngle:oldAngle,...base}=old[side]
       if (side==='near') {
         const advance=oldAngle-footAngle
         assert.ok(advance>.03 && advance<.095,'near shoe pitch at apex')
       } else assert.equal(footAngle,oldAngle)
-      assert.deepEqual(fixed,base)
+      if(side==='near')assert.deepEqual(fixed,base)
+      else {
+        assert.deepEqual(fixed.hip,base.hip)
+        const [dx,dy]=fixed.shoulder.map((v,k)=>v-base.shoulder[k])
+        assert.ok(dx>=-8.01 && dx<-6 && dy>4 && dy<=5.51,'far shoulder at apex')
+        for(const [a,b,length] of [['shoulder','elbow',55],['elbow','wrist',44]]){
+          assert.ok(Math.abs(Math.hypot(...fixed[b].map((x,k)=>x-fixed[a][k]))-length)<1e-9,
+            'far arm length at apex')
+        }
+      }
       assert.equal(y,oy)
       assert.ok(ox-x>20 && ox-x<21.1,side+' ankle leaves the tuck')
       assert.ok(kneeDepth>25 && kneeDepth<46 && knee[0]<oldKnee[0] && kneeDepth>oldDepth,
@@ -139,6 +149,37 @@ for(const continuous of [false,true]){
       assert.deepEqual(turns,expected,label+' reverses unexpectedly')
     }
   }
+}
+
+// Track the whole flight across the seam between the launch and impact
+// checks. The shoulder draws back as the elbow leads the forward swing.
+// Both axes of every landmark must turn just once in this interval.
+const flight={neck:[],eye:[],shoulder:[],elbow:[],wrist:[],fist:[]}
+for(let i=5*sub;i<=16*sub;i++){
+  const {headAngle:a,head:[x,y],neck,far}=pose('jump',i/(28*sub))
+  flight.neck.push(neck)
+  flight.eye.push([x+50.5*Math.cos(a)+64*Math.sin(a),y+50.5*Math.sin(a)-64*Math.cos(a)])
+  for(const key of ['shoulder','elbow','wrist'])flight[key].push(far[key])
+  flight.fist.push(far.wrist.map((w,k)=>w+14*(w-far.elbow[k])/44))
+}
+for(const [name,points] of Object.entries(flight)){
+  const v=diff(points)
+  for(const axis of [0,1]){
+    const signs=v.map(p=>Math.sign(p[axis])).filter(Boolean)
+    assert.deepEqual(signs.filter((s,i)=>!i||s!==signs[i-1]),[-1,1],
+      name+' reverses in flight on axis '+axis)
+  }
+  const apex=v.slice(3*sub,9.75*sub)
+  const limit={neck:21,eye:22,shoulder:30,elbow:35,wrist:39,fist:45}[name]
+  assert.ok(peak(diff(apex))<limit,name+' snaps during the tuck')
+  if(name==='neck')assert.ok(apex.every(([x])=>x>.25),'neck stalls before descent')
+}
+
+// Approximate far fist centres on the 512 x 768 sailor reference.
+// Check position as well as visibility, including the approach to the cheek.
+for(const [frame,x,y] of [[72,343,355],[73,350,325],[74,359,301],[75,364,291],[76,373,298],[77,385,324]]){
+  const [u,v]=flight.fist[(frame-68)*sub]
+  assert.ok(Math.hypot(x-u,y-v)<6,'far fist drift at '+frame)
 }
 
 // A horizontal toe reversal is easy to miss in a 24 Hz contact sheet.

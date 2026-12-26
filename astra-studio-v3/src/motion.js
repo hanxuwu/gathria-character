@@ -251,6 +251,11 @@ function jumpArm(t,near) {
 function settle(u) {
   return u<=0 ? 0 : u>=1 ? 1 : u*u*u*(10+u*(6*u-15))
 }
+// A rotation or translation in clip frames. Position, speed and
+// acceleration match the original path at both ends.
+function pulse(f,start,peak,end) {
+  return settle((f-start)/(peak-start))*settle((end-f)/(end-peak))
+}
 function landingHead(neck,f) {
   if(f<=11.5 || f>=22)return neck
   const down=8*settle((f-11.5)/4.62)*settle((21.5-f)/4.8)
@@ -292,10 +297,11 @@ export function pose(action, phase, {blending=false}={}) {
     headAngle=.026*sin(2*PI*t)-.009*sin(4*PI*t)
     hair=.18*sin(2*PI*t)
   }
-  // On descent the torso braces under the outstretched arms. Let the
+  // Draw the torso back during the tuck. On descent let the
   // pelvis sink and the spine straighten, then tip forward as the soles
   // plant at frame 16.24. Keep shoulder and ankle trajectories independent.
   const carry=jump ? .042*settle((jumpFrame-15.62)/2.2)*settle((21-jumpFrame)/3.18)
+    -.116*pulse(jumpFrame,7,11,14.6)
     -.035*settle((jumpFrame-13)/2.45)*settle((17.72-jumpFrame)/2.38) : 0
   const brace=jump ? settle((jumpFrame-13)/3.2)*settle((18-jumpFrame)/2.2) : 0
   const hip=[x,y+7*brace], neck=link(hip,-lean-carry,-128)
@@ -345,6 +351,15 @@ export function pose(action, phase, {blending=false}={}) {
     } else {
       upper=(near?-.34:.19)+.043*sin(2*PI*t)*side
       bend=(near?.19:.17)+.033*sin(2*PI*t)
+    }
+    // Dip the far shoulder while the elbow leads the tuck. Folding the
+    // forearm a little later brings the knuckles to the cheek without
+    // pulling the whole sleeve behind the chest. Release before contact.
+    if(jump && !near){
+      shoulder[0]-=8*pulse(jumpFrame,7.35,11.3,14.95)
+      shoulder[1]+=5.5*pulse(jumpFrame,7,10.6,12.4)
+      upper-=.27*pulse(jumpFrame,7.1,9.7,13.5)
+      bend+=.435*pulse(jumpFrame,7.2,10.15,14.7)
     }
     const elbow=link(shoulder,upper,55)
     const wrist=link(elbow,upper+bend,44)
