@@ -188,6 +188,16 @@ def browser_checks(verify_downloads=False):
                 {(r['look'], r['frame'], r['flip']) for r in report['rows']} ==
                 {(s, f, flip) for s in styles for f in frames for flip in (False, True)} and
                 max(r['peak'] for r in report['rows']) == report['peak'] <= 16, 'cuff shading')
+    boots = load(QA / 'boot-visibility.json')
+    require(len(boots) == 2 * len(styles) and
+            {(case['look'], case['flip']) for case in boots} ==
+            {(s, flip) for s in styles for flip in (False, True)} and
+            all(len(case['samples']) == 33 and
+                all(row['f'] == i / 8 - 1 for i, row in enumerate(case['samples'])) and
+                case['samples'][8]['fraction'] > .97 and case['samples'][24]['fraction'] > .6 and
+                (case['look'] != 'chalk-sailor' or
+                 (abs(case['outline'][0] - 159) <= 22 and abs(case['outline'][1] - 98) <= 57))
+                for case in boots), 'trailing boot through takeoff in both directions')
     hands = load(QA / 'hand-visibility.json')
     reach = [hands, *hands['others']]
     require([case['look'] for case in reach] == styles and

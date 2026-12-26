@@ -51,7 +51,7 @@ for(let i=0;i<=playlist.length;i++){
     if((segment===4 && frame>=12)||(segment===5 && frame<=3)){
       const {ankle:[x,y],footAngle:a}=body.far
       const heel=[x-17*Math.cos(a)-31*Math.sin(a),y-17*Math.sin(a)+31*Math.cos(a)]
-      rearBoot.push({heel,toe:cur['far.toe'],ankle:body.far.ankle})
+      rearBoot.push({heel,toe:cur['far.toe'],ankle:body.far.ankle,knee:body.far.knee})
     }
     if(j%sub===0){
       const raw={body:pose(action,t),face:expressionAt(action,t)}
@@ -105,16 +105,26 @@ for(let i=0;i<=playlist.length;i++){
 assert.equal(rearBoot.length,9*sub+1)
 const at=f=>rearBoot[(6+f)*sub]
 const gaps=[0,1,2,3].map(f=>698-at(f).toe[1])
-assert.ok(at(0).ankle[0]<205 && gaps[0]>40 && gaps[1]>20 && gaps[2]>4 && Math.abs(gaps[3])<1e-6)
+assert.ok(at(0).ankle[0]<192 && gaps[0]>40 && gaps[1]>20 && gaps[2]>4 && Math.abs(gaps[3])<1e-6)
 assert.ok(at(-3).toe[0]<at(-3).ankle[0],'trailing shoe turns forward too early')
 const diff=p=>p.slice(1).map(([x,y],i)=>[(x-p[i][0])*sub,(y-p[i][1])*sub])
 const peakNorm=p=>Math.max(...p.map(v=>Math.hypot(...v)))
 const limits={}
-for(const joint of ['ankle','toe','heel']){
+for(const joint of ['ankle','toe','heel','knee']){
   const velocity=diff(rearBoot.map(p=>p[joint]))
   const speed=peakNorm(velocity),acceleration=peakNorm(diff(velocity))
-  limits[joint]={speed,acceleration}
+  const step=distance(at(-1)[joint],at(0)[joint])
+  limits[joint]={speed,acceleration,step}
+  assert.ok(step<31,joint+' moves too far between the final running step and jump')
   assert.ok(speed<65 && acceleration<50,joint+' snaps in the run-to-jump transition')
+  if(joint==='knee'){
+    const swing=velocity.slice(5*sub)
+    const vertical=swing.map(([,vy])=>Math.sign(vy)).filter(Boolean)
+    assert.ok(swing.every(([vx])=>vx>0),'rear knee doubles back during the gather')
+    assert.deepEqual(vertical.filter((v,i)=>!i||v!==vertical[i-1]),[1,-1],
+      'rear knee should dip once as it passes the shin')
+    continue
+  }
   assert.ok(velocity.slice(5*sub).every(([vx,vy])=>vx>=-1e-6 && vy>=-1e-6),
     joint+' reverses before landing')
 }

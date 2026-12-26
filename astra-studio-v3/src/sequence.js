@@ -50,6 +50,12 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
       ankle[0]-=65*hold
       ankle[1]-=42*hold
       footAngle+=.4*hold+pitch
+      // Let the trailing boot hang back a little longer. Lower the toe
+      // first, then ease the ankle past the shin without changing its roll.
+      if(gatherFrame>-1){
+        ankle[0]+=curve(gatherFrame,[[-1,0],[0,-6,-8.3],[.8,-7.3,5.25],[1.7,-2.3,5],[3,0]])
+        ankle[1]+=curve(gatherFrame,[[-1,0],[0,2.8,4.15],[.8,3.35,-4.8],[1.7,-.7,-.75],[3,0]])
+      }
     }
     const leg=solveLeg(socket,ankle,footAngle,Math.cos(mix(pole(l),pole(r),u)))
     const shoulder=point(l.shoulder,r.shoulder,u)
