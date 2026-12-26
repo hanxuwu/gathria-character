@@ -216,12 +216,27 @@ function jumpArm(t,near) {
   if(near || t<=land)return [arm,flex]
   return [arm+curve(t,recoveryUpper),flex+curve(t,recoveryBend)]
 }
+// The neck base carries the shirt and shoulders. Tuck the chin on descent,
+// then let the head travel forward a little as the torso brakes. Use clip
+// frames here so the tuck settles just before foot contact at frame 16.24.
+// Each end of a pulse has zero velocity and acceleration.
+function settle(u) {
+  return u<=0 ? 0 : u>=1 ? 1 : u*u*u*(10+u*(6*u-15))
+}
+function landingHead(neck,f) {
+  if(f<=11.5 || f>=22)return neck
+  const down=9*settle((f-11.5)/4.5)*settle((21.5-f)/4.25)
+  const forward=5.5*settle((f-16)/2.6)*settle((22-f)/3.4)
+  return [neck[0]+forward,neck[1]+down]
+}
+
 export function pose(action, phase) {
   const run=action==='run', jump=action==='jump', move=run||action==='walk'
+  const cycle=wrap(phase)
   // Retime the anticipation and recovery around a constant-gravity flight.
-  const t=jump ? curve(wrap(phase),[
+  const t=jump ? curve(cycle,[
     [0,0,1.4],[.2,.27,.44/.38],[.58,.71,.44/.38],[.68,.803,.55],[1,1,.55]
-  ]) : wrap(phase)
+  ]) : cycle
   const p=move?wrap(t-gait[action].strike):0
   let x,y,arc,lean,headAngle,hair,scarf
   if (jump) ({x,y,arc,lean,headAngle,hair,scarf}=leap(t))
@@ -284,5 +299,6 @@ export function pose(action, phase) {
     const wrist=link(elbow,upper+bend,44)
     return {...leg,shoulder,elbow,wrist}
   }
-  return {hip,neck,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
+  const head=jump ? landingHead(neck,cycle*28) : neck
+  return {hip,neck,head,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
 }

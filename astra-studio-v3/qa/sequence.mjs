@@ -18,7 +18,7 @@ const record=(item,value,joint,segment,frame)=>{
   if(value>item.value)Object.assign(item,{value,joint,segment,frame})
 }
 function points(body) {
-  const out={hip:body.hip,neck:body.neck}
+  const out={hip:body.hip,neck:body.neck,head:body.head}
   for(const side of ['near','far']){
     const limb=body[side],a=limb.footAngle
     for(const k of ['wrist','elbow','shoulder','knee','ankle'])out[side+'.'+k]=limb[k]

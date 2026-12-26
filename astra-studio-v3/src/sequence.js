@@ -85,7 +85,8 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     const elbow=end(shoulder,upper,55)
     return {...leg,shoulder,elbow,wrist:end(elbow,forearm,44)}
   }
-  const body={hip,neck,headAngle:mix(mix(a.headAngle,b.headAngle,u),.18,drive),
+  // Cut blends end before the jump's landing tuck.
+  const body={hip,neck,head:neck,headAngle:mix(mix(a.headAngle,b.headAngle,u),.18,drive),
     hair:mix(a.hair,b.hair,u),scarf:mix(a.scarf,b.scarf,u),near:limb('near'),far:limb('far')}
   for(const k of Object.keys(face))face[k]=mix(face[k],to.face[k],u)
   return {body,face}

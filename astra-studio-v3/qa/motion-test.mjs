@@ -33,7 +33,7 @@ for(const action in periods) {
         const base=stride?249+(key==='near'?-13:13)+gait[action].reach:(key==="near"?208:286)
         slip=Math.max(slip,Math.abs(clearance),Math.abs(ankle[0]+x*(c-1)-31*s+t*stride-base))
       }
-      top=Math.min(top,p.neck[1]-212*Math.cos(p.headAngle)-122*Math.abs(Math.sin(p.headAngle)))
+      top=Math.min(top,p.head[1]-212*Math.cos(p.headAngle)-122*Math.abs(Math.sin(p.headAngle)))
     }
     console.log(action,key,{short,long,at,err,slip,air,top,speed})
     if(err>1e-6||slip>1e-6||air< -1e-6||top<14)process.exitCode=1

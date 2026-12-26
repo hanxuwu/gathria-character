@@ -129,7 +129,8 @@ export function setup(){
 function camera(chapter,which,action,j,t){
   if(chapter===3){
     if(which==='kling')return [...track[j],2.22];
-    const {neck:[x,y],headAngle:r}=(which==='v2'?earlierPose:pose)(action,t);
+    const {neck,head=neck,headAngle:r}=(which==='v2'?earlierPose:pose)(action,t);
+    const [x,y]=head;
     return [x-12+100*Math.sin(r),y-61,2.22];
   }
   if(chapter===4)return [256,pose(action,t).neck[1]+44,2.68];

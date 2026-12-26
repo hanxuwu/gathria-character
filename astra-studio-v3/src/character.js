@@ -139,7 +139,8 @@ function skeleton(c,pose,warp,rot) {
     c.beginPath();pts.forEach(p=>c.lineTo(...p));c.stroke();
     pts.forEach(p=>{c.beginPath();c.arc(...p,4.2,0,Math.PI*2);c.fill();c.stroke()});
   };
-  chain(pose.hip,pose.neck,[pose.neck[0]+Math.sin(pose.headAngle)*100,pose.neck[1]-Math.cos(pose.headAngle)*100]);
+  const head=pose.head??pose.neck;
+  chain(pose.hip,pose.neck,[head[0]+Math.sin(pose.headAngle)*100,head[1]-Math.cos(pose.headAngle)*100]);
   for(const l of [pose.far,pose.near]){
     chain(pose.hip,l.hip,l.knee,l.ankle,[l.ankle[0]+40*Math.cos(l.footAngle),l.ankle[1]+40*Math.sin(l.footAngle)]);
     chain(pose.neck,l.shoulder,l.elbow,l.wrist);
@@ -168,7 +169,7 @@ export function drawCharacter(c,body,look,options={}) {
     frontTrim(c,look,warp);
   });
   arm(c,near,look,false);
-  local(c,...neck,headAngle,()=>drawHead(c,{...options,bounce:hair}));
+  local(c,...(body.head??neck),headAngle,()=>drawHead(c,{...options,bounce:hair}));
   if(options.bones)skeleton(c,body,warp,rot);
   c.restore();
 }

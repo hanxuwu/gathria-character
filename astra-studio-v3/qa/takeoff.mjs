@@ -225,12 +225,25 @@ console.log({settleSpeed,settleAccel,impactAccel:peak(farAccel),elbowAccel})
 
 // The head follows the body down. Keep one nod and a small counter-motion
 // before the standing seam. Bound the return separately from the faster fall.
-const pitch=[],chin=[]
-for(let i=13*sub;i<=28*sub;i++){
-  const {headAngle:a,neck:[x,y]}=pose('jump',i/(28*sub))
+const pitch=[],chin=[],tuck=[]
+for(let i=11*sub;i<=28*sub;i++){
+  const {headAngle:a,head:[x,y],neck}=pose('jump',i/(28*sub))
+  tuck.push([x-neck[0],y-neck[1]])
+  if(i<13*sub)continue
   pitch.push([a*180/Math.PI])
   chin.push([x+90*Math.cos(a)+9*Math.sin(a),y+90*Math.sin(a)-9*Math.cos(a)])
 }
+// The head settles toward the collar just once, then travels forward as
+// the torso brakes. Check the entire sweep, including the subframe seams.
+const relative=diff(tuck)
+for(const k of [0,1]){
+  const signs=relative.map(v=>Math.sign(v[k])).filter(Boolean)
+  assert.equal(signs[0],1)
+  assert.equal(signs.filter((s,i)=>i && s!==signs[i-1]).length,1,'extra head recoil')
+}
+assert.ok(tuck.every(([x,y],i)=>x>=0 && x<=7 && y>=0 && y<=10 &&
+  (i>sub/2 && i<11*sub || (x===0 && y===0))),'head escapes the landing window')
+assert.ok(peak(relative)<5 && peak(diff(relative))<6,'head snaps relative to the collar')
 const rotation=diff(pitch),jawVelocity=diff(chin)
 const bottom=rotation.findIndex(([v])=>v<0)
 const rebound=rotation.findIndex(([v],i)=>i>bottom && v>0)
