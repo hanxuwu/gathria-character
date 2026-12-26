@@ -74,6 +74,7 @@ if __name__ == '__main__':
     print(f'Landing eye MAE (77–83) {mx:.2f}, {my:.2f} px, frame 79 dy {samples[2]["dy"]:.2f} px')
     # Bound both axes at contact so a forward shift cannot mask a high eye.
     contact = samples[2]
-    if mx >= 3.5 or my >= 3.5 or abs(contact['dy']) >= 11 or abs(contact['dx']) >= 5.5:
+    if (mx >= 2 or my >= 2.5 or abs(contact['dy']) >= 6.5 or abs(contact['dx']) >= 1.5
+            or any(abs(samples[i]['dy']) >= 2.5 for i in (1, 3))):
         raise ValueError('Landing eye position drifts from the reference')
     (QA / 'landing-eyes.json').write_text(json.dumps(samples, indent=2) + '\n')

@@ -183,7 +183,9 @@ def browser_checks(verify_downloads=False):
             require(fit['looks'] == styles and fit['frames'] == count and not fit['failures'], filename)
             for part in ('Trim', 'Knot', 'Brooch'):
                 require(fit['min'][f'landing{part}Area']['value'] > 0 and
-                        fit['max'][f'headOverLanding{part}']['value'] == 0, f'{filename} landing {part}')
+                        fit['max'][f'headOverLanding{part}']['value'] == 0 and
+                        fit['min'][f'landing{part}Gap']['value'] >= {'Trim': 1, 'Knot': 28, 'Brooch': 8}[part],
+                        f'{filename} landing {part}')
     cuffs = load(QA / 'cuff-shading.json')
     for report, frames in ((cuffs, (1, 2, 5.5, 7)), (cuffs['jump'], (5.5, 6.25, 6.5, 7))):
         require(report['samples'] == len(report['rows']) == 40 and

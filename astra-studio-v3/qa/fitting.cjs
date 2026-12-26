@@ -278,6 +278,27 @@ function scan({midpoint,continuous,initial}) {
     // During landing, the jaw must clear the front seams, knot and brooch.
     // A passing arm can hide them naturally, so compare the layers directly.
     if(!initial && action==='jump' && frame>=14){
+      // Empty native rows between the jaw and the closest part of each
+      // decoration in the same column. Check both sides of foot contact.
+      if(frame<=18){
+        const bottom=new Int16Array(W).fill(-1)
+        for(let y=0,i=3;y<H;y++)for(let x=0;x<W;x++,i+=4)
+          if(drawHead[i]>=128)bottom[x]=y
+        function clearance(part,layer,limit){
+          let gap=H
+          for(let x=0;x<W;x++){
+            if(bottom[x]<0)continue
+            for(let y=0;y<H;y++)if(layer[4*(y*W+x)+3]>=128){
+              gap=Math.min(gap,y-bottom[x]-1)
+              break
+            }
+          }
+          min('landing'+part+'Gap',gap)
+          fail('tightLanding'+part,gap<limit || gap===H?1:0)
+        }
+        clearance('Trim',data.frontTrim,1)
+        if(look.i===0 || look.i===4)clearance(look.i===0?'Knot':'Brooch',clasp,look.i===0?28:8)
+      }
       let trim=0,hidden=0,area=0,covered=0
       for(let i=3;i<jacket.length;i+=4){
         if(data.frontTrim[i]>=128){trim++;hidden+=drawHead[i]>=128}

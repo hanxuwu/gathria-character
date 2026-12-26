@@ -116,7 +116,7 @@ const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],
 // to 1 stopped the knee in depth while it was still turning in profile.
 // As the legs extend, keep them turned towards the camera until just
 // before contact. Return to profile as the knees absorb the impact.
-const launchPole=.32, launchAngle=Math.acos(launchPole), profileReturn=.76
+const launchPole=.32, launchAngle=Math.acos(launchPole), profileReturn=.766
 const nearTurn=[[.286,launchAngle],[.338,.62,-17.5],[.374,.28],[.42,.405,8],
   [.45,.59,3.8],[.515,.78],[.65,1.1],[profileReturn,0]]
 const farTurn=[[.286,launchAngle],[.374,.465],[.45,.47],[.65,1.2],[profileReturn,0]]
@@ -238,7 +238,7 @@ function settle(u) {
 }
 function landingHead(neck,f) {
   if(f<=11.5 || f>=22)return neck
-  const down=9.2*settle((f-11.5)/4.62)*settle((21.5-f)/4.8)
+  const down=8*settle((f-11.5)/4.62)*settle((21.5-f)/4.8)
   const forward=6.94*settle((f-15.77545)/2.75503)*settle((22-f)/3.46952)
   return [neck[0]+forward,neck[1]+down]
 }
@@ -277,14 +277,17 @@ export function pose(action, phase, {blending=false}={}) {
     headAngle=.026*sin(2*PI*t)-.009*sin(4*PI*t)
     hair=.18*sin(2*PI*t)
   }
-  // Let the upper torso follow through as the feet plant at frame 16.24.
-  // The arms keep their existing reach while the collar follows the neck.
-  const carry=jump ? .042*settle((jumpFrame-15.62)/2.2)*settle((21-jumpFrame)/3.18) : 0
-  const hip=[x,y], neck=link(hip,-lean-carry,-128)
+  // On descent the torso braces under the outstretched arms. Let the
+  // pelvis sink and the spine straighten, then tip forward as the soles
+  // plant at frame 16.24. Keep shoulder and ankle trajectories independent.
+  const carry=jump ? .042*settle((jumpFrame-15.62)/2.2)*settle((21-jumpFrame)/3.18)
+    -.035*settle((jumpFrame-13)/2.45)*settle((17.72-jumpFrame)/2.38) : 0
+  const brace=jump ? settle((jumpFrame-13)/3.2)*settle((18-jumpFrame)/2.2) : 0
+  const hip=[x,y+7*brace], neck=link(hip,-lean-carry,-128)
   function limb(side) {
     const near=side<0, q=wrap(p+(near?0:.5))
     // Match the vertical offset between the two foot planes.
-    const socket=[x+side*(move?13:22)+(move?(run?10:6)*wave(q):0), y+(near?3:-7)]
+    const socket=[x+side*(move?13:22)+(move?(run?10:6)*wave(q):0), hip[1]+(near?3:-7)]
     const leg=move?step(q,run,socket,side):jump?jumpLeg(t,socket,side,arc):
       solveLeg(socket,near?[208,679]:[286,667],0,restPole)
     // Kling V7 run 43 and 52 mark opposite fist extremes. Shoulder
