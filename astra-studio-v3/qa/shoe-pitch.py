@@ -69,18 +69,24 @@ def silhouette_iou(kling, astra, reference):
 
 
 def check_lift(threshold):
-    # On ascent the far panel is still separate from the near shin.
-    # Stop before the cuff can split the visible panel into fragments.
+    # At frame 71 the near shin can split the far panel. Check visible
+    # area and the surrounding silhouette there instead of fitting an axis.
     errors = []
-    for frame, kling, astra in jump_frames((69, 70)):
+    for frame, kling, astra in jump_frames((69, 70, 71)):
         reference = shoe_panel(kling, threshold, far=True)
         current = shoe_panel(astra, threshold, far=True)
+        if frame == 71:
+            overlap = silhouette_iou(kling, astra, reference)
+            if overlap < .77 or len(current) < 950:
+                raise ValueError(f'Far shoe obscured at {threshold}: {len(current)} px, IoU {overlap}')
+            print(f'Far shoe {threshold}, frame 71 visible panel {len(current)} px, IoU {overlap:.2%}')
+            continue
         errors.append(abs(angle(current) - angle(reference)))
         if frame == 70:
             overlap = silhouette_iou(kling, astra, reference)
-            if overlap < .795:
+            if overlap < .803:
                 raise ValueError(f'Far shoe silhouette drift at threshold {threshold}: {overlap}')
-    if errors[0] >= 11 or errors[1] >= 8:
+    if errors[0] >= 10.6 or errors[1] >= 6.9:
         raise ValueError(f'Far shoe pitch drift at threshold {threshold}: {errors}')
     print(f'Far shoe {threshold}, angle errors (69–70) {errors[0]:.2f}°, {errors[1]:.2f}°')
 

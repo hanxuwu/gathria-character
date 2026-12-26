@@ -126,7 +126,13 @@ const nearTurn=[[.286,launchAngle],[.338,.8,-16],[.374,.49],[.42,.63,3],
   [.45,.675,1],[.515,.78],[.65,1.1],[profileReturn,0]]
 const farTurn=[[.286,launchAngle],[.374,.465],[.45,.47],[.65,1.2],[profileReturn,0]]
 function jumpPole(t,near) {
-  if(t<=.286)return curve(t,[[0,restPole],[.165,1],[.286,launchPole]])
+  if(t<=.286){
+    // Let the knees turn away from profile as the heels rise. Keeping
+    // the pole just below 1 at full compression avoids a cusp in depth
+    // when solveLeg takes the square root of 1 - pole².
+    const turn=curve(t,[[0,restPole],[.165,1],[.217,.64,-7],[.286,launchPole]])
+    return turn-.02*pulse(t,.151,.17,.22)
+  }
   if(t<profileReturn){
     // Let the near leg unfold first. The extra turn of the far knee
     // peaks before the main turn so depth keeps decreasing as the
@@ -166,7 +172,7 @@ function jumpLeg(t,hip,side,arc) {
   const returnPitch=near ? [.527,.49,-7.6] : [.5,.66,-5]
   // The far toe points down earlier, then eases into the apex without
   // changing the planted toe, the near boot or either landing angle.
-  const liftPitch=near ? [[.396,1.14]] : [[.328,.852,1.8],[.396,.94]]
+  const liftPitch=near ? [[.396,1.14]] : [[.287,.707,3.75],[.328,.873,.85],[.396,.94]]
   const a=curve(t,[[0,0],[.185,0],[take,.67],...liftPitch,
     returnPitch,[.61,.16,-3],[land,0],[1,0]])
   const pole=jumpPole(t,near)

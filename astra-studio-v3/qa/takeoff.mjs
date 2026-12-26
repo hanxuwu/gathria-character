@@ -212,11 +212,28 @@ function legTraces(poses,side){
   }
   return traces
 }
+// Watch the turn out of profile before the toe lifts. The projected
+// knee can look smooth even when its out-of-plane velocity jumps.
+const support=Array.from({length:2*sub+1},(_,i)=>jumpFrame(66+i/sub))
+for(const side of sides){
+  const depth=support.map(p=>[p[side].kneeDepth])
+  const velocity=diff(depth)
+  assert.ok(depth.every(([z])=>z>5) && peak(velocity)<50 && peak(diff(velocity))<550,
+    side+' knee snaps in depth as the heels rise')
+  assert.ok(peak(diff(diff(support.map(p=>p[side].knee))))<85,
+    side+' knee jerks during compression')
+}
 const launch=Array.from({length:5*sub+1},(_,i)=>jumpFrame(68+i/sub))
 for(const side of sides){
   // Before the first airborne export, the knee can flick forward and
   // back even though the ankle moves monotonically. Check the projected
   // knee and its depth separately through that short release.
+  if(side==='far'){
+    const airborne=launch.slice(Math.ceil(.6*sub))
+    const signs=diff(airborne.map(p=>[p.far.footAngle])).map(([v])=>Math.sign(v)).filter(Boolean)
+    assert.deepEqual(signs.filter((v,i)=>!i||v!==signs[i-1]),[1,-1],
+      'far shoe pitch reverses during lift')
+  }
   const lift=launch.slice(0,sub+1)
   const depth=lift.map(p=>[p[side].kneeDepth])
   assert.ok(peak(diff(diff(depth)))<1850,side+' knee jerks out of plane at push-off')
