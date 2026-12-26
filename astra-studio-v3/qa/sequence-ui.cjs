@@ -89,7 +89,7 @@ async function main(){
     await press('f');await still(5,'jump',0,28,true)
     // Include the rear boot crossing at Kling 64, then the blink handoff
     // and first two opening frames, tuck, apex, descent, nod and recovery.
-    const jumpSamples=[1,3,4,5,7,10,11,12,13,14,15,16,18,19,25,27]
+    const jumpSamples=[1,3,4,5,7,10,11,12,13,14,15,16,17,18,19,20,21,25,27]
     for(const i of [1,2,...jumpSamples.slice(1)]){
       await seek(i+1);await check('jump',i+1);await still(5,'jump',i,28,true)
     }

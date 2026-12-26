@@ -153,12 +153,19 @@ def browser_checks():
                 {(r['look'], r['frame'], r['flip']) for r in report['rows']} ==
                 {(s, f, flip) for s in styles for f in frames for flip in (False, True)} and
                 max(r['peak'] for r in report['rows']) == report['peak'] <= 16, 'cuff shading')
+    hands = load(QA / 'hand-visibility.json')
+    reach = [hands, *hands['others']]
+    require([case['look'] for case in reach] == styles and
+            all(len(case['impact']) == 81 and
+                all(row['klingFrame'] == 74 + i / 8 and row['near'] >= .999 and row['far'] >= .99
+                    for i, row in enumerate(case['impact'])) for case in reach),
+            'hands through approach and landing')
     sequence = load(QA / 'sequence-ui.json')
     saved = sequence['downloads']
     require(sequence['htmlSHA256'] == studio and sequence['passed'] and not sequence['errors'] and
-            len(sequence['checks']) == 35 and sum(d['file'].endswith('.png') for d in saved) == 36 and
+            len(sequence['checks']) == 38 and sum(d['file'].endswith('.png') for d in saved) == 42 and
             all({(d['sequence'], d['flip']) for d in saved if d['file'].endswith(f'-jump-{frame:02}.png')} ==
-                {(True, True), (False, False)} for frame in (4, 8, *range(11, 18), 19, 20, 26, 28)) and
+                {(True, True), (False, False)} for frame in (4, 8, *range(11, 23), 26, 28)) and
             any(d['sequence'] and d['flip'] and d['file'].endswith('-jump-02.png') for d in saved),
             'sequence steps, cuts and PNGs')
     for kind in ('gif', 'pack'):

@@ -117,6 +117,13 @@ function measure({frames,jumpFrames,style}){
     const {visibleFraction}=hand(i/(4*jumpFrames.length),false,null,'jump',segment)
     return {jumpFrame:i/4,visibleFraction}
   })
+  // Both hands should remain clear of the sleeves and face from
+  // descent until the elbows have folded back alongside the waist.
+  const impact=Array.from({length:10*8+1},(_,i)=>{
+    const klingFrame=74+i/8,t=(klingFrame-jumpFrames[0])/jumpFrames.length
+    return {klingFrame,near:hand(t,false,null,'jump').visibleFraction,
+      far:hand(t,true,null,'jump').visibleFraction}
+  })
   // The standalone jump starts behind the hip, then shares the running
   // takeoff from frame 66. Follow the far fist until the original apex.
   const farLaunch=Array.from({length:10*8+1},(_,i)=>{
@@ -127,7 +134,7 @@ function measure({frames,jumpFrames,style}){
   return {
     action:'run',look:look.id,
     landing,gather,nearLaunch:lift(41),nearApproach:lift(12,5),
-    farLaunch,
+    farLaunch,impact,
     rearSweep:sweep(41,45),
     emerge:sweep(46,49),
     withdraw:sweep(55,58),
@@ -162,6 +169,8 @@ function measure({frames,jumpFrames,style}){
       if(process.env.RIG_DIR)continue
       if([...test.nearLaunch,...test.nearApproach].some(s=>s.visibleFraction<.999))
         throw Error('Near fist clipped by the cuff during takeoff: '+test.look)
+      if(test.impact.length!==81 || test.impact.some(p=>p.near<.999 || p.far<.99))
+        throw Error('Fist clipped on descent or impact: '+test.look)
       const farLift=test.farLaunch.map(s=>s.visibleFraction)
       if(farLift.length!==81 || farLift[0]!==test.landing.at(-1).visibleFraction ||
          farLift.slice(0,5).some((v,i)=>i && v<farLift[i-1]) || Math.min(...farLift.slice(4))<.99)

@@ -156,6 +156,35 @@ for(const side of sides){
   }
 }
 
+// A single extension and fold through impact. The wrist can reverse
+// even when the fist appears smooth, so check both trajectories.
+const impact=Array.from({length:11*sub+1},(_,i)=>jumpFrame(74+i/sub))
+const degrees=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI
+for(const side of sides){
+  const traces={wrist:[],fist:[],elbow:[],upper:[],bend:[]}
+  for(const p of impact){
+    const {shoulder,elbow,wrist}=p[side]
+    const upper=degrees(shoulder,elbow)
+    traces.wrist.push(wrist)
+    traces.elbow.push(elbow)
+    traces.fist.push(wrist.map((v,k)=>v+14*(v-elbow[k])/44))
+    traces.upper.push([upper])
+    traces.bend.push([degrees(elbow,wrist)-upper])
+  }
+  const extension=Math.min(...traces.bend.flat())
+  assert.ok(extension>12 && extension<21,side+' elbow locks or fails to reach')
+  for(const [name,points] of Object.entries(traces)){
+    const v=diff(points),acc=peak(diff(v))
+    const signs=v.map(([x])=>Math.sign(x)).filter(Boolean)
+    assert.equal(signs.filter((s,i)=>i && s!==signs[i-1]).length,1,
+      side+' '+name+' reverses on approach')
+    const [speedLimit,accLimit]={
+      elbow:[68,47],wrist:[80,51],fist:[83,61],upper:[22,30],bend:[47,34]
+    }[name]
+    assert.ok(peak(v)<speedLimit && acc<accLimit,side+' '+name+' jerks at impact')
+  }
+}
+
 // A pose can match the sampled fist positions but snap between them.
 // Follow the same wrist extrapolation as kinetics.cjs, through the loop.
 let lastFist,peakReturn=0,peakBend=0

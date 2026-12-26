@@ -86,12 +86,19 @@ const landingPitch=[[nodStart,curve(nodStart,flightPitch),6*.875*.125*.148/.29],
   [.644,.0407,.936],[.703,.1613,2.342],[.76,.3033,2.213],[.798,.3436],
   [.858,.3052,-.873],[.914,.2215,-2.672],[.963,.0536,-3.747],[.987,-.0018],[1,0]]
 
+// The torso settles between the ankles as the soles level out. Use
+// separate offsets so the feet retain their original arc and contacts.
+const compression=[[.5,0],[.58,3.84,110.4],[.655,12],[.69,11.04,-62.4],
+  [.736,7.2,-105.6],[.828,0]]
+function landingOffset(t,keys) {
+  return t<=.5 || t>=.828 ? 0 : curve(t,keys)
+}
 function leap(t) {
   const u=(t-take)/span
   const arc=t<take ? curve(t,[[0,544],[.16,604],[take,534,-speed]]) :
     t<land ? 534-4*height*u*(1-u) :
     curve(t,[[land,534,speed],[.79,598],[.887,584,-96],[.975,543],[1,544]])
-  const y=arc+pelvisOffset(t)
+  const y=arc+pelvisOffset(t)+landingOffset(t,compression)
   const x=curve(t,[[0,249],[.155,224],[take,246,62],[.65,259],[land,253,-227],[.79,225],[.893,232,80],[.978,250],[1,249]])
   const lean=curve(t,[[0,-.047],[.17,.43],[.33,-.08],[.5,.038],[.65,.115,2],[.79,.46],[.896,.31,-1.5],[.982,-.06],[1,-.047]])
   const headAngle=curve(t,t<=nodStart?flightPitch:landingPitch)
@@ -169,8 +176,18 @@ const farLaunchBend=[[.068,0],[.1065,-.1238,-8.2346],[.148,-.4782,-5.1564],
   [.197,-.306,12.2999],[.245,.4218,10.9635],[.305,.4306,-2.8346],
   [.37,.404,.742],[.403,.2998,-8.0249],[.45,0]]
 
+// As the shoulders drop, extend both hands for balance. Keep a slight
+// elbow bend at full reach and ease back into the standing recovery.
+const nearReach=[[.5,0],[.57,.013,-.039],[.62,-.0149,-1.095],[.67,-.0456,-.563],
+  [.71,-.1566,-5.049],[.744,-.2632,-.823],[.78,-.1962,4.17],[.828,0]]
+const nearFlex=[[.5,0],[.57,-.0127,-.29],[.62,-.0421,-.755],[.67,-.1253,-1.264],
+  [.71,.0222,8.678],[.744,.2024,2.581],[.78,.1913,-3.409],[.828,0]]
+const farReach=[[.5,0],[.57,.0324,1.87],[.62,.2292,5.489],[.67,.3742,-.934],
+  [.71,.3653,.486],[.744,.3164,-3.402],[.78,.1406,-5.56],[.828,0]]
+const farFlex=[[.5,0],[.57,-.0248,-2.115],[.62,-.293,-8.39],[.67,-.6402,-2.351],
+  [.71,-.6663,-.199],[.744,-.5754,5.467],[.78,-.2928,8.986],[.828,0]]
+
 function jumpArm(t,near) {
-  // At contact, match the previous flight curves in angle and velocity.
   // Keep the elbow behind the ribs through impact. The near fist folds
   // back to the waist before the arm relaxes into the loop's standing pose.
   const upper=near ?
@@ -190,7 +207,8 @@ function jumpArm(t,near) {
   const brace=t<=.5 ? 0 : curve(t,near ?
     [[.5,0],[.632,-.17,-2],[.71,-.28],[.828,0]] :
     [[.5,0],[.65,.24,2],[.71,.3],[.828,0]])
-  const arm=curve(t,upper)+brace,flex=curve(t,bend)
+  const arm=curve(t,upper)+brace+landingOffset(t,near?nearReach:farReach)
+  const flex=curve(t,bend)+landingOffset(t,near?nearFlex:farFlex)
   if(near && t>.054 && t<.45)return [arm+curve(t,launchUpper),flex+curve(t,launchBend)]
   if(!near && t>.068 && t<.45)return [arm+curve(t,farLaunchUpper),flex+curve(t,farLaunchBend)]
   if(near || t<=land)return [arm,flex]

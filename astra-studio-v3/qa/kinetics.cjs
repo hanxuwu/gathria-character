@@ -33,6 +33,13 @@ const launch={
 const launchLabels=['launchX','launchY','launchFarX','launchFarY']
 const runLabels=['nearX','nearY','farX','farY']
 const jumpLabels=['landingX','landingY','landingFarX','landingFarY']
+// Keep the old 80–90 recovery window. The reach also starts before
+// contact, so compare the fists from 77 through the first fold at 83.
+const impact={
+  77:[110,343,385,324],78:[122,380,402,363],79:[134,438,421,456],
+  80:landing[80],81:landing[81],82:landing[82],83:landing[83]
+}
+const impactLabels=['impactX','impactY','impactFarX','impactFarY']
 async function main(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
   try {
@@ -129,6 +136,10 @@ async function main(){
         if(ref) labels.forEach((label,k)=>{
           rows.push([action,frames[i],label,ref[k]??'',values[0][k],values[1][k]].join(','))
         })
+        const reach=action==='jump' && impact[frames[i]]
+        if(reach) impactLabels.forEach((label,k)=>{
+          rows.push([action,frames[i],label,reach[k],values[0][k],values[1][k]].join(','))
+        })
         if(data.soles)for(const key of ['soleClearance','soleLeft','soleRight']){
           rows.push([action,frames[i],key,...data.soles[i].map(s=>s[key])].join(','))
         }
@@ -164,7 +175,7 @@ async function main(){
     }
     if(rows.length>1) {
       fs.writeFileSync('qa/kinetics.csv',rows.join('\n')+'\n')
-      for(const label of [...runLabels,'soleClearance',...launchLabels,...jumpLabels]) {
+      for(const label of [...runLabels,'soleClearance',...launchLabels,...jumpLabels,...impactLabels]) {
         const samples=rows.map(s=>s.split(',')).filter(r=>r[2]===label&&r[3]!=='')
         const mae=k=>samples.reduce((total,r)=>total+Math.abs(r[k]-r[3]),0)/samples.length
         console.log(label,samples.length,mae(4).toFixed(2),mae(5).toFixed(2))
@@ -176,6 +187,11 @@ async function main(){
           assert.equal(samples.length,7)
           const limits={launchX:7,launchY:20,launchFarX:9,launchFarY:10}
           assert.ok(mae(5)<limits[label],label+' takeoff drift')
+        }
+        if(label.startsWith('impact')){
+          assert.equal(samples.length,7)
+          const limits={impactX:5.5,impactY:5,impactFarX:4,impactFarY:5.5}
+          assert.ok(mae(5)<limits[label],label+' impact drift')
         }
         if(label.startsWith('landing')){
           assert.equal(samples.length,11)
