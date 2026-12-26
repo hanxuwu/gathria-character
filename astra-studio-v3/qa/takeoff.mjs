@@ -235,12 +235,28 @@ console.log({settleSpeed,settleAccel,impactAccel:peak(farAccel),elbowAccel})
 // The head follows the body down. Keep one nod and a small counter-motion
 // before the standing seam. Bound the return separately from the faster fall.
 const pitch=[],chin=[],tuck=[]
+const landingPaths={neck:[],head:[],eye:[]}
 for(let i=11*sub;i<=28*sub;i++){
   const {headAngle:a,head:[x,y],neck}=pose('jump',i/(28*sub))
   tuck.push([x-neck[0],y-neck[1]])
+  if(i<=22*sub){
+    landingPaths.neck.push(neck)
+    landingPaths.head.push([x,y])
+    // Fixed near-eye landmark. The exported iris is checked separately.
+    landingPaths.eye.push([x+50.5*Math.cos(a)+64*Math.sin(a),y+50.5*Math.sin(a)-64*Math.cos(a)])
+  }
   if(i<13*sub)continue
   pitch.push([a*180/Math.PI])
   chin.push([x+90*Math.cos(a)+9*Math.sin(a),y+90*Math.sin(a)-9*Math.cos(a)])
+}
+// A smooth neck can still hide a small head recoil as the torso brakes.
+for(const [name,path] of Object.entries(landingPaths)){
+  const velocity=diff(path)
+  for(const axis of [0,1]){
+    const signs=velocity.map(v=>Math.sign(v[axis])).filter(Boolean)
+    assert.deepEqual(signs.filter((s,i)=>!i||s!==signs[i-1]),[1,-1],
+      name+' doubles back during landing on axis '+axis)
+  }
 }
 // The head settles toward the collar just once, then travels forward as
 // the torso brakes. Check the entire sweep, including the subframe seams.

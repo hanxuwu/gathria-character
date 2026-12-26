@@ -77,13 +77,13 @@ function pelvisOffset(t) {
   return curve(t,[[0,0],[.12,0],[.225,-11],[take,-7,140],[.33,-14],[.45,0],
     [.5,0],[.66,23,160],[land,28],[.81,0]])
 }
-// Follow the landing with the head, then ease out of the nod without
-// snapping upright at the idle seam. Join the old flight arc at 7/8
-// of its last Hermite segment, matching both angle and angular velocity.
+// Start the nod before contact. Match the angle and derivative of the
+// final flight segment, then ease out of the nod at the idle seam.
 const flightPitch=[[0,0],[.19,.245],[.365,-.113],[.655,.035]]
-const nodStart=.61875
-const landingPitch=[[nodStart,curve(nodStart,flightPitch),6*.875*.125*.148/.29],
-  [.644,.0407,.936],[.703,.1613,2.342],[.76,.3033,2.213],[.798,.3436],
+const nodStart=0.61
+const nodPhase=(nodStart-.365)/.29
+const landingPitch=[[nodStart,curve(nodStart,flightPitch),6*nodPhase*(1-nodPhase)*.148/.29],
+  [.642,.065,1.91],[.70,.206,2.52],[.752,.326,1.48],[.797,.362],
   [.858,.3052,-.873],[.914,.2215,-2.672],[.963,.0536,-3.747],[.987,-.0018],[1,0]]
 
 // The torso settles between the ankles as the soles level out. Use
@@ -225,8 +225,8 @@ function settle(u) {
 }
 function landingHead(neck,f) {
   if(f<=11.5 || f>=22)return neck
-  const down=9*settle((f-11.5)/4.5)*settle((21.5-f)/4.25)
-  const forward=5.5*settle((f-16)/2.6)*settle((22-f)/3.4)
+  const down=9.2*settle((f-11.5)/4.62)*settle((21.5-f)/4.8)
+  const forward=6.94*settle((f-15.77545)/2.75503)*settle((22-f)/3.46952)
   return [neck[0]+forward,neck[1]+down]
 }
 
@@ -241,7 +241,8 @@ export function launchRise(f,running=false) {
 export function pose(action, phase, {blending=false}={}) {
   const run=action==='run', jump=action==='jump', move=run||action==='walk'
   const cycle=wrap(phase)
-  const windup=jump && !blending ? cycle*28 : 0
+  const jumpFrame=jump ? cycle*28 : 0
+  const windup=blending ? 0 : jumpFrame
   const rise=launchRise(windup)
   // Retime the anticipation and recovery around a constant-gravity flight.
   const t=jump ? curve(cycle,[
@@ -263,7 +264,10 @@ export function pose(action, phase, {blending=false}={}) {
     headAngle=.026*sin(2*PI*t)-.009*sin(4*PI*t)
     hair=.18*sin(2*PI*t)
   }
-  const hip=[x,y], neck=link(hip,-lean,-128)
+  // Let the upper torso follow through as the feet plant at frame 16.24.
+  // The arms keep their existing reach while the collar follows the neck.
+  const carry=jump ? .042*settle((jumpFrame-15.62)/2.2)*settle((21-jumpFrame)/3.18) : 0
+  const hip=[x,y], neck=link(hip,-lean-carry,-128)
   function limb(side) {
     const near=side<0, q=wrap(p+(near?0:.5))
     // Match the vertical offset between the two foot planes.
@@ -315,7 +319,7 @@ export function pose(action, phase, {blending=false}={}) {
     const wrist=link(elbow,upper+bend,44)
     return {...leg,shoulder,elbow,wrist}
   }
-  const head=jump ? landingHead(neck,cycle*28) : neck
+  const head=jump ? landingHead(neck,jumpFrame) : neck
   const body={hip,neck,head,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
   if(rise)body.shoulderRise=rise
   return body
