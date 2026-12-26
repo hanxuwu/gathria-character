@@ -156,8 +156,14 @@ async function main(){
           }
         }
         const mean=errors.reduce((sum,v)=>sum+v,0)/errors.length
-        assert.ok(mean<=21,'boots drift forward during tuck')
+        assert.ok(mean<=17,'boots drift forward during tuck')
         console.log('Takeoff contour MAE (69–72)',mean)
+        const apex=[73,74,75].flatMap(f=>{
+          const [ref,,current]=data.soles[frames.indexOf(f)]
+          return ['soleLeft','soleRight'].map(key=>Math.abs(current[key]-ref[key]))
+        })
+        assert.ok(Math.max(...apex)<=13 && apex.reduce((s,x)=>s+x,0)/apex.length<=7.5,
+          'shoe contours drift at the apex')
         const descent=[]
         for(const f of [74,75,76,77,78,79]){
           const [ref,,current]=data.soles[frames.indexOf(f)]
@@ -169,7 +175,7 @@ async function main(){
           }
         }
         const average=descent.reduce((sum,v)=>sum+v,0)/descent.length
-        assert.ok(average<=12,'boots drift forward on descent')
+        assert.ok(average<=5,'boots drift forward on descent')
         console.log('Descent contour MAE (74–79)',average)
       }
     }

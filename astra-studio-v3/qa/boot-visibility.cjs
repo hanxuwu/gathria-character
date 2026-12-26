@@ -49,8 +49,8 @@ function measure(flip){
     }
   }
   return Rig.looks.map(look=>{
-    const samples=[],outline=[]
-    for(let i=-8;i<=24;i++){
+    const outline=[]
+    function sample(i){
       const f=i/8,segment=f<0?4:5,t=f<0?1+f/18:f/28
       const {body,face}=Rig.sampleSequence(segment,t)
       const options={...face,flip}
@@ -63,9 +63,13 @@ function measure(flip){
       Rig.drawCharacter(c,body,look,options)
       const visible=area()
       if(!exposed || visible>exposed)throw Error('Missing far boot mask')
-      samples.push({f,exposed,visible,fraction:+(visible/exposed).toFixed(5)})
+      return {f,exposed,visible,fraction:+(visible/exposed).toFixed(5)}
     }
-    return {look:look.id,samples,outline,flip}
+    const samples=Array.from({length:33},(_,i)=>sample(i-8))
+    // Kling 69–81. The rear boot passes behind the near shin a second
+    // time as the legs fold, then emerges before landing.
+    const tuck=Array.from({length:97},(_,i)=>sample(i+6*8))
+    return {look:look.id,samples,tuck,outline,flip}
   })
 }
 
@@ -89,11 +93,16 @@ async function main(){
     const cases=[...await page.evaluate(measure,false),...await page.evaluate(measure,true)]
     fs.writeFileSync(process.argv[2]||'qa/boot-visibility.json',JSON.stringify(cases,null,2)+'\n')
     assert.equal(cases.length,10)
-    for(const {look,samples,outline,flip} of cases){
+    for(const {look,samples,tuck,outline,flip} of cases){
       const values=samples.map(s=>s.fraction)
       const low=values.indexOf(Math.min(...values))
       console.log(look,flip?'left':'right',outline,'56/63/64/65/66',values.filter((_,i)=>i%8===0),'minimum at',samples[low].f)
       if(process.env.RIG_DIR)continue
+      assert.ok(tuck.every(s=>s.fraction>.4) && tuck[40].fraction>.64,
+        look+' rear boot disappears behind the knee during the tuck')
+      for(let i=1;i<tuck.length;i++)
+        assert.ok(Math.abs(tuck[i].fraction-tuck[i-1].fraction)<.065,
+          look+' rear boot flickers during tuck at '+(63+tuck[i].f))
       // The reference moves back between 56 and 63. Keep the end of
       // the run stable while reducing how far ahead the gather starts.
       if(look==='chalk-sailor'){

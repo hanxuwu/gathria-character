@@ -15,12 +15,15 @@ function clearance({ankle:[,y],footAngle:a},floor) {
 }
 
 const sides=['near','far']
+const separation=p=>p.far.ankle[0]-p.near.ankle[0]
 const last={near:-Infinity,far:-Infinity}, apex={near:0,far:0}
 const lastPitch={near:Infinity,far:Infinity}
 let minGap=Infinity
 for (let i=2000; i<=5800; ++i) {
   const t=i/10000, body=pose('jump',t), old=previous('jump',t)
   const gap=body.far.knee[0]-body.near.knee[0]
+  const atApex=t>=.36 && t<=.39
+  if(atApex)assert.ok(Math.abs(separation(body)-separation(old))<1e-10,'ankles splay at apex')
   minGap=Math.min(minGap,gap)
   assert.ok(gap>49,`knees too close at ${t}`)
   for (const side of sides) {
@@ -39,7 +42,17 @@ for (let i=2000; i<=5800; ++i) {
       assert.ok(angle>=-1e-8 && angle<=lastPitch[side]+1e-8, `${side} shoe reversed at ${t}`)
       lastPitch[side]=angle
     }
-    if (t>=.36 && t<=.39) assert.deepEqual(body[side],old[side])
+    if (atApex) {
+      // Both feet retract together. Pin the rest of the V2 apex, including
+      // ankle elevation, pitch and the complete arm pose on each side.
+      const {ankle:[x,y],knee,kneeDepth,...fixed}=body[side]
+      const {ankle:[ox,oy],knee:oldKnee,kneeDepth:oldDepth,...base}=old[side]
+      assert.deepEqual(fixed,base)
+      assert.equal(y,oy)
+      assert.ok(ox-x>20 && ox-x<21.1,side+' ankle leaves the tuck')
+      assert.ok(kneeDepth>25 && kneeDepth<46 && knee[0]<oldKnee[0] && kneeDepth>oldDepth,
+        side+' knee projects past the original tuck')
+    }
   }
 }
 for (const t of Object.values(apex)) assert.ok(t>.36 && t<.39)
@@ -146,6 +159,22 @@ for(const side of sides){
         label+' reverses during tuck')
     }
   }
+}
+
+// A short projected shin must come from a continuous turn in depth.
+// The far knee leads the near knee. Both return to profile before contact.
+const foldStart=70.75
+const fold=Array.from({length:(78-foldStart)*sub+1},(_,i)=>jumpFrame(foldStart+i/sub))
+for(const side of sides){
+  const depth=fold.map(p=>p[side].kneeDepth)
+  const top=depth.indexOf(Math.max(...depth))
+  const turn=foldStart+top/sub
+  assert.ok(Math.abs(turn-(side==='far'?73:74.3))<.35,side+' knee turns at the wrong time')
+  assert.equal(depth[0],0)
+  assert.equal(depth.at(-1),0)
+  const v=diff(depth.map(z=>[z]))
+  assert.ok(v.every(([vz],i)=>i<top?vz>=0:vz<=0),side+' knee twists back during tuck')
+  assert.ok(peak(v)<35 && peak(diff(v))<55,side+' knee snaps in depth')
 }
 
 // Cover the whole descent, including the brief knee reversal that used

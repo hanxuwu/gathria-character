@@ -197,9 +197,13 @@ def browser_checks(verify_downloads=False):
             all(len(case['samples']) == 33 and
                 all(row['f'] == i / 8 - 1 for i, row in enumerate(case['samples'])) and
                 case['samples'][8]['fraction'] > .97 and case['samples'][24]['fraction'] > .6 and
+                len(case.get('tuck', [])) == 97 and
+                all(row['f'] == 6 + i / 8 and row['fraction'] > .4
+                    for i, row in enumerate(case['tuck'])) and
+                case['tuck'][40]['fraction'] > .64 and
                 (case['look'] != 'chalk-sailor' or
                  (abs(case['outline'][0] - 159) <= 20 and abs(case['outline'][1] - 98) <= 53))
-                for case in boots), 'trailing boot through takeoff in both directions')
+                for case in boots), 'trailing boot through takeoff and tuck in both directions')
     hands = load(QA / 'hand-visibility.json')
     reach = [hands, *hands['others']]
     require([case['look'] for case in reach] == styles and

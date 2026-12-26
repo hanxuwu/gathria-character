@@ -108,11 +108,15 @@ function leap(t) {
   const hair=curve(t,[[0,0],[.106,-.52],[.244,.94],[.395,-.44],[.605,-.73],[.732,-.96],[.842,.93],[.908,.065],[.972,-.30],[1,0]])
   return {x,y,arc,lean,headAngle,hair,scarf}
 }
-// Pull both ankles back through the first part of flight. Zero endpoint
-// velocities preserve the planted toe and the original apex trajectory.
-const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],[.45,0]]
-// Start braking after the tuck. Keep the old arc through the apex and
-// match its value and tangent where the two feet start to separate.
+// Hold both boots behind the hips through the apex. A shared offset
+// preserves their spacing and leaves the vertical arc and pitch intact.
+const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],
+  [.44,-20,-40],[.49,-21],[.56,-10,180],[.64,0]]
+// Turn the knees towards the camera as the heels come back. The near
+// shin foreshortens later so it clears more of the far boot.
+const nearTurn=[[.367,0],[.42,.405,8],[.45,.59,3.8],[.515,.78],[.58,.35,-14],[.64,0]]
+const farTurn=[[.367,0],[.45,.47],[.64,0]]
+// Match value and tangent where the two feet start to separate.
 const descent=.494
 function anklePath(side,x) {
   const near=side<0, a=near?-6:26, b=near?5:34
@@ -149,7 +153,8 @@ function jumpLeg(t,hip,side,arc) {
     [.367,near?80:86,near?-570:-415],[.468,near?53:68],
     [.523,near?70:80,365],[.576,near?107:110,760],[.618,near?139:137,730],
     [.66,near?162:160,240],[.684,near?161:159,-390],[land,dy1,-speed]])
-  return solveLeg(hip,[hip[0]+dx(t)+curve(t,tuckOffset),arc+lane+dy],a,pole)
+  const turn=t>.367 ? curve(t,near?nearTurn:farTurn) : 0
+  return solveLeg(hip,[hip[0]+dx(t)+curve(t,tuckOffset),arc+lane+dy],a,pole*cos(turn))
 }
 
 // Far arm offsets in radians. Keep the reach for balance at contact, then
