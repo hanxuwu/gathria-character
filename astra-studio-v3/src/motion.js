@@ -189,9 +189,17 @@ function jumpLeg(t,hip,side,arc) {
   const pull=near ? 0 : .08*pulse(t,.2,.286,.327)
   // Turn both knees towards the camera through extension. Return to
   // the tuck before the near shin crosses the far boot.
-  const pole=jumpPole(t,near)-pull-(near ? .135 : .095)*pulse(t,.21,.278,.327)
+  const turn=pulse(t,.21,.278,.327)
+  const pole=jumpPole(t,near)-pull-(near ? .135 : .23)*turn
+  // As the far knee faces the viewer, let the cuff ride up the shin.
+  // Use the same turn for the planted and airborne parts of the motion.
+  function solve(ankle) {
+    const leg=solveLeg(hip,ankle,a,pole)
+    if(!near && turn>0)leg.hemRise=1.5*turn
+    return leg
+  }
   if (t<=take || t>=land) {
-    return solveLeg(hip,roll(x,floor,a),a,pole)
+    return solve(roll(x,floor,a))
   }
   const [,y0]=roll(x,floor,pitch)
   // The ankle follows the flight arc independently of the torso. At
@@ -210,7 +218,7 @@ function jumpLeg(t,hip,side,arc) {
   // straightens, with no added velocity or acceleration at either end.
   const drop=near ? settle((t-.5)/.046)*settle((.607-t)/.061) : 0
   const ankle=[hip[0]+dx(t)+curve(t,tuckOffset)-2.05*drop,arc+lane+dy+3.1*drop]
-  return solveLeg(hip,ankle,a,pole)
+  return solve(ankle)
 }
 
 // Far arm offsets in radians. Keep the reach for balance at contact, then

@@ -105,13 +105,16 @@ def check_lift(style, frames):
             label = f'{style} frame {frame} alpha {threshold}'
             if abs(legs) > leg_limit or abs(local) > local_limit:
                 raise ValueError(f'{label} leg or relative shoe drift {(legs, local)}')
-            if 69 <= frame <= 72:
+            if 68 <= frame <= 72:
                 ref_area, ref_width = leg_opening(a, y0, threshold)
                 area, width = leg_opening(b, y1, threshold)
                 # Keep the legs visibly apart at release. They overlap
                 # as the near shin swings across the far leg.
-                if frame == 69:
-                    if area < ref_area / 2 or area > ref_area + 420 or width > ref_width + 12:
+                if frame == 68:
+                    if area > ref_area + 360 or width > ref_width + 19:
+                        raise ValueError(f'{label} opening before release {(area, width)}')
+                elif frame == 69:
+                    if area < ref_area / 2 or area > ref_area + 270 or width > ref_width + 10:
                         raise ValueError(f'{label} opening at release {(area, width)}')
                 elif area > ref_area + 16 or width > ref_width + 3:
                     raise ValueError(f'{label} opening during tuck {(area, width)}')
@@ -133,5 +136,5 @@ if __name__ == '__main__':
         raise ValueError('Expected all five outfits')
     (QA / 'landing-outline.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Verified lower leg and shoe alignment in 5 packs at frames 68–76')
-    print('Verified inner leg spacing in 5 packs at frames 69–72')
+    print('Verified inner leg spacing in 5 packs at frames 68–72')
     print('Verified both trouser edges and sole placement in 5 packs at frames 77 and 78')

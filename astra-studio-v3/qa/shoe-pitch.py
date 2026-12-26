@@ -86,7 +86,7 @@ def check_lift(threshold):
             overlap = silhouette_iou(kling, astra, reference)
             if overlap < .81:
                 raise ValueError(f'Far shoe silhouette drift at threshold {threshold}: {overlap}')
-    if errors[0] >= 9 or errors[1] >= 5.2:
+    if errors[0] >= 8.2 or errors[1] >= 5.2:
         raise ValueError(f'Far shoe pitch drift at threshold {threshold}: {errors}')
     print(f'Far shoe {threshold}, angle errors (69–70) {errors[0]:.2f}°, {errors[1]:.2f}°')
 

@@ -41,6 +41,7 @@ function leg(c,l,look,far) {
   const slack=l.drape || 0;
   // The far leg folds behind the near knee. Let the extra fabric
   // continue down the calf and taper it before the shoe opening.
+  const shinScale=1-(l.hemRise||0)/72;
   const calf=far ? slack*.75 : 0;
   const hem=far ? slack*.25 : 0;
   // Take in just the front outline, keeping the seam and cuff fixed.
@@ -50,7 +51,8 @@ function leg(c,l,look,far) {
   // Joined thigh and shin outlines are laid down before the fabric fill.
   for(let pass=0;pass<2;pass++){
     const draw=(a,b,upper)=>bone(c,a,b,d=>{
-      c.scale(1,d/72);
+      // Keep the shin attached at the knee as the cuff lifts off the boot.
+      c.scale(1,(upper ? d : d*shinScale)/72);
       const {path,grad,line,dot}=paint(c);
       const shape=upper?
         `M-${seat} 0 Q-26 -27 0 -28 Q${33-pinch} -26 ${32-pinch} 2 C${31-pinch} 34 ${26-pinch} 48 ${23-pinch} 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
@@ -80,7 +82,7 @@ function leg(c,l,look,far) {
       const dx=b[0]-a[0], dy=b[1]-a[1], k=-9/len(a,b);
       return [a[0]+dx*t-dy*k,a[1]+dy*t+dx*k];
     };
-    const thigh=t=>point(l.hip,l.knee,t), shin=t=>point(l.knee,l.ankle,t);
+    const thigh=t=>point(l.hip,l.knee,t), shin=t=>point(l.knee,l.ankle,t*shinScale);
     const seam=new Path2D();
     seam.moveTo(...thigh(.03));seam.lineTo(...thigh(.72));
     seam.bezierCurveTo(...thigh(1.06),...shin(-.06),...shin(.28));

@@ -104,6 +104,18 @@ for(const [side,start,end] of [['near',69,79.25],['far',68,73]]){
   assert.ok(peak(panelRate)<14 && peak(diff(panelRate))<18,side+' trouser panel snaps')
   console.log({side,panelRate:peak(panelRate),panelAccel:peak(diff(panelRate))})
 }
+// The far knee turns toward the camera while the toe still supports
+// the body. Do not let the projected bend invert or the cuff jump.
+const release=Array.from({length:3*sub+1},(_,i)=>jumpFrame(67+i/sub).far)
+const hem=release.map(leg=>[leg.hemRise??0])
+const hemVelocity=diff(hem)
+const front=release.map(({hip:[x,y],knee:[a,b],ankle:[u,v]})=>
+  ((a-x)*(v-y)-(b-y)*(u-x))/Math.hypot(u-x,v-y))
+assert.ok(Math.min(...front)>.2 && Math.min(...front)<1,'far knee projection at push-off')
+assert.ok(hem[0][0]===0 && hem.at(-1)[0]===0 && hem.every(([v])=>v>=0 && v<=1.5)
+  && hem[2*sub][0]>1.3,'far cuff misses the turn')
+assert.ok(peak(hemVelocity)<2.5 && peak(diff(hemVelocity))<6.5,'far cuff snaps')
+console.log({minKneeProjection:Math.min(...front),hemRate:peak(hemVelocity),hemAccel:peak(diff(hemVelocity))})
 // Check the rotation itself: moving the toe smoothly does not rule out
 // an abrupt change of pitch over a moving ankle.
 const shoePitch=Array.from({length:5*sub+1},(_,i)=>[jumpFrame(72+i/sub).near.footAngle*180/Math.PI])
