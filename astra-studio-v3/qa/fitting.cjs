@@ -244,8 +244,30 @@ function scan({midpoint,continuous,initial}) {
       max(panel+'PrintSpill',outside)
       fail(panel+'InkOutside',outside);fail(panel+'MissingInk',area<30?1:0)
     }
-    // Bilinear cell Jacobian extrema occur at the corners.
     const pts=warp.points
+    if(continuous && p.shoulderRise>0){
+      // Compare the rendered grid against the same pose with no shoulder pull.
+      // The sleeve side must follow the shoulder without moving the collar or hem.
+      const lift=arm=>Math.max(0,1-(arm.elbow[1]-arm.shoulder[1])/55)
+      const neutral=Rig.pattern(lift(p.near),lift(p.far),(p.near.shoulder[0]-p.neck[0]+31)*.11).points
+      const follow=(neutral[0][1][1]-pts[0][1][1])/p.shoulderRise
+      min('shoulderFollow',follow);max('shoulderFollow',follow)
+      fail('detachedShoulder',follow<.5 || follow>.85?1:0)
+      // A positive Jacobian alone cannot detect stretched print along the shoulder.
+      const edge=grid=>Math.hypot(...grid[0][1].map((x,k)=>x-grid[0][2][k]))
+      const stretch=edge(pts)/edge(neutral)
+      max('shoulderEdgeRatio',stretch)
+      fail('stretchedShoulder',stretch>1.25?stretch:0)
+      let drift=0
+      for(const [j,row] of pts.entries())for(const [i,[x,y]] of row.entries()){
+        if(i<2 && j<5)continue
+        const [a,b]=neutral[j][i]
+        drift=Math.max(drift,Math.hypot(x-a,y-b))
+      }
+      max('shoulderAnchorDrift',drift)
+      fail('shoulderPullOutsideSeam',drift>1e-7?drift:0)
+    }
+    // Bilinear cell Jacobian extrema occur at the corners.
     for(let j=1;j<pts.length;j++)for(let k=1;k<pts[j].length;k++){
       for(const row of [j-1,j])for(const col of [k-1,k]){
         const a=pts[row][k],b=pts[row][k-1],c=pts[j][col],d=pts[j-1][col]

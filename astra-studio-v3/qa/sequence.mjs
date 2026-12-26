@@ -43,8 +43,11 @@ for(let i=0;i<=playlist.length;i++){
     const {body,face}=sampleSequence(segment,t)
     const cur=points(body)
     if((segment===4 && frame>=12)||(segment===5 && frame<=3)){
-      const {elbow,wrist}=body.near
-      backswing.push({elbow,wrist,fist:wrist.map((v,k)=>v+14*(v-elbow[k])/44)})
+      const {shoulder,elbow,wrist}=body.near
+      const angle=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI
+      const forearm=angle(elbow,wrist)
+      backswing.push({shoulder,elbow,wrist,forearm,bend:forearm-angle(shoulder,elbow),
+        fist:wrist.map((v,k)=>v+14*(v-elbow[k])/44)})
     }
     if((segment===4 && frame>=15)||(segment===5 && frame<=3)){
       const {far:{elbow,wrist},neck:[x,y],headAngle:a}=body
@@ -129,7 +132,21 @@ for(const joint of ['elbow','wrist','fist']){
   assert.ok(acceleration<(joint==='elbow'?51:78),joint+' snaps before the shared crouch')
   nearPeaks[joint]={acceleration,turns}
 }
-result.backswing={units:'px/frame² at 24 Hz, X and Y direction changes',nearPeaks}
+// Near shoulder and projected fist at 63–65. The hand tracks the reference
+// while the elbow closes just once on the way to the shared crouch.
+const approach=[6,7,8].map(i=>backswing[i*sub])
+assert.ok(approach.every(({shoulder,fist},i)=>Math.abs(shoulder[1]-[470,483,506][i])<3 &&
+  Math.abs(fist[1]-[461,455,453][i])<[4,4,9][i]),'shoulder or fist drifted during the gather')
+const angular={}
+for(const joint of ['forearm','bend']){
+  const speed=backswing.slice(1).map((p,i)=>(p[joint]-backswing[i][joint])*sub)
+  const signs=speed.map(Math.sign).filter(Boolean)
+  const turns=signs.filter((s,i)=>i && s!==signs[i-1]).length
+  const acceleration=Math.max(...speed.slice(1).map((v,i)=>Math.abs(v-speed[i])*sub))
+  assert.ok(turns<=(joint==='bend'?1:3) && acceleration<(joint==='bend'?60:45),joint+' reverses or snaps')
+  angular[joint]={turns,acceleration}
+}
+result.backswing={units:'px/frame² and degrees/frame² at 24 Hz, direction changes',nearPeaks,angular,approach}
 const limits={}
 for(const joint of ['ankle','toe','heel','knee']){
   const velocity=diff(rearBoot.map(p=>p[joint]))

@@ -19,6 +19,20 @@ function pole(m){
   return Math.atan2(m.kneeDepth,Math.hypot(m.knee[0]-x,m.knee[1]-y))
 }
 
+// In the running approach the near shoulder rises before the forearm
+// straightens. Ease the shoulder back down to the shared crouch.
+// [frame relative to 63, rotation offset in radians, tangent per frame]
+const gatherForearm=[
+  [-2,0],[-1,0.06447,0.06928],[0,0.11045,0.01406],
+  [0.6,0.08669,-0.09961],[1.1,0.00925,-0.27952],[1.6,-0.11907,-0.22973],
+  [2,-0.16998,0.01582],[2.45,-0.09527,0.2722],[3,0]
+]
+function shoulderRise(f){
+  if(f==null || f<=-3.25 || f>=3)return 0
+  const u=Math.min(1,(f+3.25)/3.25),v=Math.min(1,(3-f)/1.9)
+  return 12*u*u*u*(10+u*(6*u-15))*v*v*v*(4-3*v)
+}
+
 // Interpolate rotations, then rebuild rigid bones. Project the knee toward
 // the viewer as the stance opens from profile to the three-quarter rest.
 function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
@@ -27,6 +41,7 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
   const tilt=mix(angle(a.neck,a.hip),angle(b.neck,b.hip),u)
   const lean=mix(tilt,-.32,drive)
   const neck=end(hip,lean,-128)
+  const rise=shoulderRise(gatherFrame)
   function limb(side) {
     const l=a[side],r=b[side],floor=side==='near'?710:698
     const socket=point(l.hip,r.hip,u)
@@ -66,6 +81,10 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     const rotation=(p,q,key)=>mix(mix(angle(l[p],l[q]),angle(r[p],r[q]),u),key,drive)
     let upper=rotation('shoulder','elbow',near?-1.84:.98)
     let forearm=rotation('elbow','wrist',near?-1.39:2.52)
+    if(near && rise){
+      shoulder[1]-=rise
+      if(gatherFrame>-2)forearm+=curve(gatherFrame,gatherForearm)
+    }
     if(near && gatherFrame!=null && gatherFrame>-1 && gatherFrame<3){
       // Carry the backswing into the crouch. Rotate both bones together
       // to keep the elbow bend and blend out before the shared jump.
@@ -88,6 +107,7 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
   // Cut blends end before the jump's landing tuck.
   const body={hip,neck,head:neck,headAngle:mix(mix(a.headAngle,b.headAngle,u),.18,drive),
     hair:mix(a.hair,b.hair,u),scarf:mix(a.scarf,b.scarf,u),near:limb('near'),far:limb('far')}
+  if(rise)body.shoulderRise=rise
   for(const k of Object.keys(face))face[k]=mix(face[k],to.face[k],u)
   return {body,face}
 }

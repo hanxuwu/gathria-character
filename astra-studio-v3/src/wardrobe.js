@@ -190,7 +190,7 @@ export function sleeve(c,look,near,fold=0) {
   });
 }
 
-export function pattern(nearLift,farLift,bodyTwist) {
+export function pattern(nearLift,farLift,bodyTwist,shoulderRise=0) {
   return lattice(126,126,6,7,(x,y)=>{
     const t=y/128, armWeight=Math.exp(-(((y-38)/42)**2));
     const lift=nearLift*Math.max(0,-x/60)+farLift*Math.max(0,x/60);
@@ -198,7 +198,9 @@ export function pattern(nearLift,farLift,bodyTwist) {
     // into the torso. Only the outside edge carries the full arm pull.
     const d=Math.min(1,Math.max(0,(Math.abs(x)-23)/38,(y-30)/43));
     const weight=d*d*(3-2*d);
-    return [x + weight*(Math.sin(t*Math.PI)*bodyTwist + 2*lift*armWeight),
-      y + weight*(-7*lift*armWeight - 3.5*lift*t*t + x*bodyTwist*.012*t)];
+    // Pull only the two outer columns toward the sleeve. Anchor the collar and hem.
+    const pull=x < -21 && y<90 ? .7*shoulderRise*Math.min(1,(-x-21)/21)*(1-y/90)**2 : 0;
+    return [x - .3*pull + weight*(Math.sin(t*Math.PI)*bodyTwist + 2*lift*armWeight),
+      y - pull + weight*(-7*lift*armWeight - 3.5*lift*t*t + x*bodyTwist*.012*t)];
   });
 }

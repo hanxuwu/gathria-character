@@ -153,7 +153,7 @@ export function drawCharacter(c,body,look,options={}) {
   const {neck,hip,near,far,headAngle,hair}=body;
   const rot=angle(neck,hip);
   const lift=l=>Math.max(0,1-(l.elbow[1]-l.shoulder[1])/55);
-  const warp=pattern(lift(near),lift(far),(near.shoulder[0]-neck[0]+31)*.11);
+  const warp=pattern(lift(near),lift(far),(near.shoulder[0]-neck[0]+31)*.11,body.shoulderRise);
   c.save();
   if(options.flip){c.translate(512,0);c.scale(-1,1)}
   leg(c,far,look,true);
