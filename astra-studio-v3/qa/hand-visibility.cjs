@@ -88,14 +88,18 @@ function measure({frames,style}){
   }
   // Check the continuous swing too: at playback rates above 24 Hz, a
   // stray flash just before or after the rear extreme is easy to miss.
-  const rearSweep=Array.from({length:33},(_,i)=>{
-    const klingFrame=41+i/8,t=(klingFrame-frames[0])/frames.length
+  // Keep chronological order across the last-to-first frame boundary.
+  const sweep=(from,to)=>Array.from({length:(to-from)*8+1},(_,i)=>{
+    const offset=(from-frames[0]+i/8)%frames.length
+    const klingFrame=frames[0]+offset,t=offset/frames.length
     const {visibleFraction}=hand(t,true,Rig.pose('run',t).far)
     return {klingFrame,visibleFraction}
   })
   return {
     action:'run',look:look.id,
-    rearSweep,
+    rearSweep:sweep(41,45),
+    emerge:sweep(46,49),
+    withdraw:sweep(55,58),
     units:'512x768 native px, origin top left, +y down. Area counts pixels with alpha >=128. Centroid is mean pixel center [x,y], null at zero area.',
     method:'Full = first fingers fill only, excluding outline. Visible = full after removing subsequent paint outside that fingers call. klingFrame labels timing only.',
     frames:frames.map((klingFrame,frame)=>{
@@ -126,8 +130,16 @@ function measure({frames,style}){
       // Old rigs are comparison data. Only enforce the current renderer's checks.
       if(process.env.RIG_DIR)continue
       if(test.frames.length!==18 || near<.999 ||
-         fraction(39)<.10 || fraction(47)<.40 || fraction(56)<.50)
+         fraction(39)<.24 || fraction(47)<.60 || fraction(56)<.84 ||
+         test.frames.slice(9,17).some(f=>f.far.visibleFraction<.96))
         throw Error('Unexpected running hand occlusion: '+test.look)
+      for(const [samples,direction] of [[test.emerge,1],[test.withdraw,-1]]){
+        for(let i=1;i<samples.length;i++){
+          const delta=samples[i].visibleFraction-samples[i-1].visibleFraction
+          if(direction*delta<-.01)
+            throw Error('Far fist flickers at '+test.look+' '+samples[i].klingFrame)
+        }
+      }
       if(fraction(41) || fraction(45) || fraction(42)<.04 ||
          fraction(43)<=fraction(42) || fraction(43)>.5 ||
          fraction(44)<=0 || fraction(44)>=fraction(42) ||

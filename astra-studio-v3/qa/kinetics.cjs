@@ -115,6 +115,10 @@ async function main(){
           assert.equal(samples.length,11)
           assert.ok(mae(5)<(label==='landingX'?6:26),label+' recovery drift')
         }
+        if(label.startsWith('far')){
+          assert.equal(samples.length,11)
+          assert.ok(mae(5)<(label==='farX'?2.7:1.8),label+' stride drift')
+        }
       }
     }
   }finally{await browser.close()}

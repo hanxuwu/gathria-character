@@ -9,6 +9,14 @@ const wrap = t => t - Math.floor(t)
 const wave = t => cos(2*PI*t)
 const link = ([x,y], angle, length) => [x+length*sin(angle), y+length*cos(angle)]
 
+// Far arm corrections in radians over the 18-frame stride. Ease the elbow
+// back just as the fist clears the hem, then let the forearm lead the
+// return. Both offsets and velocities reach zero at the loop boundary.
+const farUpperOffset=[[7,0],[8,0,-.046],[9.4,-.10],[12,.04],[14.4,0],
+  [15.85,-.034],[17.2,.025],[18,0]]
+const farForearmOffset=[[7,0],[8,0],[9.6,.026],[12,-.021],[14.6,.052],
+  [16.55,-.10],[18,0]]
+
 // Cubic Hermite keys [phase, value, velocity per cycle]. Missing tangents
 // imply a stationary extremum. The takeoff/landing tangents match gravity.
 export function curve(t, keys) {
@@ -182,9 +190,14 @@ export function pose(action, phase) {
       upper=near ?
         -.7953+.9194*cos(pump+.0516)+.2375*cos(2*pump-.5845)-.0452*cos(3*pump-1.155) :
         -.6594+1.041*cos(pump+.1277)-.3663*cos(2*pump-.1374)+.0451*cos(3*pump+.2356)+(.6465-lead*(.1395+.2349*lead))*behind
-      const forearm=near ?
+      let forearm=near ?
         .8943+1.1827*cos(pump+.0524)-.0895*cos(2*pump-1.1595)-.0423*cos(3*pump-1.073) :
         1.1051+1.1582*cos(pump+.1366)-.2947*cos(2*pump-.6638)+.1226*cos(3*pump+.3887)+(.0995-lead*(.2791+.3192*lead))*behind
+      const frame=t*18
+      if(!near && frame>7) {
+        upper+=curve(frame,farUpperOffset)
+        forearm+=curve(frame,farForearmOffset)
+      }
       bend=forearm-upper
     } else if(move) {
       upper=-.18-.91*wave(q-.016)
