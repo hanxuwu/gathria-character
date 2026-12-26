@@ -67,4 +67,24 @@ const pinned=()=>['visible']
   await assert.rejects(bad,/decode failed/)
   await fresh(cache,'broken')
 }
-console.log('Atlas byte budget, LRU, pins, priority, late completion and retry passed')
+{
+  // Share a stalled prefetch with a foreground request. A blocked decode
+  // must release its slot even when changing src never settles the promise.
+  const cache=atlasCache(pinned,25)
+  const warm=cache.warm('stalled'),stale=jobs.at(-1)
+  const waiting=cache.load('stalled')
+  assert.equal(cache.load('stalled'),waiting)
+  await assert.rejects(waiting,{name:'TimeoutError'})
+  await warm
+  assert(stale.aborted)
+  const retry=cache.warm('stalled'),replacement=jobs.at(-1)
+  assert.notEqual(replacement,stale)
+  stale.finish()
+  await Promise.resolve()
+  const current=cache.load('stalled')
+  replacement.finish()
+  await retry
+  assert.equal(await current,replacement)
+  assert.equal(await cache.load('stalled'),replacement)
+}
+console.log('Atlas byte budget, LRU, pins, priority, timeout, late completion and retry passed')

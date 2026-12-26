@@ -59,3 +59,19 @@ for(const side of sides){
   assert.ok(Math.abs(jumpFrame(78)[side].footAngle)<Math.PI/18,`${side} shoe still pointed before landing`)
 }
 console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180/Math.PI})
+
+// A pose can match the sampled fist positions but snap between them.
+// Follow the same wrist extrapolation as kinetics.cjs, through the loop.
+let lastFist,peakReturn=0,peakBend=0
+const sub=128
+for(let i=17*sub;i<=28*sub;i++){
+  const {shoulder,elbow,wrist}=pose('jump',i/(28*sub)).near
+  const angle=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])
+  const fist=wrist.map((w,d)=>w+14*(w-elbow[d])/44)
+  peakBend=Math.max(peakBend,angle(elbow,wrist)-angle(shoulder,elbow))
+  if(i>23*sub)peakReturn=Math.max(peakReturn,sub*Math.hypot(fist[0]-lastFist[0],fist[1]-lastFist[1]))
+  lastFist=fist
+}
+assert.ok(peakReturn<24,'near fist snaps on return to rest')
+assert.ok(peakBend<2.5,'elbow overfolds on landing')
+console.log({peakReturn,peakBend})

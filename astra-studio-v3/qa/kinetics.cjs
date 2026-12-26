@@ -3,6 +3,7 @@
 const { chromium } = require('playwright')
 const { buildSync } = require('esbuild')
 const fs = require('node:fs')
+const assert = require('node:assert/strict')
 const catalog = require('../assets/kling/index.json')
 // Approximate centers of the visible fists, manually read from chalk-sailor
 // rects on the 512x768 canvas. Far-hand fragments hidden by the shirt are
@@ -14,6 +15,12 @@ const fists=[
   [154,507,350,460],[158,515,349,473],[173,530,345,495],
   [196,539,335,525],[227,540,317,539]
 ]
+// Near fist on the same sailor sheet, first grounded sample through
+// final recovery. Keep the two frames returning to rest in the metric.
+const landing={
+  80:[138,512],81:[165,560],82:[190,565],83:[204,556],84:[210,545],
+  85:[214,535],86:[217,528],87:[222,524],88:[219,524],89:[212,515],90:[204,499]
+}
 async function main(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
   try {
@@ -44,12 +51,12 @@ async function main(){
           }
           throw Error('empty frame')
         }
-        const measures=frames.map((_,i)=>{
+        const centers=frames.map((_,i)=>[Earlier,Current].map(rig=>{
+          const p=rig.pose(action,i/frames.length)
+          return [p.near,p.far].flatMap(l=>l.wrist.map((w,d)=>Math.round(w+14*(w-l.elbow[d])/44)))
+        }))
+        const heights=action==='jump' && frames.map((_,i)=>{
           const t=i/frames.length
-          if(action==='run') return [Earlier,Current].map(rig=>{
-            const p=rig.pose(action,t)
-            return [p.near,p.far].flatMap(l=>l.wrist.map((w,d)=>Math.round(w+14*(w-l.elbow[d])/44)))
-          })
           return [null,Earlier,Current].map(rig=>{
             ctx.clearRect(0,0,512,768)
             const [x,y,w,h,a,b]=rects[i]
@@ -86,22 +93,28 @@ async function main(){
           }
           c.restore()
         }
-        return {img:cv.toDataURL(),measures}
+        return {img:cv.toDataURL(),centers,heights}
       },{url,rects,action,frames,style})
       fs.writeFileSync('qa/kinetics-'+action+'.png',Buffer.from(data.img.split(',')[1],'base64'))
-      if(style===0) data.measures.forEach((values,i)=>{
-        if(action==='run') ['nearX','nearY','farX','farY'].forEach((label,k)=>{
-          rows.push([action,frames[i],label,fists[i][k]??'',values[0][k],values[1][k]].join(','))
+      if(style===0) data.centers.forEach((values,i)=>{
+        const ref=action==='run'?fists[i]:landing[frames[i]]
+        const labels=action==='run'?['nearX','nearY','farX','farY']:['landingX','landingY']
+        if(ref) labels.forEach((label,k)=>{
+          rows.push([action,frames[i],label,ref[k]??'',values[0][k],values[1][k]].join(','))
         })
-        else rows.push([action,frames[i],'soleClearance',...values].join(','))
+        if(data.heights) rows.push([action,frames[i],'soleClearance',...data.heights[i]].join(','))
       })
     }
     if(rows.length>1) {
       fs.writeFileSync('qa/kinetics.csv',rows.join('\n')+'\n')
-      for(const label of ['nearX','nearY','farX','farY','soleClearance']) {
+      for(const label of ['nearX','nearY','farX','farY','soleClearance','landingX','landingY']) {
         const samples=rows.map(s=>s.split(',')).filter(r=>r[2]===label&&r[3]!=='')
         const mae=k=>samples.reduce((total,r)=>total+Math.abs(r[k]-r[3]),0)/samples.length
-        console.log(label,samples.length,mae(4).toFixed(1),mae(5).toFixed(1))
+        console.log(label,samples.length,mae(4).toFixed(2),mae(5).toFixed(2))
+        if(label.startsWith('landing')){
+          assert.equal(samples.length,11)
+          assert.ok(mae(5)<(label==='landingX'?6:26),label+' recovery drift')
+        }
       }
     }
   }finally{await browser.close()}

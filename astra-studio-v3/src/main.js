@@ -129,7 +129,9 @@ async function reference() {
     if(serial!==loadId)return;
     // The editable rig remains usable if an external sheet is missing.
     present(null);
-    message.textContent='对照帧载入失败，请检查素材文件或使用完整离线版。';
+    message.textContent=err?.name==='TimeoutError'
+      ? '对照帧载入超时，请点选服装重试。'
+      : '对照帧载入失败，请检查素材文件或使用完整离线版。';
     message.hidden=false;
   } finally { clearTimeout(timer) }
 }
@@ -220,7 +222,7 @@ function togglePlay() {
     if(sequence&&(pendingClip?.segment??segment)===playlist.length-1){changeAction('idle');return}
     if(!sequence){
       if(pendingClip){pendingClip.t=0;syncSeek(pendingClip.action,0)}
-      else t=0;
+      else {t=0;refresh()}
     }
   }
   setPlaying(!playing);

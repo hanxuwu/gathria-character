@@ -112,14 +112,19 @@ function jumpLeg(t,hip,side,arc) {
 }
 
 function jumpArm(t,near) {
+  // At contact, match the previous flight curves in angle and velocity.
+  // Keep the elbow behind the ribs through impact. The near fist folds
+  // back to the waist before the arm relaxes into the loop's standing pose.
   const upper=near ?
     [[0,-.34],[.144,-1.78],[.335,-1.06],[.438,-1.28,-3],[.61,-1.88],
-      [.731,-1.64,4],[.828,-.94],[.968,-.32],[1,-.34]] :
+      [land,-1.71655093,3.29156038],[.781,-1.74],[.842,-1.58,3],[.898,-1.31,6.7],
+      [.953,-.68,12],[1,-.34]] :
     [[0,.19],[.14,.93],[.321,.31],[.436,.69,5],[.604,1.36],
       [.795,.56],[.884,.59],[1,.19]]
   const bend=near ?
     [[0,.19],[.14,.51],[.33,1.76],[.45,1.05,-3],[.604,.32],
-      [.749,.7,5],[.865,1.39],[1,.19]] :
+      [land,.528107176,3.79755463],[.76,1.23,20.5],[.814,2.15,8],
+      [.873,2.38],[.915,2.155,-12],[.958,1.1,-31],[1,.19]] :
     [[0,.17],[.148,1.15],[.327,1.24],[.475,1.42],[.6,1.1],
       [.79,.95],[.897,1.22],[1,.17]]
   // Keep the arms open for balance as the shoulders follow the pelvis
