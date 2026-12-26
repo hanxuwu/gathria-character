@@ -202,7 +202,10 @@ def browser_checks(verify_downloads=False):
                 len(case.get('tuck', [])) == 97 and
                 all(row['f'] == 6 + i / 8 and row['fraction'] > .4
                     for i, row in enumerate(case['tuck'])) and
-                case['tuck'][8]['fraction'] > .91 and case['tuck'][16]['fraction'] > .60 and
+                case['tuck'][8]['fraction'] > .95 and case['tuck'][16]['fraction'] > .63 and
+                all(s['visible'] > 1130 and s['exposed'] > 2280 and
+                    (not i or abs(s['visible'] - case['tuck'][i-1]['visible']) < 125)
+                    for i, s in enumerate(case['tuck'][:49])) and
                 case['tuck'][40]['fraction'] > .64 and
                 all(s['fraction'] > .98 and s['visible'] > 2280 and s['exposed'] > 2300
                     for s in case['tuck'][64:73]) and

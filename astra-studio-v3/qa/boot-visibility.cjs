@@ -98,11 +98,16 @@ async function main(){
       const low=values.indexOf(Math.min(...values))
       console.log(look,flip?'left':'right',outline,'56/63/64/65/66',values.filter((_,i)=>i%8===0),'minimum at',samples[low].f)
       if(process.env.RIG_DIR)continue
-      assert.ok(tuck[8].fraction>.91 && tuck[16].fraction>.60,
+      assert.ok(tuck[8].fraction>.95 && tuck[16].fraction>.63,
         look+' rear boot obscured too early at frames 70–71')
       assert.ok(tuck.every(s=>s.fraction>.4) && tuck[40].fraction>.64,
         look+' rear boot disappears behind the knee during the tuck')
+      // Measure the painted area as well as the ratio through the fold.
       // A high ratio can also mean the cuff covered most of the shoe.
+      const fold=tuck.slice(0,49)
+      assert.ok(fold.every((s,i)=>s.visible>1130 && s.exposed>2280 &&
+        (!i || Math.abs(s.visible-fold[i-1].visible)<125)),
+        look+' rear boot shrinks or flickers during the tuck')
       // Check absolute area through frames 77 and 78 in both directions.
       assert.ok(tuck.slice(64,73).every(s=>s.fraction>.98 && s.visible>2280 && s.exposed>2300),
         look+' rear boot hidden on descent')

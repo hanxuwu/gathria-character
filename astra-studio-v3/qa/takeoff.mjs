@@ -172,6 +172,17 @@ for(const side of sides){
 const foldStart=69, touchdown=.58
 const fold=Array.from({length:(81-foldStart)*sub+1},(_,i)=>jumpFrame(foldStart+i/sub))
 for(const side of sides){
+  // Changing leg extension can hide a reversal of the knee rotation
+  // even when depth itself remains monotonic. Recover the angle about
+  // the hip-to-ankle axis from the signed normal and the depth.
+  const pole=fold.map(p=>{
+    const {hip:[x,y],ankle:[u,v],knee:[a,b],kneeDepth:z}=p[side]
+    const normal=((a-x)*(v-y)-(b-y)*(u-x))/Math.hypot(u-x,v-y)
+    return [Math.atan2(z,normal)]
+  })
+  const turns=diff(pole).map(([v])=>Math.sign(v)).filter(Boolean)
+  assert.deepEqual(turns.filter((s,i)=>!i||s!==turns[i-1]),[-1,1,-1],
+    side+' knee rotation reverses during tuck or extension')
   const depth=fold.map(p=>p[side].kneeDepth)
   const first=depth.indexOf(Math.max(...depth.slice(0,sub)))
   const low=depth.indexOf(Math.min(...depth.slice(sub,3*sub)),sub)

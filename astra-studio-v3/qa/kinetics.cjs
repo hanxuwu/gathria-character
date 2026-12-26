@@ -163,11 +163,11 @@ async function main(){
       })
       if(data.soles){
         const errors=[]
-        for(const [f,limit] of [[75,7],[76,7],[77,7],[78,13],[79,7],[80,14]]){
+        for(const [f,limit] of [[75,7],[76,7],[77,4],[78,6],[79,7],[80,14]]){
           const [ref,,current]=data.soles[frames.indexOf(f)]
           const dx=ref.outline.map((x,i)=>Math.abs(current.outline[i]-x))
           const mean=dx.reduce((sum,x)=>sum+x,0)/dx.length
-          assert.ok(mean<=limit && Math.max(...dx)<22,
+          assert.ok(mean<=limit && Math.max(...dx)<(f===77||f===78?10:22),
             'trouser outline at '+f+' (mean '+mean+', max '+Math.max(...dx)+')')
           errors.push(mean.toFixed(2))
         }

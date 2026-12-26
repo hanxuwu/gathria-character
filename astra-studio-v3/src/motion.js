@@ -117,12 +117,19 @@ const tuckOffset=[[take,0],[.287,-4.5],[.328,-21,-600],[.367,-24,220],
 // As the legs extend, keep them turned towards the camera until just
 // before contact. Return to profile as the knees absorb the impact.
 const launchPole=.32, launchAngle=Math.acos(launchPole), profileReturn=.766
-const nearTurn=[[.286,launchAngle],[.338,.62,-17.5],[.374,.28],[.42,.405,8],
-  [.45,.59,3.8],[.515,.78],[.65,1.1],[profileReturn,0]]
+// During the tuck the near knee turns out of profile early enough
+// for the far shoe to remain visible beneath the shin.
+const nearTurn=[[.286,launchAngle],[.338,.8,-16],[.374,.49],[.42,.63,3],
+  [.45,.675,1],[.515,.78],[.65,1.1],[profileReturn,0]]
 const farTurn=[[.286,launchAngle],[.374,.465],[.45,.47],[.65,1.2],[profileReturn,0]]
 function jumpPole(t,near) {
   if(t<=.286)return curve(t,[[0,restPole],[.165,1],[.286,launchPole]])
-  if(t<profileReturn)return cos(curve(t,near?nearTurn:farTurn))
+  if(t<profileReturn){
+    // Keep the far shin more upright through extension. Blend the extra
+    // turn out before contact, independently of both ankle paths.
+    const fold=near ? 0 : .245*settle((t-.6)/.058)*settle((.698-t)/.04)
+    return cos(curve(t,near?nearTurn:farTurn)+fold)
+  }
   return curve(t,[[profileReturn,1],[.866,1],[.987,restPole],[1,restPole]])
 }
 // Match value and tangent where the two feet start to separate.
