@@ -201,7 +201,8 @@ function scan({midpoint,continuous,initial}) {
     // During lift the back of the neck is exposed beyond the central
     // collar band. Measure contact with the head and visible neck length
     // against the jacket and trim, independent of sleeve occlusion.
-    if(!initial && action==='jump' && frame>=4 && frame<=11){
+    const gathering=continuous && ((segment===4 && frame>=16)||(segment===5 && frame<3))
+    if(!initial && (gathering || (action==='jump' && frame>=4 && frame<=11))){
       for(let x=-19;x<=-15;x++){
         let buried=0,exposed=0
         for(let y=-27;y<=22;y++){
@@ -226,7 +227,9 @@ function scan({midpoint,continuous,initial}) {
         if(y>=0 && Math.abs(x)<=18 && skin[i]>=128 && sleeve[i]<128)leak++
       }
       min(side+'RootOverlapArea',root)
-      fail(side+'RootDetached',root<80?1:0)
+      // The chest rotates between the raised sleeves during compression.
+      // Keep most of each 20 px shoulder disc inside the jacket.
+      fail(side+'RootDetached',root<(gathering?900:80)?1:0)
       fail(side+'UpperArmExposed',leak)
       for(let x=-14;x<=14;x++){
         let under=0,hem=-1

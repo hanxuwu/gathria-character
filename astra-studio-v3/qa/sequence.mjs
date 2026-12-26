@@ -54,7 +54,9 @@ for(let i=0;i<=playlist.length;i++){
       const fist=wrist.map((v,d)=>v+14*(v-elbow[d])/44)
       // A fixed point on the lower cheek in neck-local coordinates.
       const chin=[x+90*Math.cos(a)+9*Math.sin(a),y+90*Math.sin(a)-9*Math.cos(a)]
-      gather.push({fist,wrist,elbow,pitch:a,gap:distance(fist,chin)})
+      // Fixed eye landmark in head space. The painted lid can close.
+      const eye=[x+50.5*Math.cos(a)+64*Math.sin(a),y+50.5*Math.sin(a)-64*Math.cos(a)]
+      gather.push({fist,wrist,elbow,pitch:a,eye,gap:distance(fist,chin)})
     }
     if((segment===4 && frame>=12)||(segment===5 && frame<=3)){
       const {ankle:[x,y],footAngle:a}=body.far
@@ -202,6 +204,15 @@ result.rearBoot={units:'px, px/frame and px/frame² at 24 Hz',gaps,peaks:limits,
 // velocity at the join, so bound the overshoot rather than locking the hand.
 assert.equal(gather.length,6*sub+1)
 assert.ok(gather.every((p,i)=>!i || p.pitch>=gather[i-1].pitch),'head lifts during compression')
+// The head continues forward into the blink, then settles back once
+// before meeting the standing pose. Check between frames as well.
+const eyeVelocity=diff(gather.map(p=>p.eye))
+const eyeTurns=eyeVelocity.flatMap(([x],i)=>i && x*eyeVelocity[i-1][0]<0?[i/sub-3]:[])
+assert.ok(eyeVelocity.every(([,y])=>y>0) && eyeTurns.length===2 &&
+  eyeTurns[0]>0 && eyeTurns[0]<1 && eyeTurns[1]>2 && eyeTurns[1]<3,
+  'eye landmark lifts or turns too early in the crouch')
+const eyeSpeed=peakNorm(eyeVelocity),eyeAcceleration=peakNorm(diff(eyeVelocity))
+assert.ok(eyeSpeed<22 && eyeAcceleration<44,'head snaps through the blink')
 const gapsAtJump=gather.slice(3*sub).map(p=>p.gap)
 const overshoot=Math.max(...gapsAtJump)-gapsAtJump.at(-1)
 assert.ok(Math.min(...gapsAtJump)>14 && gapsAtJump[sub]<28 && gapsAtJump[2*sub]<41 &&
@@ -214,6 +225,7 @@ for(const joint of ['elbow','wrist','fist']){
   assert.ok(speed<38 && acceleration<(joint==='elbow'?42:55),joint+' snaps during compression')
 }
 result.gather={units:'degrees, px, px/frame and px/frame² at 24 Hz',
+  eyeTurns,eyeSpeed,eyeAcceleration,
   pitch:gather.filter((_,i)=>i%sub===0).map(p=>p.pitch*180/Math.PI),
   chinDistance:gapsAtJump.filter((_,i)=>i%sub===0),overshoot,armPeaks}
 console.log(JSON.stringify(result,null,2))

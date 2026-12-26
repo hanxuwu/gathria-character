@@ -61,7 +61,14 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
   const hip=point(a.hip,b.hip,u)
   const tilt=mix(angle(a.neck,a.hip),angle(b.neck,b.hip),u)
   const lean=mix(tilt,-.32,drive)
-  const neck=end(hip,lean,-128)
+  // Bring the far shoulder forward one frame before the chest folds.
+  // The near arm finishes its original backswing. Both offsets and their
+  // tangents return to zero at the shared crouch (frame 66).
+  const reach=gatherFrame!=null && gatherFrame>-2 ?
+    curve(gatherFrame,[[-2,0],[-1,.5,1],[0,1],[1,1],[3,0]]) : 0
+  const dip=gatherFrame!=null && gatherFrame>-1 ?
+    curve(gatherFrame,[[-1,0],[1.24,.14],[3,0]]) : 0
+  const neck=end(hip,lean-dip,-128)
   const rise=shoulderRise(gatherFrame)+launchRise(gatherFrame,true)
   function limb(side) {
     const l=a[side],r=b[side],floor=side==='near'?710:698
@@ -99,6 +106,10 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     shoulder[0]+=86*(Math.sin(tilt)-Math.sin(lean))
     shoulder[1]+=86*(Math.cos(tilt)-Math.cos(lean))
     const near=side==='near'
+    if(!near && reach){
+      shoulder[0]+=10.25*reach
+      shoulder[1]+=5*reach
+    }
     const rotation=(p,q,key)=>mix(mix(angle(l[p],l[q]),angle(r[p],r[q]),u),key,drive)
     let upper=rotation('shoulder','elbow',near?-1.84:.98)
     let forearm=rotation('elbow','wrist',near?-1.39:2.52)
