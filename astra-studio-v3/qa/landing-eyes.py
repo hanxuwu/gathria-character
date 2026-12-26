@@ -1,13 +1,7 @@
 """Compare the near eye in the exported sailor pack and the original Kling sheet."""
 import json
-from io import BytesIO
-from pathlib import Path
-from zipfile import ZipFile
 
-from PIL import Image
 
-QA = Path(__file__).resolve().parent
-ASSETS = QA.parent / 'assets/kling'
 # Approximate search centres in native coordinates, not target values.
 WINDOWS = [(314, 274), (327, 326), (345, 386), (357, 431),
            (357, 444), (355, 439), (351, 429)]
@@ -47,28 +41,17 @@ def eye(image, centre):
 
 
 def compare():
-    sheet = json.loads((ASSETS / 'index.json').read_bytes())['sheets']['chalk-sailor']['jump']
-    pack = QA / 'exports/chalk-sailor/character.zip'
+    from jump_frames import jump_frames
     rows = []
-    with ZipFile(pack) as archive, Image.open(ASSETS / sheet['file']) as original:
-        manifest = json.loads(archive.read('manifest.json'))
-        poses = manifest['animations']['jump']['frames']
-        with Image.open(BytesIO(archive.read('spritesheet-3.png'))) as atlas:
-            for i, centre in enumerate(WINDOWS, 14):
-                x, y, w, h, left, top = sheet['rects'][i]
-                reference = Image.new('RGBA', (512, 768))
-                reference.paste(original.crop((x, y, x + w, y + h)), (left, top))
-                rect = manifest['frames'][poses[i]]
-                if rect['page'] != 3:
-                    raise ValueError('Jump frame on unexpected page')
-                x, y = rect['x'], rect['y']
-                candidate = atlas.crop((x, y, x + 512, y + 768))
-                a, b = eye(reference, centre), eye(candidate, centre)
-                rows.append(dict(frame=63+i, kling=a, astra=b, dx=b[0]-a[0], dy=b[1]-a[1]))
+    for frame, reference, candidate in jump_frames(range(77, 77 + len(WINDOWS))):
+        centre = WINDOWS[frame - 77]
+        a, b = eye(reference, centre), eye(candidate, centre)
+        rows.append(dict(frame=frame, kling=a, astra=b, dx=b[0]-a[0], dy=b[1]-a[1]))
     return rows
 
 
 if __name__ == '__main__':
+    from jump_frames import QA
     samples = compare()
     mx, my = (sum(abs(p[k]) for p in samples) / len(samples) for k in ('dx', 'dy'))
     print(f'Landing eye MAE (77–83) {mx:.2f}, {my:.2f} px, frame 79 dy {samples[2]["dy"]:.2f} px')

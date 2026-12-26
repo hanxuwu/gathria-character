@@ -153,8 +153,11 @@ function jumpLeg(t,hip,side,arc) {
   const near=side<0, {x,dx}=near?nearAnkle:farAnkle, floor=near?710:698
   // Push off the toe, then lower the heel continuously on descent.
   // The knee turns partly towards the camera before the airborne tuck.
+  // Level the near shoe as the leg unfolds. Keep its ankle on the
+  // flight path and rejoin the shared pitch before contact.
+  const returnPitch=near ? [.527,.49,-7.6] : [.5,.66,-5]
   const a=curve(t,[[0,0],[.185,0],[take,.67],[.396,near?1.14:.94],
-    [.5,near?.8:.66,-5],[.61,.16,-3],[land,0],[1,0]])
+    returnPitch,[.61,.16,-3],[land,0],[1,0]])
   const pole=jumpPole(t,near)
   if (t<=take || t>=land) {
     return solveLeg(hip,roll(x,floor,a),a,pole)

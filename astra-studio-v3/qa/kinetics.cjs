@@ -191,7 +191,7 @@ async function main(){
           const [ref,,current]=data.soles[frames.indexOf(f)]
           return ['soleLeft','soleRight'].map(key=>Math.abs(current[key]-ref[key]))
         })
-        assert.ok(Math.max(...apex)<=13 && apex.reduce((s,x)=>s+x,0)/apex.length<=7.5,
+        assert.ok(Math.max(...apex)<=13 && apex.reduce((s,x)=>s+x,0)/apex.length<=6.5,
           'shoe contours drift at the apex')
         const descent=[]
         for(const f of [74,75,76,77,78,79]){
@@ -199,6 +199,7 @@ async function main(){
           assert.ok(Math.abs(current.soleClearance-ref.soleClearance)<=3,'descent height at '+f)
           for(const key of ['soleLeft','soleRight']){
             const dx=Math.abs(current[key]-ref[key])
+            if(f===75 && key==='soleLeft')assert.ok(dx<=6,'near heel trails the tuck at 75')
             if(f>=76)assert.ok(dx<=(f===79?12:10),key+' before contact at '+f)
             descent.push(dx)
           }

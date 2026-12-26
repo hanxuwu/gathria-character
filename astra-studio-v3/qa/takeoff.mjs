@@ -43,10 +43,14 @@ for (let i=2000; i<=5800; ++i) {
       lastPitch[side]=angle
     }
     if (atApex) {
-      // Both feet retract together. Pin the rest of the V2 apex, including
-      // ankle elevation, pitch and the complete arm pose on each side.
-      const {ankle:[x,y],knee,kneeDepth,...fixed}=body[side]
-      const {ankle:[ox,oy],knee:oldKnee,kneeDepth:oldDepth,...base}=old[side]
+      // The near shoe levels earlier. Keep the V2 ankle elevations,
+      // far pitch and both arm poses locked throughout the apex.
+      const {ankle:[x,y],knee,kneeDepth,footAngle,...fixed}=body[side]
+      const {ankle:[ox,oy],knee:oldKnee,kneeDepth:oldDepth,footAngle:oldAngle,...base}=old[side]
+      if (side==='near') {
+        const advance=oldAngle-footAngle
+        assert.ok(advance>.03 && advance<.095,'near shoe pitch at apex')
+      } else assert.equal(footAngle,oldAngle)
       assert.deepEqual(fixed,base)
       assert.equal(y,oy)
       assert.ok(ox-x>20 && ox-x<21.1,side+' ankle leaves the tuck')
@@ -77,6 +81,13 @@ console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180
 const sub=512
 const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
 const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
+// Check the rotation itself: moving the toe smoothly does not rule out
+// an abrupt change of pitch over a moving ankle.
+const shoePitch=Array.from({length:5*sub+1},(_,i)=>[jumpFrame(72+i/sub).near.footAngle*180/Math.PI])
+const shoeRate=diff(shoePitch)
+assert.ok(shoeRate.every(([v])=>v<0) && peak(shoeRate)<19 && peak(diff(shoeRate))<16,
+  'near shoe stalls or snaps during descent')
+console.log({shoeRate:peak(shoeRate),shoeAccel:peak(diff(shoeRate))})
 // From Kling 63 to 73 a standing jump has an extra dip of the near
 // hand. The far fist rises without a second dip past the cheek.
 for(const continuous of [false,true]){

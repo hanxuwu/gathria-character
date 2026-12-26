@@ -141,7 +141,8 @@ def browser_checks(verify_downloads=False):
                     check['gif']['maxMeanRGBErrorVsPack'] < 3, f'pixels {style} {clip}')
     if verify_downloads:
         download_checks(exports['outfits'], QA / 'exports', OUT / 'Astra-V3-Characters.zip')
-        subprocess.run([sys.executable, '-B', QA / 'landing-eyes.py'], check=True)
+        for check in ('landing-eyes.py', 'shoe-pitch.py'):
+            subprocess.run([sys.executable, '-B', QA / check], check=True)
     mobile = load(QA / 'mobile.json')
     require(mobile['passed'] and not mobile['errors'] and
             [p['file'] for p in mobile['pages']] == ['Astra-Studio.html', 'Astra-Solo.html'],
