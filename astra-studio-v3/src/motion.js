@@ -128,9 +128,11 @@ const farTurn=[[.286,launchAngle],[.374,.465],[.45,.47],[.65,1.2],[profileReturn
 function jumpPole(t,near) {
   if(t<=.286)return curve(t,[[0,restPole],[.165,1],[.286,launchPole]])
   if(t<profileReturn){
-    // Keep the far shin more upright through extension. Blend the extra
-    // turn out before contact, independently of both ankle paths.
-    const fold=near ? 0 : .245*settle((t-.6)/.058)*settle((.698-t)/.04)
+    // Let the near leg unfold first. The extra turn of the far knee
+    // peaks before the main turn so depth keeps decreasing as the
+    // shin straightens. Both offsets vanish before the soles plant.
+    const fold=near ? .125*pulse(t,.59,.645,.698)
+      : .245*pulse(t,.6,.658,.698)+.05*pulse(t,.61,.649,.69)
     // With the hips rising earlier, let both knees turn slightly more
     // into profile as the boots separate. Keep the toe paths unchanged.
     const tuck=near ? .05*pulse(t,.286,.33,.4) : .08*pulse(t,.286,.332,.448)

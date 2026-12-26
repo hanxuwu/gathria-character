@@ -282,6 +282,10 @@ for(const side of sides){
   const v=diff(depth.map(z=>[z])),acc=diff(v)
   assert.ok(v.every(([vz],i)=>(i<first || (i>=low && i<top)) ? vz>=0 : vz<=0),
     side+' knee twists back during tuck')
+  // Keep a margin from zero through extension. A slow stall in
+  // depth can precede a visible reversal between frames 78 and 79.
+  const extension=v.slice((76-foldStart)*sub,(80-foldStart)*sub)
+  assert.ok(extension.every(([vz])=>vz<-.1),side+' knee stalls in depth before landing')
   assert.ok(peak(v)<35 && peak(acc)<115 && peak(acc.slice(sub))<55,side+' knee snaps in depth')
 }
 

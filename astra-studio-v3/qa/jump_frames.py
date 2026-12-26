@@ -1,4 +1,4 @@
-"""Pair original Kling and downloaded sailor frames at their native coordinates."""
+"""Pair original Kling and downloaded outfit frames at their native coordinates."""
 import json
 from io import BytesIO
 from pathlib import Path
@@ -10,9 +10,9 @@ QA = Path(__file__).resolve().parent
 ASSETS = QA.parent / 'assets/kling'
 
 
-def jump_frames(frames):
-    sheet = json.loads((ASSETS / 'index.json').read_bytes())['sheets']['chalk-sailor']['jump']
-    pack = QA / 'exports/chalk-sailor/character.zip'
+def jump_frames(frames, style='chalk-sailor'):
+    sheet = json.loads((ASSETS / 'index.json').read_bytes())['sheets'][style]['jump']
+    pack = QA / 'exports' / style / 'character.zip'
     with ZipFile(pack) as archive, Image.open(ASSETS / sheet['file']) as original:
         manifest = json.loads(archive.read('manifest.json'))
         poses = manifest['animations']['jump']['frames']
