@@ -248,8 +248,9 @@ for(const side of sides){
     assert.ok(peak(acc.slice(sub))<175 && peak(acc.slice(3.75*sub))<55,
       label+' jerks during tuck or recovery')
     if(point==='knee'){
-      assert.ok(peak(acc.slice(0,sub-1))<1000 &&
-        v.slice(0,sub).every(([vx,vy])=>vx<0 && vy<0),label+' recoils at push-off')
+      const limit=side==='far' ? 840 : 1000
+      assert.ok(peak(acc.slice(0,sub-1))<limit,label+' accelerates too sharply at push-off')
+      assert.ok(v.slice(0,sub).every(([vx,vy])=>vx<0 && vy<0),label+' recoils at push-off')
       const rise=v.slice(sub) // from frame 69 through 73
       const back=rise.findIndex(([vx])=>vx>=0)
       assert.ok(back>0 && back<sub && rise.slice(back).every(([vx])=>vx>=0) &&
@@ -277,7 +278,14 @@ for(const side of sides){
     const normal=((a-x)*(v-y)-(b-y)*(u-x))/Math.hypot(u-x,v-y)
     return [Math.atan2(z,normal)]
   })
-  const turns=diff(pole).map(([v])=>Math.sign(v)).filter(Boolean)
+  const rotation=diff(pole)
+  // A knee can stall between frames without changing direction. Measure
+  // angular speed in radians per frame during the crossing of the boots.
+  if(side==='far'){
+    const crossing=rotation.slice((72.25-foldStart)*sub,(74.25-foldStart)*sub)
+    assert.ok(crossing.every(([speed])=>speed>.003),'far knee stalls across the tuck')
+  }
+  const turns=rotation.map(([v])=>Math.sign(v)).filter(Boolean)
   assert.deepEqual(turns.filter((s,i)=>!i||s!==turns[i-1]),[-1,1,-1],
     side+' knee rotation reverses during tuck or extension')
   const depth=fold.map(p=>p[side].kneeDepth)

@@ -122,7 +122,7 @@ const tuckOffset=[[take,0],[release,-1,-710],[.287,-4.5],[.328,-21,-600],[.367,-
 const launchPole=.32, launchAngle=Math.acos(launchPole), profileReturn=.766
 // During the tuck the near knee turns out of profile early enough
 // for the far shoe to remain visible beneath the shin.
-const nearTurn=[[.286,launchAngle],[.338,.8,-16],[.374,.49],[.42,.63,3],
+const nearTurn=[[.286,launchAngle],[.338,.8,-16],[.374,.49],[.42,.66,1.1],
   [.45,.675,1],[.515,.78],[.65,1.1],[profileReturn,0]]
 const farTurn=[[.286,launchAngle],[.374,.465],[.45,.47],[.65,1.2],[profileReturn,0]]
 function jumpPole(t,near) {
@@ -142,7 +142,10 @@ function jumpPole(t,near) {
     // With the hips rising earlier, let both knees turn slightly more
     // into profile as the boots separate. Keep the toe paths unchanged.
     const tuck=near ? .05*pulse(t,.286,.33,.4) : .08*pulse(t,.286,.332,.448)
-    return cos(curve(t,near?nearTurn:farTurn)+fold-tuck)
+    // Keep turning the far knee while the near shin crosses the boot.
+    // The two knees reach the tightest part of the fold at different times.
+    const turn=near ? 0 : .13*pulse(t,.375,.455,.55)
+    return cos(curve(t,near?nearTurn:farTurn)+fold-tuck+turn)
   }
   return curve(t,[[profileReturn,1],[.866,1],[.987,restPole],[1,restPole]])
 }
@@ -175,7 +178,10 @@ function jumpLeg(t,hip,side,arc) {
   const liftPitch=near ? [[.396,1.14]] : [[.287,.707,3.75],[.328,.873,.85],[.396,.94]]
   const a=curve(t,[[0,0],[.185,0],[take,.67],...liftPitch,
     returnPitch,[.61,.16,-3],[land,0],[1,0]])
-  const pole=jumpPole(t,near)
+  // Start drawing the far knee back while its toe is still planted.
+  // Ease the projection through lift without moving the ankle or sole.
+  const pull=near ? 0 : .07*pulse(t,.2,.286,.327)
+  const pole=jumpPole(t,near)-pull
   if (t<=take || t>=land) {
     return solveLeg(hip,roll(x,floor,a),a,pole)
   }

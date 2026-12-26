@@ -201,13 +201,15 @@ def browser_checks(verify_downloads=False):
                 all(row['f'] == i / 8 - 1 for i, row in enumerate(case['samples'])) and
                 case['samples'][8]['fraction'] > .97 and case['samples'][24]['fraction'] > .6 and
                 len(case.get('tuck', [])) == 97 and
-                all(row['f'] == 6 + i / 8 and row['fraction'] > .4
+                all(row['f'] == 6 + i / 8 and row['fraction'] > .50 and
+                    0 < row['visible'] <= row['exposed'] and
+                    abs(row['visible'] / row['exposed'] - row['fraction']) <= .0000051
                     for i, row in enumerate(case['tuck'])) and
-                case['tuck'][8]['fraction'] > .95 and case['tuck'][16]['fraction'] > .63 and
-                all(s['visible'] > 1130 and s['exposed'] > 2280 and
+                case['tuck'][8]['fraction'] > .985 and case['tuck'][16]['fraction'] > .68 and
+                all(s['visible'] > 1180 and s['exposed'] > 2280 and
                     (not i or abs(s['visible'] - case['tuck'][i-1]['visible']) < 125)
                     for i, s in enumerate(case['tuck'][:49])) and
-                case['tuck'][40]['fraction'] > .64 and
+                case['tuck'][24]['fraction'] > .525 and case['tuck'][40]['fraction'] > .66 and
                 all(s['fraction'] > .98 and s['visible'] > 2280 and s['exposed'] > 2300
                     for s in case['tuck'][64:73]) and
                 all(abs(a['fraction'] - b['fraction']) < .055
