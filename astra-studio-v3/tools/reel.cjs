@@ -1,12 +1,15 @@
 const { buildSync }=require('esbuild')
 const { chromium }=require('playwright')
 const fs=require('node:fs')
+const {createHash}=require('node:crypto')
+const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const {spawn,execFileSync}=require('node:child_process')
 const {once}=require('node:events')
 const source=buildSync({entryPoints:['tools/presentation.js'],write:false,format:'iife',bundle:true,globalName:'Reel'}).outputFiles[0].text
 const spec=require('../assets/kling/index.json')
 const save=(file,str)=>fs.writeFileSync(file,Buffer.from(str,'base64'))
 async function main(){
+ const indexSHA256=sha('index.html')
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})
  let encoder
  try{
@@ -66,7 +69,9 @@ async function main(){
   const meta=[';FFMETADATA1','title=Kling V7 × Astra V3']
   starts.forEach((start,k)=>meta.push('[CHAPTER]','TIMEBASE=1/24','START='+start,'END='+(starts[k+1]||total),'title='+chapters[k]))
   execFileSync('ffmpeg',['-v','error','-y','-i',stage,'-f','ffmetadata','-i','pipe:0','-map','0:v:0','-map_metadata','1','-map_chapters','1','-c','copy','-movflags','+faststart','out/Astra-V3-vs-Kling.mp4'],{input:meta.join('\n')+'\n'})
-  fs.writeFileSync('qa/reel.json',JSON.stringify({fps:24,width:1920,height:1080,total,chapterStartFrames:starts,chapterStartSeconds:starts.map(f=>+(f/24).toFixed(3))},null,2))
+  const sha256=sha('out/Astra-V3-vs-Kling.mp4')
+  fs.writeFileSync('qa/reel.json',JSON.stringify({indexSHA256,sha256,fps:24,width:1920,height:1080,total,
+    chapterStartFrames:starts,chapterStartSeconds:starts.map(f=>+(f/24).toFixed(3))},null,2))
   console.log('frames',total)
  } finally{
    if(encoder&&encoder.exitCode==null)encoder.kill()

@@ -11,7 +11,7 @@ const url='https://localhost/'
 async function exercise(browser,solo){
   const file=solo?'Astra-Solo.html':'Astra-Studio.html'
   const body=fs.readFileSync('out/'+file)
-  const row={file,sha256:sha(body),screens:[],pngPairs:[]}
+  const row={file,sha256:sha(body),screens:[],pngPairs:[],endFrames:[]}
   report.pages.push(row)
   const p=await browser.newPage({offline:true,isMobile:true,hasTouch:true,deviceScaleFactor:2,
     acceptDownloads:true,viewport:{width:320,height:568}})
@@ -81,11 +81,25 @@ async function exercise(browser,solo){
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
   await settle()
   assert.equal(await p.textContent('#current'),'28')
-  await tap('#export')
-  const [d]=await Promise.all([p.waitForEvent('download'),tap('[data-type=png]')])
-  row.touchDownload=d.suggestedFilename()
-  assert.equal(row.touchDownload,'astra-chalk-sailor-jump-28.png')
-  assert.equal(await d.failure(),null)
+  // The last pose must survive a stray tap and a reference change.
+  await tap('#loop')
+  await tap('#next')
+  assert.equal(await p.textContent('#current'),'28')
+  for(const version of solo?['Solo']:['Kling V7','Astra V2','Astra V1']){
+    if(version.startsWith('Astra')){await tap('#baseline');await ready()}
+    if(!solo)assert.equal(await p.textContent('#baseline-name'),version)
+    assert.equal(await p.locator('#seek').inputValue(),'28')
+    await tap('#export')
+    const [d]=await Promise.all([p.waitForEvent('download'),tap('[data-type=png]')])
+    row.touchDownload=d.suggestedFilename()
+    assert.equal(row.touchDownload,'astra-chalk-sailor-jump-28.png')
+    assert.equal(await d.failure(),null)
+    row.endFrames.push({version,sha256:sha(fs.readFileSync(await d.path()))})
+  }
+  if(!solo){await tap('#baseline');await ready()}
+  await tap('#loop')
+  await tap('#next');assert.equal(await p.textContent('#current'),'01')
+  await tap('#prev');assert.equal(await p.textContent('#current'),'28')
   await tap('#prev');assert.equal(await p.textContent('#current'),'27')
   await tap('.outfit:nth-child(5)');await ready()
   assert.equal(await p.getAttribute('.outfit:nth-child(5)','aria-pressed'),'true')
@@ -114,6 +128,18 @@ async function exercise(browser,solo){
     assert.equal(await p.getAttribute('#play','title'),'播放')
     assert.deepEqual(await png(false),first)
     row.pngPairs.push({clip,...first})
+    // Both touch and keyboard steps should clamp for every non-looping clip.
+    await tap('#loop')
+    const last=await p.locator('#seek').getAttribute('max')
+    for(const [n,button,key] of [[1,'#prev','ArrowLeft'],[Number(last),'#next','ArrowRight']]){
+      await frame(n)
+      await tap(button)
+      assert.equal(+await p.textContent('#current'),n)
+      await p.keyboard.press(key)
+      assert.equal(+await p.textContent('#current'),n)
+      assert.equal(+await p.locator('#seek').inputValue(),n)
+    }
+    await tap('#loop')
   }
   await p.close()
   console.log(file,row.screens.length,'viewports, touch scrub, change after export and',row.pngPairs.length,'mirrored PNG pairs passed')
@@ -124,6 +150,9 @@ async function main(){
   try{
     report.browser=b.version()
     for(const solo of [false,true])await exercise(b,solo)
+    const hashes=report.pages.flatMap(page=>page.endFrames.map(f=>f.sha256))
+    assert.equal(hashes.length,4)
+    assert.equal(new Set(hashes).size,1,'Reference selection affected the saved V3 pose')
     assert.deepEqual(report.errors,[])
     report.passed=true
   }finally{await b.close()}

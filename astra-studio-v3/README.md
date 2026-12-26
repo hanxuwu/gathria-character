@@ -14,7 +14,7 @@
 
 - 点服装卡片或按左右方括号切换五套造型，动作进度保持不变。暂停时可以固定姿势比对袖口、领口和鞋底。
 - 在并排模式点击左上角的角色名或按 C，左侧可在 Kling V7、Astra V2 和 Astra V1 之间切换。右侧固定为 Astra V3。此操作保留同一服装、朝向和动作进度。
-- 按 S 连播一轮待机、两轮行走、两轮跑步和一次跳跃。行走及跑步时显示当前轮次。左右方向键可以跨段查看动作衔接。用 L 控制循环。关闭循环后连播会停在跳跃末帧。
+- 按 S 连播一轮待机、两轮行走、两轮跑步和一次跳跃。行走及跑步时显示当前轮次。左右方向键可以跨段查看动作衔接。用 L 控制循环。关闭循环后，逐帧查看时会停在单个动作或整段连播的首尾帧。连播内部仍可跨段，从末帧按播放会重新开始。
 - 新动作的对照图尚未载入时，画面和帧号仍显示上一个完整组合。进度条已切换到新动作的范围，可直接拖到目标帧。此时导出 PNG 会保存新选的服装、动作、帧序和朝向。若同一张图从请求开始 10 秒仍未解码，播放器会保留所选帧和播放状态，先显示 Astra。再次点击当前服装可重试对照图。
 - 按 1 至 4 选择动作。空格暂停，左右方向键逐帧，F 镜像转向，B 查看骨骼和衣身网格。
 - 手机竖屏可拖动整行进度条，再用前后帧按钮微调。横屏宽度至少 560 像素、高度至多 500 像素时，试衣间移到右侧。触屏和紧凑布局在导出按钮上显示进度和完成状态。
@@ -121,20 +121,22 @@ V3 准备轮中，跑步近拳摆幅的两个极值对应 Kling 帧号 43 和 52
 - `npm test` 依次检查骨骼、边界、服装、动作差异和页面交互，还会测试快速换装及延迟载入期间的导出。脚本默认使用 /usr/bin/chromium，可通过 CHROMIUM 指向其他 Chromium。页面测试用 Playwright 离线路由响应 HTML。若浏览器策略限制 file URL，测试会在内存中加载同一份 HTML。视口测试使用 Chromium 模拟尺寸。
 - `npm run test:loading` 可单独运行缓存、密集切换、延迟加载与导出检查，已包含在 `npm test` 中。测试会暂缓图集响应，检查同一文件是否重复解码、旧请求是否覆盖新选择，以及加载期间拖到末帧、镜像保存与重播是否正确。结果见 `qa/decode-pressure.json`、`qa/decode-stagger.json` 和 `qa/pending-controls.json`。
 - `node qa/atlas-timeout.cjs` 用浏览器虚拟时钟模拟解码阻塞，核查超时后的选帧、播放、重试和迟到响应，以及末帧重播后立刻保存的 PNG。该项也随 `npm run test:loading` 执行。
-- `node qa/mobile.cjs` 在两个离线版各模拟六种横竖屏视口，核查跳跃时头部与标签的间距、镜像、放大、触控拖动、下载后立即操作和播放中保存。结果见 `qa/mobile.json`，已加入 `npm test`。这些检查使用 Chromium 触屏模拟，未覆盖手机实机的浏览器和文件管理器。
+- `node qa/mobile.cjs` 在两个离线版各模拟六种横竖屏视口，核查跳跃时头部与标签的间距、镜像、放大、触控拖动、下载后立即操作和播放中保存。四种动作都检查关闭循环时的首尾帧。另在 Kling、V2、V1 对照和单人版分别保存跳跃末帧，核对四张 PNG 的文件名和内容。结果见 `qa/mobile.json`，已加入 `npm test`。这些检查使用 Chromium 触屏模拟，未覆盖手机实机的浏览器和文件管理器。
 - `node qa/sequence.mjs` 每帧细分 128 次检查连播骨长、接地和位移。`node qa/fitting.cjs --sequence` 检查五套连播服装，加 `--midpoint` 检查镜像中间帧。先运行 `node qa/test-exports.cjs`，再用 `node qa/sequence-ui.cjs` 检查跨段逐帧、换装和实际下载文件。
 - `node qa/boot-visibility.cjs` 每帧细分 8 次，检查五套服装在跑跳切换时后鞋的遮挡。报告 `qa/boot-visibility.json` 以跳跃首帧为 0，−1 代表第二圈跑步末帧。分母是扣除同侧裤腿遮挡后的鞋子面积。第 63、64、65 帧的可见比例约为 93%、26%、73%。第 64 帧镜像 PNG 也纳入了实际下载校验。
 - `node qa/cuff-shading.cjs` 检查五套服装在左右方向跑步和起跳屈肘时的袖口阴影，每种动作各 40 个样本。
 - `node qa/expression.cjs` 检查四种神态序列，并在单跳和连播中每帧细分 128 次检查闭眼、睁眼与落地回稳。使用 `node qa/inspect.cjs` 可重绘全身对照和服装局部图。
 - `node qa/gif-test.cjs` 后运行 `python3 qa/gif-check.py` 可核查四个动作的 GIF。需要 Pillow。
 - `node qa/test-exports.cjs` 实下载 20 张 PNG、20 个 GIF 和 5 个角色包。打包期间切换服装、动作、朝向和窗口大小。每包分别走原版的归档读取和浏览器图集加载接口，复核来源哈希及 112 帧顺序。`qa/export-pixels.py` 解码全部 GIF 帧并对照包内原生画面。透明 PNG 与图集的栅格化边缘可能略有差异，GIF 还受调色板和缩放影响。报告保存在 `qa/exports/report.json`，下载内容按服装存放在 `qa/exports/` 下。测试额外需要安装好依赖的原项目和 Pillow，在仓库内优先读取上级目录的原版代码，单独解压时也可通过 `GATHRIA_ROOT` 指定路径。Python 解释器可通过 `PYTHON` 指定。
-- `npm run reel` 通过 Chromium 与 FFmpeg 生成五套对照图、起落对比图和视频，中文渲染建议安装 Noto Sans CJK SC。
+- `npm run reel` 通过 Chromium 与 FFmpeg 生成五套对照图、起落对比图和视频，中文渲染建议安装 Noto Sans CJK SC。渲染时把构建页与成片的 SHA-256 记入 `qa/reel.json`，复核时用来识别规格相同的旧视频。
 - `tools/reference.py` 是可选的素材提取工具。若需重建对照图集，需指定含原版评审缓存的项目路径。脚本逐帧核对 PNG 和 RGBA 哈希，再验证无损 WebP 还原后的 RGBA。现有图集对应原工程提交 `3c8d451c6b7373bb8c33daed0e5411769e2fed86`。原工程文件保持不变。
 
 `qa/reference.json` 记录 425 张原版对照帧的来源和校验值，`qa/bounds.json` 记录 560 张新角色采样的画布边界、轮廓连通与跳跃离地情况。交互与真实导出的结果分别保存在 `qa/ui.json` 和 `qa/exports/report.json`。轮廓测试可以识别明显断裂和裁切，细微的布料形变需结合慢放与逐帧观察。
 
 
-运行 `bash tools/regression.sh` 可重建独立样本、执行所有回归、渲染视频并校验打包，依赖原版读取器。已有当前回归报告和视频时，可运行 `python3 tools/release.py --verify-build` 解码视频、打包，再从压缩包临时解压的源码重新生成三个 HTML，逐一核对哈希。此项需要可用的 Node 构建依赖。只需复核和打包时可以省去 `--verify-build`。
+运行 `bash tools/regression.sh` 可重建独立样本、执行所有回归、渲染视频并校验打包，依赖原版读取器。完整回归还会根据下载报告逐件检查 45 份文件的名称、长度和 SHA-256，并校验汇总 ZIP 中五个内包与读取器测试时的文件完全相同。
+
+保有当前构建、实测报告、视频、下载目录和汇总包时，运行 `python3 -B tools/release.py --verify-build --verify-downloads` 可单独复核交付。该命令完整解码视频、生成源码包，再从解压的源码重新生成三个 HTML，逐一核对哈希。单独解压源码 ZIP 时，里面只有下载报告，省去 `--verify-downloads` 可以复核报告和配套视频。解包重建需要本地 Node 构建依赖。
 
 输出位于 `out/`。源码 ZIP 自带分体页和原版图集，可直接打开根目录的 `index.html`，运行开发测试前请先构建。完整单文件对比页和 MP4 单独交付。回归生成的抽帧检查包括五章概览 `qa/movie-check.jpg`、跑跳衔接 `qa/transitions-check.jpg`和五套服装的领口与袖口 `qa/garments-check.jpg`。实测摘要见 [night/PROGRESS.md](night/PROGRESS.md)。
 

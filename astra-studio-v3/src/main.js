@@ -238,9 +238,11 @@ function jumpTo(f) {
       pendingClip={action:clip,t:f<0?1-1/count(clip):0,segment:next};
       reference();return;
     }
-    f=Math.max(0,Math.min(n-1,f));
   }
-  const phase=((f%n)+n)%n/n;
+  // Cross internal sequence cuts first. Only a looping clip or playlist
+  // should wrap from the last frame to the first (and vice versa).
+  const frame=loop ? ((f%n)+n)%n : Math.max(0,Math.min(n-1,f));
+  const phase=frame/n;
   if(pendingClip){pendingClip.t=phase;syncSeek(pendingClip.action,phase);return}
   t=phase;
   refresh();

@@ -61,9 +61,14 @@ async function main(){
     const hashRig=async()=>sha(await p.locator('#rig').evaluate(el=>el.toDataURL()))
     await ready()
     await press('s')
+    // Loop off clamps only the ends of the whole sequence, not internal cuts.
+    await press('l')
+    await seek(1);await press('ArrowLeft')
+    assert.equal(await p.textContent('#current'),'01')
     await seek(48);await check('idle',48)
     await press('ArrowRight');await check('walk',1,'1/2')
     await press('ArrowLeft');await check('idle',48)
+    await press('l')
     // Resume from the last frame: a reset to frame 1 would need two seconds.
     await p.keyboard.press('Space')
     await p.waitForSelector('[data-action=walk][aria-pressed=true]',{timeout:1450})
