@@ -245,7 +245,7 @@ function scan({midpoint,continuous,initial}) {
       fail(panel+'InkOutside',outside);fail(panel+'MissingInk',area<30?1:0)
     }
     const pts=warp.points
-    if(continuous && p.shoulderRise>0){
+    if(p.shoulderRise>0){
       // Compare the rendered grid against the same pose with no shoulder pull.
       // The sleeve side must follow the shoulder without moving the collar or hem.
       const lift=arm=>Math.max(0,1-(arm.elbow[1]-arm.shoulder[1])/55)

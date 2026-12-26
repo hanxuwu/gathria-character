@@ -1,4 +1,4 @@
-import {pose, periods, solveLeg, roll, gait, curve} from './motion.js'
+import {pose, periods, solveLeg, roll, gait, curve, launchRise} from './motion.js'
 import {expressionAt} from './head.js'
 
 // Segment, not action, determines which stride leads into the next clip.
@@ -9,8 +9,8 @@ const point=(a,b,u)=>[mix(a[0],b[0],u),mix(a[1],b[1],u)]
 const ease=u=>u*u*(3-2*u)
 const angle=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])
 const end=([x,y],a,len)=>[x+len*Math.sin(a),y+len*Math.cos(a)]
-function sample(action,t) {
-  return {body:pose(action,t),face:expressionAt(action,t)}
+function sample(action,t,options) {
+  return {body:pose(action,t,options),face:expressionAt(action,t)}
 }
 
 function pole(m){
@@ -23,9 +23,9 @@ function pole(m){
 // straightens. Ease the shoulder back down to the shared crouch.
 // [frame relative to 63, rotation offset in radians, tangent per frame]
 const gatherForearm=[
-  [-2,0],[-1,0.06447,0.06928],[0,0.11045,0.01406],
-  [0.6,0.08669,-0.09961],[1.1,0.00925,-0.27952],[1.6,-0.11907,-0.22973],
-  [2,-0.16998,0.01582],[2.45,-0.09527,0.2722],[3,0]
+  [-2,0],[-1,.06447,.06928],[0,.11045,.01406],
+  [.6,.08669,-.09961],[1.1,.00925,-.27952],[1.6,-.125994,-.187462],
+  [2,-.14922,.088905],[2.45,-.058298,.223316],[3,0]
 ]
 function shoulderRise(f){
   if(f==null || f<=-3.25 || f>=3)return 0
@@ -41,7 +41,7 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
   const tilt=mix(angle(a.neck,a.hip),angle(b.neck,b.hip),u)
   const lean=mix(tilt,-.32,drive)
   const neck=end(hip,lean,-128)
-  const rise=shoulderRise(gatherFrame)
+  const rise=shoulderRise(gatherFrame)+launchRise(gatherFrame,true)
   function limb(side) {
     const l=a[side],r=b[side],floor=side==='near'?710:698
     const socket=point(l.hip,r.hip,u)
@@ -88,8 +88,8 @@ function blend(from,to,u,{feet,drive=0,freeSwing=false,gatherFrame}={}) {
     if(near && gatherFrame!=null && gatherFrame>-1 && gatherFrame<3){
       // Carry the backswing into the crouch. Rotate both bones together
       // to keep the elbow bend and blend out before the shared jump.
-      const lift=curve(gatherFrame,[[-1,0],[0,-.08849,-.19803],[1.55,-.43485,.04399],
-        [2.54,-.10505,.3947],[3,0]])
+      const lift=curve(gatherFrame,[[-1,0],[0,-.08849,-.19803],[1.55,-.422432,.044135],
+        [2.54,-.129347,.44028],[3,0]])
       upper+=lift
       forearm+=lift
     }
@@ -149,7 +149,9 @@ export function sampleSequence(segment,t) {
     const f=segment===4?-remaining:t*frames,u=ease((f+6)/9)
     const gather=curve(f,[[-6,0],[0,1.32,.44],[3,3,1]])
     const drive=curve(f,[[-6,0],[-4,0],[.15,1],[3,0]])
-    const frame=blend(sample('run',(f-2.4*u)/18),sample('jump',gather/28),u,{drive,gatherFrame:f})
+    // Sample the arm rotations without also adding the standing shoulder roll.
+    const jump=sample('jump',gather/28,{blending:true})
+    const frame=blend(sample('run',(f-2.4*u)/18),jump,u,{drive,gatherFrame:f})
     // Keep nodding into the crouch as the forward drive fades. Rejoin
     // the raw jump at frame 66 with matching pitch and angular velocity.
     if(f>-2)frame.body.headAngle+=curve(f,[[-2,0],[.05,-.014],[1.75,.031],[3,0]])

@@ -61,7 +61,7 @@ for(const side of sides){
 }
 console.log({minGap,apex,extension,landingPitch:jumpFrame(78).near.footAngle*180/Math.PI})
 
-const sub=128
+const sub=512
 const diff=points=>points.slice(1).map((p,i)=>p.map((v,k)=>(v-points[i][k])*sub))
 const peak=rows=>Math.max(...rows.map(v=>Math.hypot(...v)))
 // From Kling 63 to 73 a standing jump has an extra dip of the near
@@ -80,6 +80,15 @@ for(const continuous of [false,true]){
     })
     if(near && continuous)assert.ok(arm[sub].fist[1]<470 && arm[2*sub].fist[1]<490,
       'near fist drops during the approach')
+    if(near){
+      // The standing swing starts low. Both approaches meet at Kling 66,
+      // then the hand folds in toward the waist as the shoulder unloads.
+      const [x,y]=arm[3*sub].fist
+      assert.ok(continuous ? arm[0].fist[1]<470 : arm[0].fist[1]>550,'lost launch distinction')
+      assert.ok(Math.abs(x-134)<4 && Math.abs(y-460)<15,'near fist drift at frame 66')
+      assert.ok(Math.abs(arm[4*sub].fist[1]-484)<5,'near fist drift at frame 67')
+      assert.ok(poses[3*sub].shoulderRise>0 && !poses[5*sub].shoulderRise,'shoulder release')
+    }
     for(const joint of ['elbow','wrist','fist']){
       const velocity=diff(arm.map(p=>p[joint]))
       const label=(continuous?'running':'standing')+' takeoff '+side+' '+joint

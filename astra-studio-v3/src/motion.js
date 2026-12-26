@@ -163,14 +163,14 @@ const recoveryBend=[[land,0],[.744,-.107,-6.35],[.78,-.30],[.84,.27,9],
 // One rotation curve per joint carries the near arm from the standing
 // wind-up through push-off. The elbow leads, with the forearm folding
 // towards the waist. The original flight curves resume at .438 and .45.
-const nearJumpUpper=[[0,-.34],[.026,-.48038,-11.0438],[.065,-1.12003,-18.7249],
-  [.105,-1.85289,-17.8952],[.144,-2.43028,-9.38934],[.183,-2.52752,3.45548],
+const nearJumpUpper=[[0,-.34],[.026,-.478089,-10.913077],[.065,-1.148395,-19.771102],
+  [.105,-1.887552,-17.889801],[.144,-2.451006,-8.072128],[.183,-2.505076,2.555682],
   [.228,-2.33127,4.36672],[.28,-2.05607,8.15546],[.339,-1.69762,.56516],
   [.39,-1.44979,4.89032],[.438,-1.28,-3],[.61,-1.88],
   [land,-1.71655093,3.29156038],[.781,-1.74],[.842,-1.58,3],[.898,-1.31,6.7],
   [.953,-.68,12],[1,-.34]]
-const nearJumpBend=[[0,.19],[.034,.26064,4.81362],[.082,.58766,3.33579],
-  [.12,.68523,3.62304],[.162,1.05428,12.0938],[.197,1.31385,9.45859],
+const nearJumpBend=[[0,.19],[.034,.254648,4.481141],[.082,.580981,4.357765],
+  [.12,.720535,3.829298],[.162,1.015222,7.66499],[.197,1.30417,11.665599],
   [.244,2.02686,13.4415],[.29,2.34994,3.29317],[.35,2.03498,-8.49874],
   [.399,1.44314,-14.3531],[.45,1.05,-3],[.604,.32],
   [land,.528107176,3.79755463],[.76,1.23,20.5],[.814,2.15,8],
@@ -230,9 +230,19 @@ function landingHead(neck,f) {
   return [neck[0]+forward,neck[1]+down]
 }
 
-export function pose(action, phase) {
+// Load the shoulder into the common crouch at frame 3. The running
+// approach is already leading with that shoulder, so it joins later.
+export function launchRise(f,running=false) {
+  if(f==null || f<=(running?1:.36) || f>=5)return 0
+  return 7*curve(f,running ? [[1,0],[2,.22,.62],[3,1],[5,0]] :
+    [[.36,0],[3,1],[5,0]])
+}
+
+export function pose(action, phase, {blending=false}={}) {
   const run=action==='run', jump=action==='jump', move=run||action==='walk'
   const cycle=wrap(phase)
+  const windup=jump && !blending ? cycle*28 : 0
+  const rise=launchRise(windup)
   // Retime the anticipation and recovery around a constant-gravity flight.
   const t=jump ? curve(cycle,[
     [0,0,1.4],[.2,.27,.44/.38],[.58,.71,.44/.38],[.68,.803,.55],[1,1,.55]
@@ -269,6 +279,12 @@ export function pose(action, phase) {
     const behind=run&&!near ? Math.max(0,-swing)**2 : 0
     const shoulder=[x+86*sin(lean)+side*(move?22:35)+swing*(run?14:16)+6*behind,
       y-86*cos(lean)-side*2-(move?4*swing:0)]
+    // From standing the shoulder rolls in before the elbow swings back.
+    // The running approach supplies its own shoulder path in the blend.
+    if(near && windup){
+      if(windup>.28 && windup<3)shoulder[0]+=10*curve(windup,[[.28,0],[1.7,1],[3,0]])
+      shoulder[1]-=rise
+    }
     let upper,bend
     if(jump) [upper,bend]=jumpArm(t,near)
     else if(run) {
@@ -300,5 +316,7 @@ export function pose(action, phase) {
     return {...leg,shoulder,elbow,wrist}
   }
   const head=jump ? landingHead(neck,cycle*28) : neck
-  return {hip,neck,head,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
+  const body={hip,neck,head,headAngle,hair,scarf:scarf??hair,near:limb(-1),far:limb(1)}
+  if(rise)body.shoulderRise=rise
+  return body
 }
