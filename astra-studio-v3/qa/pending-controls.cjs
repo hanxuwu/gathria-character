@@ -50,9 +50,14 @@ async function check(browser,sequence,from,to,restart=false) {
     await p.keyboard.press('f')
     const held=await read()
     assert.deepEqual(held,{...prior,max:n,value:n,flip:true})
+    if(!sequence){
+      await p.keyboard.press('l')
+      await p.keyboard.press('ArrowRight')
+      assert.deepEqual(await read(),held,'pending clip wrapped at End')
+    }
     const pendingHash=await png()
     if(restart){
-      await p.keyboard.press('l')
+      if(sequence)await p.keyboard.press('l')
       await p.keyboard.press('Space')
     }
     gate.resolve();await ready()

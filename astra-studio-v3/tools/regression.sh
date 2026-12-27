@@ -24,4 +24,4 @@ node qa/gif-test.cjs
 python3 qa/gif-check.py
 npm run reel
 python3 -B tools/collect-packs.py
-python3 -B tools/release.py --verify-build
+python3 -B tools/release.py --verify-build --verify-downloads

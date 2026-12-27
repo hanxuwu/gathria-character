@@ -1,7 +1,10 @@
 // Keep unfinished requests out of the decoded-image LRU. Cache size is
 // estimated in RGBA pixels, independent of the compressed WebP byte count.
 const maxBytes=64*1024*1024, maxImages=6, maxPending=3;
-export function atlasCache(pinned) {
+// A replacement source cancels the old request. Removing src alone can
+// leave Chromium's decode() promise pending indefinitely.
+const blank='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+export function atlasCache(pinned,timeoutMs=10_000) {
   const ready=new Map(), pending=new Map();
   let bytes=0;
   function remember(file,image) {
@@ -31,9 +34,7 @@ export function atlasCache(pinned) {
       // Stop the least recently requested image, even if its server stalls.
       const [key,obsolete]=pending.entries().next().value;
       pending.delete(key);
-      // Chromium cancels the download on removeAttribute('src') but can
-      // leave decode() pending. A distinct one-pixel source settles it.
-      obsolete.image.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      obsolete.image.src=blank;
     }
     const image=new Image(), embedded=document.getElementById('asset-'+file);
     image.src=embedded?'data:image/webp;base64,'+embedded.textContent:'assets/kling/'+file;
@@ -42,10 +43,25 @@ export function atlasCache(pinned) {
     // Allow cancellation callbacks to run before starting another decode,
     // without waiting for the old server or its promise to settle.
     const start=replacing ? new Promise(resolve=>setTimeout(resolve,0)).then(()=>image.decode()) : image.decode();
-    entry.task=start.then(()=>{
+    // One deadline per shared request, even if a prefetch becomes visible.
+    // Ignore a late decode after the timeout or a retry of the same file.
+    let timer;
+    const deadline=new Promise((_,reject)=>{
+      timer=setTimeout(()=>{
+        reject(new DOMException('Atlas decode timed out','TimeoutError'));
+        if(current()){
+          pending.delete(file);
+          image.src=blank;
+        }
+      },timeoutMs);
+    });
+    entry.task=Promise.race([start,deadline]).then(()=>{
       if(current())remember(file,image);
       return image;
-    }).finally(()=>{if(current())pending.delete(file)});
+    }).finally(()=>{
+      clearTimeout(timer);
+      if(current())pending.delete(file);
+    });
     pending.set(file,entry);
     return entry.task;
   }

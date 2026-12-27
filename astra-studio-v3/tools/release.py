@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -80,7 +81,33 @@ def references():
     print('Verified 20 WebP files and 425 reconstructed RGBA frames', flush=True)
 
 
-def browser_checks():
+def download_checks(outfits, folder, bundle):
+    """Compare the actual offline downloads and the final bundle to the reader report."""
+    def check(path, record, name):
+        require(record['filename'] == name and path.stat().st_size == record['bytes']
+                and sha(path) == record['sha256'], f'download {name}')
+
+    expected = {}
+    for style, row in outfits.items():
+        base = folder / style
+        for clip, files in row['actions'].items():
+            frame = row['pixels']['actions'][clip]['png']['frame']
+            stem = f'astra-{style}-{clip}'
+            check(base / f'{clip}.png', files['png'], f'{stem}-{frame:02}.png')
+            check(base / f'{clip}.gif', files['gif'], f'{stem}.gif')
+        name = f'astra-{style}-v3.zip'
+        check(base / 'character.zip', row['archive'], name)
+        expected[name] = row['archive']['sha256']
+    with ZipFile(bundle) as archive:
+        require(sorted(archive.namelist()) == sorted([*expected, 'README.txt']), 'bundle contents')
+        guide = archive.read('README.txt').decode('utf-8')
+        for name, digest in expected.items():
+            require(name in guide and hashlib.sha256(archive.read(name)).hexdigest() == digest,
+                    f'bundled character {name}')
+    print('Verified 45 saved files and all five bundled CharacterPacks', flush=True)
+
+
+def browser_checks(verify_downloads=False):
     studio = sha(OUT / 'Astra-Studio.html')
     ui = load(QA / 'ui.json')
     exports = load(QA / 'exports/report.json')
@@ -98,6 +125,7 @@ def browser_checks():
     for style, row in exports['outfits'].items():
         pack, pixels = row['pack'], row['pixels']
         require(pack['id'] == 'astra-' + style and pack['version'] == 3 and
+                pack['anchor'] == dict(x=256, y=710, units='pixels', origin='top-left') and
                 pack['frameCount'] == pixels['verifiedPackFrames'] == 112 and
                 pack['readers'] == ['readPortableCharacterPackArchive', 'loadPortableCharacterPack']
                 and pack['decodedPages'] == [[3584, 3072]] * 4, f'pack {style}')
@@ -105,9 +133,17 @@ def browser_checks():
         for clip, files in row['actions'].items():
             check = pixels['actions'][clip]
             frames = 48 if clip == 'idle' else len(CLIPS[clip])
-            require(set(files) == {'png', 'gif'} and check['gif']['distinctFrames'] == frames and
+            require(pack['actions'][clip] == dict(count=frames, fps=24, loop=clip != 'jump') and
+                    set(files) == {'png', 'gif'} and check['gif']['distinctFrames'] == frames and
+                    check['gif']['durationMs'] == sum(check['gif']['delaysMs']) == 10 * round(frames * 100 / 24) and
+                    1 <= check['png']['frame'] <= frames and
                     check['png']['meanRGBErrorVsPack'] <= .02 and
                     check['gif']['maxMeanRGBErrorVsPack'] < 3, f'pixels {style} {clip}')
+    if verify_downloads:
+        download_checks(exports['outfits'], QA / 'exports', OUT / 'Astra-V3-Characters.zip')
+        subprocess.run([sys.executable, '-B', QA / 'landing-eyes.py', '--all-outfits'], check=True)
+        for check in ('shoe-pitch.py', 'landing-outline.py'):
+            subprocess.run([sys.executable, '-B', QA / check], check=True)
     mobile = load(QA / 'mobile.json')
     require(mobile['passed'] and not mobile['errors'] and
             [p['file'] for p in mobile['pages']] == ['Astra-Studio.html', 'Astra-Solo.html'],
@@ -116,6 +152,9 @@ def browser_checks():
         require(page['sha256'] == sha(OUT / page['file']) and len(page['screens']) == 6 and
                 all(not any(screen['covered']) for screen in page['screens']) and
                 {pair['clip'] for pair in page['pngPairs']} == CLIPS.keys(), page['file'])
+    ends = [entry for page in mobile['pages'] for entry in page['endFrames']]
+    require([entry['version'] for entry in ends] == ['Kling V7', 'Astra V2', 'Astra V1', 'Solo']
+            and len({entry['sha256'] for entry in ends}) == 1, 'same final PNG across references')
     require(live['sha256'] == studio and live['errors'] == [] and live['stable'] is True,
             'live switching report')
     for phase in ('cold', 'rapid', 'paused'):
@@ -144,15 +183,54 @@ def browser_checks():
             filename = f'fitting{mode}{sample}.json'
             fit = load(QA / filename)
             require(fit['looks'] == styles and fit['frames'] == count and not fit['failures'], filename)
+            for part in ('Trim', 'Knot', 'Brooch'):
+                require(fit['min'][f'landing{part}Area']['value'] > 0 and
+                        fit['max'][f'headOverLanding{part}']['value'] == 0 and
+                        fit['min'][f'landing{part}Gap']['value'] >= {'Trim': 1, 'Knot': 28, 'Brooch': 8}[part],
+                        f'{filename} landing {part}')
     cuffs = load(QA / 'cuff-shading.json')
-    require(cuffs['samples'] == len(cuffs['rows']) == 40 and
-            { (r['look'], r['frame'], r['flip']) for r in cuffs['rows'] } ==
-            {(s, f, flip) for s in styles for f in (1, 2, 5.5, 7) for flip in (False, True)} and
-            max(r['peak'] for r in cuffs['rows']) == cuffs['peak'] <= 16, 'cuff shading')
+    for report, frames in ((cuffs, (1, 2, 5.5, 7)), (cuffs['jump'], (5.5, 6.25, 6.5, 7))):
+        require(report['samples'] == len(report['rows']) == 40 and
+                {(r['look'], r['frame'], r['flip']) for r in report['rows']} ==
+                {(s, f, flip) for s in styles for f in frames for flip in (False, True)} and
+                max(r['peak'] for r in report['rows']) == report['peak'] <= 16, 'cuff shading')
+    boots = load(QA / 'boot-visibility.json')
+    require(len(boots) == 2 * len(styles) and
+            {(case['look'], case['flip']) for case in boots} ==
+            {(s, flip) for s in styles for flip in (False, True)} and
+            all(len(case['samples']) == 33 and
+                all(row['f'] == i / 8 - 1 for i, row in enumerate(case['samples'])) and
+                case['samples'][8]['fraction'] > .97 and case['samples'][24]['fraction'] > .6 and
+                len(case.get('tuck', [])) == 97 and
+                all(row['f'] == 6 + i / 8 and row['fraction'] > .50 and
+                    0 < row['visible'] <= row['exposed'] and
+                    abs(row['visible'] / row['exposed'] - row['fraction']) <= .0000051
+                    for i, row in enumerate(case['tuck'])) and
+                case['tuck'][8]['fraction'] > .985 and case['tuck'][16]['fraction'] > .68 and
+                all(s['visible'] > 1180 and s['exposed'] > 2280 and
+                    (not i or abs(s['visible'] - case['tuck'][i-1]['visible']) < 125)
+                    for i, s in enumerate(case['tuck'][:49])) and
+                case['tuck'][24]['fraction'] > .525 and case['tuck'][40]['fraction'] > .66 and
+                all(s['fraction'] > .98 and s['visible'] > 2280 and s['exposed'] > 2300
+                    for s in case['tuck'][64:73]) and
+                all(abs(a['fraction'] - b['fraction']) < .055
+                    for a, b in zip(case['tuck'], case['tuck'][1:])) and
+                (case['look'] != 'chalk-sailor' or
+                 (abs(case['outline'][0] - 159) <= 20 and abs(case['outline'][1] - 98) <= 53))
+                for case in boots), 'trailing boot through takeoff and tuck in both directions')
+    hands = load(QA / 'hand-visibility.json')
+    reach = [hands, *hands['others']]
+    require([case['look'] for case in reach] == styles and
+            all(len(case['impact']) == 81 and
+                all(row['klingFrame'] == 74 + i / 8 and row['near'] >= .999 and row['far'] >= .99
+                    for i, row in enumerate(case['impact'])) for case in reach),
+            'hands through approach and landing')
     sequence = load(QA / 'sequence-ui.json')
     saved = sequence['downloads']
     require(sequence['htmlSHA256'] == studio and sequence['passed'] and not sequence['errors'] and
-            len(sequence['checks']) == 22 and sum(d['file'].endswith('.png') for d in saved) == 12,
+            len(sequence['checks']) == 41 and sum(d['file'].endswith('.png') for d in saved) == 49 and
+            all({(d['sequence'], d['flip']) for d in saved if d['file'].endswith(f'-jump-{frame:02}.png')} ==
+                {(True, True), (False, False)} for frame in (*range(1, 23), 26, 28)),
             'sequence steps, cuts and PNGs')
     for kind in ('gif', 'pack'):
         item = exports['downloads'][kind]
@@ -163,6 +241,10 @@ def browser_checks():
 
 def movie(tmp):
     path = OUT / 'Astra-V3-vs-Kling.mp4'
+    reel = load(QA / 'reel.json')
+    digest = sha(path)
+    require(reel['indexSHA256'] == sha(ROOT / 'index.html') and reel['sha256'] == digest,
+            'movie or build changed since rendering, run npm run reel')
     info = json.loads(run('ffprobe', '-v', 'error', '-count_frames', '-show_streams',
                           '-show_chapters', '-of', 'json', path))
     video, = [s for s in info['streams'] if s['codec_type'] == 'video']
@@ -171,7 +253,7 @@ def movie(tmp):
             Fraction(video['r_frame_rate']) == Fraction(video['avg_frame_rate']) == 24 and
             abs(float(video['duration']) - 934/24) < .001, 'video dimensions, fps or duration')
     starts = [0, 458, 530, 642, 754]
-    require(load(QA / 'reel.json')['chapterStartFrames'] == starts and
+    require(reel['chapterStartFrames'] == starts and
             len(info['chapters']) == 5, 'chapter count and schedule')
     samples = []
     chapters = ['全身动作', '跑步摆臂', '跳跃收腿', '起跳与落地神态', '领口与袖口']
@@ -199,7 +281,7 @@ def movie(tmp):
         sheet = tmp / name
         require(sheet.stat().st_size > 0, name)
         sheet.replace(QA / name)
-    info.update(sha256=sha(path), contactSheetFrames=samples,
+    info.update(sha256=digest, contactSheetFrames=samples,
                 transitionFrames=cuts, garmentFrames=cuffs)
     report = tmp / 'video.json'
     report.write_text(json.dumps(info, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -252,8 +334,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify-build', action='store_true',
                         help='rebuild the extracted sources with the installed Node dependencies')
+    parser.add_argument('--verify-downloads', action='store_true',
+                        help='require the actual PNGs, GIFs, packs and final character bundle')
     args = parser.parse_args()
-    browser_checks()
+    browser_checks(args.verify_downloads)
     references()
     with TemporaryDirectory(dir=OUT) as work:
         movie(Path(work))

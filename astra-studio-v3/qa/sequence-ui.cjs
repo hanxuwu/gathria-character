@@ -46,16 +46,29 @@ async function main(){
         const c=document.createElement('canvas')
         c.width=512;c.height=768
         Check.drawFrame(c.getContext('2d'),action,index/count,Check.looks[4],{segment,flip})
-        return c.toDataURL().split(',')[1]
+        const rendered=c.toDataURL()
+        if(action==='jump' && segment===5){
+          // The running and standing takeoffs meet at Kling frame 66.
+          c.getContext('2d').reset()
+          Check.drawFrame(c.getContext('2d'),action,index/count,Check.looks[4],{flip})
+          if((c.toDataURL()===rendered)!==(index>=3))
+            throw Error('Unexpected takeoff overlap at Kling frame '+(63+index))
+        }
+        return rendered.split(',')[1]
       },{segment,action,index,count,flip})
       assert.equal(await save('png'),sha(Buffer.from(expected,'base64')))
     }
     const hashRig=async()=>sha(await p.locator('#rig').evaluate(el=>el.toDataURL()))
     await ready()
     await press('s')
+    // Loop off clamps only the ends of the whole sequence, not internal cuts.
+    await press('l')
+    await seek(1);await press('ArrowLeft')
+    assert.equal(await p.textContent('#current'),'01')
     await seek(48);await check('idle',48)
     await press('ArrowRight');await check('walk',1,'1/2')
     await press('ArrowLeft');await check('idle',48)
+    await press('l')
     // Resume from the last frame: a reset to frame 1 would need two seconds.
     await p.keyboard.press('Space')
     await p.waitForSelector('[data-action=walk][aria-pressed=true]',{timeout:1450})
@@ -79,9 +92,10 @@ async function main(){
     for(const type of ['gif','pack'])assert.equal(await save(type),reference.downloads[type].sha256)
     await press('ArrowRight');await check('jump',1)
     await press('f');await still(5,'jump',0,28,true)
-    // Inspect the blink handoff and the first two opening frames in the
-    // mirrored preview, then return to the cut for the backward step.
-    for(const i of [2,3,4,5]){
+    // Check every frame from Kling 63 through 84, plus recovery and
+    // the final frame. Sample 0 is saved separately for both modes.
+    const jumpSamples=[...Array.from({length:21},(_,i)=>i+1),25,27]
+    for(const i of jumpSamples){
       await seek(i+1);await check('jump',i+1);await still(5,'jump',i,28,true)
     }
     await seek(1)
@@ -93,7 +107,7 @@ async function main(){
     await press('ArrowLeft');await check('jump',28)
     await press('s');await seek(1)
     await still(undefined,'jump',0,28,false)
-    for(const i of [1,4,5,18,19]){
+    for(const i of jumpSamples){
       await seek(i+1);await still(undefined,'jump',i,28,false)
     }
     assert.deepEqual(report.errors,[])

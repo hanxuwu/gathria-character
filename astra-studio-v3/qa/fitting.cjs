@@ -60,7 +60,7 @@ function scan({midpoint,continuous,initial}) {
     return cv.getContext('2d',{willReadFrequently:true})
   }
   const names=['main','drawHead','neck','jacket','jacketInk','frontTrim','near','far',
-    'nearSleeve','farSleeve','nearSleeveInk','farSleeveInk','brooch']
+    'nearSleeve','farSleeve','nearSleeveInk','farSleeveInk','clasp']
   const layers=Object.fromEntries(names.map(name=>[name,layer()]))
   const all=Object.values(layers), main=layers.main
   let scope, shape, warp, order, gemIndex, neckIndex, look, sequence, tie
@@ -100,7 +100,12 @@ function scan({midpoint,continuous,initial}) {
           const save=part=>{tie[part]={order,m:tie.inverse.multiply(main.getTransform())}}
           if(key==='stroke' && main.strokeStyle==='#192044'){
             if(Math.abs(main.lineWidth-1.5)<.001)save('tails')
-            if(Math.abs(main.lineWidth-1.7)<.001)save('knot')
+            if(Math.abs(main.lineWidth-1.7)<.001){
+              save('knot')
+              // Only the sailor and prince use this mask, never together.
+              layers.clasp.fill(...args)
+              layers.clasp.stroke(...args)
+            }
           }
           if(key==='fill' && main.fillStyle==='#fff6dd')save('pearl')
           if(key==='stroke' && main.lineWidth===2)tie.lastFold=order
@@ -108,8 +113,8 @@ function scan({midpoint,continuous,initial}) {
         // The royal brooch's outer circular rim. Flood its interior for QA.
         if(look.i===4 && key==='stroke' && main.strokeStyle==='#9a4930'){
           gemIndex=order
-          layers.brooch.fill(...args)
-          layers.brooch.stroke(...args)
+          layers.clasp.fill(...args)
+          layers.clasp.stroke(...args)
         }
       }
       const item=main[key]
@@ -177,7 +182,7 @@ function scan({midpoint,continuous,initial}) {
       const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)
       return (x,y)=>at(a[0]+(x*dy+y*dx)/d,a[1]+(y*dy-x*dx)/d)
     }
-    const {neck,jacket,drawHead,brooch,main:rgba}=data
+    const {neck,jacket,drawHead,clasp,main:rgba}=data
     let collarGap=0
     const collar=local(p.neck,p.hip)
     // A narrow band from the inside of the jaw to the chest. Verify the
@@ -193,6 +198,25 @@ function scan({midpoint,continuous,initial}) {
       if(!jaw||!edge)collarGap++
     }
     fail('openCollar',collarGap)
+    // During lift the back of the neck is exposed beyond the central
+    // collar band. Measure contact with the head and visible neck length
+    // against the jacket and trim, independent of sleeve occlusion.
+    const gathering=continuous && ((segment===4 && frame>=16)||(segment===5 && frame<3))
+    if(!initial && (gathering || (action==='jump' && frame>=4 && frame<=11))){
+      for(let x=-19;x<=-15;x++){
+        let buried=0,exposed=0
+        for(let y=-27;y<=22;y++){
+          const i=collar(x,y)
+          if(neck[i]>=128){
+            if(drawHead[i]>=128)buried++
+            else if(Math.max(jacket[i],data.frontTrim[i])<128)exposed++
+          }
+        }
+        min('napeDepth',buried)
+        max('napeExposure',exposed)
+        fail('detachedNape',buried<12 || exposed>21 ? 1:0)
+      }
+    }
     for(const side of ['near','far']){
       const {shoulder,elbow,wrist,knee,ankle,hip}=p[side]
       const sleeve=data[side+'Sleeve'],skin=data[side],arm=local(shoulder,elbow)
@@ -203,7 +227,9 @@ function scan({midpoint,continuous,initial}) {
         if(y>=0 && Math.abs(x)<=18 && skin[i]>=128 && sleeve[i]<128)leak++
       }
       min(side+'RootOverlapArea',root)
-      fail(side+'RootDetached',root<80?1:0)
+      // The chest rotates between the raised sleeves during compression.
+      // Keep most of each 20 px shoulder disc inside the jacket.
+      fail(side+'RootDetached',root<(gathering?900:80)?1:0)
       fail(side+'UpperArmExposed',leak)
       for(let x=-14;x<=14;x++){
         let under=0,hem=-1
@@ -239,13 +265,76 @@ function scan({midpoint,continuous,initial}) {
       max(panel+'PrintSpill',outside)
       fail(panel+'InkOutside',outside);fail(panel+'MissingInk',area<30?1:0)
     }
-    // Bilinear cell Jacobian extrema occur at the corners.
     const pts=warp.points
+    if(p.shoulderRise>0){
+      // Compare the rendered grid against the same pose with no shoulder pull.
+      // The sleeve side must follow the shoulder without moving the collar or hem.
+      const lift=arm=>Math.max(0,1-(arm.elbow[1]-arm.shoulder[1])/55)
+      const neutral=Rig.pattern(lift(p.near),lift(p.far),(p.near.shoulder[0]-p.neck[0]+31)*.11).points
+      const follow=(neutral[0][1][1]-pts[0][1][1])/p.shoulderRise
+      min('shoulderFollow',follow);max('shoulderFollow',follow)
+      fail('detachedShoulder',follow<.5 || follow>.85?1:0)
+      // A positive Jacobian alone cannot detect stretched print along the shoulder.
+      const edge=grid=>Math.hypot(...grid[0][1].map((x,k)=>x-grid[0][2][k]))
+      const stretch=edge(pts)/edge(neutral)
+      max('shoulderEdgeRatio',stretch)
+      fail('stretchedShoulder',stretch>1.25?stretch:0)
+      let drift=0
+      for(const [j,row] of pts.entries())for(const [i,[x,y]] of row.entries()){
+        if(i<2 && j<5)continue
+        const [a,b]=neutral[j][i]
+        drift=Math.max(drift,Math.hypot(x-a,y-b))
+      }
+      max('shoulderAnchorDrift',drift)
+      fail('shoulderPullOutsideSeam',drift>1e-7?drift:0)
+    }
+    // Bilinear cell Jacobian extrema occur at the corners.
     for(let j=1;j<pts.length;j++)for(let k=1;k<pts[j].length;k++){
       for(const row of [j-1,j])for(const col of [k-1,k]){
         const a=pts[row][k],b=pts[row][k-1],c=pts[j][col],d=pts[j-1][col]
         const det=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0])
         min('gridCellJacobian',+det.toFixed(2));fail('foldedPattern',det<=0?1:0)
+      }
+    }
+    // During landing, the jaw must clear the front seams, knot and brooch.
+    // A passing arm can hide them naturally, so compare the layers directly.
+    if(!initial && action==='jump' && frame>=14){
+      // Empty native rows between the jaw and the closest part of each
+      // decoration in the same column. Check both sides of foot contact.
+      if(frame<=18){
+        const bottom=new Int16Array(W).fill(-1)
+        for(let y=0,i=3;y<H;y++)for(let x=0;x<W;x++,i+=4)
+          if(drawHead[i]>=128)bottom[x]=y
+        function clearance(part,layer,limit){
+          let gap=H
+          for(let x=0;x<W;x++){
+            if(bottom[x]<0)continue
+            for(let y=0;y<H;y++)if(layer[4*(y*W+x)+3]>=128){
+              gap=Math.min(gap,y-bottom[x]-1)
+              break
+            }
+          }
+          min('landing'+part+'Gap',gap)
+          fail('tightLanding'+part,gap<limit || gap===H?1:0)
+        }
+        clearance('Trim',data.frontTrim,1)
+        if(look.i===0 || look.i===4)clearance(look.i===0?'Knot':'Brooch',clasp,look.i===0?28:8)
+      }
+      let trim=0,hidden=0,area=0,covered=0
+      for(let i=3;i<jacket.length;i+=4){
+        if(data.frontTrim[i]>=128){trim++;hidden+=drawHead[i]>=128}
+        if(clasp[i]>=128){area++;covered+=drawHead[i]>=128}
+      }
+      min('landingTrimArea',trim)
+      max('headOverLandingTrim',hidden)
+      fail('missingLandingTrim',trim?0:1)
+      fail('headOverLandingTrim',hidden)
+      if(look.i===0 || look.i===4){
+        const part=look.i===0?'Knot':'Brooch'
+        min('landing'+part+'Area',area)
+        max('headOverLanding'+part,covered)
+        fail('missingLanding'+part,area?0:1)
+        fail('headOverLanding'+part,covered)
       }
     }
     if(sequence.frontTrim){
@@ -274,7 +363,7 @@ function scan({midpoint,continuous,initial}) {
     }
     if(look.i===4){
       let area=0,covered=0,arm=0,head=0
-      for(let i=3;i<brooch.length;i+=4)if(brooch[i]>=128){
+      for(let i=3;i<clasp.length;i+=4)if(clasp[i]>=128){
         area++
         covered+=gemIndex<neckIndex && neck[i]>=128
         arm+=Math.max(data.near[i],data.nearSleeve[i])>=128

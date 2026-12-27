@@ -129,7 +129,9 @@ async function reference() {
     if(serial!==loadId)return;
     // The editable rig remains usable if an external sheet is missing.
     present(null);
-    message.textContent='对照帧载入失败，请检查素材文件或使用完整离线版。';
+    message.textContent=err?.name==='TimeoutError'
+      ? '对照帧载入超时，请点选服装重试。'
+      : '对照帧载入失败，请检查素材文件或使用完整离线版。';
     message.hidden=false;
   } finally { clearTimeout(timer) }
 }
@@ -220,7 +222,7 @@ function togglePlay() {
     if(sequence&&(pendingClip?.segment??segment)===playlist.length-1){changeAction('idle');return}
     if(!sequence){
       if(pendingClip){pendingClip.t=0;syncSeek(pendingClip.action,0)}
-      else t=0;
+      else {t=0;refresh()}
     }
   }
   setPlaying(!playing);
@@ -236,9 +238,11 @@ function jumpTo(f) {
       pendingClip={action:clip,t:f<0?1-1/count(clip):0,segment:next};
       reference();return;
     }
-    f=Math.max(0,Math.min(n-1,f));
   }
-  const phase=((f%n)+n)%n/n;
+  // Cross internal sequence cuts first. Only a looping clip or playlist
+  // should wrap from the last frame to the first (and vice versa).
+  const frame=loop ? ((f%n)+n)%n : Math.max(0,Math.min(n-1,f));
+  const phase=frame/n;
   if(pendingClip){pendingClip.t=phase;syncSeek(pendingClip.action,phase);return}
   t=phase;
   refresh();

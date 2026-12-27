@@ -33,7 +33,7 @@ for(const action in periods) {
         const base=stride?249+(key==='near'?-13:13)+gait[action].reach:(key==="near"?208:286)
         slip=Math.max(slip,Math.abs(clearance),Math.abs(ankle[0]+x*(c-1)-31*s+t*stride-base))
       }
-      top=Math.min(top,p.neck[1]-212*Math.cos(p.headAngle)-122*Math.abs(Math.sin(p.headAngle)))
+      top=Math.min(top,p.head[1]-212*Math.cos(p.headAngle)-122*Math.abs(Math.sin(p.headAngle)))
     }
     console.log(action,key,{short,long,at,err,slip,air,top,speed})
     if(err>1e-6||slip>1e-6||air< -1e-6||top<14)process.exitCode=1
@@ -52,3 +52,26 @@ for(const key of ['near','far']) {
     assert.ok(dist(toe(time-h),toe(time+h))/(2*h)<.1)
   }
 }
+
+// The distal wrist proxy should describe one forward and one backward
+// swing, without a second hook as the fist passes its forward extreme.
+// Include the wrap in the finite differences. Units are native px/frame.
+const sub=512
+const farFist=Array.from({length:18*sub},(_,i)=>{
+  const {elbow,wrist}=pose('run',i/(18*sub)).far
+  return wrist.map((value,k)=>value+14*(value-elbow[k])/44)
+})
+const derivative=points=>points.map((p,i)=>{
+  const prev=points[(i+points.length-1)%points.length]
+  return p.map((v,k)=>(v-prev[k])*sub)
+})
+const velocity=derivative(farFist)
+const turns=[0,1].map(k=>{
+  const signs=velocity.map(v=>Math.sign(v[k])).filter(Boolean)
+  return signs.filter((s,i)=>s!==signs[(i+1)%signs.length]).length
+})
+const peak=vectors=>Math.max(...vectors.map(v=>Math.hypot(...v)))
+const speed=peak(velocity),acceleration=peak(derivative(velocity))
+console.log('Far running fist',{turns,speed,acceleration})
+assert.deepEqual(turns,[2,4],'unexpected reversal in the far arm swing')
+assert.ok(speed<43&&acceleration<28,'far fist snaps during the stride')

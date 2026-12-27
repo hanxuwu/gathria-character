@@ -35,20 +35,45 @@ function leg(c,l,look,far) {
   const {leg,shade}=look;
   const p=paint(c);
   const stroke=far?'#171629':'#16162b';
-  local(c,...l.ankle,l.footAngle,()=>shoe(c,look,far));
+  local(c,...l.ankle,0,()=>{
+    // Anchor the outer heel or toe. Project horizontally in screen
+    // space so shoe pitch cannot lift or lower the sole.
+    if(l.bootProfile){
+      const pivot=far ? 45 : -30;
+      c.transform(1+l.bootProfile,0,0,1,-pivot*l.bootProfile+(l.bootShift||0),0);
+    }
+    if(l.footAngle)c.rotate(l.footAngle);
+    shoe(c,look,far);
+  });
+  // Let the back of the trouser leg billow while the pocket, front
+  // edge and knee stay on the bone. At rest the back is a straight line.
+  const slack=l.drape || 0;
+  // The far leg folds behind the near knee. Let the extra fabric
+  // continue down the calf and taper it before the shoe opening.
+  const shinScale=1-(l.hemRise||0)/72;
+  const calf=far ? slack*.75 : 0;
+  const hem=far ? slack*.25 : 0;
+  // Take in just the front outline, keeping the seam and cuff fixed.
+  const pinch=l.tension||0;
+  // Let the cloth follow the kneecap while it draws in below the bend.
+  const fold=l.kneeFold||0;
+  const kneeInset=pinch-.5*fold;
+  const seat=29+slack*.35;
+  const back=slack ? `C${-24-5/3-slack*.75} 46 ${-29+5/3-slack} 23 -${seat} 0 Z` : 'Z';
   // Joined thigh and shin outlines are laid down before the fabric fill.
   for(let pass=0;pass<2;pass++){
     const draw=(a,b,upper)=>bone(c,a,b,d=>{
-      c.scale(1,d/72);
+      // Keep the shin attached at the knee as the cuff lifts off the boot.
+      c.scale(1,(upper ? d : d*shinScale)/72);
       const {path,grad,line,dot}=paint(c);
       const shape=upper?
-        'M-29 0 Q-26 -27 0 -28 Q33 -26 32 2 C31 34 26 48 23 72 Q21 94 1 95 C-23 95 -23 79 -24 69 Z':
-        'M-24 -3 Q-20 -24 1 -23 Q22 -18 23 -3 Q25 24 20 53 L23 62 Q15 73 -19 68 Q-23 65 -20 55 C-25 30 -26 14 -24 -3 Z';
+        `M-${seat} 0 Q-26 -27 0 -28 Q${33-pinch} -26 ${32-pinch} 2 C${31-pinch+fold} 34 ${26-pinch+fold} 48 ${23-kneeInset} 72 Q21 94 1 95 C-23 95 -23 79 -24 69 `+back:
+        `M-24 -3 Q-20 -24 1 -23 Q${22-kneeInset} -18 ${23-kneeInset} -3 Q${25-pinch-fold} 24 ${20-2*pinch} 53 L23 62 Q15 73 -19 68 Q-23 65 ${-20-hem} 55 C${-25-calf} 30 ${-26-calf} 14 -24 -3 Z`;
       if(!pass){path(shape,stroke,stroke,4.2);return}
-      path(shape,far?grad(-30,0,31,6,stroke,shade,leg,shade):grad(-31,0,32,3,shade,leg,leg,shade));
+      path(shape,far?grad(-30,0,31,6,stroke,shade,leg,shade):grad(-31-(upper?slack*.45:0),0,32,3,shade,leg,leg,shade));
       if(upper) {
         line('M-13 2 L-12 51 Q-10 62 -13 69','#fbdabe19',1.2);
-        path('M-30 -4 Q-3 20 30 8 L30 -4 Q-2 -15 -30 -4 Z','#0b0d2b50');
+        path(`M-${seat+1} -4 Q-3 20 ${30-pinch} 8 L${30-pinch} -4 Q-2 -15 -${seat+1} -4 Z`,'#0b0d2b50');
         path('M-22 49 Q-4 63 12 53 L-21 60 Z','#09062237');
         if(look.i===2) {
           path('M-19 14 L12 15 L11 40 Q-7 47 -18 38 Z','#76563f','#462c27',1.4);
@@ -69,7 +94,7 @@ function leg(c,l,look,far) {
       const dx=b[0]-a[0], dy=b[1]-a[1], k=-9/len(a,b);
       return [a[0]+dx*t-dy*k,a[1]+dy*t+dx*k];
     };
-    const thigh=t=>point(l.hip,l.knee,t), shin=t=>point(l.knee,l.ankle,t);
+    const thigh=t=>point(l.hip,l.knee,t), shin=t=>point(l.knee,l.ankle,t*shinScale);
     const seam=new Path2D();
     seam.moveTo(...thigh(.03));seam.lineTo(...thigh(.72));
     seam.bezierCurveTo(...thigh(1.06),...shin(-.06),...shin(.28));
@@ -139,7 +164,8 @@ function skeleton(c,pose,warp,rot) {
     c.beginPath();pts.forEach(p=>c.lineTo(...p));c.stroke();
     pts.forEach(p=>{c.beginPath();c.arc(...p,4.2,0,Math.PI*2);c.fill();c.stroke()});
   };
-  chain(pose.hip,pose.neck,[pose.neck[0]+Math.sin(pose.headAngle)*100,pose.neck[1]-Math.cos(pose.headAngle)*100]);
+  const head=pose.head??pose.neck;
+  chain(pose.hip,pose.neck,[head[0]+Math.sin(pose.headAngle)*100,head[1]-Math.cos(pose.headAngle)*100]);
   for(const l of [pose.far,pose.near]){
     chain(pose.hip,l.hip,l.knee,l.ankle,[l.ankle[0]+40*Math.cos(l.footAngle),l.ankle[1]+40*Math.sin(l.footAngle)]);
     chain(pose.neck,l.shoulder,l.elbow,l.wrist);
@@ -152,7 +178,7 @@ export function drawCharacter(c,body,look,options={}) {
   const {neck,hip,near,far,headAngle,hair}=body;
   const rot=angle(neck,hip);
   const lift=l=>Math.max(0,1-(l.elbow[1]-l.shoulder[1])/55);
-  const warp=pattern(lift(near),lift(far),(near.shoulder[0]-neck[0]+31)*.11);
+  const warp=pattern(lift(near),lift(far),(near.shoulder[0]-neck[0]+31)*.11,body.shoulderRise);
   c.save();
   if(options.flip){c.translate(512,0);c.scale(-1,1)}
   leg(c,far,look,true);
@@ -168,7 +194,7 @@ export function drawCharacter(c,body,look,options={}) {
     frontTrim(c,look,warp);
   });
   arm(c,near,look,false);
-  local(c,...neck,headAngle,()=>drawHead(c,{...options,bounce:hair}));
+  local(c,...(body.head??neck),headAngle,()=>drawHead(c,{...options,bounce:hair}));
   if(options.bones)skeleton(c,body,warp,rot);
   c.restore();
 }
